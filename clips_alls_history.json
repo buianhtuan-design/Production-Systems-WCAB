@@ -7,14 +7,14 @@
     "2026-11": {
       "month": "2026-11",
       "monthLabel": "Tháng 11/2026",
-      "archivedAt": "2026-11-29 01:42:17",
-      "totalItems": 274,
+      "archivedAt": "2026-11-29 02:37:19",
+      "totalItems": 275,
       "totalPlan": 485822.0,
-      "totalSheetFact": 463823.0,
-      "qtyAllDevice": 274,
-      "qtyDoneDevice": 225,
-      "qtyNotDoneDevice": 49,
-      "clipAllPlant": "82.1%",
+      "totalSheetFact": 465013.0,
+      "qtyAllDevice": 275,
+      "qtyDoneDevice": 227,
+      "qtyNotDoneDevice": 48,
+      "clipAllPlant": "82.5%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -232,7 +232,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat) (8EU) ASP white датчик температури",
           "plan": 0.0,
-          "sheetFact": 303.0,
+          "sheetFact": 335.0,
           "done": 1,
           "isDone": true
         },
@@ -292,9 +292,9 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
           "plan": 14284.0,
-          "sheetFact": 12846.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 12934.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -412,7 +412,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP black датчик диму, температури та чадного газу",
           "plan": 163.0,
-          "sheetFact": 179.0,
+          "sheetFact": 761.0,
           "done": 1,
           "isDone": true
         },
@@ -642,7 +642,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 16298.0,
-          "sheetFact": 15887.0,
+          "sheetFact": 16092.0,
           "done": 1,
           "isDone": true
         },
@@ -672,7 +672,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
           "plan": 504.0,
-          "sheetFact": 744.0,
+          "sheetFact": 750.0,
           "done": 1,
           "isDone": true
         },
@@ -692,7 +692,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 10769.0,
-          "sheetFact": 10845.0,
+          "sheetFact": 11082.0,
           "done": 1,
           "isDone": true
         },
@@ -722,7 +722,7 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
           "plan": 880.0,
-          "sheetFact": 847.0,
+          "sheetFact": 872.0,
           "done": 1,
           "isDone": true
         },
@@ -1483,6 +1483,16 @@
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1627.0,
           "sheetFact": 1626.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax MultiTransmitter (8EU) plug type G black трансміттер",
+          "plan": 0.0,
+          "sheetFact": 15.0,
           "done": 1,
           "isDone": true
         },
@@ -2974,7 +2984,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat) (8EU) ASP white датчик температури",
           "plan": 0.0,
-          "sheetFact": 303.0,
+          "sheetFact": 335.0,
           "done": 1,
           "isDone": true
         },
@@ -3034,9 +3044,9 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
           "plan": 14284.0,
-          "sheetFact": 12846.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 12934.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP black датчик диму та температури": {
           "category": "",
@@ -3154,7 +3164,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP black датчик диму, температури та чадного газу",
           "plan": 163.0,
-          "sheetFact": 179.0,
+          "sheetFact": 761.0,
           "done": 1,
           "isDone": true
         },
@@ -3384,7 +3394,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 16298.0,
-          "sheetFact": 15887.0,
+          "sheetFact": 16092.0,
           "done": 1,
           "isDone": true
         },
@@ -3414,7 +3424,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
           "plan": 504.0,
-          "sheetFact": 744.0,
+          "sheetFact": 750.0,
           "done": 1,
           "isDone": true
         },
@@ -3434,7 +3444,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 10769.0,
-          "sheetFact": 10845.0,
+          "sheetFact": 11082.0,
           "done": 1,
           "isDone": true
         },
@@ -3464,7 +3474,7 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
           "plan": 880.0,
-          "sheetFact": 847.0,
+          "sheetFact": 872.0,
           "done": 1,
           "isDone": true
         },
@@ -4225,6 +4235,16 @@
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1627.0,
           "sheetFact": 1626.0,
+          "done": 1,
+          "isDone": true
+        },
+        "Ajax MultiTransmitter (8EU) plug type G black трансміттер": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax MultiTransmitter (8EU) plug type G black трансміттер",
+          "plan": 0.0,
+          "sheetFact": 15.0,
           "done": 1,
           "isDone": true
         },
