@@ -7,10 +7,10 @@
     "2026-11": {
       "month": "2026-11",
       "monthLabel": "Tháng 11/2026",
-      "archivedAt": "2026-11-29 03:31:22",
+      "archivedAt": "2026-11-29 04:21:18",
       "totalItems": 275,
       "totalPlan": 485822.0,
-      "totalSheetFact": 465013.0,
+      "totalSheetFact": 465014.0,
       "qtyAllDevice": 275,
       "qtyDoneDevice": 227,
       "qtyNotDoneDevice": 48,
@@ -312,7 +312,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
           "plan": 7237.0,
-          "sheetFact": 6960.0,
+          "sheetFact": 6961.0,
           "done": 1,
           "isDone": true
         },
@@ -3064,7 +3064,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
           "plan": 7237.0,
-          "sheetFact": 6960.0,
+          "sheetFact": 6961.0,
           "done": 1,
           "isDone": true
         },
