@@ -2206,7 +2206,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
       "plan": 28086.0,
-      "sheetFact": 28290.0,
+      "sheetFact": 28398.0,
       "done": 1,
       "isDone": true
     },
@@ -4958,7 +4958,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
       "plan": 28086.0,
-      "sheetFact": 28290.0,
+      "sheetFact": 28398.0,
       "done": 1,
       "isDone": true
     },
@@ -5510,7 +5510,7 @@
   "clipAllPlant": "82.5%",
   "clipAllPlantPct": 82.5,
   "totalPlan": 485822.0,
-  "totalSheetFact": 465014.0,
+  "totalSheetFact": 465122.0,
   "hasPlanCount": 219,
   "gt90Count": 227,
   "lt90Count": 48,
@@ -5523,10 +5523,10 @@
       "2026-11": {
         "month": "2026-11",
         "monthLabel": "Tháng 11/2026",
-        "archivedAt": "2026-11-29 13:03:24",
+        "archivedAt": "2026-11-29 13:52:32",
         "totalItems": 275,
         "totalPlan": 485822.0,
-        "totalSheetFact": 465014.0,
+        "totalSheetFact": 465122.0,
         "qtyAllDevice": 275,
         "qtyDoneDevice": 227,
         "qtyNotDoneDevice": 48,
@@ -7738,7 +7738,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
             "plan": 28086.0,
-            "sheetFact": 28290.0,
+            "sheetFact": 28398.0,
             "done": 1,
             "isDone": true
           },
@@ -10490,7 +10490,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
             "plan": 28086.0,
-            "sheetFact": 28290.0,
+            "sheetFact": 28398.0,
             "done": 1,
             "isDone": true
           },
