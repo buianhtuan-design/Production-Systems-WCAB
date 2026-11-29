@@ -95,6 +95,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_export_repair_history_sheet()
         elif clean_path == '/api/ot-planning-permission':
             self.handle_api_get_ot_planning_permission()
+        elif clean_path == '/api/repair-delete-requests':
+            self.handle_api_get_repair_delete_requests()
         else:
             super().do_GET()
 
@@ -114,6 +116,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_post_product_repair_history()
         elif clean_path == '/api/ot-planning-permission':
             self.handle_api_post_ot_planning_permission()
+        elif clean_path == '/api/repair-delete-requests':
+            self.handle_api_post_repair_delete_requests()
         else:
             self.send_response(404)
             self.end_headers()
@@ -689,6 +693,104 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
             self.wfile.write(json.dumps({'success': True, 'records': records, 'total': len(records)}, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_repair_delete_requests(self):
+        file_path = os.path.join(WORKSPACE_DIR, 'repair_delete_requests.json')
+        requests = []
+        if os.path.exists(file_path):
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    requests = json.load(f)
+                if not isinstance(requests, list):
+                    requests = []
+            except Exception as e:
+                print(f"[Error reading repair_delete_requests.json]: {e}")
+        pending_count = sum(1 for r in requests if r.get('status', 'PENDING') == 'PENDING')
+        data = {'success': True, 'requests': requests, 'pendingCount': pending_count}
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_repair_delete_requests(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body)
+            action = payload.get('action', 'submit')
+
+            file_path = os.path.join(WORKSPACE_DIR, 'repair_delete_requests.json')
+            requests = []
+            if os.path.exists(file_path):
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        requests = json.load(f)
+                    if not isinstance(requests, list):
+                        requests = []
+                except Exception:
+                    requests = []
+
+            if action == 'submit':
+                req = payload.get('request') or payload
+                if not req.get('id'):
+                    req['id'] = f"DEL_REQ_{int(time.time() * 1000)}"
+                req['status'] = 'PENDING'
+                if not req.get('createdAt'):
+                    req['createdAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                requests.insert(0, req)
+            elif action == 'approve':
+                req_id = payload.get('requestId')
+                admin_name = payload.get('adminName', 'Admin')
+                target_req = next((r for r in requests if r.get('id') == req_id), None)
+                if target_req:
+                    target_req['status'] = 'APPROVED'
+                    target_req['reviewedBy'] = admin_name
+                    target_req['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                    rec_id = target_req.get('recordId')
+                    # Xóa bản ghi trong product_repair_history.json
+                    if rec_id:
+                        prh_path = os.path.join(WORKSPACE_DIR, 'product_repair_history.json')
+                        if os.path.exists(prh_path):
+                            try:
+                                with open(prh_path, 'r', encoding='utf-8') as pf:
+                                    prh_records = json.load(pf)
+                                if isinstance(prh_records, list):
+                                    prh_records = [r for r in prh_records if r.get('id') != rec_id]
+                                    tmp_prh = prh_path + '.tmp'
+                                    with open(tmp_prh, 'w', encoding='utf-8') as pf:
+                                        json.dump(prh_records, pf, ensure_ascii=False, indent=2)
+                                    os.replace(tmp_prh, prh_path)
+                            except Exception as pe:
+                                print(f"[Error deleting record on approve]: {pe}")
+            elif action == 'reject':
+                req_id = payload.get('requestId')
+                admin_name = payload.get('adminName', 'Admin')
+                reject_reason = payload.get('rejectReason', '')
+                target_req = next((r for r in requests if r.get('id') == req_id), None)
+                if target_req:
+                    target_req['status'] = 'REJECTED'
+                    target_req['reviewedBy'] = admin_name
+                    target_req['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                    target_req['rejectReason'] = reject_reason
+
+            tmp_file = file_path + '.tmp'
+            with open(tmp_file, 'w', encoding='utf-8') as f:
+                json.dump(requests, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_file, file_path)
+
+            pending_count = sum(1 for r in requests if r.get('status', 'PENDING') == 'PENDING')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': True, 'requests': requests, 'pendingCount': pending_count}, ensure_ascii=False).encode('utf-8'))
         except Exception as e:
             self.send_response(500)
             self.send_header('Content-Type', 'application/json; charset=utf-8')

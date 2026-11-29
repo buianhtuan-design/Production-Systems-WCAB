@@ -17,8 +17,29 @@
 (function() {
   'use strict';
 
-  // Seed data mặc định
-  const DEFAULT_SEED_RECORDS = [];
+  // Seed data mặc định (Ví dụ mẫu công đoạn Assembly)
+  const DEFAULT_SEED_RECORDS = [
+    {
+      id: 'PRH_ASM_98a1204d551',
+      qrCode: 'device 98a1204d551',
+      model: 'Ajax StreetSiren white EU (напівфабрикат)',
+      stage: 'ASSEMBLY',
+      workcell: 'WCA',
+      line: 'Line 1C',
+      date: getTodayDateString(),
+      shift: 'DAY',
+      shiftName: 'Ca Ngày',
+      repairer: 'Bùi Anh Tuấn (Admin)',
+      defectDesc: 'Mất tín hiệu RF 868MHz khi test liên kết',
+      rootCause: '',
+      action: '',
+      result: 'Đang sửa',
+      status: 'Đang sửa',
+      note: 'Sản phẩm lỗi công đoạn Assembly chuyển KTV phân tích mạch RF',
+      timestamp: `${getTodayDateString()} 10:30:00`,
+      createdAt: new Date().toISOString()
+    }
+  ];
 
   let initialRecords = DEFAULT_SEED_RECORDS;
   try {
@@ -26,6 +47,15 @@
     if (cached) {
       const parsed = JSON.parse(cached);
       if (Array.isArray(parsed) && parsed.length > 0) initialRecords = parsed;
+    }
+  } catch (e) {}
+
+  let initialDeleteRequests = [];
+  try {
+    const cachedDel = localStorage.getItem('AJAX_REPAIR_DELETE_REQUESTS');
+    if (cachedDel) {
+      const parsedDel = JSON.parse(cachedDel);
+      if (Array.isArray(parsedDel)) initialDeleteRequests = parsedDel;
     }
   } catch (e) {}
 
@@ -55,22 +85,22 @@
     records: initialRecords,
     activeSubView: getInitialSubView(), // 'input' hoặc 'summary'
     
-    // Draft form nhập data trên Mobile
+    // Draft form nhập data trên Mobile (Mặc định cho tiếp nhận sản phẩm lỗi: Đang sửa)
     mobileDraft: {
       recordId: '',
       qrCode: '',
       model: '',
-      stage: 'HARD TEST',
+      stage: 'ASSEMBLY',
       workcell: 'WCA',
-      line: 'Line 1A',
+      line: 'Line 1C',
       date: getTodayDateString(),
       shift: 'DAY',
       repairer: '',
       defectDesc: '',
       rootCause: '',
       action: '',
-      result: 'OK',
-      status: 'Input Line',
+      result: 'Đang sửa',
+      status: 'Đang sửa',
       note: ''
     },
 
@@ -90,7 +120,11 @@
     // Camera scanner
     isCameraScanning: false,
     mediaStream: null,
-    editingRecordId: null
+    editingRecordId: null,
+
+    // Quản lý yêu cầu xin phê duyệt xóa dữ liệu sản phẩm lỗi từ KTV
+    deleteRequests: initialDeleteRequests,
+    pendingDeleteRecordId: null
   };
 
   const STAGE_OPTIONS = [
@@ -104,11 +138,22 @@
     { value: 'QC', label: '🔍 QC' }
   ];
 
+  // Danh sách các Line của Hard Test
+  const HARD_TEST_LINES = ['HT A', 'HT B', 'HT C', 'HT D'];
+
+  // Danh sách các Line của Assembly (theo phần lập kế hoạch + Line Support)
+  const ASSEMBLY_LINES = [
+    'Line 1A', 'Line 2A', 'Line 3A',
+    'Line 1B', 'Line 2B', 'Line 3B',
+    'Line 1C', 'Line 2C', 'Line 3C',
+    'Line 1D', 'Line 2D', 'Line 3D',
+    'Line Support'
+  ];
+
+  // Danh sách tất cả các Line đầy đủ (dùng cho filter & select)
   const LINE_OPTIONS = [
-    'Line 1A', 'Line 1B', 'Line 1C',
-    'Line 2A', 'Line 2B', 'Line 2C',
-    'Line 3A', 'Line 3B', 'Line 3C',
-    'Chuyền Thử Nghiệm'
+    ...HARD_TEST_LINES,
+    ...ASSEMBLY_LINES
   ];
 
   // Gợi ý nhanh các lỗi phổ biến (Quick Touch Chips 1 chạm cho điện thoại)
@@ -215,24 +260,54 @@
     } catch (e) {}
   }
 
-  function getAvailableModelOptions() {
+  // Lấy danh sách Tên Model Mã 1C (productName1C) theo Công đoạn từ DataMass & Lịch sử
+  function getAvailable1CModelOptions(filterStage = null) {
     const modelsSet = new Set();
-    if (window.AppStore && Array.isArray(window.AppStore.dataMassRows)) {
-      window.AppStore.dataMassRows.forEach(r => {
-        if (r.model) modelsSet.add(r.model);
-        if (r.modelGroup) modelsSet.add(r.modelGroup);
+    const allItems = (window.AppStore && window.AppStore.dataMass && Array.isArray(window.AppStore.dataMass.items) ? window.AppStore.dataMass.items : null)
+      || (window.DATAMASS_DATA_V01 && Array.isArray(window.DATAMASS_DATA_V01.items) ? window.DATAMASS_DATA_V01.items : null)
+      || (window.DEFAULT_DATAMASS_DATA && Array.isArray(window.DEFAULT_DATAMASS_DATA.items) ? window.DEFAULT_DATAMASS_DATA.items : null)
+      || [];
+
+    // Quét toàn bộ Model Mã 1C (productName1C) theo đúng công đoạn
+    allItems.forEach(r => {
+      if (!filterStage || filterStage === 'ALL' || r.stage === filterStage) {
+        const p1c = (r.productName1C || r.productNameEnglish || r.model || '').trim();
+        if (p1c) modelsSet.add(p1c);
+      }
+    });
+
+    // Bổ sung các model đã ghi nhận trong bảng lịch sử nếu cùng công đoạn
+    if (window.ProductHistoryState && Array.isArray(window.ProductHistoryState.records)) {
+      window.ProductHistoryState.records.forEach(r => {
+        if (!filterStage || filterStage === 'ALL' || r.stage === filterStage) {
+          const m = (r.model || '').trim();
+          if (m) modelsSet.add(m);
+        }
       });
     }
-    window.ProductHistoryState.records.forEach(r => {
-      if (r.model) modelsSet.add(r.model);
-    });
-    return Array.from(modelsSet).sort();
+
+    // Nếu lọc theo stage mà không có model nào (stage mới/hiếm), fallback lấy tất cả model 1C
+    if (modelsSet.size === 0 && filterStage && filterStage !== 'ALL') {
+      allItems.forEach(r => {
+        const p1c = (r.productName1C || r.productNameEnglish || r.model || '').trim();
+        if (p1c) modelsSet.add(p1c);
+      });
+    }
+
+    return Array.from(modelsSet).sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
+  }
+
+  // Alias tương thích
+  function getAvailableModelOptions(filterStage = null) {
+    return getAvailable1CModelOptions(filterStage);
   }
 
   // ==========================================
   // API TẢI / LƯU / XÓA DỮ LIỆU
   // ==========================================
   async function loadProductRepairHistory() {
+    // Tải đồng thời cả lịch sử sửa chữa và các yêu cầu xin xóa từ KTV
+    await loadRepairDeleteRequests();
     try {
       const res = await fetch('/api/product-repair-history?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
@@ -259,7 +334,36 @@
       }
     } catch (e) {}
 
+    await loadRepairDeleteRequests();
     return window.ProductHistoryState.records;
+  }
+
+  async function loadRepairDeleteRequests() {
+    try {
+      const res = await fetch('/api/repair-delete-requests?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.requests)) {
+          window.ProductHistoryState.deleteRequests = data.requests;
+          try {
+            localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(data.requests));
+          } catch (e) {}
+          return data.requests;
+        }
+      }
+    } catch (e) {}
+
+    try {
+      const stored = localStorage.getItem('AJAX_REPAIR_DELETE_REQUESTS');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          window.ProductHistoryState.deleteRequests = parsed;
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return window.ProductHistoryState.deleteRequests || [];
   }
 
   async function saveProductRepairRecord(record) {
@@ -366,9 +470,9 @@
   function computeSummaryKpis(records) {
     const total = records.length;
     const uniqueQrs = new Set(records.map(r => (r.qrCode || '').trim()).filter(Boolean)).size;
-    const okCount = records.filter(r => r.result === 'OK' || r.status === 'Input Line').length;
-    const pendingCount = records.filter(r => r.result === 'Chờ linh kiện' || r.status === 'Đang sửa' || r.status === 'Chờ test lại').length;
-    const ngCount = records.filter(r => r.result === 'NG' || r.result === 'Hủy (Scrap)').length;
+    const okCount = records.filter(r => (r.result === 'OK' || r.status === 'Input Line') && r.result !== 'Đang sửa' && r.status !== 'Đang sửa' && r.result !== 'Hủy (Scrap)').length;
+    const pendingCount = records.filter(r => r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa' || r.status === 'Chờ test lại').length;
+    const ngCount = records.filter(r => r.result === 'NG' || r.result === 'Hủy (Scrap)' || r.result === 'Hủy' || r.status === 'Hủy (Scrap)').length;
     const passRate = total > 0 ? Math.round((okCount / total) * 100) : 100;
     return { total, uniqueQrs, okCount, pendingCount, ngCount, passRate };
   }
@@ -574,7 +678,16 @@
   // =========================================================================
   function renderDataInputView(s, isAuthorized, currentUserName, currentUserRole) {
     const draft = s.mobileDraft;
-    const modelOptions = getAvailableModelOptions();
+    const currentStage = draft.stage || 'ASSEMBLY';
+    const stageModelOptions = getAvailable1CModelOptions(currentStage);
+    const currentStageLines = currentStage === 'HARD TEST' 
+      ? HARD_TEST_LINES 
+      : (currentStage === 'ASSEMBLY' ? ASSEMBLY_LINES : LINE_OPTIONS);
+
+    // Danh sách các sản phẩm đang chờ sửa chữa (In-Progress Repairs)
+    const pendingRepairs = s.records.filter(r => 
+      r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa'
+    );
 
     // Kiểm tra lịch sử QR đã từng sửa chưa
     let qrHistoryBadge = '';
@@ -598,7 +711,7 @@
       }
     }
 
-    // Danh sách 3 máy vừa nhập hôm nay của KTV (để đối chiếu nhanh)
+    // Danh sách các sản phẩm vừa nhập hôm nay của KTV (để đối chiếu nhanh)
     const todayStr = getTodayDateString();
     const myRecentToday = s.records.filter(r => (r.date === todayStr || (r.timestamp && r.timestamp.startsWith(todayStr)))).slice(0, 4);
 
@@ -612,7 +725,7 @@
               <span>📱 NHẬP DỮ LIỆU SỬA CHỮA (MOBILE)</span>
             </div>
             <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.15rem;">
-              Quét mã QR sản phẩm -> Bấm chọn nhanh 1 chạm -> Lưu và quét tiếp máy khác
+              Quét mã QR sản phẩm -> Bấm chọn nhanh 1 chạm -> Lưu và quét tiếp sản phẩm khác
             </div>
           </div>
           <div>
@@ -679,26 +792,16 @@
           ` : `
             <!-- KHUNG KÍCH HOẠT CAMERA & Ô NHẬP QR CODE -->
             <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button
-                  type="button"
-                  class="btn"
-                  onclick="window.handleStartCameraForMobileInput()"
-                  style="flex: 2; min-width: 180px; padding: 0.65rem 1rem; border-radius: 8px; background: #0284c7; color: #fff; font-weight: 900; font-size: 0.9rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);"
-                >
-                  <span style="font-size: 1.15rem;">📷</span>
-                  <span>BẬT CAMERA QUÉT QR</span>
-                </button>
-
-                <label
-                  class="btn"
-                  style="flex: 1; min-width: 140px; padding: 0.65rem 0.85rem; border-radius: 8px; background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); font-weight: 700; font-size: 0.825rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem;"
-                >
-                  <span>📁</span>
-                  <span>Chọn Ảnh QR</span>
-                  <input type="file" accept="image/*" capture="environment" onchange="window.handleUploadQrImageForMobile(event)" style="display: none;">
-                </label>
-              </div>
+              <!-- NÚT BẬT CAMERA QUÉT QR (ĐÃ BỎ CHỨC NĂNG CHỌN ẢNH QR THEO YÊU CẦU) -->
+              <button
+                type="button"
+                class="btn"
+                onclick="window.handleStartCameraForMobileInput()"
+                style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: #0284c7; color: #fff; font-weight: 900; font-size: 0.95rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);"
+              >
+                <span style="font-size: 1.25rem;">📷</span>
+                <span>BẬT CAMERA QUÉT MÃ QR CODE</span>
+              </button>
 
               <!-- Ô NHẬP MÃ QR CODE TRỰC TIẾP -->
               <div>
@@ -729,39 +832,100 @@
           `}
         </div>
 
+        <!-- DANH SÁCH SẢN PHẨM ĐANG CHỜ SỬA CHỮA (QUICK ACCESS CHO KTV TRÊN ĐIỆN THOẠI) -->
+        ${pendingRepairs.length > 0 ? `
+          <div style="background: rgba(245, 158, 11, 0.08); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 10px; padding: 0.75rem 0.85rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <div style="font-size: 0.825rem; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 0.4rem;">
+                <span style="font-size: 1rem;">🔧</span>
+                <span>DANH SÁCH SẢN PHẨM ĐANG SỬA CHỮA (${pendingRepairs.length} SẢN PHẨM)</span>
+              </div>
+              <span style="font-size: 0.7rem; color: #f59e0b; font-weight: 700;">Chạm vào sản phẩm để sửa tiếp ➔</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.45rem; max-height: 250px; overflow-y: auto;">
+              ${pendingRepairs.map(r => {
+                const isSelected = draft.recordId === r.id;
+                return `
+                  <div
+                    onclick="window.handleEditInMobileDraft('${r.id}')"
+                    style="background: #0f172a; border: 1.5px solid ${isSelected ? '#38bdf8' : 'rgba(245, 158, 11, 0.35)'}; border-radius: 8px; padding: 0.55rem 0.75rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s; gap: 0.5rem; ${isSelected ? 'box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);' : ''}"
+                  >
+                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">
+                      <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                        <span style="font-family: monospace; font-size: 0.825rem; font-weight: 800; color: #38bdf8;">${r.qrCode}</span>
+                        <span style="font-size: 0.68rem; padding: 0.1rem 0.35rem; border-radius: 4px; background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); font-weight: 700;">${r.stage}</span>
+                        <span style="font-size: 0.72rem; color: #fbbf24; font-weight: 700;">${r.line || ''}</span>
+                        <span style="font-size: 0.68rem; color: #f59e0b; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 3px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3);">${r.result || 'Đang sửa'}</span>
+                      </div>
+                      <div style="font-size: 0.75rem; color: #cbd5e1; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis;">
+                        <strong>${r.model || 'Chưa chọn Model'}</strong>
+                      </div>
+                      <div style="font-size: 0.725rem; color: #f87171; margin-top: 0.1rem; overflow: hidden; text-overflow: ellipsis;">
+                        ⚠️ Lỗi: <strong>${r.defectDesc || '--'}</strong>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); window.handleEditInMobileDraft('${r.id}');"
+                      style="flex-shrink: 0; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 900; font-size: 0.75rem; padding: 0.45rem 0.75rem; border-radius: 6px; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);"
+                    >
+                      <span>✏️</span>
+                      <span>Sửa tiếp</span>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         <!-- FORM NHẬP CHI TIẾT SỬA CHỮA (TỐI ƯU GIAO DIỆN CHẠM TRÊN ĐIỆN THOẠI) -->
         <div style="background: var(--bg-surface, #1e293b); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
-          
-          <!-- 1. MODEL SẢN PHẨM -->
-          <div>
-            <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #cbd5e1; margin-bottom: 0.35rem;">
-              1. MODEL SẢN PHẨM:
-            </label>
-            <input
-              type="text"
-              id="mobileInputModel"
-              list="mobileModelDatalist"
-              placeholder="Chọn hoặc nhập tên Model (VD: Ajax Hub 2 Plus, MotionCam...)"
-              value="${draft.model}"
-              oninput="window.handleMobileDraftChange('model', this.value)"
-              style="width: 100%; padding: 0.55rem 0.75rem; font-size: 0.9rem; font-weight: 600; background: #0f172a; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.15); border-radius: 6px; box-sizing: border-box;"
-            />
-            <datalist id="mobileModelDatalist">
-              ${modelOptions.map(m => `<option value="${m}">`).join('')}
-            </datalist>
-          </div>
 
-          <!-- 2. CÔNG ĐOẠN PHÁT SINH LỖI (CHIPS 1 CHẠM) -->
+          <!-- BANNER BƯỚC 2: SẢN PHẨM ĐANG TRONG QUÁ TRÌNH SỬA CHỮA -->
+          ${draft.recordId && (draft.result === 'Đang sửa' || draft.status === 'Đang sửa' || draft.result === 'Chờ linh kiện') ? `
+            <div style="background: rgba(245, 158, 11, 0.12); border: 2px solid #f59e0b; border-radius: 10px; padding: 0.85rem 1rem; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25);">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+                <div>
+                  <div style="color: #fbbf24; font-weight: 900; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                    <span>🔧 BƯỚC 2: HOÀN TẤT SỬA SẢN PHẨM [${draft.qrCode}]</span>
+                    <span class="badge" style="background: #f59e0b; color: #000; font-weight: 800; font-size: 0.7rem; padding: 0.15rem 0.45rem;">${draft.stage} - ${draft.line}</span>
+                  </div>
+                  <div style="color: #f87171; font-weight: 700; font-size: 0.825rem; margin-top: 0.35rem;">
+                    ⚠️ Lỗi đã tiếp nhận: <strong>${draft.defectDesc}</strong>
+                  </div>
+                  <div style="color: #cbd5e1; font-size: 0.775rem; margin-top: 0.25rem;">
+                    👉 Hãy nhập <strong>Nguyên nhân</strong> &amp; <strong>Cách xử lý</strong> bên dưới, sau đó bấm <strong>"✅ ĐÃ SỬA XONG OK"</strong> hoặc <strong>"🗑️ BÁO HỦY"</strong>!
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="window.handleResetMobileDraft()"
+                  style="flex-shrink: 0; background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 700; cursor: pointer;"
+                  title="Đóng chế độ sửa này và tạo sản phẩm mới"
+                >
+                  ✕ Nhập sản phẩm khác
+                </button>
+              </div>
+            </div>
+          ` : ''}
+          
+          <!-- 1. CÔNG ĐOẠN PHÁT SINH LỖI (CHIPS 1 CHẠM - CHỌN TRƯỚC ĐỂ LỌC MODEL) -->
           <div>
-            <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.35rem;">
-              2. CÔNG ĐOẠN PHÁT SINH LỖI:
-            </label>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label style="font-size: 0.78rem; font-weight: 800; color: #38bdf8;">
+                1. CÔNG ĐOẠN PHÁT SINH LỖI:
+              </label>
+              <span style="font-size: 0.72rem; color: #34d399; font-weight: 800;">
+                Đang chọn: ${draft.stage || 'HARD TEST'}
+              </span>
+            </div>
             <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
               ${STAGE_OPTIONS.map(opt => `
                 <button
                   type="button"
                   class="prh-quick-chip ${draft.stage === opt.value ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('stage', '${opt.value}')"
+                  onclick="window.handleMobileStageChange('${opt.value}')"
                 >
                   ${opt.label}
                 </button>
@@ -769,7 +933,57 @@
             </div>
           </div>
 
-          <!-- 3. WORKCELL (XƯỞNG WCA & WCB) & LINE -->
+          <!-- 2. MODEL SẢN PHẨM (TÊN MÃ 1C CODE) -->
+          <div style="position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label style="font-size: 0.78rem; font-weight: 800; color: #cbd5e1;">
+                2. MODEL SẢN PHẨM (MÃ 1C):
+              </label>
+              <span style="font-size: 0.72rem; color: #38bdf8; font-weight: 800;">
+                (${stageModelOptions.length} Model ${draft.stage || 'HARD TEST'})
+              </span>
+            </div>
+
+            <!-- Dropdown chọn nhanh Tên Model Mã 1C của công đoạn -->
+            <select
+              id="mobileInputModelSelect"
+              onchange="window.handleMobileSelectModel(this.value)"
+              style="width: 100%; padding: 0.55rem 0.75rem; font-size: 0.85rem; font-weight: 600; background: #0f172a; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px; box-sizing: border-box; margin-bottom: 0.4rem;"
+            >
+              <option value="">-- Bấm chọn Model Mã 1C (${stageModelOptions.length} Model ${draft.stage || 'HARD TEST'}) --</option>
+              ${stageModelOptions.map(m => `
+                <option value="${m.replace(/"/g, '&quot;')}" ${draft.model === m ? 'selected' : ''}>
+                  ${m}
+                </option>
+              `).join('')}
+            </select>
+
+            <!-- Ô gõ ký tự tìm kiếm và gợi ý model tương tự -->
+            <div style="position: relative;">
+              <input
+                type="text"
+                id="mobileInputModel"
+                list="mobileModelDatalist"
+                placeholder="Gõ từ khóa để gợi ý Model (VD: Door, SS.005, Hub, 8EU...)"
+                value="${(draft.model || '').replace(/"/g, '&quot;')}"
+                oninput="window.handleMobileInputModel(this.value)"
+                onfocus="window.handleShowModelSuggestions(this.value)"
+                autocomplete="off"
+                style="width: 100%; padding: 0.6rem 0.75rem; font-size: 0.875rem; font-weight: 600; background: #0b1329; color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 6px; box-sizing: border-box;"
+              />
+              <datalist id="mobileModelDatalist">
+                ${stageModelOptions.map(m => `<option value="${m.replace(/"/g, '&quot;')}">`).join('')}
+              </datalist>
+
+              <!-- Hộp gợi ý tương tự khi KTV gõ ký tự (Live Suggestions Container) -->
+              <div
+                id="mobileModelSuggestionsBox"
+                style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #1e293b; border: 1.5px solid #38bdf8; border-radius: 8px; max-height: 230px; overflow-y: auto; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.6);"
+              ></div>
+            </div>
+          </div>
+
+          <!-- 3. WORKCELL (XƯỞNG WCA & WCB) & CA LÀM VIỆC -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
             <!-- Workcell -->
             <div>
@@ -780,7 +994,7 @@
                 <button
                   type="button"
                   class="prh-quick-chip ${draft.workcell === 'WCA' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('workcell', 'WCA')"
+                  onclick="window.handleMobileDraftChange('workcell', 'WCA', true)"
                   style="flex: 1; justify-content: center; padding: 0.5rem 0.25rem; font-weight: 800;"
                 >
                   🏢 WCA
@@ -788,7 +1002,7 @@
                 <button
                   type="button"
                   class="prh-quick-chip ${draft.workcell === 'WCB' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('workcell', 'WCB')"
+                  onclick="window.handleMobileDraftChange('workcell', 'WCB', true)"
                   style="flex: 1; justify-content: center; padding: 0.5rem 0.25rem; font-weight: 800;"
                 >
                   🏭 WCB
@@ -805,7 +1019,7 @@
                 <button
                   type="button"
                   class="prh-quick-chip ${draft.shift === 'DAY' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('shift', 'DAY')"
+                  onclick="window.handleMobileDraftChange('shift', 'DAY', true)"
                   style="flex: 1; justify-content: center; padding: 0.5rem 0.25rem; font-weight: 800;"
                 >
                   ☀️ Ca Ngày
@@ -813,7 +1027,7 @@
                 <button
                   type="button"
                   class="prh-quick-chip ${draft.shift === 'NIGHT' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('shift', 'NIGHT')"
+                  onclick="window.handleMobileDraftChange('shift', 'NIGHT', true)"
                   style="flex: 1; justify-content: center; padding: 0.5rem 0.25rem; font-weight: 800;"
                 >
                   🌙 Ca Đêm
@@ -824,16 +1038,38 @@
 
           <!-- 4. CHỌN LINE SẢN XUẤT -->
           <div>
-            <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #cbd5e1; margin-bottom: 0.35rem;">
-              4. LINE SẢN XUẤT:
-            </label>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label style="font-size: 0.78rem; font-weight: 800; color: #cbd5e1;">
+                4. LINE SẢN XUẤT:
+              </label>
+              <span style="font-size: 0.72rem; color: #fbbf24; font-weight: 800;">
+                ${draft.line ? `Đang chọn: ${draft.line}` : '(Bấm chọn chip hoặc dropdown)'}
+              </span>
+            </div>
+
+            <!-- Dropdown chọn đầy đủ các Line (HT A-D, Assembly 1A-3D, Line Support) -->
+            <select
+              id="mobileInputLineSelect"
+              onchange="window.handleMobileDraftChange('line', this.value, true)"
+              style="width: 100%; padding: 0.5rem 0.75rem; font-size: 0.85rem; font-weight: 700; background: #0f172a; color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.4); border-radius: 6px; box-sizing: border-box; margin-bottom: 0.45rem;"
+            >
+              <option value="">-- Chọn Line sản xuất --</option>
+              <optgroup label="Hard Test Lines (HT A, HT B, HT C, HT D)">
+                ${HARD_TEST_LINES.map(l => `<option value="${l}" ${draft.line === l ? 'selected' : ''}>${l}</option>`).join('')}
+              </optgroup>
+              <optgroup label="Assembly Lines (12 Line Kế Hoạch + Line Support)">
+                ${ASSEMBLY_LINES.map(l => `<option value="${l}" ${draft.line === l ? 'selected' : ''}>${l}</option>`).join('')}
+              </optgroup>
+            </select>
+
+            <!-- Các nút chip 1 chạm tiện lợi (Tự động thích ứng theo công đoạn đang chọn) -->
             <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-              ${LINE_OPTIONS.map(l => `
+              ${currentStageLines.map(l => `
                 <button
                   type="button"
-                  class="prh-quick-chip ${draft.line === l ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('line', '${l}')"
-                  style="font-size: 0.75rem; padding: 0.3rem 0.55rem;"
+                  class="prh-quick-chip ${draft.line === l ? 'active prh-quick-chip-warning' : ''}"
+                  onclick="window.handleMobileDraftChange('line', '${l}', true)"
+                  style="font-size: 0.78rem; padding: 0.35rem 0.65rem; font-weight: 700;"
                 >
                   ${l}
                 </button>
@@ -841,34 +1077,22 @@
             </div>
           </div>
 
-          <!-- 5. NỘI DUNG LỖI PHÁT SINH (QUICK CHIPS 1 CHẠM) -->
+          <!-- 5. NỘI DUNG LỖI PHÁT SINH -->
           <div>
             <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #f87171; margin-bottom: 0.35rem;">
-              5. NỘI DUNG LỖI (CHỌN NHANH HOẶC NHẬP):
+              5. NỘI DUNG LỖI PHÁT SINH:
             </label>
             <input
               type="text"
               id="mobileInputDefectDesc"
-              placeholder="Nhập nội dung lỗi hoặc bấm nút chọn nhanh bên dưới..."
+              placeholder="Nhập nội dung lỗi phát sinh (VD: Không lên nguồn, mất sóng RF, kẹt phím bấm...)"
               value="${draft.defectDesc}"
               oninput="window.handleMobileDraftChange('defectDesc', this.value)"
-              style="width: 100%; padding: 0.6rem 0.75rem; font-size: 0.9rem; font-weight: 700; background: #0f172a; color: #f87171; border: 1.5px solid rgba(248, 113, 113, 0.4); border-radius: 6px; box-sizing: border-box; margin-bottom: 0.4rem;"
+              style="width: 100%; padding: 0.6rem 0.75rem; font-size: 0.9rem; font-weight: 600; background: #0f172a; color: #f87171; border: 1.5px solid rgba(248, 113, 113, 0.4); border-radius: 6px; box-sizing: border-box;"
             />
-            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-              ${COMMON_DEFECTS.map(d => `
-                <button
-                  type="button"
-                  class="prh-quick-chip ${draft.defectDesc === d ? 'active prh-quick-chip-danger' : ''}"
-                  onclick="window.handleMobileQuickSelect('defectDesc', '${d.replace(/'/g, "\\'")}')"
-                  style="font-size: 0.74rem;"
-                >
-                  ⚠️ ${d}
-                </button>
-              `).join('')}
-            </div>
           </div>
 
-          <!-- 6. NGUYÊN NHÂN LỖI (QUICK CHIPS 1 CHẠM) -->
+          <!-- 6. NGUYÊN NHÂN LỖI -->
           <div>
             <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #fbbf24; margin-bottom: 0.35rem;">
               6. NGUYÊN NHÂN GÂY LỖI:
@@ -876,26 +1100,14 @@
             <input
               type="text"
               id="mobileInputRootCause"
-              placeholder="Nhập nguyên nhân hoặc bấm chọn nhanh bên dưới..."
+              placeholder="Nhập nguyên nhân gây ra lỗi (VD: Chập IC nguồn, bavia mép nhựa, hở chân anten...)"
               value="${draft.rootCause}"
               oninput="window.handleMobileDraftChange('rootCause', this.value)"
-              style="width: 100%; padding: 0.55rem 0.75rem; font-size: 0.85rem; font-weight: 600; background: #0f172a; color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.4); border-radius: 6px; box-sizing: border-box; margin-bottom: 0.4rem;"
+              style="width: 100%; padding: 0.6rem 0.75rem; font-size: 0.85rem; font-weight: 600; background: #0f172a; color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.4); border-radius: 6px; box-sizing: border-box;"
             />
-            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-              ${COMMON_CAUSES.map(c => `
-                <button
-                  type="button"
-                  class="prh-quick-chip ${draft.rootCause === c ? 'active prh-quick-chip-warning' : ''}"
-                  onclick="window.handleMobileQuickSelect('rootCause', '${c.replace(/'/g, "\\'")}')"
-                  style="font-size: 0.74rem;"
-                >
-                  🔍 ${c}
-                </button>
-              `).join('')}
-            </div>
           </div>
 
-          <!-- 7. CÁCH XỬ LÝ / KHẮC PHỤC (QUICK CHIPS 1 CHẠM) -->
+          <!-- 7. CÁCH XỬ LÝ / KHẮC PHỤC -->
           <div>
             <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.35rem;">
               7. CÁCH XỬ LÝ (GIẢI PHÁP SỬA CHỮA):
@@ -903,23 +1115,11 @@
             <input
               type="text"
               id="mobileInputAction"
-              placeholder="Nhập giải pháp hoặc bấm chọn nhanh bên dưới..."
+              placeholder="Nhập giải pháp / cách khắc phục đã thực hiện (VD: Hàn lại linh kiện, gọt bavia, thay phụ tùng...)"
               value="${draft.action}"
               oninput="window.handleMobileDraftChange('action', this.value)"
-              style="width: 100%; padding: 0.55rem 0.75rem; font-size: 0.85rem; font-weight: 600; background: #0f172a; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px; box-sizing: border-box; margin-bottom: 0.4rem;"
+              style="width: 100%; padding: 0.6rem 0.75rem; font-size: 0.85rem; font-weight: 600; background: #0f172a; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px; box-sizing: border-box;"
             />
-            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-              ${COMMON_ACTIONS.map(a => `
-                <button
-                  type="button"
-                  class="prh-quick-chip ${draft.action === a ? 'active' : ''}"
-                  onclick="window.handleMobileQuickSelect('action', '${a.replace(/'/g, "\\'")}')"
-                  style="font-size: 0.74rem;"
-                >
-                  🔧 ${a}
-                </button>
-              `).join('')}
-            </div>
           </div>
 
           <!-- 8. KẾT QUẢ & HIỆN TRẠNG TIẾP THEO -->
@@ -932,27 +1132,35 @@
               <div style="display: flex; flex-direction: column; gap: 0.3rem;">
                 <button
                   type="button"
-                  class="prh-quick-chip ${draft.result === 'OK' ? 'active prh-quick-chip-success' : ''}"
-                  onclick="window.handleMobileDraftChange('result', 'OK'); window.handleMobileDraftChange('status', 'Input Line');"
+                  class="prh-quick-chip ${draft.result === 'Đang sửa' ? 'active prh-quick-chip-warning' : ''}"
+                  onclick="window.handleMobileDraftChange('result', 'Đang sửa'); window.handleMobileDraftChange('status', 'Đang sửa', true);"
                   style="justify-content: center; padding: 0.45rem;"
                 >
-                  ✅ OK (Đạt)
+                  🔧 Đang sửa
+                </button>
+                <button
+                  type="button"
+                  class="prh-quick-chip ${draft.result === 'OK' ? 'active prh-quick-chip-success' : ''}"
+                  onclick="window.handleMobileDraftChange('result', 'OK'); window.handleMobileDraftChange('status', 'Input Line', true);"
+                  style="justify-content: center; padding: 0.45rem;"
+                >
+                  ✅ OK (Đã sửa)
                 </button>
                 <button
                   type="button"
                   class="prh-quick-chip ${draft.result === 'Chờ linh kiện' ? 'active prh-quick-chip-warning' : ''}"
-                  onclick="window.handleMobileDraftChange('result', 'Chờ linh kiện'); window.handleMobileDraftChange('status', 'Đang sửa');"
+                  onclick="window.handleMobileDraftChange('result', 'Chờ linh kiện'); window.handleMobileDraftChange('status', 'Đang sửa', true);"
                   style="justify-content: center; padding: 0.45rem;"
                 >
                   ⏳ Chờ linh kiện
                 </button>
                 <button
                   type="button"
-                  class="prh-quick-chip ${draft.result === 'NG' ? 'active prh-quick-chip-danger' : ''}"
-                  onclick="window.handleMobileDraftChange('result', 'NG');"
+                  class="prh-quick-chip ${draft.result === 'Hủy (Scrap)' ? 'active prh-quick-chip-danger' : ''}"
+                  onclick="window.handleMobileDraftChange('result', 'Hủy (Scrap)'); window.handleMobileDraftChange('status', 'Hủy (Scrap)', true);"
                   style="justify-content: center; padding: 0.45rem;"
                 >
-                  ❌ NG (Không đạt)
+                  🗑️ Hủy (Scrap)
                 </button>
               </div>
             </div>
@@ -965,24 +1173,32 @@
               <div style="display: flex; flex-direction: column; gap: 0.3rem;">
                 <button
                   type="button"
-                  class="prh-quick-chip ${draft.status === 'Input Line' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('status', 'Input Line')"
-                  style="justify-content: center; padding: 0.45rem;"
-                >
-                  ➡️ Input Line
-                </button>
-                <button
-                  type="button"
                   class="prh-quick-chip ${draft.status === 'Đang sửa' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('status', 'Đang sửa')"
+                  onclick="window.handleMobileDraftChange('status', 'Đang sửa', true)"
                   style="justify-content: center; padding: 0.45rem;"
                 >
                   🔧 Đang sửa
                 </button>
                 <button
                   type="button"
+                  class="prh-quick-chip ${draft.status === 'Input Line' ? 'active' : ''}"
+                  onclick="window.handleMobileDraftChange('status', 'Input Line', true)"
+                  style="justify-content: center; padding: 0.45rem;"
+                >
+                  ➡️ Input Line
+                </button>
+                <button
+                  type="button"
+                  class="prh-quick-chip ${draft.status === 'Hủy (Scrap)' ? 'active prh-quick-chip-danger' : ''}"
+                  onclick="window.handleMobileDraftChange('status', 'Hủy (Scrap)', true)"
+                  style="justify-content: center; padding: 0.45rem;"
+                >
+                  🗑️ Hủy (Scrap)
+                </button>
+                <button
+                  type="button"
                   class="prh-quick-chip ${draft.status === 'Chờ test lại' ? 'active' : ''}"
-                  onclick="window.handleMobileDraftChange('status', 'Chờ test lại')"
+                  onclick="window.handleMobileDraftChange('status', 'Chờ test lại', true)"
                   style="justify-content: center; padding: 0.45rem;"
                 >
                   🧪 Chờ test lại
@@ -1025,33 +1241,64 @@
           </div>
 
           <!-- CÁC NÚT BẤM HÀNH ĐỘNG TO BẢN (ACTION BUTTONS CHO MOBILE) -->
-          <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+          <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
             
+            <!-- NÚT 1: LƯU TIẾP NHẬN (BƯỚC 1 - TRẠNG THÁI: ĐANG SỬA) -->
             <button
               type="button"
-              onclick="window.handleSaveMobileDraft(false)"
-              style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-size: 1rem; font-weight: 900; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);"
+              onclick="window.handleSaveReceiptInProgress(false)"
+              style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);"
             >
-              <span>💾</span>
-              <span>LƯU DỮ LIỆU SỬA CHỮA</span>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <span style="font-size: 1.15rem;">🔧</span>
+                <span>1. LƯU TIẾP NHẬN ➔ TRẠNG THÁI: ĐANG SỬA</span>
+              </div>
+              <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Quét QR &amp; Nhập lỗi trước, lưu vào danh sách đang sửa)</div>
             </button>
 
+            <!-- NÚT 2: HOÀN TẤT ĐÃ SỬA XONG (BƯỚC 2 - OK - INPUT LINE) -->
             <button
               type="button"
-              onclick="window.handleSaveMobileDraft(true)"
-              style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 1rem; font-weight: 900; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);"
+              onclick="window.handleSaveCompletedRepair('OK')"
+              style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);"
             >
-              <span>📷</span>
-              <span>LƯU &amp; QUÉT TIẾP MÁY KHÁC (LIÊN TỤC)</span>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <span style="font-size: 1.15rem;">✅</span>
+                <span>2. HOÀN TẤT ➔ ĐÃ SỬA XONG (OK - INPUT LINE)</span>
+              </div>
+              <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Đã tìm ra nguyên nhân &amp; cách xử lý đạt chuẩn, hồi phục về chuyền)</div>
             </button>
 
+            <!-- NÚT 3: KHÔNG SỬA ĐƯỢC ➔ BÁO HỦY PHẾ PHẨM (SCRAP) -->
             <button
               type="button"
-              onclick="window.handleResetMobileDraft()"
-              style="padding: 0.5rem; background: transparent; color: #94a3b8; border: 1px dashed rgba(255,255,255,0.2); border-radius: 6px; font-size: 0.8rem; cursor: pointer;"
+              onclick="window.handleSaveCompletedRepair('SCRAP')"
+              style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.9rem; font-weight: 800; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);"
             >
-              🔄 Xóa trắng form / Nhập lại từ đầu
+              <span>🗑️</span>
+              <span>3. KHÔNG SỬA ĐƯỢC ➔ BÁO HỦY PHẾ PHẨM (SCRAP)</span>
             </button>
+
+            <!-- NÚT 4 & 5: LƯU & QUÉT TIẾP & ĐẶT LẠI FORM -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.15rem;">
+              <button
+                type="button"
+                onclick="window.handleSaveReceiptInProgress(true)"
+                style="padding: 0.65rem 0.75rem; border-radius: 6px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(56, 189, 248, 0.4); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.35rem;"
+              >
+                <span>📷</span>
+                <span>Lưu &amp; Quét Tiếp</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="window.handleResetMobileDraft()"
+                style="padding: 0.65rem 0.75rem; background: rgba(255,255,255,0.05); color: #94a3b8; border: 1px dashed rgba(255,255,255,0.2); border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 700;"
+              >
+                🔄 Xóa trắng form
+              </button>
+            </div>
+
           </div>
 
         </div>
@@ -1060,8 +1307,8 @@
         ${myRecentToday.length > 0 ? `
           <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 0.75rem 0.85rem;">
             <div style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <span>📋 BẠN VỪA NHẬP HÔM NAY (${myRecentToday.length} MÁY GẦN NHẤT)</span>
-              <span style="font-size: 0.7rem; color: #64748b;">Chỉ hiện 4 máy gần đây</span>
+              <span>📋 BẠN VỪA NHẬP HÔM NAY (${myRecentToday.length} SẢN PHẨM GẦN NHẤT)</span>
+              <span style="font-size: 0.7rem; color: #64748b;">Chỉ hiện 4 sản phẩm gần đây</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.4rem;">
               ${myRecentToday.map((r, idx) => `
@@ -1073,10 +1320,17 @@
                   </div>
                   <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
                     <span style="font-weight: 800; color: ${r.result === 'OK' ? '#34d399' : '#fbbf24'};">${r.result || 'OK'}</span>
-                    ${isAuthorized ? `
-                    <button type="button" onclick="window.handleEditInMobileDraft('${r.id}')" title="Sửa lại" style="background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 0.85rem;">✏️</button>
-                    <button type="button" onclick="window.handleDeleteRepairRecord('${r.id}')" title="Xóa" style="background: none; border: none; color: #f87171; cursor: pointer; font-size: 0.85rem;">🗑️</button>
-                    ` : ''}
+                    ${isAuthorized ? (() => {
+                      const isPendingDel = (s.deleteRequests || []).some(req => req.recordId === r.id && req.status === 'PENDING');
+                      return `
+                        <button type="button" onclick="window.handleEditInMobileDraft('${r.id}')" title="Sửa lại" style="background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 0.85rem;">✏️</button>
+                        ${isPendingDel ? `
+                          <button type="button" onclick="window.handleShowPendingDeleteInfo('${r.id}')" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.68rem; font-weight: 800; cursor: pointer;" title="Đang chờ Admin phê duyệt xóa">⏳ Chờ duyệt xóa</button>
+                        ` : `
+                          <button type="button" onclick="window.handleDeleteRepairRecord('${r.id}')" title="Xóa bản ghi" style="background: none; border: none; color: #f87171; cursor: pointer; font-size: 0.85rem;">🗑️</button>
+                        `}
+                      `;
+                    })() : ''}
                   </div>
                 </div>
               `).join('')}
@@ -1115,6 +1369,18 @@
           </div>
 
           <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            ${currentUserRole === 'admin' ? `
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="window.handleOpenAdminDeleteApprovalModal()"
+              style="font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.85rem; border-radius: 6px; background: ${(s.deleteRequests || []).some(r => r.status === 'PENDING') ? 'linear-gradient(135deg, #ef4444, #dc2626)' : 'rgba(239, 68, 68, 0.15)'}; color: ${(s.deleteRequests || []).some(r => r.status === 'PENDING') ? '#fff' : '#f87171'}; border: 1px solid rgba(239, 68, 68, 0.45); cursor: pointer; box-shadow: ${(s.deleteRequests || []).some(r => r.status === 'PENDING') ? '0 4px 12px rgba(239, 68, 68, 0.4)' : 'none'};"
+              title="Xem và xét duyệt các yêu cầu xin xóa dữ liệu sản phẩm lỗi từ KTV"
+            >
+              <span>🔔</span>
+              <span>Duyệt Xin Xóa (${(s.deleteRequests || []).filter(r => r.status === 'PENDING').length})</span>
+            </button>
+            ` : ''}
             <button
               type="button"
               class="btn btn-secondary"
@@ -1172,14 +1438,14 @@
           <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
             <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">SỬA THÀNH CÔNG (OK / INPUT LINE)</div>
             <div style="font-size: 1.65rem; font-weight: 900; color: #34d399; margin-top: 0.2rem;">
-              ${kpi.okCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">máy</span>
+              ${kpi.okCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">sản phẩm</span>
             </div>
           </div>
 
           <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
             <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">ĐANG SỬA / CHỜ LINH KIỆN</div>
             <div style="font-size: 1.65rem; font-weight: 900; color: #fbbf24; margin-top: 0.2rem;">
-              ${kpi.pendingCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">máy</span>
+              ${kpi.pendingCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">sản phẩm</span>
             </div>
           </div>
 
@@ -1209,7 +1475,7 @@
                     <div>
                       <div style="display: flex; justify-content: space-between; font-size: 0.74rem; margin-bottom: 0.15rem;">
                         <span style="color: #cbd5e1; font-weight: 600;">${st}</span>
-                        <span style="color: #38bdf8; font-weight: 700;">${cnt} máy (${pct}%)</span>
+                        <span style="color: #38bdf8; font-weight: 700;">${cnt} sản phẩm (${pct}%)</span>
                       </div>
                       <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
                         <div style="height: 100%; width: ${pct}%; background: #38bdf8; border-radius: 3px;"></div>
@@ -1247,11 +1513,11 @@
               <div style="display: flex; gap: 0.75rem; margin-bottom: 0.75rem;">
                 <div style="flex: 1; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 4px; text-align: center; border: 1px solid rgba(255,255,255,0.08);">
                   <div style="font-size: 0.7rem; color: #94a3b8;">XƯỞNG WCA</div>
-                  <div style="font-size: 1.15rem; font-weight: 800; color: #38bdf8;">${analytics.wcaCount} <span style="font-size: 0.75rem;">máy</span></div>
+                  <div style="font-size: 1.15rem; font-weight: 800; color: #38bdf8;">${analytics.wcaCount} <span style="font-size: 0.75rem;">sản phẩm</span></div>
                 </div>
                 <div style="flex: 1; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 4px; text-align: center; border: 1px solid rgba(255,255,255,0.08);">
                   <div style="font-size: 0.7rem; color: #94a3b8;">XƯỞNG WCB</div>
-                  <div style="font-size: 1.15rem; font-weight: 800; color: #fbbf24;">${analytics.wcbCount} <span style="font-size: 0.75rem;">máy</span></div>
+                  <div style="font-size: 1.15rem; font-weight: 800; color: #fbbf24;">${analytics.wcbCount} <span style="font-size: 0.75rem;">sản phẩm</span></div>
                 </div>
               </div>
 
@@ -1341,10 +1607,11 @@
               <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">Kết Quả :</label>
               <select class="select-filter" onchange="window.handleFilterChange('selectedResult', this.value)" style="width: 100%; padding: 0.4rem 0.5rem; font-size: 0.8rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
                 <option value="ALL" ${s.selectedResult === 'ALL' ? 'selected' : ''}>-- Tất cả kết quả --</option>
+                <option value="Đang sửa" ${s.selectedResult === 'Đang sửa' ? 'selected' : ''}>🔧 Đang sửa</option>
                 <option value="OK" ${s.selectedResult === 'OK' ? 'selected' : ''}>✅ OK (Đạt)</option>
                 <option value="Chờ linh kiện" ${s.selectedResult === 'Chờ linh kiện' ? 'selected' : ''}>⏳ Chờ linh kiện</option>
-                <option value="NG" ${s.selectedResult === 'NG' ? 'selected' : ''}>❌ NG</option>
                 <option value="Hủy (Scrap)" ${s.selectedResult === 'Hủy (Scrap)' ? 'selected' : ''}>🗑️ Hủy (Scrap)</option>
+                <option value="NG" ${s.selectedResult === 'NG' ? 'selected' : ''}>❌ NG</option>
               </select>
             </div>
           </div>
@@ -1400,13 +1667,20 @@
                     </td>
                   </tr>
                 ` : filtered.map((r, idx) => {
-                  const isOk = r.result === 'OK' || r.status === 'Input Line';
-                  const isPending = r.result === 'Chờ linh kiện' || r.status === 'Đang sửa';
+                  const isOk = (r.result === 'OK' || r.status === 'Input Line') && r.result !== 'Đang sửa' && r.status !== 'Đang sửa' && r.result !== 'Hủy (Scrap)';
+                  const isPending = r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa' || r.status === 'Chờ test lại';
+                  const isScrap = r.result === 'Hủy (Scrap)' || r.result === 'Hủy' || r.result === 'NG' || r.status === 'Hủy (Scrap)';
                   const resBg = isOk ? 'rgba(16, 185, 129, 0.15)' : (isPending ? 'rgba(245, 158, 11, 0.15)' : 'rgba(239, 68, 68, 0.15)');
                   const resColor = isOk ? '#34d399' : (isPending ? '#fbbf24' : '#f87171');
                   const wc = (r.workcell || 'WCA').toUpperCase();
                   const wcBg = wc === 'WCA' ? 'rgba(56, 189, 248, 0.15)' : 'rgba(245, 158, 11, 0.15)';
                   const wcColor = wc === 'WCA' ? '#38bdf8' : '#fbbf24';
+
+                  const isStatusOk = r.status === 'Input Line';
+                  const isStatusPending = r.status === 'Đang sửa' || r.status === 'Chờ test lại';
+                  const isStatusScrap = r.status === 'Hủy (Scrap)' || r.status === 'Phế phẩm';
+                  const statusBg = isStatusOk ? 'rgba(56, 189, 248, 0.1)' : (isStatusPending ? 'rgba(245, 158, 11, 0.15)' : 'rgba(239, 68, 68, 0.15)');
+                  const statusColor = isStatusOk ? '#38bdf8' : (isStatusPending ? '#fbbf24' : '#f87171');
 
                   return `
                     <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
@@ -1435,11 +1709,11 @@
                       </td>
 
                       <td style="padding: 0.55rem 0.55rem; color: #fbbf24;">
-                        ${r.rootCause || '--'}
+                        ${r.rootCause || '<span style="color: #64748b; font-style: italic;">(Chưa xác định)</span>'}
                       </td>
 
                       <td style="padding: 0.55rem 0.55rem; color: #38bdf8;">
-                        ${r.action || '--'}
+                        ${r.action || '<span style="color: #64748b; font-style: italic;">(Đang xử lý)</span>'}
                       </td>
 
                       <td style="padding: 0.55rem 0.55rem; text-align: center;">
@@ -1449,8 +1723,8 @@
                       </td>
 
                       <td style="padding: 0.55rem 0.55rem; text-align: center;">
-                        <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.725rem; background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25);">
-                          ${r.status || 'Input Line'}
+                        <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.725rem; font-weight: 700; background: ${statusBg}; color: ${statusColor}; border: 1px solid ${statusColor}55;">
+                          ${r.status || 'Đang sửa'}
                         </span>
                       </td>
 
@@ -1489,15 +1763,33 @@
                           >
                             ✏️
                           </button>
-                          <button
-                            type="button"
-                            class="btn btn-xs"
-                            onclick="window.handleDeleteRepairRecord('${r.id}')"
-                            style="padding: 0.2rem 0.45rem; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px; cursor: pointer;"
-                            title="Xóa bản ghi này"
-                          >
-                            🗑️
-                          </button>
+                          ${(() => {
+                            const isPendingDel = (s.deleteRequests || []).some(req => req.recordId === r.id && req.status === 'PENDING');
+                            if (isPendingDel) {
+                              return `
+                                <button
+                                  type="button"
+                                  class="btn btn-xs"
+                                  onclick="window.handleShowPendingDeleteInfo('${r.id}')"
+                                  style="padding: 0.2rem 0.45rem; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 4px; cursor: pointer; font-size: 0.7rem; font-weight: 800;"
+                                  title="KTV đã gửi yêu cầu xin xóa, đang chờ Admin phê duyệt"
+                                >
+                                  ⏳ Chờ duyệt xóa
+                                </button>
+                              `;
+                            }
+                            return `
+                              <button
+                                type="button"
+                                class="btn btn-xs"
+                                onclick="window.handleDeleteRepairRecord('${r.id}')"
+                                style="padding: 0.2rem 0.45rem; background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px; cursor: pointer;"
+                                title="${currentUserRole === 'admin' ? 'Admin: Xóa trực tiếp' : 'KTV: Xin phê duyệt xóa từ Admin'}"
+                              >
+                                🗑️
+                              </button>
+                            `;
+                          })()}
                         </div>
                         ` : `
                         <span style="color: #64748b; font-size: 0.725rem; font-style: italic;">Chỉ xem</span>
@@ -1519,23 +1811,142 @@
   // XỬ LÝ FORM NHẬP DATA TRÊN MOBILE (HANDLERS)
   // ==========================================
   function setupMobileInputEvents() {
-    // Không cần gắn listener phức tạp, các hàm onclick in-line đã trực tiếp gọi các handler
+    if (!window.__mobileSuggestionsBound) {
+      window.__mobileSuggestionsBound = true;
+      document.addEventListener('click', function(e) {
+        const box = document.getElementById('mobileModelSuggestionsBox');
+        const inp = document.getElementById('mobileInputModel');
+        if (box && box.style.display !== 'none') {
+          if (!box.contains(e.target) && e.target !== inp) {
+            box.style.display = 'none';
+          }
+        }
+      });
+    }
   }
 
-  window.handleMobileDraftChange = function(field, value) {
+  window.handleMobileDraftChange = function(field, value, shouldRerender = false) {
     window.ProductHistoryState.mobileDraft[field] = value;
-    // Nếu thay đổi mã QR, kiểm tra model tương ứng từ lịch sử
+    // Nếu thay đổi mã QR, kiểm tra sản phẩm đang sửa hoặc model tương ứng từ lịch sử
     if (field === 'qrCode') {
       const qrTrim = (value || '').trim().toLowerCase();
       if (qrTrim) {
+        // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
+        const inProgress = window.ProductHistoryState.records.find(r => 
+          (r.qrCode || '').trim().toLowerCase() === qrTrim &&
+          (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+        );
+        if (inProgress && window.ProductHistoryState.mobileDraft.recordId !== inProgress.id) {
+          window.handleEditInMobileDraft(inProgress.id);
+          return;
+        }
+
         const found = window.ProductHistoryState.records.find(r => (r.qrCode || '').trim().toLowerCase() === qrTrim);
         if (found && found.model && !window.ProductHistoryState.mobileDraft.model) {
           window.ProductHistoryState.mobileDraft.model = found.model;
           const modelInp = document.getElementById('mobileInputModel');
           if (modelInp) modelInp.value = found.model;
+          const modelSel = document.getElementById('mobileInputModelSelect');
+          if (modelSel) modelSel.value = found.model;
         }
       }
     }
+    if (shouldRerender) {
+      window.renderProductHistoryView();
+    }
+  };
+
+  window.handleMobileSelectModel = function(modelVal) {
+    window.ProductHistoryState.mobileDraft.model = modelVal;
+    const inp = document.getElementById('mobileInputModel');
+    if (inp) inp.value = modelVal;
+    const box = document.getElementById('mobileModelSuggestionsBox');
+    if (box) box.style.display = 'none';
+  };
+
+  window.handleMobileInputModel = function(query) {
+    window.ProductHistoryState.mobileDraft.model = query;
+    const sel = document.getElementById('mobileInputModelSelect');
+    if (sel) sel.value = query;
+    window.handleShowModelSuggestions(query);
+  };
+
+  window.handleShowModelSuggestions = function(query) {
+    const box = document.getElementById('mobileModelSuggestionsBox');
+    if (!box) return;
+    const stage = window.ProductHistoryState.mobileDraft.stage || 'HARD TEST';
+    const models = getAvailable1CModelOptions(stage);
+    const q = (query || '').trim().toLowerCase();
+    
+    if (!q) {
+      box.style.display = 'none';
+      return;
+    }
+
+    const matches = models.filter(m => m.toLowerCase().includes(q)).slice(0, 10);
+    if (matches.length === 0) {
+      box.innerHTML = `
+        <div style="padding: 0.65rem 0.85rem; font-size: 0.8rem; color: #94a3b8; font-style: italic;">
+          Không tìm thấy model nào chứa "${query}" trong ${stage}
+        </div>
+      `;
+      box.style.display = 'block';
+      return;
+    }
+
+    const stageLabel = stage === 'HARD TEST' ? 'Hard Test' : (stage === 'ASSEMBLY' ? 'Assembly' : stage);
+    box.innerHTML = `
+      <div style="padding: 0.4rem 0.65rem; background: rgba(56, 189, 248, 0.15); font-size: 0.72rem; font-weight: 800; color: #38bdf8; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+        <span>🔍 GỢI Ý ${matches.length} MODEL (${stageLabel}):</span>
+        <button type="button" onclick="document.getElementById('mobileModelSuggestionsBox').style.display='none'" style="background: none; border: none; cursor: pointer; color: #f87171; font-weight: 800; font-size: 0.75rem;">✕ Đóng</button>
+      </div>
+      ${matches.map(m => {
+        const safeText = m.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const reg = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        const highlighted = safeText.replace(reg, '<mark style="background: rgba(251, 191, 36, 0.4); color: #fbbf24; padding: 0 2px; border-radius: 2px;">$1</mark>');
+        const escapedModel = m.replace(/'/g, "\\'");
+        return `
+          <div
+            onclick="window.handlePickModelSuggestion('${escapedModel}')"
+            style="padding: 0.55rem 0.75rem; font-size: 0.825rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: background 0.15s;"
+            onmouseenter="this.style.background='rgba(56, 189, 248, 0.2)'"
+            onmouseleave="this.style.background='transparent'"
+          >
+            ${highlighted}
+          </div>
+        `;
+      }).join('')}
+    `;
+    box.style.display = 'block';
+  };
+
+  window.handlePickModelSuggestion = function(modelVal) {
+    window.ProductHistoryState.mobileDraft.model = modelVal;
+    const inp = document.getElementById('mobileInputModel');
+    if (inp) inp.value = modelVal;
+    const sel = document.getElementById('mobileInputModelSelect');
+    if (sel) sel.value = modelVal;
+    const box = document.getElementById('mobileModelSuggestionsBox');
+    if (box) box.style.display = 'none';
+  };
+
+  window.handleMobileStageChange = function(stageVal) {
+    window.ProductHistoryState.mobileDraft.stage = stageVal;
+    
+    // Tự động kiểm tra xem model đã chọn có thuộc công đoạn mới không, nếu không thuộc thì reset
+    const newStageModels = getAvailable1CModelOptions(stageVal);
+    if (!newStageModels.includes(window.ProductHistoryState.mobileDraft.model)) {
+      window.ProductHistoryState.mobileDraft.model = '';
+    }
+
+    // Tự động điều chỉnh Line phù hợp với công đoạn mới
+    const curLine = window.ProductHistoryState.mobileDraft.line;
+    if (stageVal === 'HARD TEST' && !HARD_TEST_LINES.includes(curLine)) {
+      window.ProductHistoryState.mobileDraft.line = HARD_TEST_LINES[0]; // 'HT A'
+    } else if (stageVal === 'ASSEMBLY' && !ASSEMBLY_LINES.includes(curLine)) {
+      window.ProductHistoryState.mobileDraft.line = ASSEMBLY_LINES[0]; // 'Line 1A'
+    }
+    window.renderProductHistoryView();
   };
 
   window.handleMobileQuickSelect = function(field, value) {
@@ -1564,6 +1975,17 @@
   window.handleCheckQrInputHistory = function() {
     const qrVal = (window.ProductHistoryState.mobileDraft.qrCode || '').trim();
     if (!qrVal) return;
+
+    // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
+    const inProgress = window.ProductHistoryState.records.find(r => 
+      (r.qrCode || '').trim().toLowerCase() === qrVal.toLowerCase() &&
+      (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+    );
+    if (inProgress) {
+      window.handleEditInMobileDraft(inProgress.id);
+      return;
+    }
+
     const matches = window.ProductHistoryState.records.filter(r => (r.qrCode || '').toLowerCase().includes(qrVal.toLowerCase()));
     if (matches.length > 0) {
       if (window.showToast) window.showToast('info', `🔍 Tìm thấy ${matches.length} lần sửa chữa trước đây của mã QR: ${qrVal}`);
@@ -1579,21 +2001,21 @@
       recordId: '',
       qrCode: '',
       model: '',
-      stage: 'HARD TEST',
+      stage: 'ASSEMBLY',
       workcell: 'WCA',
-      line: 'Line 1A',
+      line: 'Line 1C',
       date: getTodayDateString(),
       shift: 'DAY',
       repairer: curRep,
       defectDesc: '',
       rootCause: '',
       action: '',
-      result: 'OK',
-      status: 'Input Line',
+      result: 'Đang sửa',
+      status: 'Đang sửa',
       note: ''
     };
     window.renderProductHistoryView();
-    if (window.showToast) window.showToast('info', 'Đã đặt lại form nhập dữ liệu');
+    if (window.showToast) window.showToast('info', 'Đã đặt lại form để tiếp nhận sản phẩm lỗi mới');
   };
 
   window.handleEditInMobileDraft = function(recordId) {
@@ -1608,27 +2030,37 @@
       recordId: r.id,
       qrCode: r.qrCode || '',
       model: r.model || '',
-      stage: r.stage || 'HARD TEST',
+      stage: r.stage || 'ASSEMBLY',
       workcell: (r.workcell || 'WCA').toUpperCase(),
-      line: r.line || 'Line 1A',
+      line: r.line || (r.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
       date: r.date || getTodayDateString(),
       shift: r.shift || 'DAY',
       repairer: r.repairer || getCurrentUserName(),
       defectDesc: r.defectDesc || '',
       rootCause: r.rootCause || '',
       action: r.action || '',
-      result: r.result || 'OK',
-      status: r.status || 'Input Line',
+      result: r.result || 'Đang sửa',
+      status: r.status || 'Đang sửa',
       note: r.note || ''
     };
 
     window.ProductHistoryState.activeSubView = 'input';
     window.renderProductHistoryView();
-    if (window.showToast) window.showToast('info', `✏️ Đã tải bản ghi [${r.qrCode}] lên form sửa`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.showToast) {
+      window.showToast('info', `✏️ Đã tải sản phẩm [${r.qrCode}] lên form để tiếp tục sửa chữa`);
+    }
+
+    setTimeout(() => {
+      const causeInput = document.getElementById('mobileInputRootCause');
+      if (causeInput) {
+        causeInput.focus();
+        causeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 150);
   };
 
-  window.handleSaveMobileDraft = async function(scanNext = false) {
+  // BƯỚC 1: LƯU TIẾP NHẬN SẢN PHẨM LỖI (TRẠNG THÁI: ĐANG SỬA)
+  window.handleSaveReceiptInProgress = async function(scanNext = false) {
     if (!canUserInputData()) {
       showRequireAuthModal();
       return;
@@ -1639,14 +2071,14 @@
     const defectDesc = (d.defectDesc || '').trim();
 
     if (!qrCode) {
-      alert('Vui lòng quét hoặc nhập Mã QR Code sản phẩm!');
+      alert('Vui lòng quét hoặc nhập Mã QR Code sản phẩm lỗi!');
       const inp = document.getElementById('mobileInputQrCode');
       if (inp) inp.focus();
       return;
     }
 
     if (!defectDesc) {
-      alert('Vui lòng chọn hoặc nhập Nội Dung Lỗi phát sinh!');
+      alert('Vui lòng nhập Nội Dung Lỗi phát sinh của sản phẩm!');
       const inp = document.getElementById('mobileInputDefectDesc');
       if (inp) inp.focus();
       return;
@@ -1660,19 +2092,19 @@
     const record = {
       id: d.recordId || ('PRH_' + Date.now()),
       qrCode,
-      model: d.model || 'Ajax Model',
-      stage: d.stage || 'HARD TEST',
+      model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
+      stage: d.stage || 'ASSEMBLY',
       workcell: d.workcell || 'WCA',
-      line: d.line || 'Line 1A',
+      line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
       date: d.date || getTodayDateString(),
       shift: d.shift || 'DAY',
       shiftName,
       repairer: d.repairer || getCurrentUserName(),
       defectDesc,
-      rootCause: d.rootCause || 'PCB NG',
-      action: d.action || 'Chạy lại Hardtest',
-      result: d.result || 'OK',
-      status: d.status || 'Input Line',
+      rootCause: d.rootCause || '',
+      action: d.action || '',
+      result: 'Đang sửa',
+      status: 'Đang sửa',
       note: d.note || '',
       timestamp,
       createdAt: new Date().toISOString()
@@ -1681,10 +2113,10 @@
     await saveProductRepairRecord(record);
 
     if (window.showToast) {
-      window.showToast('success', `💾 ĐÃ LƯU THÀNH CÔNG: QR [${qrCode}] - ${defectDesc}`);
+      window.showToast('warning', `🔧 ĐÃ LƯU TIẾP NHẬN: QR [${qrCode}] -> Trạng thái: ĐANG SỬA`);
     }
 
-    // Làm mới lại draft để sẵn sàng cho máy tiếp theo
+    // Làm mới lại draft để sẵn sàng cho sản phẩm tiếp theo
     const keepStage = d.stage;
     const keepWc = d.workcell;
     const keepLine = d.line;
@@ -1704,8 +2136,8 @@
       defectDesc: '',
       rootCause: '',
       action: '',
-      result: 'OK',
-      status: 'Input Line',
+      result: 'Đang sửa',
+      status: 'Đang sửa',
       note: ''
     };
 
@@ -1716,6 +2148,139 @@
       }, 350);
     } else {
       window.renderProductHistoryView();
+    }
+  };
+
+  // BƯỚC 2: HOÀN TẤT SỬA CHỮA (OK ĐÃ SỬA, HOẶC BÁO HỦY SCRAP, HOẶC CHỜ LINH KIỆN)
+  window.handleSaveCompletedRepair = async function(statusType = 'OK') {
+    if (!canUserInputData()) {
+      showRequireAuthModal();
+      return;
+    }
+
+    const d = window.ProductHistoryState.mobileDraft;
+    const qrCode = (d.qrCode || '').trim();
+    const defectDesc = (d.defectDesc || '').trim();
+
+    if (!qrCode) {
+      alert('Vui lòng quét hoặc nhập Mã QR Code sản phẩm!');
+      const inp = document.getElementById('mobileInputQrCode');
+      if (inp) inp.focus();
+      return;
+    }
+
+    if (!defectDesc) {
+      alert('Vui lòng nhập Nội Dung Lỗi phát sinh!');
+      const inp = document.getElementById('mobileInputDefectDesc');
+      if (inp) inp.focus();
+      return;
+    }
+
+    if (statusType === 'OK') {
+      const rootCause = (d.rootCause || '').trim();
+      const action = (d.action || '').trim();
+      if (!rootCause) {
+        alert('Vui lòng nhập Nguyên Nhân gây ra lỗi trước khi hoàn tất sửa chữa (OK)!');
+        const inp = document.getElementById('mobileInputRootCause');
+        if (inp) inp.focus();
+        return;
+      }
+      if (!action) {
+        alert('Vui lòng nhập Cách Xử Lý / Khắc Phục đã thực hiện trước khi lưu trạng thái OK!');
+        const inp = document.getElementById('mobileInputAction');
+        if (inp) inp.focus();
+        return;
+      }
+    } else if (statusType === 'SCRAP') {
+      const confirmed = confirm(`Xác nhận báo HỦY PHẾ PHẨM (Scrap) cho sản phẩm QR [${qrCode}]?`);
+      if (!confirmed) return;
+    }
+
+    const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const timestamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    let resultVal = 'OK';
+    let statusVal = 'Input Line';
+    if (statusType === 'SCRAP') {
+      resultVal = 'Hủy (Scrap)';
+      statusVal = 'Hủy (Scrap)';
+    } else if (statusType === 'WAITING_PARTS') {
+      resultVal = 'Chờ linh kiện';
+      statusVal = 'Đang sửa';
+    }
+
+    const record = {
+      id: d.recordId || ('PRH_' + Date.now()),
+      qrCode,
+      model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
+      stage: d.stage || 'ASSEMBLY',
+      workcell: d.workcell || 'WCA',
+      line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
+      date: d.date || getTodayDateString(),
+      shift: d.shift || 'DAY',
+      shiftName,
+      repairer: d.repairer || getCurrentUserName(),
+      defectDesc,
+      rootCause: d.rootCause || (statusType === 'SCRAP' ? 'Hư hỏng không thể phục hồi' : 'PCB NG'),
+      action: d.action || (statusType === 'SCRAP' ? 'Báo hủy phế phẩm (Scrap)' : 'Đã sửa chữa và kiểm tra lại'),
+      result: resultVal,
+      status: statusVal,
+      note: d.note || '',
+      timestamp,
+      createdAt: new Date().toISOString()
+    };
+
+    await saveProductRepairRecord(record);
+
+    if (window.showToast) {
+      if (statusType === 'OK') {
+        window.showToast('success', `✅ ĐÃ HOÀN TẤT: QR [${qrCode}] -> Đã sửa OK (Input Line)`);
+      } else if (statusType === 'SCRAP') {
+        window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): QR [${qrCode}]`);
+      } else {
+        window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: QR [${qrCode}]`);
+      }
+    }
+
+    // Làm mới lại draft
+    const keepStage = d.stage;
+    const keepWc = d.workcell;
+    const keepLine = d.line;
+    const keepShift = d.shift;
+    const keepRep = d.repairer;
+
+    window.ProductHistoryState.mobileDraft = {
+      recordId: '',
+      qrCode: '',
+      model: '',
+      stage: keepStage,
+      workcell: keepWc,
+      line: keepLine,
+      date: getTodayDateString(),
+      shift: keepShift,
+      repairer: keepRep,
+      defectDesc: '',
+      rootCause: '',
+      action: '',
+      result: 'Đang sửa',
+      status: 'Đang sửa',
+      note: ''
+    };
+
+    window.renderProductHistoryView();
+  };
+
+  // Hàm tương thích ngược handleSaveMobileDraft
+  window.handleSaveMobileDraft = async function(scanNext = false) {
+    const d = window.ProductHistoryState.mobileDraft;
+    if (d.result === 'Đang sửa' || d.status === 'Đang sửa') {
+      return await window.handleSaveReceiptInProgress(scanNext);
+    } else if (d.result === 'Hủy (Scrap)' || d.result === 'NG') {
+      return await window.handleSaveCompletedRepair('SCRAP');
+    } else {
+      return await window.handleSaveCompletedRepair('OK');
     }
   };
 
@@ -1800,6 +2365,16 @@
               // Gán vào draft
               s.mobileDraft.qrCode = rawValue;
               
+              // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
+              const inProgress = s.records.find(r => 
+                (r.qrCode || '').trim().toLowerCase() === rawValue.trim().toLowerCase() &&
+                (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+              );
+              if (inProgress) {
+                window.handleEditInMobileDraft(inProgress.id);
+                return;
+              }
+
               // Tự động tìm model nếu mã này đã từng sửa
               const existing = s.records.find(r => (r.qrCode || '').trim().toLowerCase() === rawValue.trim().toLowerCase());
               if (existing) {
@@ -1849,7 +2424,16 @@
             triggerVibrate();
             if (window.showToast) window.showToast('success', `📱 Đã nhận diện ảnh QR: ${rawVal}`);
             window.ProductHistoryState.mobileDraft.qrCode = rawVal;
-            
+
+            const inProgress = window.ProductHistoryState.records.find(r => 
+              (r.qrCode || '').trim().toLowerCase() === rawVal.trim().toLowerCase() &&
+              (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+            );
+            if (inProgress) {
+              window.handleEditInMobileDraft(inProgress.id);
+              return;
+            }
+
             const existing = window.ProductHistoryState.records.find(r => (r.qrCode || '').trim().toLowerCase() === rawVal.trim().toLowerCase());
             if (existing && existing.model) {
               window.ProductHistoryState.mobileDraft.model = existing.model;
@@ -1892,9 +2476,478 @@
     if (window.showToast) window.showToast('info', 'Đã đặt lại toàn bộ bộ lọc');
   };
 
+  // =========================================================================
+  // PHÂN QUYỀN XÓA: KHÓA QUYỀN XÓA ĐỐI VỚI KTV -> PHẢI XIN PHÊ DUYỆT ADMIN
+  // =========================================================================
   window.handleDeleteRepairRecord = function(recordId) {
-    deleteProductRepairRecord(recordId);
+    const role = getCurrentUserRole();
+    const r = window.ProductHistoryState.records.find(item => item.id === recordId);
+    if (!r) return;
+
+    // NẾU LÀ ADMIN: Có toàn quyền xóa trực tiếp sau khi xác nhận
+    if (role === 'admin') {
+      const confirmed = confirm(
+        `[ADMIN TOÀN QUYỀN]
+` +
+        `Bạn có chắc chắn muốn XÓA VĨNH VIỄN dữ liệu sửa chữa của sản phẩm lỗi này không?
+
+` +
+        `• QR Code: ${r.qrCode}
+` +
+        `• Model: ${r.model}
+` +
+        `• Lỗi phát sinh: ${r.defectDesc}
+` +
+        `• Công đoạn: ${r.stage} (${r.line || ''})`
+      );
+      if (!confirmed) return;
+      deleteProductRepairRecord(recordId);
+      return;
+    }
+
+    // NẾU LÀ KTV HOẶC CÁC USER KHÁC: BỊ KHÓA QUYỀN XÓA TRỰC TIẾP!
+    // Mở Modal yêu cầu xin phê duyệt xóa và nhập đầy đủ lý do
+    window.handleOpenDeleteRequestModal(recordId);
   };
+
+  window.handleOpenDeleteRequestModal = function(recordId) {
+    const r = window.ProductHistoryState.records.find(item => item.id === recordId);
+    if (!r) return;
+
+    // Kiểm tra xem đã có yêu cầu xin xóa PENDING chưa
+    const existingReq = (window.ProductHistoryState.deleteRequests || []).find(
+      req => req.recordId === recordId && req.status === 'PENDING'
+    );
+    if (existingReq) {
+      alert(
+        `⚠️ BẢN GHI NÀY ĐÃ ĐƯỢC GỬI YÊU CẦU XIN XÓA ĐANG CHỜ ADMIN DUYỆT!
+
+` +
+        `• Người gửi yêu cầu: ${existingReq.requester}
+` +
+        `• Thời gian gửi: ${existingReq.timestamp || existingReq.createdAt}
+` +
+        `• Lý do xin xóa: ${existingReq.reason}
+
+` +
+        `Vui lòng chờ Admin xem xét phê duyệt!`
+      );
+      return;
+    }
+
+    window.ProductHistoryState.pendingDeleteRecordId = recordId;
+    renderDeleteRequestModal(r);
+  };
+
+  window.handleCloseDeleteRequestModal = function() {
+    window.ProductHistoryState.pendingDeleteRecordId = null;
+    const modal = document.getElementById('repairDeleteRequestModal');
+    if (modal) modal.remove();
+  };
+
+  window.handleSubmitRepairDeleteRequest = async function() {
+    const recordId = window.ProductHistoryState.pendingDeleteRecordId;
+    if (!recordId) return;
+    const r = window.ProductHistoryState.records.find(item => item.id === recordId);
+    if (!r) return;
+
+    const reasonEl = document.getElementById('repairDeleteReasonInput');
+    const reason = (reasonEl ? reasonEl.value : '').trim();
+
+    if (!reason || reason.length < 8) {
+      alert('Vui lòng nhập đầy đủ và chi tiết lý do vì sao xin xóa dữ liệu của sản phẩm lỗi (tối thiểu 8 ký tự) để Admin có căn cứ xem xét phê duyệt!');
+      if (reasonEl) reasonEl.focus();
+      return;
+    }
+
+    const requester = getCurrentUserName();
+    const req = {
+      id: 'DEL_REQ_' + Date.now(),
+      recordId: r.id,
+      qrCode: r.qrCode || '',
+      model: r.model || '',
+      stage: r.stage || '',
+      line: r.line || '',
+      workcell: r.workcell || 'WCA',
+      defectDesc: r.defectDesc || '',
+      result: r.result || 'Đang sửa',
+      requester,
+      reason,
+      status: 'PENDING',
+      createdAt: new Date().toISOString(),
+      timestamp: `${getTodayDateString()} ${new Date().toTimeString().split(' ')[0]}`
+    };
+
+    if (!Array.isArray(window.ProductHistoryState.deleteRequests)) {
+      window.ProductHistoryState.deleteRequests = [];
+    }
+    window.ProductHistoryState.deleteRequests.unshift(req);
+
+    try {
+      localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(window.ProductHistoryState.deleteRequests));
+    } catch (e) {}
+
+    try {
+      await fetch('/api/repair-delete-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'submit', request: req })
+      });
+    } catch (e) {}
+
+    window.handleCloseDeleteRequestModal();
+
+    if (window.showToast) {
+      window.showToast('warning', `📤 ĐÃ GỬI YÊU CẦU: Xin xóa mã QR [${r.qrCode}] đã được gửi đến Admin chờ phê duyệt!`);
+    }
+    window.renderProductHistoryView();
+  };
+
+  function renderDeleteRequestModal(r) {
+    let existing = document.getElementById('repairDeleteRequestModal');
+    if (existing) existing.remove();
+
+    const requester = getCurrentUserName();
+    const modalHtml = `
+      <div id="repairDeleteRequestModal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 10001; padding: 1rem; animation: fadeIn 0.2s ease;">
+        <div style="background: #1e293b; border: 2px solid #ef4444; border-radius: 12px; width: 100%; max-width: 520px; box-shadow: 0 20px 40px rgba(0,0,0,0.7); overflow: hidden; display: flex; flex-direction: column;">
+          
+          <!-- Header -->
+          <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.25)); border-bottom: 1.5px solid rgba(239, 68, 68, 0.4); padding: 0.85rem 1.15rem; display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-weight: 900; font-size: 1rem; color: #f87171; display: flex; align-items: center; gap: 0.5rem;">
+              <span>🔒 📋</span>
+              <span>YÊU CẦU XIN PHÊ DUYỆT XÓA DỮ LIỆU</span>
+            </div>
+            <button type="button" onclick="window.handleCloseDeleteRequestModal()" style="background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; padding: 0.2rem 0.4rem;">✕</button>
+          </div>
+
+          <!-- Body -->
+          <div style="padding: 1.15rem; display: flex; flex-direction: column; gap: 0.85rem;">
+            
+            <div style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 0.775rem; color: #fbbf24; line-height: 1.4;">
+              ⚠️ <strong>Quyền hạn KTV:</strong> Bạn không thể tự ý xóa dữ liệu sửa chữa. Mọi thao tác xóa phải được <strong>Admin phê duyệt</strong> và có đầy đủ lý do minh bạch.
+            </div>
+
+            <!-- Tóm tắt thông tin sản phẩm lỗi xin xóa -->
+            <div style="background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 0.85rem; font-size: 0.8rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <span style="font-family: monospace; font-size: 0.95rem; font-weight: 900; color: #38bdf8;">${r.qrCode}</span>
+                <span style="font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(168, 85, 247, 0.2); color: #c084fc; font-weight: 700;">${r.stage} - ${r.line || ''}</span>
+              </div>
+              <div style="color: #f8fafc; font-weight: 700; margin-bottom: 0.25rem;">${r.model || 'Chưa chọn Model'}</div>
+              <div style="color: #f87171; font-size: 0.75rem;">Nội dung lỗi: <strong>${r.defectDesc || '--'}</strong></div>
+              <div style="color: #94a3b8; font-size: 0.72rem; margin-top: 0.25rem;">
+                Kết quả: <strong style="color: #fbbf24;">${r.result || 'Đang sửa'}</strong> • Người ghi nhận: <strong>${r.repairer || '--'}</strong>
+              </div>
+            </div>
+
+            <!-- Người gửi yêu cầu -->
+            <div>
+              <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.25rem;">Người gửi yêu cầu xin xóa:</label>
+              <input type="text" value="${requester}" readonly style="width: 100%; padding: 0.5rem 0.75rem; font-size: 0.825rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; box-sizing: border-box;" />
+            </div>
+
+            <!-- Lý do xin xóa (BẮT BUỘC) -->
+            <div>
+              <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #f87171; margin-bottom: 0.35rem;">
+                LÝ DO VÌ SAO XIN XÓA DỮ LIỆU CỦA SẢN PHẨM LỖI (BẮT BUỘC):
+              </label>
+              <textarea
+                id="repairDeleteReasonInput"
+                rows="3"
+                placeholder="Ví dụ: Quét nhầm mã QR bo mạch khác khi thao tác, ghi nhận nhầm nội dung lỗi không thể sửa lại, sản phẩm thử nghiệm nhập thử hệ thống..."
+                style="width: 100%; padding: 0.6rem 0.75rem; font-size: 0.85rem; font-family: inherit; background: #0f172a; color: #f8fafc; border: 1.5px solid rgba(239, 68, 68, 0.45); border-radius: 6px; box-sizing: border-box; resize: vertical;"
+              ></textarea>
+              <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.25rem;">
+                * Lý do chi tiết sẽ được chuyển trực tiếp cho Admin xem xét để quyết định duyệt xóa hay từ chối.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer -->
+          <div style="background: rgba(15, 23, 42, 0.9); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 0.75rem 1.15rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button
+              type="button"
+              onclick="window.handleCloseDeleteRequestModal()"
+              style="padding: 0.55rem 1rem; border-radius: 6px; background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 0.825rem; cursor: pointer;"
+            >
+              ✕ Hủy bỏ
+            </button>
+            <button
+              type="button"
+              onclick="window.handleSubmitRepairDeleteRequest()"
+              style="padding: 0.55rem 1.25rem; border-radius: 6px; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; font-weight: 900; font-size: 0.85rem; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.35rem; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);"
+            >
+              <span>📤</span>
+              <span>GỬI YÊU CẦU CHO ADMIN</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    setTimeout(() => {
+      const inp = document.getElementById('repairDeleteReasonInput');
+      if (inp) inp.focus();
+    }, 100);
+  }
+
+  // =========================================================================
+  // GIAO DIỆN XÉT DUYỆT CỦA ADMIN (ADMIN DELETE APPROVAL WORKFLOW)
+  // =========================================================================
+  window.handleOpenAdminDeleteApprovalModal = function() {
+    renderAdminDeleteApprovalModal();
+  };
+
+  window.handleCloseAdminDeleteApprovalModal = function() {
+    const modal = document.getElementById('adminDeleteApprovalModal');
+    if (modal) modal.remove();
+  };
+
+  window.handleAdminApproveDelete = async function(requestId) {
+    const s = window.ProductHistoryState;
+    const req = (s.deleteRequests || []).find(r => r.id === requestId);
+    if (!req) return;
+
+    const confirmed = confirm(
+      `[ADMIN PHÊ DUYỆT XÓA]
+` +
+      `Xác nhận phê duyệt và XÓA VĨNH VIỄN sản phẩm [${req.qrCode}] khỏi hệ thống?
+
+` +
+      `• Lý do của KTV: ${req.reason}`
+    );
+    if (!confirmed) return;
+
+    const adminName = getCurrentUserName();
+
+    // 1. Cập nhật trạng thái request
+    req.status = 'APPROVED';
+    req.reviewedBy = adminName;
+    req.reviewedAt = `${getTodayDateString()} ${new Date().toTimeString().split(' ')[0]}`;
+
+    // 2. Xóa bản ghi trong records
+    const recId = req.recordId;
+    s.records = s.records.filter(r => r.id !== recId);
+
+    try {
+      localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(s.records));
+      localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(s.deleteRequests));
+    } catch (e) {}
+
+    // 3. Gửi API lưu kết quả
+    try {
+      await fetch('/api/repair-delete-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'approve', requestId, adminName })
+      });
+    } catch (e) {}
+
+    try {
+      await fetch('/api/product-repair-history', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', id: recId })
+      });
+    } catch (e) {}
+
+    window.handleCloseAdminDeleteApprovalModal();
+
+    if (window.showToast) {
+      window.showToast('success', `✅ ĐÃ PHÊ DUYỆT: Bản ghi sản phẩm [${req.qrCode}] đã được xóa vĩnh viễn!`);
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.handleAdminRejectDelete = async function(requestId) {
+    const s = window.ProductHistoryState;
+    const req = (s.deleteRequests || []).find(r => r.id === requestId);
+    if (!req) return;
+
+    const rejectReason = prompt('Nhập lý do từ chối yêu cầu xin xóa này (để KTV được biết):', 'Dữ liệu sản phẩm lỗi cần được lưu giữ để thống kê tỷ lệ Scrap/NG.');
+    if (rejectReason === null) return; // KTV bấm cancel
+
+    const adminName = getCurrentUserName();
+    req.status = 'REJECTED';
+    req.reviewedBy = adminName;
+    req.reviewedAt = `${getTodayDateString()} ${new Date().toTimeString().split(' ')[0]}`;
+    req.rejectReason = rejectReason.trim() || 'Admin từ chối yêu cầu xóa.';
+
+    try {
+      localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(s.deleteRequests));
+    } catch (e) {}
+
+    try {
+      await fetch('/api/repair-delete-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reject', requestId, adminName, rejectReason: req.rejectReason })
+      });
+    } catch (e) {}
+
+    window.handleCloseAdminDeleteApprovalModal();
+
+    if (window.showToast) {
+      window.showToast('info', `❌ ĐÃ TỪ CHỐI XIN XÓA: Dữ liệu sản phẩm [${req.qrCode}] được giữ nguyên an toàn!`);
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.handleShowPendingDeleteInfo = function(recordId) {
+    const s = window.ProductHistoryState;
+    const req = (s.deleteRequests || []).find(r => r.recordId === recordId && r.status === 'PENDING');
+    if (!req) return;
+
+    alert(
+      `⏳ YÊU CẦU XIN XÓA ĐANG CHỜ ADMIN DUYỆT:
+
+` +
+      `• Mã QR: ${req.qrCode}
+` +
+      `• Model: ${req.model}
+` +
+      `• Người gửi: ${req.requester} (${req.timestamp || req.createdAt})
+` +
+      `• Lý do xin xóa: ${req.reason}
+
+` +
+      `Vui lòng chờ Admin phê duyệt trước khi bản ghi bị xóa!`
+    );
+  };
+
+  function renderAdminDeleteApprovalModal() {
+    let existing = document.getElementById('adminDeleteApprovalModal');
+    if (existing) existing.remove();
+
+    const s = window.ProductHistoryState;
+    const pendingList = (s.deleteRequests || []).filter(r => r.status === 'PENDING');
+    const historyList = (s.deleteRequests || []).filter(r => r.status !== 'PENDING').slice(0, 10);
+
+    const modalHtml = `
+      <div id="adminDeleteApprovalModal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 10001; padding: 1rem; animation: fadeIn 0.2s ease;">
+        <div style="background: #1e293b; border: 2px solid #ef4444; border-radius: 12px; width: 100%; max-width: 650px; max-height: 85vh; box-shadow: 0 20px 40px rgba(0,0,0,0.7); overflow: hidden; display: flex; flex-direction: column;">
+          
+          <!-- Header -->
+          <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(185, 28, 28, 0.3)); border-bottom: 1.5px solid rgba(239, 68, 68, 0.4); padding: 0.85rem 1.15rem; display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-weight: 900; font-size: 1.05rem; color: #f87171; display: flex; align-items: center; gap: 0.5rem;">
+              <span>👑 🔔</span>
+              <span>PHÊ DUYỆT YÊU CẦU XIN XÓA DỮ LIỆU (ADMIN)</span>
+              <span class="badge" style="background: #ef4444; color: #fff; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 800;">
+                ${pendingList.length} Đang Chờ
+              </span>
+            </div>
+            <button type="button" onclick="window.handleCloseAdminDeleteApprovalModal()" style="background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; padding: 0.2rem 0.4rem;">✕</button>
+          </div>
+
+          <!-- Body -->
+          <div style="padding: 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem;">
+            
+            ${pendingList.length === 0 ? `
+              <div style="text-align: center; padding: 2rem 1rem; color: #94a3b8; font-size: 0.875rem;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎉</div>
+                <div style="font-weight: 700; color: #34d399;">Hiện không có yêu cầu xin xóa dữ liệu nào đang chờ duyệt!</div>
+                <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Tất cả dữ liệu sản phẩm lỗi đang được lưu giữ đầy đủ và bảo mật.</div>
+              </div>
+            ` : `
+              <div style="font-size: 0.78rem; font-weight: 800; color: #fbbf24; margin-bottom: -0.25rem;">
+                DANH SÁCH YÊU CẦU CỦA KTV CẦN ADMIN XEM XÉT (${pendingList.length} YÊU CẦU):
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                ${pendingList.map(req => `
+                  <div style="background: #0f172a; border: 1.5px solid rgba(239, 68, 68, 0.4); border-radius: 8px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
+                      <div style="display: flex; align-items: center; gap: 0.45rem;">
+                        <span style="font-family: monospace; font-size: 0.95rem; font-weight: 900; color: #38bdf8;">${req.qrCode}</span>
+                        <span style="font-size: 0.68rem; padding: 0.1rem 0.35rem; border-radius: 4px; background: rgba(168, 85, 247, 0.2); color: #c084fc; font-weight: 700;">${req.stage} - ${req.line || ''}</span>
+                      </div>
+                      <span style="font-size: 0.72rem; color: #94a3b8;">Gửi lúc: <strong>${req.timestamp || req.createdAt}</strong></span>
+                    </div>
+
+                    <div style="font-size: 0.825rem; color: #f8fafc; font-weight: 700;">
+                      ${req.model}
+                    </div>
+
+                    <div style="font-size: 0.75rem; color: #f87171;">
+                      Nội dung lỗi: <strong>${req.defectDesc || '--'}</strong>
+                    </div>
+
+                    <!-- Lý do xin xóa của KTV -->
+                    <div style="background: rgba(245, 158, 11, 0.12); border-left: 3px solid #f59e0b; padding: 0.5rem 0.75rem; border-radius: 0 6px 6px 0; font-size: 0.8rem; color: #fbbf24;">
+                      <div style="font-size: 0.7rem; color: #f59e0b; font-weight: 800; margin-bottom: 0.15rem;">
+                        👤 KTV ${req.requester} xin xóa với lý do:
+                      </div>
+                      <div style="font-weight: 600; line-height: 1.4;">"${req.reason}"</div>
+                    </div>
+
+                    <!-- Nút hành động của Admin -->
+                    <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.25rem;">
+                      <button
+                        type="button"
+                        onclick="window.handleAdminRejectDelete('${req.id}')"
+                        style="padding: 0.45rem 0.85rem; border-radius: 6px; background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 0.78rem; cursor: pointer;"
+                      >
+                        ❌ Từ chối xóa
+                      </button>
+                      <button
+                        type="button"
+                        onclick="window.handleAdminApproveDelete('${req.id}')"
+                        style="padding: 0.45rem 1rem; border-radius: 6px; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; font-weight: 900; font-size: 0.8rem; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.35rem; box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4);"
+                      >
+                        <span>✅</span>
+                        <span>Phê duyệt &amp; Xóa vĩnh viễn</span>
+                      </button>
+                    </div>
+
+                  </div>
+                `).join('')}
+              </div>
+            `}
+
+            ${historyList.length > 0 ? `
+              <div style="margin-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.75rem;">
+                <div style="font-size: 0.75rem; font-weight: 800; color: #94a3b8; margin-bottom: 0.35rem;">
+                  LỊCH SỬ XÉT DUYỆT GẦN ĐÂY:
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.3rem;">
+                  ${historyList.map(h => `
+                    <div style="background: rgba(15, 23, 42, 0.5); padding: 0.4rem 0.65rem; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem;">
+                      <div>
+                        <span style="font-family: monospace; font-weight: 700; color: #38bdf8;">${h.qrCode}</span>
+                        <span style="color: #cbd5e1; margin-left: 0.35rem;">(${h.requester})</span>
+                      </div>
+                      <span style="font-weight: 800; color: ${h.status === 'APPROVED' ? '#ef4444' : '#34d399'};">
+                        ${h.status === 'APPROVED' ? 'Đã duyệt xóa' : 'Đã từ chối'}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+          </div>
+
+          <!-- Footer -->
+          <div style="background: rgba(15, 23, 42, 0.9); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 0.65rem 1.15rem; display: flex; justify-content: flex-end;">
+            <button
+              type="button"
+              onclick="window.handleCloseAdminDeleteApprovalModal()"
+              style="padding: 0.45rem 1rem; border-radius: 6px; background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); font-weight: 700; font-size: 0.8rem; cursor: pointer;"
+            >
+              Đóng
+            </button>
+          </div>
+
+        </div>
+      </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+  }
 
   window.handleOpenLoginFromDefect = function() {
     const authModal = document.getElementById('authRequireModal');

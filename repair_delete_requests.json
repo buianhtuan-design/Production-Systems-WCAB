@@ -1,0 +1,20 @@
+[
+  {
+    "id": "DEL_REQ_1795963564120",
+    "recordId": "PRH_1795961890145",
+    "qrCode": "device 44e7812c990",
+    "model": "Ajax HomeSiren white EU (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "line": "Line 2A",
+    "workcell": "WCA",
+    "defectDesc": "Kẹt motor còi báo động",
+    "result": "Đang sửa",
+    "requester": "Lê Ngọc Duy",
+    "reason": "Quét nhầm mã QR bo mạch khác trong ca đêm, đề nghị Admin duyệt xóa để nhập lại mã chuẩn.",
+    "status": "APPROVED",
+    "createdAt": "2026-11-29T14:46:04.120Z",
+    "timestamp": "2026-11-29 21:46:04",
+    "reviewedBy": "Lê Ngọc Duy",
+    "reviewedAt": "2026-11-29 21:54:33"
+  }
+]
