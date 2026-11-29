@@ -9451,9 +9451,9 @@ body[data-user-role="viewer"] .sim-line-input {
     width: max-content !important;
   }
 
-  .sidebar .nav-link,
-  .sidebar .nav-link.nav-link-primary,
-  .sidebar.collapsed .nav-link {
+  .sidebar .nav-link:not([style*="display: none"]):not([style*="display:none"]),
+  .sidebar .nav-link.nav-link-primary:not([style*="display: none"]):not([style*="display:none"]),
+  .sidebar.collapsed .nav-link:not([style*="display: none"]):not([style*="display:none"]) {
     display: inline-flex !important;
     flex-direction: column !important;
     align-items: center !important;

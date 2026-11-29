@@ -1679,6 +1679,12 @@
   }
 
   function assertCumNegPriorityUnlocked(rowKey, moduleType) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) {
+        window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền chỉnh sửa kế hoạch!');
+      }
+      return false;
+    }
     const baseKey = (rowKey || '').split('___sub_')[0];
     const stateMap = window.AppStore && window.AppStore._cumNegGateState;
     const gate = stateMap && stateMap[moduleType];
@@ -2157,6 +2163,22 @@
   }
 
   function renderSimPlanActionButtonsHtml(plannerName, simHistoryCount) {
+    const canEdit = window.UserAuth ? window.UserAuth.canEdit() : true;
+    if (!canEdit) {
+      return `
+        <div class="btn btn-secondary sim-btn-planner" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border-color: rgba(148, 163, 184, 0.35); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: default;" title="Người lập Kế hoạch">
+          <span>👤 Người lập Plan: <strong id="simPlannerBadgeName" style="color: #fbbf24;">${plannerName}</strong></span>
+        </div>
+        <span class="badge" style="background: rgba(148, 163, 184, 0.15); color: #94a3b8; font-size: 0.725rem; padding: 0.25rem 0.55rem; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem;">👁️ Chế độ Viewer (Chỉ xem)</span>
+        <button type="button" class="btn btn-secondary sim-btn-history" onclick="handleOpenSimPlanHistoryModal()" style="padding: 0.2rem 0.6rem; font-size: 0.725rem; font-weight: 700; color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; background: rgba(251, 191, 36, 0.1);" title="Xem lại lịch sử các lần lập kế hoạch">
+          <span>📜 Lịch Sử Plan</span>
+          <span id="simHistoryBadge" style="background: rgba(251, 191, 36, 0.3); color: #fbbf24; padding: 0.05rem 0.35rem; border-radius: 9999px; font-size: 0.65rem; font-weight: 800;">${simHistoryCount}</span>
+        </button>
+        <button type="button" class="btn btn-secondary sim-btn-cloud-sync" onclick="handleForceSyncLatestPlan()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #34d399; border-color: rgba(52, 211, 153, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(52, 211, 153, 0.1); cursor: pointer;" title="Nạp ngay lập tức bản kế hoạch sản xuất mới nhất từ máy chủ / Cloud">
+          <span>🔄 Đồng Bộ Plan</span>
+        </button>
+      `;
+    }
     return `
       <button type="button" class="btn btn-secondary sim-btn-planner" onclick="handleEditPlannerName()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Bấm để cập nhật tên Người lập Plan">
         <span>👤 Người lập Plan: <strong id="simPlannerBadgeName" style="color: #fbbf24;">${plannerName}</strong></span>
@@ -3684,12 +3706,14 @@
       const gapColor = it.cumGapQty < 0 ? 'color: var(--danger);' : it.cumGapQty > 0 ? 'color: var(--success);' : 'color: var(--text-muted);';
       const encodedRowKey = encodeSimRowKey(rowKey);
       const isAsmRowCumNeg = !!(planMeta && planMeta.isCumNegative && (it.cumGapQty || 0) < 0);
-      const isAsmRowLocked = !!(asmGate && asmGate.isBlocked && !isAsmRowCumNeg);
-      const asmLockAttr = isAsmRowLocked ? 'disabled' : '';
+      const canEditSim = window.UserAuth ? window.UserAuth.canEdit() : true;
+      const isViewerLocked = !canEditSim;
+      const isAsmRowLocked = isViewerLocked || !!(asmGate && asmGate.isBlocked && !isAsmRowCumNeg);
+      const asmLockAttr = isAsmRowLocked ? 'disabled readonly' : '';
       const asmLockClass = isAsmRowLocked ? ' sim-input-locked' : '';
-      const asmLockTitleSuffix = isAsmRowLocked
-        ? ' [Đang khóa: Cần nhập Kế hoạch (>0) hoặc Lý do ở cột Ghi Chú cho các Model Âm luỹ kế trước]'
-        : '';
+      const asmLockTitleSuffix = isViewerLocked
+        ? ' (Chế độ Viewer - Chỉ xem)'
+        : (isAsmRowLocked ? ' [Đang khóa: Cần nhập Kế hoạch (>0) hoặc Lý do ở cột Ghi Chú cho các Model Âm luỹ kế trước]' : '');
 
       // Dropdown options for Line SX (chỉ để tên Line)
       const allSelectableLines = [
@@ -3700,7 +3724,7 @@
 
       // Line dropdown for Day Shift
       const lineSelectDayHtml = `
-        <select class="sim-table-line-select${asmLockClass} font-mono" ${asmLockAttr} data-row-key="${encodedRowKey}" data-shift="day" onchange="handleTableLineDayChange(decodeURIComponent('${encodedRowKey}'), this.value)" style="padding: 0.15rem 0.25rem; font-size: 0.775rem; font-weight: 800; color: ${assignedDayLineId ? '#38bdf8' : '#64748b'}; background: rgba(15, 23, 42, 0.9); border: 1px solid ${assignedDayLineId ? 'rgba(56, 189, 248, 0.5)' : 'rgba(255, 255, 255, 0.15)'}; border-radius: 6px; outline: none; cursor: pointer; text-align: center; min-width: 58px;" title="${isAsmRowLocked ? '🔒' + asmLockTitleSuffix : 'Chọn Line SX Ca Ngày'}">
+        <select class="sim-table-line-select${asmLockClass} font-mono" ${asmLockAttr} data-row-key="${encodedRowKey}" data-shift="day" onchange="handleTableLineDayChange(decodeURIComponent('${encodedRowKey}'), this.value)" style="padding: 0.15rem 0.25rem; font-size: 0.775rem; font-weight: 800; color: ${assignedDayLineId ? '#38bdf8' : '#64748b'}; background: rgba(15, 23, 42, 0.9); border: 1px solid ${assignedDayLineId ? 'rgba(56, 189, 248, 0.5)' : 'rgba(255, 255, 255, 0.15)'}; border-radius: 6px; outline: none; cursor: ${isViewerLocked ? 'default' : 'pointer'}; text-align: center; min-width: 58px; ${isViewerLocked ? 'pointer-events: none; opacity: 0.75;' : ''}" title="${isAsmRowLocked ? '🔒' + asmLockTitleSuffix : 'Chọn Line SX Ca Ngày'}">
           <option value="" ${!assignedDayLineId ? 'selected' : ''}>--</option>
           ${uniqueLineOptions.map(lid => {
             return `<option value="${lid}" ${assignedDayLineId === lid ? 'selected' : ''}>${lid}</option>`;
@@ -3710,7 +3734,7 @@
 
       // Line dropdown for Night Shift
       const lineSelectNightHtml = `
-        <select class="sim-table-line-select${asmLockClass} font-mono" ${asmLockAttr} data-row-key="${encodedRowKey}" data-shift="night" onchange="handleTableLineNightChange(decodeURIComponent('${encodedRowKey}'), this.value)" style="padding: 0.15rem 0.25rem; font-size: 0.775rem; font-weight: 800; color: ${assignedNightLineId ? '#c084fc' : '#64748b'}; background: rgba(15, 23, 42, 0.9); border: 1px solid ${assignedNightLineId ? 'rgba(192, 132, 252, 0.5)' : 'rgba(255, 255, 255, 0.15)'}; border-radius: 6px; outline: none; cursor: pointer; text-align: center; min-width: 58px;" title="${isAsmRowLocked ? '🔒' + asmLockTitleSuffix : 'Chọn Line SX Ca Đêm'}">
+        <select class="sim-table-line-select${asmLockClass} font-mono" ${asmLockAttr} data-row-key="${encodedRowKey}" data-shift="night" onchange="handleTableLineNightChange(decodeURIComponent('${encodedRowKey}'), this.value)" style="padding: 0.15rem 0.25rem; font-size: 0.775rem; font-weight: 800; color: ${assignedNightLineId ? '#c084fc' : '#64748b'}; background: rgba(15, 23, 42, 0.9); border: 1px solid ${assignedNightLineId ? 'rgba(192, 132, 252, 0.5)' : 'rgba(255, 255, 255, 0.15)'}; border-radius: 6px; outline: none; cursor: ${isViewerLocked ? 'default' : 'pointer'}; text-align: center; min-width: 58px; ${isViewerLocked ? 'pointer-events: none; opacity: 0.75;' : ''}" title="${isAsmRowLocked ? '🔒' + asmLockTitleSuffix : 'Chọn Line SX Ca Đêm'}">
           <option value="" ${!assignedNightLineId ? 'selected' : ''}>--</option>
           ${uniqueLineOptions.map(lid => {
             return `<option value="${lid}" ${assignedNightLineId === lid ? 'selected' : ''}>${lid}</option>`;
@@ -3741,19 +3765,23 @@
                 <span class="sim-subline-badge font-mono" style="font-size: 0.75rem; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 5px; padding: 0.15rem 0.45rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.25rem;">
                   <span>↳ Chuyền ${subIdx + 1} (Song song)</span>
                 </span>
-                <button type="button" class="btn btn-xs btn-remove-subline" onclick="handleRemoveSubLine(decodeURIComponent('${encodeSimRowKey(parentRowKey)}'), ${subIdx})" style="padding: 0.12rem 0.45rem; font-size: 0.7rem; font-weight: 700; color: #f87171; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px; cursor: pointer; white-space: nowrap;" title="Hủy Chuyền song song này">
-                  ❌ Hủy
-                </button>
+                ${canEditSim ? `
+                  <button type="button" class="btn btn-xs btn-remove-subline" onclick="handleRemoveSubLine(decodeURIComponent('${encodeSimRowKey(parentRowKey)}'), ${subIdx})" style="padding: 0.12rem 0.45rem; font-size: 0.7rem; font-weight: 700; color: #f87171; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px; cursor: pointer; white-space: nowrap;" title="Hủy Chuyền song song này">
+                    ❌ Hủy
+                  </button>
+                ` : ''}
               </div>
             ` : `
               <div style="font-family: Arial, sans-serif; font-size: 0.825rem; font-weight: 600; color: #f1f5f9; word-break: break-word; line-height: 1.35;">
                 ${it.productName1C}
               </div>
-              <div style="margin-top: 0.25rem;">
-                <button type="button" class="btn btn-xs btn-add-subline" onclick="handleAddSubLine(decodeURIComponent('${encodedRowKey}'))" style="padding: 0.12rem 0.45rem; font-size: 0.7rem; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px dashed rgba(56, 189, 248, 0.55); border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" title="Bố trí thêm Chuyền sản xuất song song cho Model này">
-                  <span>➕ Thêm Chuyền</span>
-                </button>
-              </div>
+              ${canEditSim ? `
+                <div style="margin-top: 0.25rem;">
+                  <button type="button" class="btn btn-xs btn-add-subline" onclick="handleAddSubLine(decodeURIComponent('${encodedRowKey}'))" style="padding: 0.12rem 0.45rem; font-size: 0.7rem; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px dashed rgba(56, 189, 248, 0.55); border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.25rem;" title="Bố trí thêm Chuyền sản xuất song song cho Model này">
+                    <span>➕ Thêm Chuyền</span>
+                  </button>
+                </div>
+              ` : ''}
             `}
           </td>
           <td class="font-mono" style="text-align: right; font-weight: 700; color: #60a5fa; font-size: 0.825rem; padding: 0.35rem 0.45rem;">
@@ -3836,7 +3864,7 @@
             ${finalShortage > 0 ? '-' + finalShortage.toLocaleString('vi-VN') : ''}
           </td>
           <td style="text-align: left; padding: 0.2rem 0.35rem; min-width: 140px;">
-            <input type="text" class="sim-table-note-input" data-row-key="${encodedRowKey}" value="${(window.AppStore.simManualNotes && window.AppStore.simManualNotes[rowKey]) ? String(window.AppStore.simManualNotes[rowKey]).replace(/"/g, '&quot;') : ''}" placeholder="${isAsmRowCumNeg ? 'Nhập lý do / ghi chú...' : 'Nhập ghi chú...'}" onchange="handleTableNoteChange(decodeURIComponent('${encodedRowKey}'), this.value)" onkeydown="if(event.key==='Enter') this.blur();" title="Ghi chú cho Model ${(it.productName1C || it.model || '').replace(/"/g, '&quot;').replace(/[\r\n]+/g, ' ')}">
+            <input type="text" class="sim-table-note-input" ${isViewerLocked ? 'disabled readonly style="pointer-events: none; opacity: 0.75;"' : ''} data-row-key="${encodedRowKey}" value="${(window.AppStore.simManualNotes && window.AppStore.simManualNotes[rowKey]) ? String(window.AppStore.simManualNotes[rowKey]).replace(/"/g, '&quot;') : ''}" placeholder="${isViewerLocked ? 'Chỉ xem' : (isAsmRowCumNeg ? 'Nhập lý do / ghi chú...' : 'Nhập ghi chú...')}" onchange="handleTableNoteChange(decodeURIComponent('${encodedRowKey}'), this.value)" onkeydown="if(event.key==='Enter') this.blur();" title="Ghi chú cho Model ${(it.productName1C || it.model || '').replace(/"/g, '&quot;').replace(/[\r\n]+/g, ' ')}${isViewerLocked ? ' (Chế độ Viewer - Chỉ xem)' : ''}">
           </td>
           ${renderAccumulatedNegativeOriginCellHtml(cumNegOriginMeta)}
           <td style="text-align: center; white-space: nowrap; padding: 0.25rem 0.35rem;">
@@ -4986,12 +5014,14 @@
       const isNightManOver = r.manualTbNight > 0 && r.manualManNight * 2 < r.manualTbNight;
       const encodedRowId = encodeSimRowKey(r.rowId);
       const isHtRowCumNeg = !!(r.planMeta && r.planMeta.isCumNegative && r.gapQty < 0);
-      const isHtRowLocked = !!(htGate && htGate.isBlocked && !isHtRowCumNeg);
-      const htLockAttr = isHtRowLocked ? 'disabled' : '';
+      const canEditSimHt = window.UserAuth ? window.UserAuth.canEdit() : true;
+      const isHtViewerLocked = !canEditSimHt;
+      const isHtRowLocked = isHtViewerLocked || !!(htGate && htGate.isBlocked && !isHtRowCumNeg);
+      const htLockAttr = isHtRowLocked ? 'disabled readonly' : '';
       const htLockClass = isHtRowLocked ? ' sim-input-locked' : '';
-      const htLockTitleSuffix = isHtRowLocked
-        ? ' [Đang khóa: Cần nhập Kế hoạch (>0) hoặc Lý do ở cột Ghi Chú cho các Model Âm luỹ kế trước]'
-        : '';
+      const htLockTitleSuffix = isHtViewerLocked
+        ? ' (Chế độ Viewer - Chỉ xem)'
+        : (isHtRowLocked ? ' [Đang khóa: Cần nhập Kế hoạch (>0) hoặc Lý do ở cột Ghi Chú cho các Model Âm luỹ kế trước]' : '');
       const gapColor = r.gapQty < 0 ? '#f87171' : r.gapQty > 0 ? '#34d399' : 'var(--text-muted)';
       const showPoolHint = r.isSharedPool || r.poolDayPeerCount > 1 || r.poolNightPeerCount > 1;
       const dayTbTitle = r.isPoolDayTbOver
@@ -5112,7 +5142,7 @@
           </td>
           <!-- Ghi Chú -->
           <td style="text-align: left; padding: 0.2rem 0.35rem; min-width: 140px;">
-            <input type="text" class="sim-table-note-input" data-row-key="${encodedRowId}" value="${(window.AppStore.simManualNotes && window.AppStore.simManualNotes[r.rowId]) ? String(window.AppStore.simManualNotes[r.rowId]).replace(/"/g, '&quot;') : ''}" placeholder="${isHtRowCumNeg ? 'Nhập lý do / ghi chú...' : 'Nhập ghi chú...'}" onchange="handleTableNoteChange(decodeURIComponent('${encodedRowId}'), this.value)" onkeydown="if(event.key==='Enter') this.blur();" title="Ghi chú cho Model ${(r.model1c || r.group || '').replace(/"/g, '&quot;').replace(/[\r\n]+/g, ' ')}">
+            <input type="text" class="sim-table-note-input" ${isHtViewerLocked ? 'disabled readonly style="pointer-events: none; opacity: 0.75;"' : ''} data-row-key="${encodedRowId}" value="${(window.AppStore.simManualNotes && window.AppStore.simManualNotes[r.rowId]) ? String(window.AppStore.simManualNotes[r.rowId]).replace(/"/g, '&quot;') : ''}" placeholder="${isHtViewerLocked ? 'Chỉ xem' : (isHtRowCumNeg ? 'Nhập lý do / ghi chú...' : 'Nhập ghi chú...')}" onchange="handleTableNoteChange(decodeURIComponent('${encodedRowId}'), this.value)" onkeydown="if(event.key==='Enter') this.blur();" title="Ghi chú cho Model ${(r.model1c || r.group || '').replace(/"/g, '&quot;').replace(/[\r\n]+/g, ' ')}${isHtViewerLocked ? ' (Chế độ Viewer - Chỉ xem)' : ''}">
           </td>
           <!-- Âm Từ Ngày / Ca -->
           ${renderAccumulatedNegativeOriginCellHtml(r.cumNegOriginMeta)}
@@ -6532,6 +6562,10 @@
   };
 
   window.handleEditPlannerName = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền đổi tên người lập Plan!');
+      return;
+    }
     const currentName = (window.AppStore.simPlannerName !== undefined && window.AppStore.simPlannerName !== null)
       ? window.AppStore.simPlannerName
       : (localStorage.getItem('AJAX_SIM_PLANNER_NAME') || 'Bùi Anh Tuấn');
@@ -9320,6 +9354,10 @@
   /* SIMULATOR PLAN DRAFT & HISTORY MANAGEMENT               */
   /* ======================================================== */
   window.handleTableNoteChange = function(rowKey, val) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền sửa ghi chú!');
+      return;
+    }
     if (!window.AppStore) return;
     if (!window.AppStore.simManualNotes) window.AppStore.simManualNotes = {};
     if (val === undefined || val === null || val.trim() === '') {
@@ -9332,6 +9370,10 @@
   };
 
   window.handleSaveSimPlanDraft = function(isSilent = false) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (!isSilent && window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền lưu kế hoạch!');
+      return;
+    }
     if (!window.AppStore) return;
     try {
       const plannerName = (window.AppStore.simPlannerName !== undefined && window.AppStore.simPlannerName !== null)
@@ -9387,6 +9429,10 @@
   };
 
   window.handleResetSimPlan = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền đặt lại kế hoạch!');
+      return;
+    }
     if (!window.AppStore) return;
     if (window.AppStore.selectedCapacityStage === 'TOTAL_HARDTEST') {
       const confirmHtMsg = 'BẠN CÓ CHẮC CHẮN MUỐN ĐẶT LẠI (RESET) KẾ HOẠCH TOTAL HARDTEST?\n\n' +
@@ -9988,6 +10034,10 @@
   };
 
   window.handleCompleteSimPlan = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền hoàn thành kế hoạch!');
+      return;
+    }
     if (!window.AppStore) return;
     const plannerName = getSimPlannerName();
     const isHardtestStage = window.AppStore.selectedCapacityStage === 'TOTAL_HARDTEST';
@@ -10205,6 +10255,10 @@
   };
 
   window.handleImportPlanJsonFile = function(inputEl) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp file kế hoạch!');
+      return;
+    }
     const file = inputEl && inputEl.files && inputEl.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -10237,6 +10291,10 @@
   };
 
   window.handleSaveCloudPlanSyncUrl = async function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền cấu hình Cloud URL!');
+      return;
+    }
     const inp = document.getElementById('cloudPlanSyncUrlInput');
     if (!inp) return;
     const val = (inp.value || '').trim();
@@ -10349,6 +10407,10 @@
     const searchInput = document.getElementById('simHistorySearchInput');
     if (searchInput) searchInput.value = '';
     window.renderSimPlanHistoryContent();
+    const clearBtn = document.querySelector('button[onclick="handleClearAllSimPlanHistory()"]');
+    if (clearBtn) {
+      clearBtn.style.display = (window.UserAuth && !window.UserAuth.canEdit()) ? 'none' : 'inline-flex';
+    }
     modal.style.display = 'flex';
 
     // Đồng bộ thêm các bản ghi lịch sử từ server hoặc file tĩnh
@@ -10373,6 +10435,10 @@
   };
 
   window.handleClearAllSimPlanHistory = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền xóa lịch sử kế hoạch!');
+      return;
+    }
     if (!window.confirm('⚠️ Bạn có chắc chắn muốn XÓA TOÀN BỘ LỊCH SỬ KẾ HOẠCH? Hành động này không thể hoàn tác!')) return;
     try {
       localStorage.removeItem('AJAX_SIM_PLAN_HISTORY');
@@ -10385,6 +10451,10 @@
   };
 
   window.handleRestoreSimPlanHistory = function(historyId) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền khôi phục kế hoạch!');
+      return;
+    }
     let history = [];
     try {
       const stored = localStorage.getItem('AJAX_SIM_PLAN_HISTORY');
@@ -10473,6 +10543,10 @@
   };
 
   window.handleDeleteSimPlanHistory = function(historyId) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền xóa lịch sử kế hoạch!');
+      return;
+    }
     if (!window.confirm('Xóa bản ghi kế hoạch này khỏi Lịch Sử?')) return;
     let history = [];
     try {
@@ -10576,12 +10650,16 @@
             <div>🌙 Night: <span style="color: #c084fc; font-weight: 700;">${nightLinesStr}</span></div>
           </td>
           <td style="text-align: center; white-space: nowrap;">
-            <button type="button" class="btn btn-primary" onclick="handleRestoreSimPlanHistory('${h.id}')" style="padding: 0.2rem 0.55rem; font-size: 0.725rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem; margin-right: 0.35rem;" title="Khôi phục lại toàn bộ dữ liệu của kế hoạch này vào bảng">
-              <span>↺ Nạp lại Plan</span>
-            </button>
-            <button type="button" class="btn btn-secondary" onclick="handleDeleteSimPlanHistory('${h.id}')" style="padding: 0.2rem 0.45rem; font-size: 0.725rem; color: #ef4444; border-color: rgba(239, 68, 68, 0.35);" title="Xóa bản ghi này">
-              <span>🗑️</span>
-            </button>
+            ${(window.UserAuth && !window.UserAuth.canEdit()) ? `
+              <span style="color: #64748b; font-size: 0.75rem; font-style: italic;">Chỉ xem</span>
+            ` : `
+              <button type="button" class="btn btn-primary" onclick="handleRestoreSimPlanHistory('${h.id}')" style="padding: 0.2rem 0.55rem; font-size: 0.725rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem; margin-right: 0.35rem;" title="Khôi phục lại toàn bộ dữ liệu của kế hoạch này vào bảng">
+                <span>↺ Nạp lại Plan</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="handleDeleteSimPlanHistory('${h.id}')" style="padding: 0.2rem 0.45rem; font-size: 0.725rem; color: #ef4444; border-color: rgba(239, 68, 68, 0.35);" title="Xóa bản ghi này">
+                <span>🗑️</span>
+              </button>
+            `}
           </td>
         </tr>
       `;

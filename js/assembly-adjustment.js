@@ -355,6 +355,53 @@
     return false;
   }
 
+  /**
+   * Kiểm tra quyền Lập Kế Hoạch Overtime:
+   * 1. Admin: Luôn có toàn quyền lập và điều chỉnh.
+   * 2. Các User khác (Editor/Viewer/KTV...): Chỉ được phép lập KHI ĐÃ ĐƯỢC ADMIN PHÊ DUYỆT CẤP QUYỀN.
+   */
+  function canUserPlanOvertime() {
+    if (isAdjustmentAdmin()) return true;
+
+    const store = window.AssemblyAdjustmentStore;
+    const approvedList = (store && Array.isArray(store.approvedOtPlanners)) ? store.approvedOtPlanners : [];
+
+    let currentUname = '';
+    let currentFullName = '';
+    if (window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function') {
+      const u = window.UserAuth.getCurrentUser();
+      currentUname = (u?.username || '').trim().toLowerCase();
+      currentFullName = (u?.fullName || '').trim().toLowerCase();
+    }
+    if (!currentUname) {
+      try {
+        const r = localStorage.getItem('AJAX_USER_ROLE') || sessionStorage.getItem('AJAX_USER_ROLE');
+        if (r) currentUname = r.toLowerCase();
+      } catch(e) {}
+    }
+    if (!currentFullName) {
+      try {
+        const n = localStorage.getItem('AJAX_SIM_PLANNER_NAME') || sessionStorage.getItem('AJAX_SIM_PLANNER_NAME');
+        if (n) currentFullName = n.toLowerCase();
+      } catch(e) {}
+    }
+
+    return approvedList.some(au => {
+      if (!au) return false;
+      if (typeof au === 'string') {
+        const str = au.trim().toLowerCase();
+        return (currentUname && str === currentUname) || (currentFullName && str === currentFullName);
+      }
+      if (typeof au === 'object') {
+        const u = (au.username || '').trim().toLowerCase();
+        const f = (au.fullName || '').trim().toLowerCase();
+        return (currentUname && u && currentUname === u) || (currentFullName && f && currentFullName === f);
+      }
+      return false;
+    });
+  }
+  window.canUserPlanOvertime = canUserPlanOvertime;
+
   // Khởi tạo Stage đã chọn từ Storage hoặc default
   const initialStage = localStorage.getItem(SELECTED_STAGE_KEY) || DEFAULT_STAGE;
   const validStage = STAGE_CONFIGS[initialStage] ? initialStage : DEFAULT_STAGE;
@@ -369,7 +416,20 @@
     customToDate: localStorage.getItem(TO_DATE_KEY) || '',
     plannerName: localStorage.getItem(PLANNER_KEY) || (window.AppStore?.simPlannerName || 'Lê Ngọc Duy GLD'),
     planDate: shortenYear26(localStorage.getItem(PLAN_DATE_KEY) || getTodayFormatted()),
-    history: loadHistoryPlans()
+    history: loadHistoryPlans(),
+    approvedOtPlanners: (function() {
+      try {
+        const s = localStorage.getItem('AJAX_APPROVED_OT_PLANNERS');
+        return s ? JSON.parse(s) : [];
+      } catch(e) { return []; }
+    })(),
+    otRequests: (function() {
+      try {
+        const s = localStorage.getItem('AJAX_OT_PLANNING_REQUESTS');
+        return s ? JSON.parse(s) : [];
+      } catch(e) { return []; }
+    })(),
+    otPendingCount: 0
   };
 
   // BroadcastChannel cho phép đồng bộ thời gian thực giữa các tab / user
@@ -1263,6 +1323,7 @@
 
     const store = window.AssemblyAdjustmentStore;
     const isAdmin = isAdjustmentAdmin();
+    const canPlan = canUserPlanOvertime();
     const isCollapsed = Boolean(store.isCollapsed);
     const activeSched = schedule || window.__LATEST_SCHEDULE__;
     const dates = resolveAdjustmentDates(activeSched);
@@ -1363,13 +1424,24 @@
 
                 ${isAdmin ? `
                   <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(52, 211, 153, 0.4); padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.25rem;">
-                    👑 Admin (Được chỉnh sửa)
+                    👑 Admin (Toàn Quyền Lập OT)
+                  </span>
+                  <button type="button" class="btn btn-secondary" onclick="window.handleOpenAdminOtPermissionsModal()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(245, 158, 11, 0.12); cursor: pointer;" title="Quản lý và phê duyệt quyền lập kế hoạch Overtime cho các User khác">
+                    <span>👥 Duyệt Quyền Lập OT</span>
+                    ${store.otPendingCount > 0 ? `<span style="background: #ef4444; color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 0.68rem; font-weight: 800;">${store.otPendingCount} chờ</span>` : ''}
+                  </button>
+                ` : (canPlan ? `
+                  <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(52, 211, 153, 0.4); padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.25rem;" title="Tài khoản của bạn đã được Admin phê duyệt cấp quyền lập kế hoạch Overtime!">
+                    ✅ Đã Được Admin Cấp Quyền Lập OT
                   </span>
                 ` : `
-                  <span class="badge" style="background: rgba(239, 68, 68, 0.18); color: #fca5a5; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(248, 113, 113, 0.4); padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.25rem;" title="Chỉ Quản trị viên (Admin) mới có quyền chỉnh sửa kế hoạch Overtime. Tài khoản hiện tại chỉ có quyền xem.">
-                    🔒 Chỉ Xem (Admin mới được sửa)
+                  <span class="badge" style="background: rgba(239, 68, 68, 0.18); color: #fca5a5; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(248, 113, 113, 0.4); padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.25rem;" title="Mặc định chỉ Admin mới có quyền lập Overtime. Các user khác cần gửi yêu cầu để Admin phê duyệt.">
+                    🔒 Chỉ Xem (Cần Admin cấp quyền)
                   </span>
-                `}
+                  <button type="button" class="btn btn-secondary" onclick="window.handleOpenRequestOtPermissionModal()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(56, 189, 248, 0.12); cursor: pointer;" title="Gửi yêu cầu tới Admin Bùi Anh Tuấn để xin cấp quyền lập kế hoạch Overtime">
+                    <span>📝 Xin Quyền Lập Kế Hoạch OT</span>
+                  </button>
+                `)}
 
                 <!-- CHỨC NĂNG CHỌN CÔNG ĐOẠN BÊN CẠNH -->
                 <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(15, 23, 42, 0.85); padding: 0.18rem 0.5rem; border-radius: 6px; border: 1px solid rgba(167, 139, 250, 0.45);">
@@ -1407,47 +1479,47 @@
           <!-- Quick Action Buttons Toolbar -->
           <div style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
             <!-- Người lập Plan -->
-            ${isAdmin ? `
+            ${canPlan ? `
               <button type="button" class="btn btn-secondary sim-btn-planner" onclick="window.handleEditAssemblyAdjPlannerName()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Bấm để cập nhật tên Người lập Plan">
                 <span>👤 Người lập: <strong id="adjPlannerBadgeName" style="color: #fbbf24;">${escapeHtml(store.plannerName)}</strong></span>
                 <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
               </button>
             ` : `
-              <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Người lập Plan (Chỉ Admin mới có quyền đổi)">
+              <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Người lập Plan (Cần quyền Admin hoặc được phê duyệt để đổi)">
                 <span>👤 Người lập: <strong id="adjPlannerBadgeName" style="color: #fbbf24;">${escapeHtml(store.plannerName)}</strong></span>
               </div>
             `}
 
             <!-- Ngày lập Plan -->
-            ${isAdmin ? `
+            ${canPlan ? `
               <button type="button" class="btn btn-secondary" onclick="window.handleEditAssemblyAdjPlanDate()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Bấm để chỉnh sửa Ngày lập Plan">
                 <span>📅 Ngày lập: <strong id="adjPlanDateBadge" style="color: #38bdf8;">${escapeHtml(shortenYear26(store.planDate))}</strong></span>
                 <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
               </button>
             ` : `
-              <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Ngày lập Plan (Chỉ Admin mới có quyền đổi)">
+              <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Ngày lập Plan (Cần quyền Admin hoặc được phê duyệt để đổi)">
                 <span>📅 Ngày lập: <strong id="adjPlanDateBadge" style="color: #38bdf8;">${escapeHtml(shortenYear26(store.planDate))}</strong></span>
               </div>
             `}
 
             <!-- Lưu Tạm -->
-            ${isAdmin ? `
+            ${canPlan ? `
               <button type="button" class="btn btn-secondary" onclick="window.handleSaveAssemblyAdjDraft()" style="padding: 0.2rem 0.6rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; background: rgba(56, 189, 248, 0.12); cursor: pointer;" title="Lưu tạm tiến độ Kế Hoạch Điều Chỉnh">
                 <span>💾 Lưu Tạm</span>
               </button>
             ` : `
-              <button type="button" class="btn btn-secondary" disabled style="padding: 0.2rem 0.6rem; font-size: 0.725rem; font-weight: 700; color: #64748b; border-color: rgba(100, 116, 139, 0.3); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; background: rgba(15, 23, 42, 0.4); opacity: 0.45; cursor: not-allowed;" title="[Khóa] Chỉ Quản Trị Viên (Admin) mới có quyền Lưu Tạm">
+              <button type="button" class="btn btn-secondary" disabled style="padding: 0.2rem 0.6rem; font-size: 0.725rem; font-weight: 700; color: #64748b; border-color: rgba(100, 116, 139, 0.3); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; background: rgba(15, 23, 42, 0.4); opacity: 0.45; cursor: not-allowed;" title="[Khóa] Cần quyền Admin hoặc được Admin phê duyệt để Lưu Tạm">
                 <span>💾 Lưu Tạm 🔒</span>
               </button>
             `}
 
             <!-- Hoàn Thành -->
-            ${isAdmin ? `
+            ${canPlan ? `
               <button type="button" class="btn btn-primary" onclick="window.handleCompleteAssemblyAdjPlan()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-color: #10b981; display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3); cursor: pointer;" title="Hoàn thành Kế Hoạch Điều Chỉnh, lưu lịch sử và đồng bộ cho tất cả User">
                 <span>✅ Hoàn Thành</span>
               </button>
             ` : `
-              <button type="button" class="btn btn-primary" disabled style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(100, 116, 139, 0.3); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; opacity: 0.45; cursor: not-allowed;" title="[Khóa] Chỉ Quản Trị Viên (Admin) mới có quyền Hoàn Thành">
+              <button type="button" class="btn btn-primary" disabled style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(100, 116, 139, 0.3); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; opacity: 0.45; cursor: not-allowed;" title="[Khóa] Cần quyền Admin hoặc được Admin phê duyệt để Hoàn Thành">
                 <span>✅ Hoàn Thành 🔒</span>
               </button>
             `}
@@ -1474,10 +1546,12 @@
               </button>
             `}
 
-            <!-- Cấu Hình Line Kíp -->
-            <button type="button" class="btn btn-secondary" onclick="window.openKipLineConfigModal()" style="font-size: 0.725rem; padding: 0.2rem 0.55rem;" title="Mở modal Cấu Hình Line & Định Mức Nhân Lực">
-              <span>⚙️ Cấu Hình Line Kíp</span>
-            </button>
+            <!-- Cấu Hình Line Kíp (Chỉ Admin) -->
+            ${isAdmin ? `
+              <button type="button" class="btn btn-secondary" onclick="window.openKipLineConfigModal()" style="font-size: 0.725rem; padding: 0.2rem 0.55rem;" title="Mở modal Cấu Hình Line & Định Mức Nhân Lực (Chỉ Admin)">
+                <span>⚙️ Cấu Hình Line Kíp</span>
+              </button>
+            ` : ''}
 
             <!-- Copy Cho Sheet -->
             <button type="button" class="btn btn-sheet-copy" onclick="window.handleCopyAssemblyAdjustmentTable()" style="font-size: 0.725rem; padding: 0.2rem 0.55rem;" title="Sao chép bảng Kế Hoạch Điều Chỉnh cho Google Sheets / Excel">
@@ -1697,7 +1771,7 @@
                             </td>
                           `;
                         } else if (st.status === 'OT') {
-                          if (isAdmin) {
+                          if (canPlan) {
                             return `
                               <td class="adj-cell-ot" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
                                   style="text-align: center; font-weight: 900; background: #fde047; color: #000000; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: pointer; transition: transform 0.1s ease;"
@@ -1711,7 +1785,7 @@
                             return `
                               <td class="adj-cell-ot adj-cell-readonly" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
                                   style="text-align: center; font-weight: 900; background: #eab308; color: #000000; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: not-allowed; opacity: 0.88;"
-                                  title="[Chỉ Xem: Cần quyền Admin để chỉnh sửa] Line làm thêm (OT): ${st.totalVal} người">
+                                  title="[Chỉ Xem: Cần quyền Admin hoặc được Admin duyệt để chỉnh sửa] Line làm thêm (OT): ${st.totalVal} người">
                                 <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
                                   OT
                                 </span>
@@ -1719,7 +1793,7 @@
                             `;
                           }
                         } else {
-                          if (isAdmin) {
+                          if (canPlan) {
                             return `
                               <td class="adj-cell-empty" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
                                   style="text-align: center; color: var(--text-muted, #64748b); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; cursor: pointer;"
@@ -1731,7 +1805,7 @@
                             return `
                               <td class="adj-cell-empty adj-cell-readonly" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
                                   style="text-align: center; color: var(--text-muted, #64748b); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; cursor: not-allowed;"
-                                  title="[Chỉ Xem: Cần quyền Admin để bật OT] Line đang nghỉ (${st.totalVal} người)">
+                                  title="[Chỉ Xem: Cần quyền Admin hoặc được Admin duyệt để bật OT] Line đang nghỉ (${st.totalVal} người)">
                                 <span style="opacity: 0.12; font-size: 0.7rem;">-</span>
                               </td>
                             `;
@@ -1787,8 +1861,8 @@
    * Bật / Tắt một Line OT (Kèm kiểm tra quy định an toàn không làm việc liên tục > 5 ngày)
    */
   window.toggleAssemblyLineOt = function(dateStr, shift, lineName) {
-    if (!isAdjustmentAdmin()) {
-      const warnMsg = '⚠️ Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền điều chỉnh Line Overtime! Các quyền khác chỉ được xem.';
+    if (!canUserPlanOvertime()) {
+      const warnMsg = '⚠️ Bạn chưa được cấp quyền điều chỉnh Overtime! Vui lòng bấm "📝 Xin Quyền Lập Kế Hoạch OT" để gửi yêu cầu tới Admin Bùi Anh Tuấn.';
       if (window.showToast) {
         window.showToast('warning', warnMsg);
       } else {
@@ -1850,8 +1924,8 @@
    * Chỉnh sửa tên Người lập Plan
    */
   window.handleEditAssemblyAdjPlannerName = function() {
-    if (!isAdjustmentAdmin()) {
-      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền đổi Người lập Plan!');
+    if (!canUserPlanOvertime()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn chưa được cấp quyền đổi Người lập Plan! Vui lòng xin quyền từ Admin.');
       return;
     }
     const store = window.AssemblyAdjustmentStore;
@@ -1873,8 +1947,8 @@
    * Chỉnh sửa Ngày lập Plan
    */
   window.handleEditAssemblyAdjPlanDate = function() {
-    if (!isAdjustmentAdmin()) {
-      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền đổi Ngày lập Plan!');
+    if (!canUserPlanOvertime()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn chưa được cấp quyền đổi Ngày lập Plan! Vui lòng xin quyền từ Admin.');
       return;
     }
     const store = window.AssemblyAdjustmentStore;
@@ -1896,8 +1970,8 @@
    * Lưu Tạm Kế Hoạch Điều Chỉnh (bảo toàn 100% cả OT lẫn khoảng ngày khi web refresh / F5)
    */
   window.handleSaveAssemblyAdjDraft = function() {
-    if (!isAdjustmentAdmin()) {
-      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền Lưu Tạm Kế Hoạch Điều Chỉnh Overtime!');
+    if (!canUserPlanOvertime()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn chưa được cấp quyền Lưu Tạm Kế Hoạch Điều Chỉnh Overtime! Vui lòng xin quyền từ Admin.');
       return;
     }
     const store = window.AssemblyAdjustmentStore;
@@ -1935,8 +2009,8 @@
    * Hoàn Thành Kế Hoạch Điều Chỉnh & Đồng bộ đa người dùng
    */
   window.handleCompleteAssemblyAdjPlan = async function() {
-    if (!isAdjustmentAdmin()) {
-      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền Hoàn Thành Kế Hoạch Điều Chỉnh Overtime!');
+    if (!canUserPlanOvertime()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn chưa được cấp quyền Hoàn Thành Kế Hoạch Điều Chỉnh Overtime! Vui lòng xin quyền từ Admin.');
       return;
     }
     const store = window.AssemblyAdjustmentStore;
@@ -2065,6 +2139,7 @@
     }
 
     try {
+      if (typeof window.fetchOtPlanningPermissions === "function") window.fetchOtPlanningPermissions();
       const bundle = await fetchRemoteOvertimeBundle();
       if (bundle && bundle.latestPlan) {
         const plan = bundle.latestPlan;
@@ -2320,8 +2395,8 @@
    * Đưa số người làm thêm (Số Người OT) vào dòng Thực Tế Bổ Sung của Bảng 1 Tình Trạng Nhân Lực
    */
   window.handleApplyAssemblyAdjustmentToTable1 = function() {
-    if (!isAdjustmentAdmin()) {
-      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền Áp dụng số người OT vào Bảng 1!');
+    if (!canUserPlanOvertime()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn chưa được cấp quyền Áp dụng số người OT vào Bảng 1! Vui lòng xin quyền từ Admin.');
       return;
     }
     const store = window.AssemblyAdjustmentStore;
@@ -2440,6 +2515,574 @@
 
   // Tự động kiểm tra và đồng bộ kế hoạch Overtime mới nhất khi khởi động trang
   // BẢO VỆ 100% BẢN LƯU TẠM (DRAFT): KHÔNG bao giờ ghi đè bản người dùng đã sửa / ấn Lưu Tạm bằng bản remote cũ!
+
+  // ========================================================
+  // HỆ THỐNG XIN CẤP QUYỀN & PHÊ DUYỆT LẬP KẾ HOẠCH OVERTIME
+  // ========================================================
+
+  window.fetchOtPlanningPermissions = async function() {
+    try {
+      let res = await fetch('/api/ot-planning-permission?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) {
+        res = await fetch('./ot_planning_permissions.json?t=' + Date.now(), { cache: 'no-store' });
+      }
+      if (res.ok) {
+        const data = await res.json();
+        if (data && (data.success !== false)) {
+          const store = window.AssemblyAdjustmentStore;
+          const approved = Array.isArray(data.approvedUsers) ? data.approvedUsers : [];
+          const reqs = Array.isArray(data.requests) ? data.requests : [];
+          const pCount = typeof data.pendingCount === 'number'
+            ? data.pendingCount
+            : reqs.filter(r => (r.status || 'PENDING') === 'PENDING').length;
+
+          if (store) {
+            store.approvedOtPlanners = approved;
+            store.otRequests = reqs;
+            store.otPendingCount = pCount;
+          }
+          try {
+            localStorage.setItem('AJAX_APPROVED_OT_PLANNERS', JSON.stringify(approved));
+            localStorage.setItem('AJAX_OT_PLANNING_REQUESTS', JSON.stringify(reqs));
+          } catch(e) {}
+
+          // Cập nhật lại UI kế hoạch Overtime nếu đang hiển thị
+          if (typeof window.renderAssemblyAdjustmentPlan === 'function') {
+            window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+          }
+
+          // Cập nhật nội dung modal Admin nếu đang mở
+          const adminModal = document.getElementById('modalAdminOtPermissions');
+          if (adminModal && adminModal.style.display === 'flex') {
+            window.renderAdminOtPermissionsModalContent();
+          }
+        }
+      }
+    } catch (err) {
+      // Fallback offline từ localStorage
+      try {
+        const store = window.AssemblyAdjustmentStore;
+        if (store) {
+          const cachedApproved = localStorage.getItem('AJAX_APPROVED_OT_PLANNERS');
+          if (cachedApproved) store.approvedOtPlanners = JSON.parse(cachedApproved);
+          const cachedReqs = localStorage.getItem('AJAX_OT_PLANNING_REQUESTS');
+          if (cachedReqs) store.otRequests = JSON.parse(cachedReqs);
+        }
+      } catch(e) {}
+    }
+  };
+
+  /**
+   * Mở modal xin cấp quyền lập Kế Hoạch Overtime (dành cho Editor / Viewer / KTV)
+   */
+  window.handleOpenRequestOtPermissionModal = function() {
+    let modal = document.getElementById('modalRequestOtPermission');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'modalRequestOtPermission';
+      modal.className = 'modal-backdrop';
+      modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 99999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);';
+      document.body.appendChild(modal);
+    }
+
+    const curUser = (window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function') ? window.UserAuth.getCurrentUser() : {};
+    const defaultName = curUser.fullName || localStorage.getItem('AJAX_SIM_PLANNER_NAME') || '';
+    const defaultUname = curUser.username || '';
+    const defaultEmpId = curUser.employeeId || '';
+    const defaultPos = curUser.position || 'Kế hoạch viên';
+    const defaultTeam = curUser.team || 'Team Lắp Ráp';
+
+    modal.innerHTML = `
+      <div class="modal-card" style="background: var(--bg-card-solid, #1e293b); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 12px; width: 92%; max-width: 540px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); overflow: hidden;">
+        <div style="padding: 1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.7);">
+          <div style="display: flex; align-items: center; gap: 0.55rem;">
+            <span style="font-size: 1.25rem;">📝</span>
+            <h3 style="margin: 0; font-size: 1rem; font-weight: 800; color: #f8fafc;">
+              YÊU CẦU CẤP QUYỀN LẬP KẾ HOẠCH OVERTIME
+            </h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="window.handleCloseRequestOtPermissionModal()" style="font-size: 0.8rem; padding: 0.25rem 0.55rem;">✕</button>
+        </div>
+
+        <div style="padding: 1.25rem;">
+          <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.8rem; color: #bae6fd; line-height: 1.45;">
+            ℹ️ Mặc định chức năng lập và điều chỉnh kế hoạch Overtime do <strong>Admin Bùi Anh Tuấn</strong> phụ trách. Để được cấp quyền lập kế hoạch, vui lòng gửi thông tin bên dưới để Admin phê duyệt.
+          </div>
+
+          <form id="formOtPermissionRequest" onsubmit="window.handleSubmitOtPermissionRequest(event)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+              <div>
+                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">
+                  Họ và Tên <span style="color: #ef4444;">*</span>
+                </label>
+                <input type="text" id="inputOtReqFullName" required value="${escapeHtml(defaultName)}" placeholder="Ví dụ: Nguyễn Văn A" class="form-input" style="width: 100%; font-size: 0.85rem; padding: 0.45rem 0.65rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc;">
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">
+                  Mã Nhân Viên <span style="color: #ef4444;">*</span>
+                </label>
+                <input type="text" id="inputOtReqEmployeeId" required value="${escapeHtml(defaultEmpId)}" placeholder="Ví dụ: NV-1025" class="form-input" style="width: 100%; font-size: 0.85rem; padding: 0.45rem 0.65rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc;">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+              <div>
+                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">
+                  Chức Vụ <span style="color: #ef4444;">*</span>
+                </label>
+                <input type="text" id="inputOtReqPosition" required value="${escapeHtml(defaultPos)}" placeholder="Ví dụ: Kế hoạch viên / Tổ trưởng" class="form-input" style="width: 100%; font-size: 0.85rem; padding: 0.45rem 0.65rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc;">
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">
+                  Team / Phân Xưởng <span style="color: #ef4444;">*</span>
+                </label>
+                <input type="text" id="inputOtReqTeam" required value="${escapeHtml(defaultTeam)}" placeholder="Ví dụ: Team Lắp Ráp WCA" class="form-input" style="width: 100%; font-size: 0.85rem; padding: 0.45rem 0.65rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc;">
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+              <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">
+                Tài Khoản Đăng Nhập (Username)
+              </label>
+              <input type="text" id="inputOtReqUsername" value="${escapeHtml(defaultUname)}" readonly class="form-input" style="width: 100%; font-size: 0.85rem; padding: 0.45rem 0.65rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #38bdf8; font-family: monospace; opacity: 0.9;">
+            </div>
+
+            <div style="margin-bottom: 1.25rem;">
+              <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">
+                Lý Do / Nhiệm Vụ Xin Lập OT <span style="color: #ef4444;">*</span>
+              </label>
+              <textarea id="inputOtReqReason" required rows="3" placeholder="Ví dụ: Phụ trách lập kế hoạch điều chỉnh Overtime cho chuyền Assembly và WCA tuần 48..." class="form-input" style="width: 100%; font-size: 0.825rem; padding: 0.5rem 0.65rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc; resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.65rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem;">
+              <button type="button" class="btn btn-secondary" onclick="window.handleCloseRequestOtPermissionModal()" style="font-size: 0.825rem; padding: 0.45rem 0.85rem;">Hủy</button>
+              <button type="submit" class="btn btn-primary" style="font-size: 0.825rem; padding: 0.45rem 1.15rem; background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%); border-color: #38bdf8; color: #000; font-weight: 800; cursor: pointer;">
+                📤 Gửi Yêu Cầu Tới Admin
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+
+    modal.style.display = 'flex';
+  };
+
+  window.handleCloseRequestOtPermissionModal = function() {
+    const modal = document.getElementById('modalRequestOtPermission');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.handleSubmitOtPermissionRequest = async function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const fullName = (document.getElementById('inputOtReqFullName')?.value || '').trim();
+    const employeeId = (document.getElementById('inputOtReqEmployeeId')?.value || '').trim();
+    const position = (document.getElementById('inputOtReqPosition')?.value || '').trim();
+    const team = (document.getElementById('inputOtReqTeam')?.value || '').trim();
+    const username = (document.getElementById('inputOtReqUsername')?.value || '').trim();
+    const reason = (document.getElementById('inputOtReqReason')?.value || '').trim();
+
+    if (!fullName || !reason) {
+      alert('Vui lòng điền đầy đủ Họ và tên và Lý do xin lập OT!');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/ot-planning-permission', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'request',
+          request: {
+            fullName,
+            employeeId,
+            position,
+            team,
+            username,
+            reason
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Lỗi gửi yêu cầu');
+      }
+
+      window.handleCloseRequestOtPermissionModal();
+      if (window.showToast) {
+        window.showToast('success', `🎉 Đã gửi yêu cầu cấp quyền lập Kế Hoạch Overtime của "${fullName}" tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt.`);
+      } else {
+        alert(`Đã gửi yêu cầu cấp quyền lập Kế Hoạch Overtime của "${fullName}" tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt.`);
+      }
+
+      if (typeof window.fetchOtPlanningPermissions === 'function') {
+        window.fetchOtPlanningPermissions();
+      }
+    } catch(err) {
+      console.error('handleSubmitOtPermissionRequest failed:', err);
+      alert('⚠️ Không thể gửi yêu cầu: ' + err.message);
+    }
+  };
+
+  /**
+   * Mở modal Admin phê duyệt & quản lý quyền lập Overtime
+   */
+  window.handleOpenAdminOtPermissionsModal = function() {
+    if (!isAdjustmentAdmin()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Chỉ Quản Trị Viên (Admin) mới có quyền truy cập bảng phê duyệt!');
+      return;
+    }
+
+    let modal = document.getElementById('modalAdminOtPermissions');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'modalAdminOtPermissions';
+      modal.className = 'modal-backdrop';
+      modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 99999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);';
+      document.body.appendChild(modal);
+    }
+
+    modal.style.display = 'flex';
+    window.renderAdminOtPermissionsModalContent();
+    if (typeof window.fetchOtPlanningPermissions === 'function') {
+      window.fetchOtPlanningPermissions();
+    }
+  };
+
+  window.handleCloseAdminOtPermissionsModal = function() {
+    const modal = document.getElementById('modalAdminOtPermissions');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.renderAdminOtPermissionsModalContent = function() {
+    const modal = document.getElementById('modalAdminOtPermissions');
+    if (!modal) return;
+    const store = window.AssemblyAdjustmentStore;
+    const requests = (store && Array.isArray(store.otRequests)) ? store.otRequests : [];
+    const approvedList = (store && Array.isArray(store.approvedOtPlanners)) ? store.approvedOtPlanners : [];
+    const pendingRequests = requests.filter(r => (r.status || 'PENDING') === 'PENDING');
+
+    modal.innerHTML = `
+      <div class="modal-card" style="background: var(--bg-card-solid, #1e293b); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 12px; width: 94%; max-width: 840px; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.6); overflow: hidden;">
+        <!-- Header -->
+        <div style="padding: 1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.7);">
+          <div style="display: flex; align-items: center; gap: 0.65rem;">
+            <span style="font-size: 1.35rem;">👥</span>
+            <div>
+              <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #f8fafc;">
+                PHÊ DUYỆT &amp; QUẢN LÝ QUYỀN LẬP KẾ HOẠCH OVERTIME
+              </h3>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 2px;">
+                Quản trị viên: <strong style="color: #fbbf24;">Bùi Anh Tuấn (Admin)</strong> • Toàn quyền cấp phép &amp; thu hồi
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button type="button" class="btn btn-secondary" onclick="window.fetchOtPlanningPermissions()" style="font-size: 0.75rem; padding: 0.3rem 0.65rem; color: #38bdf8;">🔄 Làm Mới</button>
+            <button type="button" class="btn btn-secondary" onclick="window.handleCloseAdminOtPermissionsModal()" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;">✕ Đóng</button>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div style="padding: 1.25rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.25rem;">
+          <!-- Section 1: Yêu cầu chờ duyệt -->
+          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.45rem;">
+                <span style="font-size: 1rem;">⏳</span>
+                <strong style="color: #fbbf24; font-size: 0.9rem;">YÊU CẦU ĐANG CHỜ PHÊ DUYỆT</strong>
+              </div>
+              <span class="badge" style="background: ${pendingRequests.length > 0 ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)'}; color: ${pendingRequests.length > 0 ? '#fca5a5' : '#34d399'}; font-weight: 800; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 4px;">
+                ${pendingRequests.length} Yêu Cầu Chờ
+              </span>
+            </div>
+
+            ${pendingRequests.length === 0 ? `
+              <div style="text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.825rem;">
+                ✅ Hiện không có yêu cầu xin quyền lập Overtime nào đang chờ duyệt.
+              </div>
+            ` : `
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid #334155; color: #94a3b8; text-align: left;">
+                      <th style="padding: 0.5rem;">STT</th>
+                      <th style="padding: 0.5rem;">Họ &amp; Tên</th>
+                      <th style="padding: 0.5rem;">Mã NV / Team</th>
+                      <th style="padding: 0.5rem;">Tài Khoản</th>
+                      <th style="padding: 0.5rem;">Thời Gian</th>
+                      <th style="padding: 0.5rem;">Lý Do</th>
+                      <th style="padding: 0.5rem; text-align: center;">Thao Tác</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${pendingRequests.map((r, idx) => `
+                      <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <td style="padding: 0.55rem; text-align: center; font-weight: 700; color: #64748b;">${idx + 1}</td>
+                        <td style="padding: 0.55rem;">
+                          <strong style="color: #f8fafc;">${escapeHtml(r.fullName)}</strong>
+                          <div style="font-size: 0.72rem; color: #38bdf8;">${escapeHtml(r.position || '')}</div>
+                        </td>
+                        <td style="padding: 0.55rem;">
+                          <span style="font-family: monospace; color: #fbbf24; font-weight: 700;">${escapeHtml(r.employeeId || '--')}</span>
+                          <div style="font-size: 0.72rem; color: #94a3b8;">${escapeHtml(r.team || '--')}</div>
+                        </td>
+                        <td style="padding: 0.55rem; font-family: monospace; color: #38bdf8;">${escapeHtml(r.username || '--')}</td>
+                        <td style="padding: 0.55rem; font-size: 0.725rem; color: #94a3b8;">${escapeHtml(r.requestedAt || '')}</td>
+                        <td style="padding: 0.55rem; font-size: 0.75rem; color: #cbd5e1; max-width: 200px;">${escapeHtml(r.reason || '')}</td>
+                        <td style="padding: 0.55rem; text-align: center;">
+                          <div style="display: inline-flex; gap: 0.35rem;">
+                            <button type="button" class="btn btn-primary" onclick="window.handleApproveOtRequest('${r.id}')" style="font-size: 0.725rem; padding: 0.25rem 0.55rem; background: #059669; border-color: #10b981; color: #fff; cursor: pointer;">
+                              ✅ Phê Duyệt
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="window.handleRejectOtRequest('${r.id}')" style="font-size: 0.725rem; padding: 0.25rem 0.55rem; color: #f87171; border-color: rgba(248, 113, 113, 0.4); cursor: pointer;">
+                              ❌ Từ Chối
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <!-- Section 2: Danh sách đã được cấp quyền -->
+          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.45rem;">
+                <span style="font-size: 1rem;">✅</span>
+                <strong style="color: #34d399; font-size: 0.9rem;">DANH SÁCH ĐÃ ĐƯỢC DUYỆT QUYỀN LẬP OT</strong>
+              </div>
+              <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 800; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 4px;">
+                ${approvedList.length} Người Dùng
+              </span>
+            </div>
+
+            ${approvedList.length === 0 ? `
+              <div style="text-align: center; padding: 1.5rem; color: #94a3b8; font-size: 0.825rem;">
+                Hiện chưa có người dùng nào khác được cấp quyền. Mặc định chỉ Admin Bùi Anh Tuấn được lập OT.
+              </div>
+            ` : `
+              <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid #334155; color: #94a3b8; text-align: left;">
+                      <th style="padding: 0.5rem;">STT</th>
+                      <th style="padding: 0.5rem;">Họ &amp; Tên</th>
+                      <th style="padding: 0.5rem;">Tài Khoản</th>
+                      <th style="padding: 0.5rem;">Mã NV / Team</th>
+                      <th style="padding: 0.5rem;">Ngày Cấp Quyền</th>
+                      <th style="padding: 0.5rem;">Người Duyệt</th>
+                      <th style="padding: 0.5rem; text-align: center;">Thao Tác</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${approvedList.map((u, idx) => {
+                      const uObj = (typeof u === 'string') ? { username: u, fullName: u } : u;
+                      return `
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                          <td style="padding: 0.55rem; text-align: center; font-weight: 700; color: #64748b;">${idx + 1}</td>
+                          <td style="padding: 0.55rem;">
+                            <strong style="color: #38bdf8;">${escapeHtml(uObj.fullName || uObj.username)}</strong>
+                            <div style="font-size: 0.72rem; color: #94a3b8;">${escapeHtml(uObj.position || '')}</div>
+                          </td>
+                          <td style="padding: 0.55rem; font-family: monospace; color: #fbbf24;">${escapeHtml(uObj.username || '--')}</td>
+                          <td style="padding: 0.55rem;">
+                            <span style="font-family: monospace; color: #94a3b8;">${escapeHtml(uObj.employeeId || '--')}</span>
+                            <div style="font-size: 0.72rem; color: #64748b;">${escapeHtml(uObj.team || '--')}</div>
+                          </td>
+                          <td style="padding: 0.55rem; font-size: 0.725rem; color: #94a3b8;">${escapeHtml(uObj.approvedAt || '--')}</td>
+                          <td style="padding: 0.55rem; font-size: 0.75rem; color: #34d399; font-weight: 700;">${escapeHtml(uObj.approvedBy || 'Admin')}</td>
+                          <td style="padding: 0.55rem; text-align: center;">
+                            <button type="button" class="btn btn-secondary" onclick="window.handleRevokeOtPermission('${uObj.username || ''}', '${uObj.fullName || ''}')" style="font-size: 0.725rem; padding: 0.25rem 0.55rem; color: #f87171; border-color: rgba(248, 113, 113, 0.4); cursor: pointer;" title="Thu hồi quyền lập Overtime của tài khoản này">
+                              🚫 Thu Hồi Quyền
+                            </button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <!-- Section 3: Cấp quyền trực tiếp nhanh -->
+          <div style="background: rgba(15, 23, 42, 0.4); border: 1px dashed rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 0.85rem 1rem;">
+            <div style="font-size: 0.825rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem;">
+              <span>➕</span> Cấp Quyền Lập OT Trực Tiếp Cho Tài Khoản (Không Cần Gửi Đơn):
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <input type="text" id="directOtUsername" placeholder="Tên đăng nhập (Username)" class="form-input" style="flex: 1; min-width: 140px; font-size: 0.8rem; padding: 0.35rem 0.6rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc;">
+              <input type="text" id="directOtFullName" placeholder="Họ và Tên hiển thị" class="form-input" style="flex: 1.5; min-width: 160px; font-size: 0.8rem; padding: 0.35rem 0.6rem; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #f8fafc;">
+              <button type="button" class="btn btn-primary" onclick="window.handleDirectAddOtApprovedUser()" style="font-size: 0.8rem; padding: 0.35rem 0.85rem; background: #0284c7; border-color: #0284c7; color: #fff; font-weight: 700; cursor: pointer;">
+                + Cấp Quyền Ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
+  window.handleApproveOtRequest = async function(requestId) {
+    if (!isAdjustmentAdmin()) return;
+    try {
+      const res = await fetch('/api/ot-planning-permission', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'approve',
+          requestId,
+          reviewedBy: 'Bùi Anh Tuấn (Admin)'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Lỗi phê duyệt');
+      
+      const store = window.AssemblyAdjustmentStore;
+      if (store) {
+        store.approvedOtPlanners = data.approvedUsers || [];
+        store.otRequests = data.requests || [];
+        store.otPendingCount = data.pendingCount || 0;
+      }
+      try {
+        localStorage.setItem('AJAX_APPROVED_OT_PLANNERS', JSON.stringify(data.approvedUsers || []));
+        localStorage.setItem('AJAX_OT_PLANNING_REQUESTS', JSON.stringify(data.requests || []));
+      } catch(e) {}
+
+      if (window.showToast) window.showToast('success', '✅ Đã phê duyệt cấp quyền lập Kế Hoạch Overtime thành công!');
+      window.renderAdminOtPermissionsModalContent();
+      window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+    } catch(err) {
+      alert('⚠️ Không thể phê duyệt: ' + err.message);
+    }
+  };
+
+  window.handleRejectOtRequest = async function(requestId) {
+    if (!isAdjustmentAdmin()) return;
+    const reason = window.prompt('Nhập lý do từ chối yêu cầu cấp quyền:', 'Admin chưa phân công nhiệm vụ lập OT');
+    if (reason === null) return;
+
+    try {
+      const res = await fetch('/api/ot-planning-permission', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'reject',
+          requestId,
+          reason,
+          reviewedBy: 'Bùi Anh Tuấn (Admin)'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Lỗi từ chối');
+
+      const store = window.AssemblyAdjustmentStore;
+      if (store) {
+        store.approvedOtPlanners = data.approvedUsers || [];
+        store.otRequests = data.requests || [];
+        store.otPendingCount = data.pendingCount || 0;
+      }
+      try {
+        localStorage.setItem('AJAX_APPROVED_OT_PLANNERS', JSON.stringify(data.approvedUsers || []));
+        localStorage.setItem('AJAX_OT_PLANNING_REQUESTS', JSON.stringify(data.requests || []));
+      } catch(e) {}
+
+      if (window.showToast) window.showToast('info', 'Đã từ chối yêu cầu cấp quyền.');
+      window.renderAdminOtPermissionsModalContent();
+      window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+    } catch(err) {
+      alert('⚠️ Không thể từ chối: ' + err.message);
+    }
+  };
+
+  window.handleRevokeOtPermission = async function(username, fullName) {
+    if (!isAdjustmentAdmin()) return;
+    if (!confirm(`Bạn có chắc chắn muốn thu hồi quyền lập Kế Hoạch Overtime của "${fullName || username}"?`)) return;
+
+    try {
+      const res = await fetch('/api/ot-planning-permission', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'revoke',
+          username,
+          fullName,
+          reviewedBy: 'Bùi Anh Tuấn (Admin)'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Lỗi thu hồi quyền');
+
+      const store = window.AssemblyAdjustmentStore;
+      if (store) {
+        store.approvedOtPlanners = data.approvedUsers || [];
+        store.otRequests = data.requests || [];
+        store.otPendingCount = data.pendingCount || 0;
+      }
+      try {
+        localStorage.setItem('AJAX_APPROVED_OT_PLANNERS', JSON.stringify(data.approvedUsers || []));
+        localStorage.setItem('AJAX_OT_PLANNING_REQUESTS', JSON.stringify(data.requests || []));
+      } catch(e) {}
+
+      if (window.showToast) window.showToast('success', `🚫 Đã thu hồi quyền lập Overtime của "${fullName || username}" thành công!`);
+      window.renderAdminOtPermissionsModalContent();
+      window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+    } catch(err) {
+      alert('⚠️ Không thể thu hồi quyền: ' + err.message);
+    }
+  };
+
+  window.handleDirectAddOtApprovedUser = async function() {
+    if (!isAdjustmentAdmin()) return;
+    const username = (document.getElementById('directOtUsername')?.value || '').trim();
+    const fullName = (document.getElementById('directOtFullName')?.value || '').trim();
+    if (!username && !fullName) {
+      alert('Vui lòng nhập Tên đăng nhập hoặc Họ tên!');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/ot-planning-permission', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'add_approved',
+          user: {
+            username,
+            fullName: fullName || username,
+            employeeId: '--',
+            position: 'Kế hoạch viên',
+            team: 'Phân Xưởng'
+          }
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Lỗi cấp quyền');
+
+      const store = window.AssemblyAdjustmentStore;
+      if (store) {
+        store.approvedOtPlanners = data.approvedUsers || [];
+        store.otRequests = data.requests || [];
+        store.otPendingCount = data.pendingCount || 0;
+      }
+      try {
+        localStorage.setItem('AJAX_APPROVED_OT_PLANNERS', JSON.stringify(data.approvedUsers || []));
+        localStorage.setItem('AJAX_OT_PLANNING_REQUESTS', JSON.stringify(data.requests || []));
+      } catch(e) {}
+
+      if (window.showToast) window.showToast('success', `✅ Đã cấp quyền lập Overtime cho "${fullName || username}" thành công!`);
+      window.renderAdminOtPermissionsModalContent();
+      window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+    } catch(err) {
+      alert('⚠️ Không thể cấp quyền: ' + err.message);
+    }
+  };
+
   async function initOvertimeSyncOnLoad() {
     try {
       const bundle = await fetchRemoteOvertimeBundle();

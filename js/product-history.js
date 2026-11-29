@@ -18,134 +18,7 @@
   'use strict';
 
   // Seed data mặc định
-  const DEFAULT_SEED_RECORDS = [
-    {
-      "id": "PRH_20261127_001",
-      "qrCode": "device 31c0794b142",
-      "stage": "HARD TEST",
-      "workcell": "WCA",
-      "date": "2026-11-27",
-      "shift": "DAY",
-      "shiftName": "Ca Ngày",
-      "line": "Line 1A",
-      "model": "Ajax Hub 2 Plus (8EU/ECG) WL Standard white (напівфабрикат)",
-      "modelGroup": "Hub 2 Plus",
-      "repairer": "Bùi Anh Tuấn (Admin)",
-      "defectDesc": "Không lên đèn",
-      "rootCause": "PCB NG",
-      "action": "Chạy lại Hardtest",
-      "result": "OK",
-      "status": "Input Line",
-      "note": "Kiểm tra nguồn 3.3V bình thường, đã nạp test block 1A đạt yêu cầu",
-      "timestamp": "2026-11-27 08:45:00",
-      "createdAt": "2026-11-27T08:45:00+07:00"
-    },
-    {
-      "id": "PRH_20261127_002",
-      "qrCode": "device 98a1204d551",
-      "stage": "ASSEMBLY",
-      "workcell": "WCA",
-      "date": "2026-11-27",
-      "shift": "DAY",
-      "shiftName": "Ca Ngày",
-      "line": "Line 1C",
-      "model": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) white (напівфабрикат)",
-      "modelGroup": "MotionCam Outdoor (PhOD) Jeweller",
-      "repairer": "Nguyễn Văn Hùng",
-      "defectDesc": "Mất tín hiệu RF 868MHz",
-      "rootCause": "Hở chân tiếp xúc anten AT1",
-      "action": "Hàn lại chân anten & gia cố keo UV",
-      "result": "OK",
-      "status": "Input Line",
-      "note": "Đo RSSI kiểm tra đạt -42dBm, đủ tiêu chuẩn phát sóng",
-      "timestamp": "2026-11-27 09:15:30",
-      "createdAt": "2026-11-27T09:15:30+07:00"
-    },
-    {
-      "id": "PRH_20261127_003",
-      "qrCode": "device 44e7812c990",
-      "stage": "HARD TEST",
-      "workcell": "WCA",
-      "date": "2026-11-27",
-      "shift": "NIGHT",
-      "shiftName": "Ca Đêm",
-      "line": "Line 2A",
-      "model": "Ajax WaterStop (8EU) white (напівфабрикат)",
-      "modelGroup": "WaterStop (8EU)",
-      "repairer": "Trần Minh Đức",
-      "defectDesc": "Kẹt motor khóa van",
-      "rootCause": "Cụm bánh răng truyền động lệch khớp",
-      "action": "Căn chỉnh lại cơ cấu giảm tốc bánh răng",
-      "result": "OK",
-      "status": "Input Line",
-      "note": "Test đóng/mở 5 chu kỳ liên tiếp trơn tru, không kẹt",
-      "timestamp": "2026-11-27 02:10:00",
-      "createdAt": "2026-11-27T02:10:00+07:00"
-    },
-    {
-      "id": "PRH_20261127_004",
-      "qrCode": "device 77f0931a224",
-      "stage": "SMD",
-      "workcell": "WCB",
-      "date": "2026-11-26",
-      "shift": "DAY",
-      "shiftName": "Ca Ngày",
-      "line": "Line 2C",
-      "model": "Ajax DoorProtect Plus white EU (напівфабрикат)",
-      "modelGroup": "DoorProtect Plus v5 8xx",
-      "repairer": "Lê Hoàng Nam",
-      "defectDesc": "Chập đường nguồn VCC 3.0V",
-      "rootCause": "Thiếc hàn lem chân tụ C14",
-      "action": "Hút bớt thiếc lem và làm sạch bề mặt board",
-      "result": "OK",
-      "status": "Input Line",
-      "note": "Đo trở kháng nguồn VCC đạt 120kΩ, không còn chập",
-      "timestamp": "2026-11-26 14:20:00",
-      "createdAt": "2026-11-26T14:20:00+07:00"
-    },
-    {
-      "id": "PRH_20261127_005",
-      "qrCode": "device 52b8901c338",
-      "stage": "ASSEMBLY",
-      "workcell": "WCB",
-      "date": "2026-11-26",
-      "shift": "NIGHT",
-      "shiftName": "Ca Đêm",
-      "line": "Line 3A",
-      "model": "Ajax Keypad white EU (напівфабрикат)",
-      "modelGroup": "Keypad (8xx)",
-      "repairer": "Phạm Quốc Tuấn",
-      "defectDesc": "Liệt phím bấm số 5",
-      "rootCause": "Màng than silicon tiếp điểm bị rách",
-      "action": "Chờ xuất kho màng phím silicon thay thế",
-      "result": "Chờ linh kiện",
-      "status": "Đang sửa",
-      "note": "Đã tạo đề xuất xuất kho linh kiện màng phím Keypad",
-      "timestamp": "2026-11-26 23:45:00",
-      "createdAt": "2026-11-26T23:45:00+07:00"
-    },
-    {
-      "id": "PRH_20261127_006",
-      "qrCode": "device 31c0794b142",
-      "stage": "ASSEMBLY",
-      "workcell": "WCA",
-      "date": "2026-11-27",
-      "shift": "DAY",
-      "shiftName": "Ca Ngày",
-      "line": "Line 1A",
-      "model": "Ajax Hub 2 Plus (8EU/ECG) WL Standard white (напівфабрикат)",
-      "modelGroup": "Hub 2 Plus",
-      "repairer": "Bùi Anh Tuấn (Admin)",
-      "defectDesc": "Kẹt lẫy ngàm vỏ sau",
-      "rootCause": "Bavia mép ép nhựa vỏ lưng",
-      "action": "Gọt bavia & lắp ráp hoàn chỉnh",
-      "result": "OK",
-      "status": "Input Line",
-      "note": "Lần sửa chữa thứ 2 sau khi test Hardtest - Sẵn sàng Input Line",
-      "timestamp": "2026-11-27 11:20:00",
-      "createdAt": "2026-11-27T11:20:00+07:00"
-    }
-  ];
+  const DEFAULT_SEED_RECORDS = [];
 
   let initialRecords = DEFAULT_SEED_RECORDS;
   try {
@@ -364,7 +237,7 @@
       const res = await fetch('/api/product-repair-history?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        if (data && Array.isArray(data.records) && data.records.length > 0) {
+        if (data && Array.isArray(data.records)) {
           window.ProductHistoryState.records = data.records;
           localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(data.records));
           if (document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
@@ -683,9 +556,10 @@
           <div style="font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 1.25rem;">
             Chức năng nhập dữ liệu sửa chữa chỉ dành cho <strong>Kỹ Thuật Viên (Editor)</strong> hoặc <strong>Admin</strong> được phân quyền. Bạn đang ở tài khoản Khách (Viewer).
           </div>
-          <div style="display: flex; gap: 0.75rem; justify-content: center;">
-            <button type="button" class="btn btn-secondary" onclick="document.getElementById('authRequireModal').style.display='none'" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; cursor: pointer;">Đóng</button>
-            <button type="button" class="btn btn-primary" onclick="window.handleOpenLoginFromDefect()" style="padding: 0.5rem 1.25rem; background: #f59e0b; color: #000; font-weight: 800; border: none; border-radius: 6px; cursor: pointer;">🔑 Đăng Nhập KTV</button>
+          <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('authRequireModal').style.display='none'" style="padding: 0.5rem 0.85rem; background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; cursor: pointer;">Đóng</button>
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('authRequireModal').style.display='none'; window.handleOpenAccessRequestModal();" style="padding: 0.5rem 0.95rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 6px; cursor: pointer; font-weight: 800;">📝 Xin Cấp Quyền</button>
+            <button type="button" class="btn btn-primary" onclick="window.handleOpenLoginFromDefect()" style="padding: 0.5rem 1.15rem; background: #f59e0b; color: #000; font-weight: 800; border: none; border-radius: 6px; cursor: pointer;">🔑 Đăng Nhập KTV</button>
           </div>
         </div>
       </div>
@@ -747,12 +621,31 @@
                 👤 ${currentUserName}
               </span>
             ` : `
-              <button type="button" onclick="window.handleOpenLoginFromDefect()" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 800; cursor: pointer;">
-                🔑 Đăng nhập KTV
-              </button>
+              <div style="display: flex; gap: 0.4rem;">
+                <button type="button" onclick="window.handleOpenLoginFromDefect()" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 800; cursor: pointer;">
+                  🔑 Đăng nhập KTV
+                </button>
+                <button type="button" onclick="window.handleOpenAccessRequestModal()" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 800; cursor: pointer;">
+                  📝 Xin Cấp Quyền
+                </button>
+              </div>
             `}
           </div>
         </div>
+
+        ${!isAuthorized ? `
+          <div style="background: rgba(245, 158, 11, 0.12); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 8px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.825rem; color: #fbbf24;">
+              <span style="font-size: 1.15rem;">👁️</span>
+              <div>
+                <strong>Chế độ Xem (Viewer):</strong> Bạn chỉ có quyền tra cứu số liệu. Để quét mã QR hoặc lưu dữ liệu sửa chữa, vui lòng đăng nhập tài khoản KTV hoặc Xin cấp quyền.
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.4rem;">
+              <button type="button" onclick="window.handleOpenLoginFromDefect()" style="background: #f59e0b; color: #000; font-weight: 800; font-size: 0.75rem; padding: 0.35rem 0.75rem; border: none; border-radius: 5px; cursor: pointer;">🔑 Đăng Nhập KTV</button>
+            </div>
+          </div>
+        ` : ''}
 
         <!-- KHU VỰC QUÉT QR CODE (CAMERA SCANNER HOẶC CHỌN ẢNH) -->
         <div style="background: #0f172a; border: 2px solid ${s.isCameraScanning ? '#38bdf8' : 'rgba(56, 189, 248, 0.4)'}; border-radius: 12px; padding: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
@@ -1180,8 +1073,10 @@
                   </div>
                   <div style="display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;">
                     <span style="font-weight: 800; color: ${r.result === 'OK' ? '#34d399' : '#fbbf24'};">${r.result || 'OK'}</span>
+                    ${isAuthorized ? `
                     <button type="button" onclick="window.handleEditInMobileDraft('${r.id}')" title="Sửa lại" style="background: none; border: none; color: #38bdf8; cursor: pointer; font-size: 0.85rem;">✏️</button>
                     <button type="button" onclick="window.handleDeleteRepairRecord('${r.id}')" title="Xóa" style="background: none; border: none; color: #f87171; cursor: pointer; font-size: 0.85rem;">🗑️</button>
+                    ` : ''}
                   </div>
                 </div>
               `).join('')}
@@ -1583,6 +1478,7 @@
                       </td>
 
                       <td style="padding: 0.55rem 0.45rem; text-align: center;">
+                        ${isAuthorized ? `
                         <div style="display: inline-flex; gap: 0.25rem;">
                           <button
                             type="button"
@@ -1603,6 +1499,9 @@
                             🗑️
                           </button>
                         </div>
+                        ` : `
+                        <span style="color: #64748b; font-size: 0.725rem; font-style: italic;">Chỉ xem</span>
+                        `}
                       </td>
                     </tr>
                   `;
@@ -1698,6 +1597,10 @@
   };
 
   window.handleEditInMobileDraft = function(recordId) {
+    if (!canUserInputData()) {
+      showRequireAuthModal();
+      return;
+    }
     const r = window.ProductHistoryState.records.find(item => item.id === recordId);
     if (!r) return;
 

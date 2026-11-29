@@ -82,7 +82,7 @@
 
     // Kiểm tra quyền Admin
     isAdmin: function() {
-      return true; // Trên Local MES, luôn cho phép thao tác chỉnh sửa giao diện
+      return window.UserAuth ? window.UserAuth.isAdmin() : false;
     },
 
     // Áp dụng CSS động qua style tag

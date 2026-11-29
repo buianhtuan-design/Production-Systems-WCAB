@@ -70,43 +70,63 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=WORKSPACE_DIR, **kwargs)
 
     def do_GET(self):
-        if self.path == '/api/sync' or self.path.startswith('/api/sync?'):
+        clean_path = self.path.split('?')[0].rstrip('/')
+        if clean_path == '/api/sync':
             self.handle_api_sync()
-        elif self.path == '/api/sync-clips' or self.path.startswith('/api/sync-clips?'):
+        elif clean_path == '/api/sync-clips':
             self.handle_api_sync_clips()
-        elif self.path == '/api/sync-kpi' or self.path.startswith('/api/sync-kpi?'):
+        elif clean_path == '/api/sync-kpi':
             self.handle_api_sync_kpi()
-        elif self.path == '/api/status' or self.path.startswith('/api/status?'):
+        elif clean_path == '/api/status':
             self.handle_api_status()
-        elif self.path == '/api/completed-plan' or self.path.startswith('/api/completed-plan?'):
+        elif clean_path == '/api/completed-plan':
             self.handle_api_get_completed_plan()
-        elif self.path == '/api/overtime-adjustment' or self.path.startswith('/api/overtime-adjustment?'):
+        elif clean_path == '/api/overtime-adjustment':
             self.handle_api_get_overtime_adjustment()
-        elif self.path == '/api/cloud-sync-config' or self.path.startswith('/api/cloud-sync-config?'):
+        elif clean_path == '/api/cloud-sync-config':
             self.handle_api_get_cloud_sync_config()
-        elif self.path == '/api/users' or self.path.startswith('/api/users?'):
+        elif clean_path == '/api/users':
             self.handle_api_get_users()
-        elif self.path == '/api/product-repair-history' or self.path.startswith('/api/product-repair-history?'):
+        elif clean_path == '/api/user-requests':
+            self.handle_api_get_user_requests()
+        elif clean_path == '/api/product-repair-history':
             self.handle_api_get_product_repair_history()
-        elif self.path == '/api/export-repair-history-sheet' or self.path.startswith('/api/export-repair-history-sheet?'):
+        elif clean_path == '/api/export-repair-history-sheet':
             self.handle_api_export_repair_history_sheet()
+        elif clean_path == '/api/ot-planning-permission':
+            self.handle_api_get_ot_planning_permission()
         else:
             super().do_GET()
 
     def do_POST(self):
-        if self.path == '/api/completed-plan' or self.path.startswith('/api/completed-plan?'):
+        clean_path = self.path.split('?')[0].rstrip('/')
+        if clean_path == '/api/completed-plan':
             self.handle_api_post_completed_plan()
-        elif self.path == '/api/overtime-adjustment' or self.path.startswith('/api/overtime-adjustment?'):
+        elif clean_path == '/api/overtime-adjustment':
             self.handle_api_post_overtime_adjustment()
-        elif self.path == '/api/cloud-sync-config' or self.path.startswith('/api/cloud-sync-config?'):
+        elif clean_path == '/api/cloud-sync-config':
             self.handle_api_post_cloud_sync_config()
-        elif self.path == '/api/users' or self.path.startswith('/api/users?'):
+        elif clean_path == '/api/users':
             self.handle_api_post_users()
-        elif self.path == '/api/product-repair-history' or self.path.startswith('/api/product-repair-history?'):
+        elif clean_path == '/api/user-requests':
+            self.handle_api_post_user_requests()
+        elif clean_path == '/api/product-repair-history':
             self.handle_api_post_product_repair_history()
+        elif clean_path == '/api/ot-planning-permission':
+            self.handle_api_post_ot_planning_permission()
         else:
             self.send_response(404)
             self.end_headers()
+
+    def do_HEAD(self):
+        clean_path = self.path.split('?')[0].rstrip('/')
+        if clean_path.startswith('/api/'):
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+        else:
+            super().do_HEAD()
 
     def do_OPTIONS(self):
         self.send_response(200)
@@ -675,6 +695,385 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
             self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+
+    def handle_api_get_user_requests(self):
+        requests_file = os.path.join(WORKSPACE_DIR, 'user_access_requests.json')
+        requests = []
+        if os.path.exists(requests_file):
+            try:
+                with open(requests_file, 'r', encoding='utf-8') as f:
+                    requests = json.load(f)
+                if not isinstance(requests, list):
+                    requests = []
+            except Exception as e:
+                print(f"[Error reading user_access_requests.json]: {e}")
+        
+        pending_count = sum(1 for r in requests if r.get('status', 'PENDING') == 'PENDING')
+        data = {
+            'success': True,
+            'requests': requests,
+            'pendingCount': pending_count,
+            'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_user_requests(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body)
+            action = payload.get('action', 'submit')  # submit, approve, reject, delete
+
+            requests_file = os.path.join(WORKSPACE_DIR, 'user_access_requests.json')
+            requests = []
+            if os.path.exists(requests_file):
+                try:
+                    with open(requests_file, 'r', encoding='utf-8') as f:
+                        requests = json.load(f)
+                    if not isinstance(requests, list):
+                        requests = []
+                except Exception:
+                    requests = []
+
+            users_file = os.path.join(WORKSPACE_DIR, 'users_config.json')
+            current_users = []
+            if os.path.exists(users_file):
+                try:
+                    with open(users_file, 'r', encoding='utf-8') as f:
+                        current_users = json.load(f)
+                    if not isinstance(current_users, list):
+                        current_users = []
+                except Exception:
+                    current_users = []
+
+            if action == 'submit':
+                req = payload.get('request') or payload
+                raw_uname = str(req.get('username', '')).strip()
+                if not raw_uname:
+                    raise ValueError("Vui lòng nhập Tên đăng nhập (Username)!")
+                
+                # Kiểm tra trùng username trong users_config
+                if any(u.get('username', '').strip().lower() == raw_uname.lower() for u in current_users):
+                    raise ValueError(f"Tên đăng nhập '{raw_uname}' đã tồn tại và đã được kích hoạt trên hệ thống!")
+
+                # Kiểm tra xem có yêu cầu nào đang PENDING không
+                if any(r.get('username', '').strip().lower() == raw_uname.lower() and r.get('status') == 'PENDING' for r in requests):
+                    raise ValueError(f"Tài khoản '{raw_uname}' đã có yêu cầu cấp quyền đang chờ Admin phê duyệt!")
+
+                req_obj = {
+                    "id": f"REQ_{int(time.time() * 1000)}",
+                    "fullName": str(req.get('fullName', '')).strip(),
+                    "employeeId": str(req.get('employeeId', '')).strip(),
+                    "position": str(req.get('position', '')).strip(),
+                    "team": str(req.get('team', '')).strip(),
+                    "username": raw_uname,
+                    "password": str(req.get('password', '123456')).strip(),
+                    "requestedRole": str(req.get('requestedRole', 'editor')).strip(),
+                    "note": str(req.get('note', '')).strip(),
+                    "status": "PENDING",
+                    "assignedRole": "",
+                    "reviewedBy": "",
+                    "reviewedAt": "",
+                    "rejectReason": "",
+                    "createdAt": time.strftime('%Y-%m-%d %H:%M:%S')
+                }
+                requests.insert(0, req_obj)
+
+            elif action == 'approve':
+                req_id = payload.get('requestId')
+                assigned_role = payload.get('assignedRole', 'editor').strip().lower()
+                reviewed_by = payload.get('reviewedBy', 'Bùi Anh Tuấn (Admin)').strip()
+
+                target_req = next((r for r in requests if r.get('id') == req_id), None)
+                if not target_req:
+                    raise ValueError("Không tìm thấy yêu cầu cấp quyền!")
+
+                target_req['status'] = 'APPROVED'
+                target_req['assignedRole'] = assigned_role
+                target_req['reviewedBy'] = reviewed_by
+                target_req['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+
+                # Tạo / Cập nhật người dùng chính thức trong users_config.json
+                uname = target_req['username']
+                desc = f"{target_req.get('position', '')} - {target_req.get('team', '')}".strip(' -')
+                existing_user = next((u for u in current_users if u.get('username', '').strip().lower() == uname.lower()), None)
+                if existing_user:
+                    existing_user['role'] = assigned_role
+                    existing_user['fullName'] = target_req.get('fullName') or existing_user.get('fullName', uname)
+                    existing_user['employeeId'] = target_req.get('employeeId', '')
+                    existing_user['position'] = target_req.get('position', '')
+                    existing_user['team'] = target_req.get('team', '')
+                    existing_user['password'] = target_req.get('password') or existing_user.get('password', '123456')
+                    existing_user['description'] = desc
+                    existing_user['updatedAt'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+                else:
+                    new_user_entry = {
+                        "username": uname,
+                        "fullName": target_req.get('fullName') or uname,
+                        "employeeId": target_req.get('employeeId', ''),
+                        "position": target_req.get('position', ''),
+                        "team": target_req.get('team', ''),
+                        "role": assigned_role,
+                        "password": target_req.get('password') or '123456',
+                        "status": "active",
+                        "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                        "description": desc
+                    }
+                    current_users.append(new_user_entry)
+
+                # Lưu users_config.json
+                tmp_users = users_file + '.tmp'
+                with open(tmp_users, 'w', encoding='utf-8') as f:
+                    json.dump(current_users, f, ensure_ascii=False, indent=2)
+                os.replace(tmp_users, users_file)
+
+            elif action == 'reject':
+                req_id = payload.get('requestId')
+                reason = payload.get('reason', 'Không phù hợp phân công nhiệm vụ').strip()
+                reviewed_by = payload.get('reviewedBy', 'Bùi Anh Tuấn (Admin)').strip()
+
+                target_req = next((r for r in requests if r.get('id') == req_id), None)
+                if not target_req:
+                    raise ValueError("Không tìm thấy yêu cầu cấp quyền!")
+
+                target_req['status'] = 'REJECTED'
+                target_req['rejectReason'] = reason
+                target_req['reviewedBy'] = reviewed_by
+                target_req['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+
+            elif action == 'delete':
+                req_id = payload.get('requestId')
+                requests = [r for r in requests if r.get('id') != req_id]
+
+            tmp_reqs = requests_file + '.tmp'
+            with open(tmp_reqs, 'w', encoding='utf-8') as f:
+                json.dump(requests, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_reqs, requests_file)
+
+            pending_count = sum(1 for r in requests if r.get('status') == 'PENDING')
+            res = {
+                'success': True,
+                'message': 'Thao tác thành công!',
+                'requests': requests,
+                'pendingCount': pending_count
+            }
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            err_data = {'success': False, 'error': str(e)}
+            self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
+
+
+    def handle_api_get_ot_planning_permission(self):
+        perm_file = os.path.join(WORKSPACE_DIR, 'ot_planning_permissions.json')
+        data = {
+            'approvedUsers': [],
+            'requests': []
+        }
+        if os.path.exists(perm_file):
+            try:
+                with open(perm_file, 'r', encoding='utf-8') as f:
+                    content = json.load(f)
+                    if isinstance(content, dict):
+                        data['approvedUsers'] = content.get('approvedUsers', [])
+                        data['requests'] = content.get('requests', [])
+            except Exception as e:
+                print(f"[Error reading ot_planning_permissions.json]: {e}")
+        
+        pending_count = sum(1 for r in data['requests'] if r.get('status') == 'PENDING')
+        res = {
+            'success': True,
+            'approvedUsers': data['approvedUsers'],
+            'requests': data['requests'],
+            'pendingCount': pending_count,
+            'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_ot_planning_permission(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body)
+            action = payload.get('action', 'request')  # request, approve, reject, revoke, add_approved
+
+            perm_file = os.path.join(WORKSPACE_DIR, 'ot_planning_permissions.json')
+            data = {
+                'approvedUsers': [],
+                'requests': []
+            }
+            if os.path.exists(perm_file):
+                try:
+                    with open(perm_file, 'r', encoding='utf-8') as f:
+                        content = json.load(f)
+                        if isinstance(content, dict):
+                            data['approvedUsers'] = content.get('approvedUsers', [])
+                            data['requests'] = content.get('requests', [])
+                except Exception:
+                    pass
+
+            if action == 'request':
+                req = payload.get('request') or payload
+                raw_uname = str(req.get('username', '')).strip().lower()
+                full_name = str(req.get('fullName', '')).strip()
+                emp_id = str(req.get('employeeId', '')).strip()
+                pos = str(req.get('position', '')).strip()
+                team = str(req.get('team', '')).strip()
+                reason = str(req.get('reason', '')).strip()
+
+                if not raw_uname and not full_name:
+                    raise ValueError("Thiếu thông tin người yêu cầu (Họ tên hoặc Tên đăng nhập)!")
+
+                for au in data['approvedUsers']:
+                    if isinstance(au, dict):
+                        if (raw_uname and au.get('username', '').lower() == raw_uname) or (full_name and au.get('fullName', '').lower() == full_name.lower()):
+                            raise ValueError(f"Người dùng '{full_name or raw_uname}' đã được Admin cấp quyền lập Overtime trước đó rồi!")
+                    elif isinstance(au, str) and raw_uname and au.lower() == raw_uname:
+                        raise ValueError(f"Tài khoản '{raw_uname}' đã được cấp quyền trước đó!")
+
+                for r in data['requests']:
+                    if r.get('status') == 'PENDING':
+                        if (raw_uname and r.get('username', '').lower() == raw_uname) or (full_name and r.get('fullName', '').lower() == full_name.lower()):
+                            raise ValueError(f"Yêu cầu xin quyền lập OT của '{full_name or raw_uname}' đang chờ Admin phê duyệt, vui lòng không gửi lại!")
+
+                new_req = {
+                    'id': f"OT_REQ_{int(time.time() * 1000)}",
+                    'username': raw_uname,
+                    'fullName': full_name,
+                    'employeeId': emp_id,
+                    'position': pos,
+                    'team': team,
+                    'reason': reason,
+                    'status': 'PENDING',
+                    'requestedAt': time.strftime('%Y-%m-%d %H:%M:%S'),
+                    'reviewedAt': '',
+                    'reviewedBy': ''
+                }
+                data['requests'].insert(0, new_req)
+
+            elif action == 'approve':
+                req_id = payload.get('requestId')
+                target_req = None
+                for r in data['requests']:
+                    if r.get('id') == req_id:
+                        target_req = r
+                        break
+                if not target_req:
+                    raise ValueError(f"Không tìm thấy yêu cầu '{req_id}'!")
+
+                target_req['status'] = 'APPROVED'
+                target_req['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                target_req['reviewedBy'] = payload.get('reviewedBy', 'Bùi Anh Tuấn (Admin)')
+
+                u_entry = {
+                    'username': target_req.get('username', ''),
+                    'fullName': target_req.get('fullName', ''),
+                    'employeeId': target_req.get('employeeId', ''),
+                    'position': target_req.get('position', ''),
+                    'team': target_req.get('team', ''),
+                    'approvedAt': time.strftime('%Y-%m-%d %H:%M:%S'),
+                    'approvedBy': target_req['reviewedBy']
+                }
+                data['approvedUsers'] = [u for u in data['approvedUsers'] if not (
+                    (isinstance(u, dict) and ((u_entry['username'] and u.get('username', '').lower() == u_entry['username'].lower()) or (u_entry['fullName'] and u.get('fullName', '').lower() == u_entry['fullName'].lower())))
+                )]
+                data['approvedUsers'].append(u_entry)
+
+            elif action == 'reject':
+                req_id = payload.get('requestId')
+                found = False
+                for r in data['requests']:
+                    if r.get('id') == req_id:
+                        r['status'] = 'REJECTED'
+                        r['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                        r['reviewedBy'] = payload.get('reviewedBy', 'Bùi Anh Tuấn (Admin)')
+                        r['rejectReason'] = payload.get('reason', 'Admin từ chối yêu cầu')
+                        found = True
+                        break
+                if not found:
+                    raise ValueError(f"Không tìm thấy yêu cầu '{req_id}'!")
+
+            elif action == 'revoke':
+                username_to_revoke = str(payload.get('username', '')).strip().lower()
+                fullname_to_revoke = str(payload.get('fullName', '')).strip().lower()
+                req_id = payload.get('requestId')
+
+                data['approvedUsers'] = [u for u in data['approvedUsers'] if not (
+                    (isinstance(u, dict) and (
+                        (username_to_revoke and u.get('username', '').lower() == username_to_revoke) or
+                        (fullname_to_revoke and u.get('fullName', '').lower() == fullname_to_revoke)
+                    )) or
+                    (isinstance(u, str) and username_to_revoke and u.lower() == username_to_revoke)
+                )]
+
+                for r in data['requests']:
+                    if (req_id and r.get('id') == req_id) or (username_to_revoke and r.get('username', '').lower() == username_to_revoke) or (fullname_to_revoke and r.get('fullName', '').lower() == fullname_to_revoke):
+                        if r.get('status') == 'APPROVED':
+                            r['status'] = 'REVOKED'
+                            r['revokedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                            r['revokedBy'] = payload.get('revokedBy', 'Bùi Anh Tuấn (Admin)')
+
+            elif action == 'add_approved':
+                user_obj = payload.get('user', {})
+                u_uname = str(user_obj.get('username', '')).strip().lower()
+                u_fname = str(user_obj.get('fullName', '')).strip()
+                if not u_uname and not u_fname:
+                    raise ValueError("Thiếu tên đăng nhập hoặc họ tên!")
+                
+                data['approvedUsers'] = [u for u in data['approvedUsers'] if not (
+                    (isinstance(u, dict) and ((u_uname and u.get('username', '').lower() == u_uname) or (u_fname and u.get('fullName', '').lower() == u_fname.lower())))
+                )]
+                data['approvedUsers'].append({
+                    'username': u_uname,
+                    'fullName': u_fname,
+                    'employeeId': str(user_obj.get('employeeId', '')).strip(),
+                    'position': str(user_obj.get('position', '')).strip(),
+                    'team': str(user_obj.get('team', '')).strip(),
+                    'approvedAt': time.strftime('%Y-%m-%d %H:%M:%S'),
+                    'approvedBy': 'Bùi Anh Tuấn (Admin)'
+                })
+
+            tmp_perm = perm_file + '.tmp'
+            with open(tmp_perm, 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_perm, perm_file)
+
+            pending_count = sum(1 for r in data['requests'] if r.get('status') == 'PENDING')
+            res = {
+                'success': True,
+                'message': 'Thao tác phê duyệt quyền lập Overtime thành công!',
+                'approvedUsers': data['approvedUsers'],
+                'requests': data['requests'],
+                'pendingCount': pending_count
+            }
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.end_headers()
+            err_data = {'success': False, 'error': str(e)}
+            self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
 
     def handle_api_get_users(self):
         users_file = os.path.join(WORKSPACE_DIR, 'users_config.json')

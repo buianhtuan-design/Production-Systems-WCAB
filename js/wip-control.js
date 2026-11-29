@@ -2261,8 +2261,7 @@
     if (!window.AppStore || typeof window.AppStore.setStock1C !== 'function') return;
 
     // Kiểm tra quyền người dùng: nếu là viewer thì không cho chỉnh sửa
-    const userRole = localStorage.getItem('AJAX_PROPLAN_USER_ROLE') || 'admin';
-    if (userRole === 'viewer') {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
       if (window.showToast) window.showToast('warning', 'Quyền Viewer chỉ được xem, không thể thay đổi Stock 1C!');
       window.renderWipControlView();
       return;

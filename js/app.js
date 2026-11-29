@@ -1,3 +1,263 @@
+
+// ========================================================
+// HỆ THỐNG XIN CẤP QUYỀN TRUY CẬP & PHÊ DUYỆT (ACCESS REQUESTS)
+// ========================================================
+window.handleOpenAccessRequestModal = function() {
+  const modal = document.getElementById('userAccessRequestModal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    document.getElementById('reqFullName')?.focus();
+  }, 100);
+};
+
+window.handleCloseAccessRequestModal = function() {
+  const modal = document.getElementById('userAccessRequestModal');
+  if (modal) modal.style.display = 'none';
+  const form = document.getElementById('formSubmitAccessRequest');
+  if (form) form.reset();
+};
+
+window.handleSubmitAccessRequest = async function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  const fullName = (document.getElementById('reqFullName')?.value || '').trim();
+  const employeeId = (document.getElementById('reqEmployeeId')?.value || '').trim();
+  const position = (document.getElementById('reqPosition')?.value || '').trim();
+  const team = (document.getElementById('reqTeam')?.value || '').trim();
+  const username = (document.getElementById('reqUsername')?.value || '').trim();
+  const password = (document.getElementById('reqPassword')?.value || '').trim();
+  const requestedRole = (document.getElementById('reqRequestedRole')?.value || 'KTV Sửa Chữa (Nhập lỗi QR)').trim();
+  const note = (document.getElementById('reqNote')?.value || '').trim();
+
+  if (!fullName || !employeeId || !username || !password) {
+    alert('Vui lòng điền đầy đủ các trường bắt buộc (*)!');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/user-requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'submit',
+        request: {
+          fullName,
+          employeeId,
+          position,
+          team,
+          username,
+          password,
+          requestedRole,
+          note
+        }
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || data.message || 'Không thể gửi yêu cầu');
+    }
+
+    window.handleCloseAccessRequestModal();
+
+    if (window.showToast) {
+      window.showToast('success', `🎉 Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt.`);
+    } else {
+      alert(`Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt.`);
+    }
+
+    // Refresh pending table if in view
+    if (typeof window.handleFetchAccessRequests === 'function') {
+      window.handleFetchAccessRequests();
+    }
+
+  } catch (err) {
+    console.error('handleSubmitAccessRequest error:', err);
+    alert('⚠️ Lỗi gửi yêu cầu: ' + err.message);
+  }
+};
+
+window.handleFetchAccessRequests = async function() {
+  const tbody = document.getElementById('pendingRequestsTableBody');
+  const countBadge = document.getElementById('pendingRequestsCountBadge');
+  if (!tbody) return;
+
+  try {
+    const res = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const requests = Array.isArray(data.requests) ? data.requests : [];
+    const pendingList = requests.filter(r => (r.status || 'PENDING') === 'PENDING');
+
+    if (countBadge) {
+      countBadge.textContent = `${pendingList.length} Yêu Cầu Đang Chờ`;
+      countBadge.style.background = pendingList.length > 0 ? 'rgba(245, 158, 11, 0.25)' : 'rgba(16, 185, 129, 0.2)';
+      countBadge.style.color = pendingList.length > 0 ? '#fbbf24' : '#34d399';
+      countBadge.style.borderColor = pendingList.length > 0 ? 'rgba(245, 158, 11, 0.6)' : 'rgba(16, 185, 129, 0.5)';
+    }
+
+    if (pendingList.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="10" style="text-align: center; padding: 1.5rem; color: #94a3b8;">
+            ✅ Hiện không có yêu cầu cấp quyền nào đang chờ duyệt.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    let html = '';
+    pendingList.forEach((r, idx) => {
+      const isKtv = (r.requestedRole || '').toLowerCase().includes('ktv') || (r.requestedRole || '').toLowerCase().includes('sửa');
+      const isPlan = (r.requestedRole || '').toLowerCase().includes('kế hoạch') || (r.requestedRole || '').toLowerCase().includes('chỉnh sửa');
+
+      html += `
+        <tr data-request-id="${r.id}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+          <td style="text-align: center; font-weight: 700; color: #94a3b8;">${idx + 1}</td>
+          <td>
+            <span class="font-mono" style="color: #38bdf8; font-weight: 800; background: rgba(56, 189, 248, 0.1); padding: 0.15rem 0.4rem; border-radius: 4px;">
+              ${r.employeeId || '--'}
+            </span>
+          </td>
+          <td>
+            <div style="font-weight: 800; color: #f8fafc;">${r.fullName || '--'}</div>
+            ${r.note ? `<div style="font-size: 0.7rem; color: #94a3b8; font-style: italic;">"${r.note}"</div>` : ''}
+          </td>
+          <td style="color: #cbd5e1;">${r.position || '--'}</td>
+          <td>
+            <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);">
+              ${r.team || '--'}
+            </span>
+          </td>
+          <td>
+            <span class="font-mono" style="font-weight: 800; color: #38bdf8;">${r.username}</span>
+          </td>
+          <td>
+            <span style="font-size: 0.725rem; font-weight: 700; color: #c084fc; background: rgba(192, 132, 252, 0.15); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(192, 132, 252, 0.35);">
+              ${r.requestedRole || 'Editor'}
+            </span>
+          </td>
+          <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
+          <td>
+            <select id="assignRole_${r.id}" class="form-control" style="font-size: 0.75rem; padding: 0.25rem 0.45rem; background: #0b1329; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 6px; cursor: pointer; font-weight: 700;">
+              <option value="editor" ${isKtv || isPlan ? 'selected' : ''}>🔧 KTV Sửa Chữa / Lập KH (Editor)</option>
+              <option value="viewer" ${(!isKtv && !isPlan) ? 'selected' : ''}>👁️ Chỉ Xem (Viewer)</option>
+              <option value="admin">👑 Quản Trị Viên (Admin)</option>
+            </select>
+          </td>
+          <td style="text-align: center;">
+            <div style="display: inline-flex; gap: 0.35rem; align-items: center;">
+              <button
+                type="button"
+                class="btn btn-xs"
+                onclick="window.handleApproveUserRequest('${r.id}')"
+                style="padding: 0.3rem 0.65rem; background: #059669; color: #fff; font-weight: 800; border: none; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem; box-shadow: 0 2px 6px rgba(5,150,105,0.4);"
+                title="Phê duyệt kích hoạt tài khoản"
+              >
+                <span>✅</span> Duyệt
+              </button>
+              <button
+                type="button"
+                class="btn btn-xs"
+                onclick="window.handleRejectUserRequest('${r.id}')"
+                style="padding: 0.3rem 0.65rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); font-weight: 700; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem;"
+                title="Từ chối yêu cầu"
+              >
+                <span>❌</span> Từ chối
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    tbody.innerHTML = html;
+  } catch (err) {
+    console.error('handleFetchAccessRequests error:', err);
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="10" style="text-align: center; padding: 1.25rem; color: #f87171;">
+          ⚠️ Không thể tải danh sách yêu cầu cấp quyền: ${err.message}.
+        </td>
+      </tr>
+    `;
+  }
+};
+
+window.handleApproveUserRequest = async function(requestId) {
+  const roleSelect = document.getElementById(`assignRole_${requestId}`);
+  const assignedRole = roleSelect ? roleSelect.value : 'editor';
+
+  if (!confirm(`Xác nhận PHÊ DUYỆT yêu cầu cấp quyền này với vai trò: ${assignedRole.toUpperCase()}?`)) {
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/user-requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'approve',
+        requestId,
+        assignedRole,
+        reviewedBy: 'Bùi Anh Tuấn (Admin)'
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || data.message || 'Lỗi phê duyệt yêu cầu');
+    }
+
+    if (window.showToast) {
+      window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG! Tài khoản đã được kích hoạt vai trò ${assignedRole.toUpperCase()}. User có thể đăng nhập ngay.`);
+    }
+
+    // Refresh both tables
+    await window.handleFetchAccessRequests();
+    await window.handleFetchUsersList();
+
+  } catch (err) {
+    console.error('handleApproveUserRequest error:', err);
+    alert('Lỗi phê duyệt: ' + err.message);
+  }
+};
+
+window.handleRejectUserRequest = async function(requestId) {
+  const reason = prompt('Nhập lý do từ chối yêu cầu cấp quyền (để thông báo cho user):', 'Không phù hợp phân công nhiệm vụ hiện tại');
+  if (reason === null) return; // user cancelled
+
+  try {
+    const res = await fetch('/api/user-requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'reject',
+        requestId,
+        reason: reason.trim() || 'Admin từ chối yêu cầu',
+        reviewedBy: 'Bùi Anh Tuấn (Admin)'
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || data.message || 'Lỗi từ chối yêu cầu');
+    }
+
+    if (window.showToast) {
+      window.showToast('info', '❌ Đã từ chối yêu cầu cấp quyền');
+    }
+
+    await window.handleFetchAccessRequests();
+
+  } catch (err) {
+    console.error('handleRejectUserRequest error:', err);
+    alert('Lỗi từ chối: ' + err.message);
+  }
+};
+
 /* ====================================================================
    AJAX PROPLAN MES - MAIN APPLICATION CONTROLLER
    Tab Navigation, Reactive Rendering, UI Events & Export
@@ -109,6 +369,20 @@ window.UserAuth = {
     return this.getCurrentRole() === 'admin';
   },
 
+  getCurrentUser: function() {
+    try {
+      const saved = localStorage.getItem('AJAX_CURRENT_USER_INFO') || sessionStorage.getItem('AJAX_CURRENT_USER_INFO');
+      if (saved) return JSON.parse(saved);
+    } catch(e) {}
+    const role = this.getCurrentRole();
+    const name = localStorage.getItem('AJAX_SIM_PLANNER_NAME') || sessionStorage.getItem('AJAX_SIM_PLANNER_NAME') || (role === 'admin' ? 'Bùi Anh Tuấn (Admin)' : (role === 'editor' ? 'Nguyễn Văn Editor' : 'Người Xem'));
+    return {
+      username: role === 'admin' ? 'admin' : (role === 'editor' ? 'editor' : 'viewer'),
+      fullName: name,
+      role: role
+    };
+  },
+
   setRole: function(roleKey, remember) {
     const r = (roleKey || 'viewer').toLowerCase();
     if (remember) {
@@ -126,7 +400,13 @@ window.UserAuth = {
     sessionStorage.removeItem('AJAX_USER_ROLE');
     localStorage.removeItem('AJAX_PROPLAN_AUTH');
     sessionStorage.removeItem('AJAX_PROPLAN_AUTH');
+    try {
+      localStorage.removeItem('AJAX_CURRENT_USER_INFO');
+      sessionStorage.removeItem('AJAX_CURRENT_USER_INFO');
+    } catch(e) {}
     document.body.removeAttribute('data-user-role');
+    const settingsNavLink = document.getElementById('navLinkSettings') || document.querySelector('.nav-link[data-tab="settings"]');
+    if (settingsNavLink) settingsNavLink.style.display = 'none';
     const overlay = document.getElementById('authLockOverlay');
     const roleModal = document.getElementById('roleSwitchModal');
     if (roleModal) roleModal.style.display = 'none';
@@ -165,6 +445,22 @@ window.UserAuth = {
       badge.title = `Vai trò hiện tại: ${meta.name} (${meta.desc}) — Bấm để đổi vai trò`;
     }
 
+    // Toggle Tab Cài Đặt (Chỉ Admin mới thấy và truy cập được)
+    const settingsNavLink = document.getElementById('navLinkSettings') || document.querySelector('.nav-link[data-tab="settings"]');
+    if (settingsNavLink) {
+      if (role === 'admin') {
+        settingsNavLink.style.setProperty('display', 'flex', 'important');
+      } else {
+        settingsNavLink.style.setProperty('display', 'none', 'important');
+        const activeTab = document.querySelector('.nav-link.active')?.getAttribute('data-tab');
+        if (activeTab === 'settings') {
+          if (typeof window.switchToTab === 'function') {
+            window.switchToTab('datamass');
+          }
+        }
+      }
+    }
+
     // Toggle Reset Data Button (Admin only)
     const resetBtn = document.getElementById('btnResetDefaultData') || document.querySelector('button[onclick="handleResetDefaultData()"]');
     if (resetBtn) {
@@ -178,14 +474,60 @@ window.UserAuth = {
       }
     }
 
+    // Toggle Version Switcher Buttons (Admin only)
+    const btnV00 = document.getElementById('btnVersionV00');
+    const btnV01 = document.getElementById('btnVersionV01');
+    const versionGroup = document.getElementById('versionSwitcherGroup');
+    if (role === 'admin') {
+      if (btnV00) {
+        btnV00.disabled = false;
+        btnV00.style.cursor = 'pointer';
+        btnV00.style.opacity = '1';
+        btnV00.title = 'Phiên bản V00 (Gốc): Hoạt động nguyên bản với dữ liệu gốc';
+      }
+      if (btnV01) {
+        btnV01.disabled = false;
+        btnV01.style.cursor = 'pointer';
+        btnV01.style.opacity = '1';
+        btnV01.title = 'Phiên bản V01: Phân tách dữ liệu theo xưởng WCA và WCB từ ngày 27/11/2026';
+      }
+      if (versionGroup) {
+        versionGroup.title = 'Chuyển đổi phiên bản phần mềm (V00: Gốc, V01: Tách WCA/WCB từ 27/11/2026)';
+      }
+    } else {
+      if (btnV00) {
+        btnV00.disabled = true;
+        btnV00.style.cursor = 'not-allowed';
+        btnV00.style.opacity = '0.6';
+        btnV00.title = '🔒 Chỉ Quản Trị Viên (Admin) mới có quyền chuyển đổi phiên bản hệ thống';
+      }
+      if (btnV01) {
+        btnV01.disabled = true;
+        btnV01.style.cursor = 'not-allowed';
+        btnV01.style.opacity = '0.6';
+        btnV01.title = '🔒 Chỉ Quản Trị Viên (Admin) mới có quyền chuyển đổi phiên bản hệ thống';
+      }
+      if (versionGroup) {
+        versionGroup.title = '🔒 Chức năng chuyển đổi phiên bản chỉ dành riêng cho Admin';
+      }
+    }
+
     // Toggle Customizer Buttons (Admin only)
     const tabCustBtn = document.getElementById('btnTabCustomizer');
     if (tabCustBtn) {
-      tabCustBtn.style.display = (role === 'admin') ? 'inline-flex' : 'none';
+      tabCustBtn.style.setProperty('display', (role === 'admin') ? 'inline-flex' : 'none', 'important');
     }
     const visualInspBtn = document.getElementById('btnVisualInspectorToggle');
     if (visualInspBtn) {
-      visualInspBtn.style.display = (role === 'admin') ? 'inline-flex' : 'none';
+      visualInspBtn.style.setProperty('display', (role === 'admin') ? 'inline-flex' : 'none', 'important');
+    }
+    if (role !== 'admin' && window.VisualElementStyler && window.VisualElementStyler.isActive) {
+      window.VisualElementStyler.toggleInspectorMode();
+    }
+
+    // Fetch OT Planning Permissions when role changes or UI initializes
+    if (typeof window.fetchOtPlanningPermissions === 'function') {
+      window.fetchOtPlanningPermissions();
     }
 
     // Toggle Auto Assign Button
@@ -216,10 +558,37 @@ window.UserAuth = {
       }
     }
 
-    // Re-render Capacity tab if active to update permission states
+    // Toggle Save All Manpower Button (Hide for Viewer)
+    const saveMpBtn = document.querySelector('button[onclick="handleSaveAllManpower()"]');
+    if (saveMpBtn) {
+      saveMpBtn.style.display = (role === 'viewer') ? 'none' : 'inline-flex';
+    }
+
+    // Re-render DataMass tab to update permission states (banners and manpower inputs)
+    if (typeof window.renderDataMassView === 'function') {
+      window.renderDataMassView();
+    }
+
     const activeTab = document.querySelector('.nav-link.active')?.getAttribute('data-tab');
+
+    // Re-render Capacity tab if active to update permission states
     if (activeTab === 'capacity' && typeof window.renderCapacityView === 'function') {
       window.renderCapacityView('capacityContainer');
+    }
+
+    // Re-render KPI Result tab if active
+    if (activeTab === 'kpi-result' && typeof window.renderKpiResultView === 'function') {
+      window.renderKpiResultView();
+    }
+
+    // Re-render Product QR History tab if active
+    if (activeTab === 'product-qr-history' && typeof window.renderProductHistoryView === 'function') {
+      window.renderProductHistoryView();
+    }
+
+    // Re-render Clips All Plan tab if active
+    if (activeTab === 'clips-all-plan' && typeof window.renderClipsAllPlanView === 'function') {
+      window.renderClipsAllPlanView();
     }
 
     // Re-render Overtime Adjustment section to immediately update Admin/View-Only UI state
@@ -298,6 +667,7 @@ window.initSecurityLock = function() {
 window.handleAuthSubmit = async function(e) {
   if (e && e.preventDefault) e.preventDefault();
   const inputEl = document.getElementById('authPasswordInput');
+  const usernameInput = document.getElementById('authUsernameInput');
   const cardEl = document.getElementById('authLockCard');
   const errorEl = document.getElementById('authErrorMessage');
   const rememberEl = document.getElementById('authRememberDevice');
@@ -305,12 +675,30 @@ window.handleAuthSubmit = async function(e) {
 
   if (!inputEl) return;
   const val = inputEl.value.trim();
+  const enteredUsername = (usernameInput ? usernameInput.value : '').trim();
   const selectedRole = window.selectedAuthRole || 'admin';
   const isRemember = rememberEl ? rememberEl.checked : true;
 
-  function doUnlock(roleToAssign) {
+  function doUnlock(roleToAssign, fullName) {
     if (errorEl) errorEl.style.display = 'none';
     window.UserAuth.setRole(roleToAssign, isRemember);
+
+    if (fullName) {
+      try {
+        localStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
+        sessionStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
+        if (window.AppStore) window.AppStore.simPlannerName = fullName;
+      } catch (e) {}
+    }
+    try {
+      const uInfo = {
+        username: enteredUsername || roleToAssign,
+        fullName: fullName || (window.UserAuth ? window.UserAuth.getRoleMeta(roleToAssign).name : roleToAssign),
+        role: roleToAssign
+      };
+      localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
+      sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
+    } catch(e) {}
 
     if (overlay) {
       overlay.style.transition = 'opacity 0.25s ease-out';
@@ -322,7 +710,7 @@ window.handleAuthSubmit = async function(e) {
     }
     const meta = window.UserAuth.getRoleMeta(roleToAssign);
     if (window.showToast) {
-      window.showToast('success', `${meta.icon} Mở khóa thành công! Bạn đang đăng nhập vai trò: ${meta.name}`);
+      window.showToast('success', `${meta.icon} Chào mừng ${fullName || meta.name}! Đăng nhập thành công với vai trò: ${meta.name}`);
     }
   }
 
@@ -340,14 +728,68 @@ window.handleAuthSubmit = async function(e) {
     inputEl.select();
   }
 
-  // 1. Direct role match with selected role
+  // 1. Nếu có nhập Username, kiểm tra xác thực người dùng đầy đủ
+  if (enteredUsername) {
+    try {
+      let usersList = window._serverUsersList;
+      if (!usersList || !Array.isArray(usersList) || usersList.length === 0) {
+        const res = await fetch('/api/users?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.users)) {
+            usersList = data.users;
+            window._serverUsersList = usersList;
+          }
+        }
+      }
+
+      if (Array.isArray(usersList)) {
+        const matched = usersList.find(u => u && u.username && u.username.toLowerCase() === enteredUsername.toLowerCase());
+        if (matched) {
+          if (matched.password === val || (matched.role === 'admin' && val === AUTH_PLAIN_FALLBACK)) {
+            doUnlock(matched.role || 'editor', matched.fullName || matched.username);
+            return;
+          } else {
+            doFail('⚠️ Mật khẩu không chính xác cho tài khoản "' + enteredUsername + '". Vui lòng thử lại!');
+            return;
+          }
+        }
+      }
+
+      // Nếu không có trong danh sách users chính thức, kiểm tra xem có yêu cầu cấp quyền nào đang chờ duyệt không
+      const reqRes = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
+      if (reqRes.ok) {
+        const reqData = await reqRes.json();
+        if (reqData && Array.isArray(reqData.requests)) {
+          const myReq = reqData.requests.find(r => r && r.username && r.username.toLowerCase() === enteredUsername.toLowerCase());
+          if (myReq) {
+            if (myReq.status === 'PENDING') {
+              doFail('⏳ Tài khoản "' + enteredUsername + '" đang chờ Admin Bùi Anh Tuấn phê duyệt quyền. Vui lòng liên hệ Admin!');
+              return;
+            } else if (myReq.status === 'REJECTED') {
+              doFail('❌ Yêu cầu cấp quyền của tài khoản "' + enteredUsername + '" đã bị Admin từ chối' + (myReq.rejectReason ? ': ' + myReq.rejectReason : ''));
+              return;
+            }
+          }
+        }
+      }
+
+      doFail('⚠️ Tài khoản "' + enteredUsername + '" chưa được đăng ký trên hệ thống. Hãy bấm "Đăng Ký / Xin Cấp Quyền" bên dưới!');
+      return;
+
+    } catch (err) {
+      console.warn('[Auth] Server users check error:', err);
+    }
+  }
+
+  // 2. Direct role match with selected role (Dành cho đăng nhập nhanh qua mật khẩu chung)
   const targetMeta = window.UserAuth.getRoleMeta(selectedRole);
   if (targetMeta.passwords.includes(val) || (selectedRole === 'admin' && val === AUTH_PLAIN_FALLBACK)) {
     doUnlock(selectedRole);
     return;
   }
 
-  // 2. Fallback SHA-256 for admin
+  // 3. Fallback SHA-256 for admin
   if (selectedRole === 'admin') {
     const hash = await computeSha256(val);
     if (hash === AUTH_PASSWORD_HASH) {
@@ -356,7 +798,7 @@ window.handleAuthSubmit = async function(e) {
     }
   }
 
-  // 3. Smart role detection: If user entered another valid role's password, log them into that role!
+  // 4. Smart role detection: If user entered another valid role's password, log them into that role!
   for (const [rKey, rMeta] of Object.entries(window.USER_ROLES)) {
     if (rMeta.passwords && rMeta.passwords.includes(val)) {
       doUnlock(rMeta.id);
@@ -364,7 +806,7 @@ window.handleAuthSubmit = async function(e) {
     }
   }
 
-  // 4. Server-configured users detection from /api/users
+  // 5. Kiểm tra mật khẩu của bất kỳ user nào trong users_config
   try {
     let usersList = window._serverUsersList;
     if (!usersList || !Array.isArray(usersList) || usersList.length === 0) {
@@ -378,28 +820,13 @@ window.handleAuthSubmit = async function(e) {
       }
     }
     if (Array.isArray(usersList)) {
-      const matchedUser = usersList.find(u => {
-        if (!u || !u.password) return false;
-        if (u.password === val) return true;
-        // Also support format "username:password"
-        if (`${u.username}:${u.password}` === val) return true;
-        return false;
-      });
+      const matchedUser = usersList.find(u => u && u.password && u.password === val);
       if (matchedUser) {
-        if (matchedUser.fullName) {
-          try {
-            localStorage.setItem('AJAX_SIM_PLANNER_NAME', matchedUser.fullName);
-            sessionStorage.setItem('AJAX_SIM_PLANNER_NAME', matchedUser.fullName);
-            if (window.AppStore) window.AppStore.simPlannerName = matchedUser.fullName;
-          } catch (e) {}
-        }
-        doUnlock(matchedUser.role || 'viewer');
+        doUnlock(matchedUser.role || 'viewer', matchedUser.fullName || matchedUser.username);
         return;
       }
     }
-  } catch (err) {
-    console.warn('[Auth] Server users check error:', err);
-  }
+  } catch (e) {}
 
   doFail();
 };
@@ -1073,6 +1500,14 @@ window.toggleDevModules = function(forceOpen) {
 };
 
 window.switchToTab = function(tabId) {
+  if (tabId === 'settings' && !window.UserAuth.isAdmin()) {
+    if (window.showToast) {
+      window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+    } else {
+      alert('⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+    }
+    return;
+  }
   const targetLink = document.querySelector(`.nav-link[data-tab="${tabId}"]`);
   if (targetLink) {
     if (targetLink.classList.contains('nav-link-dev')) {
@@ -1103,6 +1538,8 @@ function updateHeaderViewTitle(tabKey, linkElem) {
     titleElem.innerHTML = 'Check Tổng Thể Plan / Fact <span class="badge-status-inuse" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">🔍 TRUY VẾT NGÀY &amp; CA</span>';
   } else if (tabKey === 'product-qr-history') {
     titleElem.innerHTML = 'Quản Lý Lịch Sử Sản Phẩm <span class="badge-status-inuse" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">📱 SCAN QR &amp; SỬA CHỮA</span>';
+  } else if (tabKey === 'settings') {
+    titleElem.innerHTML = 'Cài Đặt Hệ Thống <span class="badge-status-inuse" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5);">⚙️ ADMIN ONLY</span>';
   } else {
     const rawText = linkElem ? (linkElem.getAttribute('data-title') || linkElem.querySelector('span')?.textContent || 'Phân Hệ') : 'Phân Hệ';
     titleElem.innerHTML = `${rawText} <span class="badge-status-dev">🚧 Đang phát triển</span>`;
@@ -1126,6 +1563,16 @@ function initNavigation() {
       e.preventDefault();
       const targetTab = link.dataset.tab;
 
+      if (targetTab === 'settings' && !window.UserAuth.isAdmin()) {
+        if (window.showToast) {
+          window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+        } else {
+          alert('⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+        }
+        window.switchToTab('datamass');
+        return;
+      }
+
       navLinks.forEach(l => l.classList.remove('active'));
       link.classList.add('active');
 
@@ -1137,7 +1584,9 @@ function initNavigation() {
         }
       });
 
-      if (targetTab === 'capacity' && window.renderCapacityView) {
+      if (targetTab === 'datamass' && typeof window.renderDataMassView === 'function') {
+        window.renderDataMassView();
+      } else if (targetTab === 'capacity' && window.renderCapacityView) {
         window.renderCapacityView('capacityContainer');
         if (typeof window.handleCheckAndSyncCompletedPlan === 'function') {
           window.handleCheckAndSyncCompletedPlan(false);
@@ -1183,6 +1632,14 @@ function initNavigation() {
       if (typeof window.scrollToReportIssueSection === 'function') window.scrollToReportIssueSection();
     }, 600);
   }
+  if (initialHash === 'settings' && !window.UserAuth.isAdmin()) {
+    initialHash = 'datamass';
+    setTimeout(() => {
+      if (window.showToast) {
+        window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+      }
+    }, 600);
+  }
   if (!initialHash) initialHash = 'datamass';
 
   const matchingLink = document.querySelector(`.nav-link[data-tab="${initialHash}"]`);
@@ -1195,6 +1652,17 @@ function initNavigation() {
     const datamassLink = document.querySelector('.nav-link[data-tab="datamass"]');
     if (datamassLink) datamassLink.click();
   }
+
+  // Lắng nghe thay đổi hash để chặn truy cập trái phép vào Settings
+  window.addEventListener('hashchange', () => {
+    const hash = (window.location.hash || '').replace('#', '').split('/')[0];
+    if (hash === 'settings' && !window.UserAuth.isAdmin()) {
+      if (window.showToast) {
+        window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+      }
+      window.switchToTab('datamass');
+    }
+  });
 }
 
 // Theme Switcher (Dark / Light)
@@ -2339,6 +2807,7 @@ function renderDataMassView() {
       }).join('');
 
       // Build Row 2: Nhân Lực Có (Actual Attendance - Auto-Sum or Editable)
+      const canEditMpRow = window.UserAuth ? window.UserAuth.canEdit() : true;
       const actualCells = dailyMetrics.map(d => {
         const wkCls = d.isWeekend ? 'weekend-cell' : '';
         if (isSplit) {
@@ -2360,16 +2829,14 @@ function renderDataMassView() {
           const nightDetail = window.AppStore.getManpowerDetailText ? window.AppStore.getManpowerDetailText(d.date, 'Night', targetSaveStage) : '';
           return `
             <td class="font-mono ${d.isSelected ? '' : 'day-col-inactive'} ${wkCls}" style="text-align: right; padding: 0.2rem 0.25rem;">
-              <input type="number" step="0.5" class="input-manpower-actual" style="width: 52px; font-size: 0.775rem;" 
-                     value="${d.actDay > 0 ? d.actDay : ''}" placeholder="${d.planDay || '0'}" 
-                     title="${dayDetail}" 
-                     onchange="handleActualAttendanceEdit('${d.date}', 'Day', '${targetSaveStage}', this.value, this)" />
+              <input type="number" step="0.5" class="input-manpower-actual" 
+                     ${canEditMpRow ? `style="width: 52px; font-size: 0.775rem;" title="${dayDetail}" onchange="handleActualAttendanceEdit('${d.date}', 'Day', '${targetSaveStage}', this.value, this)"` : `style="width: 52px; font-size: 0.775rem; pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="${dayDetail} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                     value="${d.actDay > 0 ? d.actDay : ''}" placeholder="${d.planDay || '0'}" />
             </td>
             <td class="font-mono ${d.isSelected ? '' : 'day-col-inactive'} ${wkCls}" style="text-align: right; padding: 0.2rem 0.25rem;">
-              <input type="number" step="0.5" class="input-manpower-actual" style="width: 52px; font-size: 0.775rem;" 
-                     value="${d.actNight > 0 ? d.actNight : ''}" placeholder="${d.planNight || '0'}" 
-                     title="${nightDetail}" 
-                     onchange="handleActualAttendanceEdit('${d.date}', 'Night', '${targetSaveStage}', this.value, this)" />
+              <input type="number" step="0.5" class="input-manpower-actual" 
+                     ${canEditMpRow ? `style="width: 52px; font-size: 0.775rem;" title="${nightDetail}" onchange="handleActualAttendanceEdit('${d.date}', 'Night', '${targetSaveStage}', this.value, this)"` : `style="width: 52px; font-size: 0.775rem; pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="${nightDetail} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                     value="${d.actNight > 0 ? d.actNight : ''}" placeholder="${d.planNight || '0'}" />
             </td>
           `;
         }
@@ -2387,9 +2854,8 @@ function renderDataMassView() {
         return `
           <td class="font-mono ${d.isSelected ? '' : 'day-col-inactive'} ${wkCls}" style="text-align: right; padding: 0.2rem 0.3rem;">
             <input type="number" step="0.5" class="input-manpower-actual" 
-                   value="${d.actVal > 0 ? d.actVal : ''}" placeholder="${d.planVal || '0'}" 
-                   title="${singleDetail || `Nhập nhân lực có ${targetSaveStage} ngày ${d.date}`}" 
-                   onchange="handleActualAttendanceEdit('${d.date}', '${shiftFilter}', '${targetSaveStage}', this.value, this)" />
+                   ${canEditMpRow ? `title="${singleDetail || `Nhập nhân lực có ${targetSaveStage} ngày ${d.date}`}" onchange="handleActualAttendanceEdit('${d.date}', '${shiftFilter}', '${targetSaveStage}', this.value, this)"` : `style="pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="${singleDetail || `Nhân lực có ${targetSaveStage} ngày ${d.date}`} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                   value="${d.actVal > 0 ? d.actVal : ''}" placeholder="${d.planVal || '0'}" />
           </td>
         `;
       }).join('');
@@ -2721,14 +3187,22 @@ function renderDataMassView() {
       `;
     }).join('');
 
+    const canManageMpConfig = window.UserAuth ? window.UserAuth.isAdmin() : true;
+    const isViewer = window.UserAuth ? (window.UserAuth.getCurrentRole() === 'viewer') : false;
     const bannersHtml = isCompact ? `
       <div style="margin-bottom: 0.5rem; display: flex; justify-content: flex-end; align-items: center; padding: 0.2rem 0.5rem; gap: 0.4rem;">
-        <button class="btn btn-sm btn-primary" style="font-size: 0.7rem; padding: 0.2rem 0.6rem; font-weight: 700;" onclick="window.openKipLineConfigModal()" title="Mở công cụ cấu hình Line theo từng Kíp &amp; Hành Chính">
-          ⚙️ Cấu Hình Line Kíp
-        </button>
-        <button class="btn btn-sm" style="font-size: 0.7rem; padding: 0.2rem 0.55rem; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: #c4b5fd; cursor: pointer; border-radius: var(--radius-sm);" onclick="window.applyStandardManpowerToAll()" title="Áp dụng lại 100% định mức chuẩn từ Sheet Manpower theo lịch xoay ca cho toàn bộ các ngày">
-          🔄 Đặt lại định mức chuẩn
-        </button>
+        ${canManageMpConfig ? `
+          <button class="btn btn-sm btn-primary" style="font-size: 0.7rem; padding: 0.2rem 0.6rem; font-weight: 700;" onclick="window.openKipLineConfigModal()" title="Mở công cụ cấu hình Line theo từng Kíp &amp; Hành Chính">
+            ⚙️ Cấu Hình Line Kíp
+          </button>
+          <button class="btn btn-sm" style="font-size: 0.7rem; padding: 0.2rem 0.55rem; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: #c4b5fd; cursor: pointer; border-radius: var(--radius-sm);" onclick="window.applyStandardManpowerToAll()" title="Áp dụng lại 100% định mức chuẩn từ Sheet Manpower theo lịch xoay ca cho toàn bộ các ngày">
+            🔄 Đặt lại định mức chuẩn
+          </button>
+        ` : (isViewer ? `
+          <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 700; background: rgba(148, 163, 184, 0.12); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(148, 163, 184, 0.25);">👁️ Viewer (Chỉ xem)</span>
+        ` : `
+          <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.12); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.25);">✏️ Quyền Editor (Chỉnh sửa số người)</span>
+        `)}
       </div>
     ` : `
       <div class="shift-schedule-banner">
@@ -2794,12 +3268,18 @@ function renderDataMassView() {
           `;
         })()}
         <div style="margin-left: auto; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-          <button class="btn btn-sm btn-primary" style="font-size: 0.725rem; padding: 0.25rem 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);" onclick="window.openKipLineConfigModal()" title="Mở công cụ tự cấu hình, thêm/sửa/xóa Line và định mức nhân lực theo từng Kíp A, B, C, D và Hành Chính">
-            ⚙️ Cấu Hình Line Kíp
-          </button>
-          <button class="btn btn-sm" style="font-size: 0.725rem; padding: 0.25rem 0.65rem; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); color: #c4b5fd; cursor: pointer; border-radius: var(--radius-sm);" onclick="window.applyStandardManpowerToAll()" title="Áp dụng lại 100% định mức chuẩn từ Sheet Manpower theo lịch xoay ca cho toàn bộ các ngày">
-            🔄 Đặt lại định mức Sheet Manpower
-          </button>
+          ${canManageMpConfig ? `
+            <button class="btn btn-sm btn-primary" style="font-size: 0.725rem; padding: 0.25rem 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);" onclick="window.openKipLineConfigModal()" title="Mở công cụ tự cấu hình, thêm/sửa/xóa Line và định mức nhân lực theo từng Kíp A, B, C, D và Hành Chính">
+              ⚙️ Cấu Hình Line Kíp
+            </button>
+            <button class="btn btn-sm" style="font-size: 0.725rem; padding: 0.25rem 0.65rem; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.4); color: #c4b5fd; cursor: pointer; border-radius: var(--radius-sm);" onclick="window.applyStandardManpowerToAll()" title="Áp dụng lại 100% định mức chuẩn từ Sheet Manpower theo lịch xoay ca cho toàn bộ các ngày">
+              🔄 Đặt lại định mức Sheet Manpower
+            </button>
+          ` : (isViewer ? `
+            <span style="font-size: 0.725rem; color: #94a3b8; font-weight: 700; background: rgba(148, 163, 184, 0.12); padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem;">👁️ Chế độ Viewer (Chỉ xem)</span>
+          ` : `
+            <span style="font-size: 0.725rem; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.12); padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.25); display: inline-flex; align-items: center; gap: 0.35rem;">✏️ Quyền Editor (Chỉnh sửa số người)</span>
+          `)}
         </div>
       </div>
     `;
@@ -5840,6 +6320,10 @@ window.handleDataMassViewMode = function(mode) {
 };
 
 window.handleActualAttendanceEdit = function(dateStr, shift, stage, value, inputEl) {
+  if (window.UserAuth && !window.UserAuth.canEdit()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền sửa đổi nhân lực!');
+    return;
+  }
   const log = window.AppStore.saveActualAttendance(dateStr, shift, stage, value);
   if (inputEl) {
     inputEl.style.outline = '2px solid #10b981';
@@ -5857,6 +6341,10 @@ window.handleActualAttendanceEdit = function(dateStr, shift, stage, value, input
 };
 
 window.applyStandardManpowerToAll = function() {
+  if (window.UserAuth && !window.UserAuth.isAdmin()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Chỉ Quản Trị Viên (Admin) mới có quyền Đặt lại định mức Sheet Manpower!');
+    return;
+  }
   if (confirm('Khôi phục toàn bộ số nhân lực có mặt theo đúng định mức của Sheet Manpower (Assy 14ng/line, HT tổng theo kíp trực)?')) {
     localStorage.removeItem('AJAX_PROPLAN_ACTUAL_ATTENDANCE');
     if (window.AppStore) {
@@ -5877,6 +6365,10 @@ window.applyStandardManpowerToAll = function() {
 };
 
 window.handleSupplementEdit = function(dateStr, shift, stage, value, inputEl) {
+  if (window.UserAuth && !window.UserAuth.canEdit()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền sửa đổi nhân lực bổ sung!');
+    return;
+  }
   const log = window.AppStore.saveActualSupplement(dateStr, shift, stage, value);
   if (inputEl) {
     inputEl.style.outline = '2px solid #a855f7';
@@ -5899,6 +6391,10 @@ window.updateAttendanceHistoryBadge = function() {
 };
 
 window.handleSaveAllManpower = function() {
+  if (window.UserAuth && !window.UserAuth.canEdit()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền lưu dữ liệu nhân lực!');
+    return;
+  }
   try {
     localStorage.setItem('AJAX_PROPLAN_ACTUAL_ATTENDANCE', JSON.stringify(window.AppStore.actualAttendance));
     localStorage.setItem('AJAX_PROPLAN_ACTUAL_SUPPLEMENT', JSON.stringify(window.AppStore.actualSupplement));
@@ -5931,6 +6427,10 @@ window.openAttendanceHistoryModal = function() {
   }
 
   window.renderAttendanceHistoryTable();
+  const clearBtn = document.querySelector('button[onclick="handleClearAttendanceHistory()"]');
+  if (clearBtn) {
+    clearBtn.style.display = (window.UserAuth && !window.UserAuth.canEdit()) ? 'none' : 'inline-flex';
+  }
 };
 
 window.closeAttendanceHistoryModal = function() {
@@ -5941,6 +6441,10 @@ window.closeAttendanceHistoryModal = function() {
 
 window.handleAttendanceHistoryFilterChange = function() {
   window.renderAttendanceHistoryTable();
+  const clearBtn = document.querySelector('button[onclick="handleClearAttendanceHistory()"]');
+  if (clearBtn) {
+    clearBtn.style.display = (window.UserAuth && !window.UserAuth.canEdit()) ? 'none' : 'inline-flex';
+  }
 };
 
 window.renderAttendanceHistoryTable = function() {
@@ -6030,11 +6534,15 @@ window.renderAttendanceHistoryTable = function() {
           ${item.note || '--'}
         </td>
         <td style="text-align: center; white-space: nowrap;">
-          <button class="btn btn-secondary" style="padding: 0.2rem 0.55rem; font-size: 0.7rem; border-radius: 4px;"
-                  onclick="handleRestoreAttendanceHistory('${item.id}')"
-                  title="Khôi phục lại giá trị thực tế cũ (${item.oldValue || 0} ng) trước lần sửa này">
-            ↩️ Khôi phục
-          </button>
+          ${(window.UserAuth && !window.UserAuth.canEdit()) ? `
+            <span style="color: #64748b; font-size: 0.75rem; font-style: italic;">Chỉ xem</span>
+          ` : `
+            <button class="btn btn-secondary" style="padding: 0.2rem 0.55rem; font-size: 0.7rem; border-radius: 4px;"
+                    onclick="handleRestoreAttendanceHistory('${item.id}')"
+                    title="Khôi phục lại giá trị thực tế cũ (${item.oldValue || 0} ng) trước lần sửa này">
+              ↩️ Khôi phục
+            </button>
+          `}
         </td>
       </tr>
     `;
@@ -6042,6 +6550,10 @@ window.renderAttendanceHistoryTable = function() {
 };
 
 window.handleRestoreAttendanceHistory = function(logId) {
+  if (window.UserAuth && !window.UserAuth.canEdit()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền khôi phục lịch sử!');
+    return;
+  }
   const success = window.AppStore.restoreAttendanceHistoryItem(logId);
   if (success) {
     window.renderAttendanceHistoryTable();
@@ -6053,6 +6565,10 @@ window.handleRestoreAttendanceHistory = function(logId) {
 };
 
 window.handleClearAttendanceHistory = function() {
+  if (window.UserAuth && !window.UserAuth.canEdit()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền xóa lịch sử!');
+    return;
+  }
   if (confirm('Bạn có chắc chắn muốn xóa toàn bộ lịch sử nhập liệu nhân lực không?\nThao tác này sẽ xóa sạch nhật ký kiểm toán nhưng giữ nguyên số liệu thực tế hiện tại.')) {
     window.AppStore.clearAttendanceHistory();
     window.renderAttendanceHistoryTable();
@@ -6849,6 +7365,10 @@ function initVersionSwitcherUI() {
 window.initVersionSwitcherUI = initVersionSwitcherUI;
 
 window.switchAppVersion = function(ver) {
+  if (window.UserAuth && !window.UserAuth.isAdmin()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Chỉ Quản Trị Viên (Admin) mới có quyền chuyển đổi phiên bản hệ thống (V00 / V01)!');
+    return;
+  }
   if (ver !== 'V00' && ver !== 'V01') ver = 'V00';
   window.AppStore.setAppVersion(ver);
 
@@ -7249,16 +7769,17 @@ function renderSfpdReportView() {
               </td>
               ${sfpdDates.map(d => {
                 const mp = sfpd.manpowerDaily[d];
+                const canEditSfpd = window.UserAuth ? window.UserAuth.canEdit() : true;
                 return `
                   <td style="text-align: right; padding: 0.2rem 0.3rem;">
                     <input type="number" step="0.5" class="input-attendance" 
-                           value="${mp.actHt.day || ''}" placeholder="23" title="Nhập thực tế đi làm Hardtest Ca Ngày: ${d}"
-                           onchange="handleActualAttendanceEdit('${d}', 'Day', 'HARDTEST', this.value, this)" />
+                           ${canEditSfpd ? `title="Nhập thực tế đi làm Hardtest Ca Ngày: ${d}" onchange="handleActualAttendanceEdit('${d}', 'Day', 'HARDTEST', this.value, this)"` : `style="pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="Thực tế đi làm Hardtest Ca Ngày: ${d} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                           value="${mp.actHt.day || ''}" placeholder="23" />
                   </td>
                   <td style="text-align: right; padding: 0.2rem 0.3rem;">
                     <input type="number" step="0.5" class="input-attendance" 
-                           value="${mp.actHt.night || ''}" placeholder="23" title="Nhập thực tế đi làm Hardtest Ca Đêm: ${d}"
-                           onchange="handleActualAttendanceEdit('${d}', 'Night', 'HARDTEST', this.value, this)" />
+                           ${canEditSfpd ? `title="Nhập thực tế đi làm Hardtest Ca Đêm: ${d}" onchange="handleActualAttendanceEdit('${d}', 'Night', 'HARDTEST', this.value, this)"` : `style="pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="Thực tế đi làm Hardtest Ca Đêm: ${d} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                           value="${mp.actHt.night || ''}" placeholder="23" />
                   </td>
                 `;
               }).join('')}
@@ -7298,16 +7819,17 @@ function renderSfpdReportView() {
               </td>
               ${sfpdDates.map(d => {
                 const mp = sfpd.manpowerDaily[d];
+                const canEditSfpd = window.UserAuth ? window.UserAuth.canEdit() : true;
                 return `
                   <td style="text-align: right; padding: 0.2rem 0.3rem;">
                     <input type="number" step="0.5" class="input-attendance" 
-                           value="${mp.actAssy.day || ''}" placeholder="42" title="Nhập thực tế đi làm Assembly Ca Ngày: ${d}"
-                           onchange="handleActualAttendanceEdit('${d}', 'Day', 'ASSEMBLY', this.value, this)" />
+                           ${canEditSfpd ? `title="Nhập thực tế đi làm Assembly Ca Ngày: ${d}" onchange="handleActualAttendanceEdit('${d}', 'Day', 'ASSEMBLY', this.value, this)"` : `style="pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="Thực tế đi làm Assembly Ca Ngày: ${d} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                           value="${mp.actAssy.day || ''}" placeholder="42" />
                   </td>
                   <td style="text-align: right; padding: 0.2rem 0.3rem;">
                     <input type="number" step="0.5" class="input-attendance" 
-                           value="${mp.actAssy.night || ''}" placeholder="28" title="Nhập thực tế đi làm Assembly Ca Đêm: ${d}"
-                           onchange="handleActualAttendanceEdit('${d}', 'Night', 'ASSEMBLY', this.value, this)" />
+                           ${canEditSfpd ? `title="Nhập thực tế đi làm Assembly Ca Đêm: ${d}" onchange="handleActualAttendanceEdit('${d}', 'Night', 'ASSEMBLY', this.value, this)"` : `style="pointer-events: none; opacity: 0.85; background: transparent; border: 1px dashed rgba(255,255,255,0.15); cursor: default;" title="Thực tế đi làm Assembly Ca Đêm: ${d} (Chế độ Viewer - Chỉ xem)" disabled readonly`}
+                           value="${mp.actAssy.night || ''}" placeholder="28" />
                   </td>
                 `;
               }).join('')}
@@ -7862,6 +8384,10 @@ window.getStandardManpowerDefaults = function() {
 };
 
 window.openKipLineConfigModal = function() {
+  if (window.UserAuth && !window.UserAuth.isAdmin()) {
+    if (window.showToast) window.showToast('warning', '⚠️ Chỉ Quản Trị Viên (Admin) mới có quyền Cấu hình Line Kíp!');
+    return;
+  }
   const modal = document.getElementById('kipLineConfigModal');
   if (!modal) return;
 
@@ -8371,12 +8897,18 @@ window.handleToggleAddUserForm = function(forceShow) {
 
 window.handleFetchUsersList = async function() {
   const tbody = document.getElementById('userManagementTableBody');
+  const countBadge = document.getElementById('activeUsersCountBadge');
   if (!tbody) return;
+
+  // Đồng thời làm mới danh sách yêu cầu cấp quyền chờ Admin phê duyệt
+  if (typeof window.handleFetchAccessRequests === 'function') {
+    window.handleFetchAccessRequests();
+  }
 
   try {
     tbody.innerHTML = `
       <tr>
-        <td colspan="7" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">
+        <td colspan="8" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">
           ⏳ Đang tải danh sách người dùng từ máy chủ...
         </td>
       </tr>
@@ -8387,6 +8919,10 @@ window.handleFetchUsersList = async function() {
     const data = await res.json();
     const users = Array.isArray(data.users) ? data.users : [];
     window._serverUsersList = users;
+
+    if (countBadge) {
+      countBadge.textContent = `Tổng cộng: ${users.length} tài khoản`;
+    }
 
     // Synchronize passwords into local user roles
     users.forEach(u => {
@@ -8403,7 +8939,7 @@ window.handleFetchUsersList = async function() {
     if (users.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+          <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
             Chưa có người dùng nào. Hãy bấm "➕ Thêm Người Dùng" để tạo tài khoản mới.
           </td>
         </tr>
@@ -8428,18 +8964,30 @@ window.handleFetchUsersList = async function() {
 
       const maskedPass = u.password ? '••••••••' : '(Trống)';
       const rawPass = (u.password || '').replace(/"/g, '&quot;');
+      const empId = u.employeeId || '--';
+      const pos = u.position || u.description || '--';
+      const team = u.team || '--';
 
       html += `
         <tr data-username="${u.username}">
           <td style="text-align: center; font-weight: 700; color: var(--text-muted);">${idx + 1}</td>
           <td>
             <div style="display: flex; align-items: center; gap: 0.35rem;">
-              <span class="font-mono" style="font-weight: 800; color: var(--text-primary); font-size: 0.85rem;">${u.username}</span>
+              <span class="font-mono" style="font-weight: 800; color: #38bdf8; font-size: 0.85rem;">${u.username}</span>
               ${isSystemAdmin ? '<span style="font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #f59e0b; padding: 1px 5px; border-radius: 4px; font-weight: 800;">ROOT</span>' : ''}
             </div>
           </td>
           <td>
-            <div style="font-weight: 700; color: #38bdf8; font-size: 0.85rem;">${u.fullName || u.username}</div>
+            <div style="font-weight: 700; color: #f8fafc; font-size: 0.85rem;">${u.fullName || u.username}</div>
+          </td>
+          <td>
+            <div class="font-mono" style="color: #38bdf8; font-weight: 700; font-size: 0.775rem;">${empId}</div>
+            <div style="font-size: 0.72rem; color: #94a3b8;">${pos}</div>
+          </td>
+          <td>
+            <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);">
+              ${team}
+            </span>
           </td>
           <td>
             <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
@@ -8461,9 +9009,6 @@ window.handleFetchUsersList = async function() {
               </button>
             </div>
           </td>
-          <td style="color: var(--text-secondary); font-size: 0.8rem;">
-            ${u.description || '<span style="color: var(--text-muted); font-style: italic;">Không có</span>'}
-          </td>
           <td style="text-align: center;">
             ${!isSystemAdmin ? `
               <button type="button" class="btn btn-secondary" onclick="handleDeleteUser('${u.username}')" style="font-size: 0.725rem; padding: 0.25rem 0.55rem; color: #ef4444; border-color: rgba(239, 68, 68, 0.3);" title="Xóa tài khoản này">
@@ -8482,7 +9027,7 @@ window.handleFetchUsersList = async function() {
     console.error('handleFetchUsersList failed:', err);
     tbody.innerHTML = `
       <tr>
-        <td colspan="7" style="text-align: center; padding: 1.5rem; color: #ef4444;">
+        <td colspan="8" style="text-align: center; padding: 1.5rem; color: #ef4444;">
           ⚠️ Không thể tải danh sách người dùng từ máy chủ: ${err.message}.
           <div style="margin-top: 0.5rem;">
             <button type="button" class="btn btn-secondary" onclick="handleFetchUsersList()" style="font-size: 0.75rem; padding: 0.3rem 0.6rem;">

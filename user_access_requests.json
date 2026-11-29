@@ -1,0 +1,19 @@
+[
+  {
+    "id": "REQ_20261128_001",
+    "fullName": "Nguyễn Văn Hùng",
+    "employeeId": "AJAX-1088",
+    "position": "Kỹ thuật viên sửa chữa",
+    "team": "Team Hardtest WCA",
+    "username": "hung.ktv",
+    "password": "hungpass123",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "KTV phụ trách kiểm tra & sửa chữa chuyền Line 1A & 1C",
+    "status": "REJECTED",
+    "assignedRole": "",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-11-28 20:25:41",
+    "rejectReason": "Không phù hợp phân công nhiệm vụ hiện tại",
+    "createdAt": "2026-11-28 20:10:00"
+  }
+]

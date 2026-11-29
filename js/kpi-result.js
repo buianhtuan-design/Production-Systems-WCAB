@@ -445,6 +445,10 @@
    * Lưu target khi người dùng tự input
    */
   window.handleKpiUniversalTargetChange = function(inputElem, metric, district, stage, team) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền sửa đổi Target KPI!');
+      return;
+    }
     const raw = String(inputElem.value || '').trim();
     const key = `${metric}_${district}_${stage}_${team}`;
     if (!window.KpiResultStore.targetsMap) window.KpiResultStore.targetsMap = {};
@@ -524,6 +528,10 @@
    * Lưu Result khi người dùng tự input (dành cho Scrap, Blocked, Attendance...)
    */
   window.handleKpiUniversalResultChange = function(inputElem, metric, district, stage, team) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền sửa đổi Result KPI!');
+      return;
+    }
     const raw = String(inputElem.value || '').trim();
     const key = `${metric}_${district}_${stage}_${team}`;
     if (!window.KpiResultStore.resultsMap) window.KpiResultStore.resultsMap = {};
@@ -649,6 +657,10 @@
    * Lưu kết quả nhập tay trên bảng KPI Tổng Hợp và tức thì đánh giá lại Level + Kết luận
    */
   window.handleKpiSummaryResultChange = function(inputElem, processKey, metricKey) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền sửa đổi Result!');
+      return;
+    }
     const raw = String(inputElem.value || '').trim();
     const key = `summary_${processKey}_${metricKey}`;
     if (!window.KpiResultStore.summaryResultsMap) window.KpiResultStore.summaryResultsMap = {};
@@ -702,6 +714,10 @@
    * Khôi phục kết quả Bảng Tổng Hợp KPI về giá trị tự động từ dữ liệu gốc
    */
   window.handleResetKpiSummaryOverrides = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền khôi phục Result!');
+      return;
+    }
     if (confirm('Khôi phục các kết quả Bảng Tổng Hợp KPI về giá trị tự động từ dữ liệu cập nhật?')) {
       window.KpiResultStore.summaryResultsMap = {};
       try {
@@ -812,6 +828,7 @@
       { key: 'ASSEMBLY', label: 'ASSEMBLY', startIndex: 6 }
     ];
 
+    const canEditKpi = window.UserAuth ? window.UserAuth.canEdit() : true;
     let rowsHtml = '';
     let globalRowIdx = 0;
 
@@ -867,8 +884,8 @@
             <input type="text" class="kpi-summary-result-input font-mono" 
                    data-process="${proc.key}" data-metric="${baseInd.key}" 
                    value="${displayVal}" 
-                   onchange="handleKpiSummaryResultChange(this, '${proc.key}', '${baseInd.key}')" 
-                   title="Nhập kết quả để tự động đánh giá Level và Kết Luận (click vào để sửa)">
+                   ${canEditKpi ? `onchange="handleKpiSummaryResultChange(this, '${proc.key}', '${baseInd.key}')"` : 'disabled readonly style="pointer-events: none; opacity: 0.85; background: transparent; cursor: default;"'} 
+                   title="${canEditKpi ? 'Nhập kết quả để tự động đánh giá Level và Kết Luận (click vào để sửa)' : 'Chế độ Chỉ Xem (Viewer)'}">
           </td>
           <td class="td-eval" id="eval_${proc.key}_${baseInd.key}">${evalObj.levelBadgeHtml}</td>
           <td class="td-concl" id="concl_${proc.key}_${baseInd.key}">
@@ -904,9 +921,15 @@
             <button type="button" class="btn btn-sm btn-outline" onclick="handleCopyKpiSummaryTable()" style="font-size: 0.725rem; font-weight: 700; padding: 0.25rem 0.6rem; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4);" title="Copy bảng Tổng Hợp KPI vào clipboard (dán Google Sheets / Excel)">
               <span>📋 Copy Bảng KPI</span>
             </button>
+            ${canEditKpi ? `
             <button type="button" class="btn btn-sm btn-outline" onclick="handleResetKpiSummaryOverrides()" style="font-size: 0.725rem; font-weight: 700; padding: 0.25rem 0.6rem; color: #94a3b8; border-color: rgba(148, 163, 184, 0.3);" title="Khôi phục lại các giá trị Result tự động từ dữ liệu cập nhật">
               <span>🔄 Reset Data Gốc</span>
             </button>
+            ` : `
+            <span class="badge" style="background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem;">
+              👁️ Viewer (Chỉ xem)
+            </span>
+            `}
           </div>
         </div>
 
@@ -1075,6 +1098,8 @@
     if (!container) return;
 
     const st = window.KpiResultStore;
+    const canEditKpi = window.UserAuth ? window.UserAuth.canEdit() : true;
+    const kpiDisAttr = canEditKpi ? '' : 'disabled readonly style="pointer-events: none; opacity: 0.85; background: transparent; cursor: default;"';
     const allData = getCurrentProductivityData();
     const activeRemarksList = getMasterRemarksList();
     st.remarksMap = buildRemarksLookupMap(activeRemarksList);
@@ -1360,6 +1385,7 @@
               </button>
 
               <!-- 4b. Nút Tự Động Đẩy Target Level 5 Xuống Từng Team -->
+              ${canEditKpi ? `
               <button type="button" class="btn btn-sm btn-outline" onclick="handleKpiApplyLevel5ToAllTeams()" style="font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08);" title="Tự động đẩy Target Level 5 từ Bảng Tổng Hợp KPI xuống cho từng mục và từng Team">
                 <span>🎯 Đẩy Target Level 5 Xuống Teams</span>
               </button>
@@ -1368,6 +1394,11 @@
               <button type="button" class="btn btn-sm btn-primary" onclick="openKpiUploadModal()" style="font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem; box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);">
                 <span>📤 Upload Data</span>
               </button>
+              ` : `
+              <span class="badge" style="background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.725rem; font-weight: 700; padding: 0.3rem 0.65rem;">
+                👁️ Chế độ Viewer (Chỉ xem)
+              </span>
+              `}
 
             </div>
 
@@ -1512,6 +1543,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(34, 197, 94, 0.6);">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="0.1" value="${sfpdData.prodTarget}" class="font-mono"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalTargetChange(this, 'prod', 'SFPD', 'SFPD', 'ALL')"
                                style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                       </div>
@@ -1532,6 +1564,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(34, 197, 94, 0.6);">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="0.1" value="${sfpdData.remTarget}" class="font-mono"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalTargetChange(this, 'rem', 'SFPD', 'SFPD', 'ALL')"
                                style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                       </div>
@@ -1550,6 +1583,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(34, 197, 94, 0.6);">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="0.1" value="${sfpdData.attTarget}" class="font-mono kpi-target-input-att"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalTargetChange(this, 'att', 'SFPD', 'SFPD', 'ALL')"
                                style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                       </div>
@@ -1557,6 +1591,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="any" value="${sfpdData.attResultInput}" class="font-mono kpi-result-input-att" placeholder="-"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalResultChange(this, 'att', 'SFPD', 'SFPD', 'ALL')"
                                title="Nhập kết quả Attendance (%) thực tế cho toàn nhà máy"
                                style="width: 50px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${sfpdAttPass === true ? '#34d399' : (sfpdAttPass === false ? '#f87171' : '#ffffff')}; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(6, 182, 212, 0.45); border-radius: 3px; text-align: right; outline: none;">
@@ -1575,6 +1610,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(34, 197, 94, 0.6);">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="any" value="${sfpdData.scrapTarget}" class="font-mono kpi-target-input-scrap" placeholder="-"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalTargetChange(this, 'scrap', 'SFPD', 'SFPD', 'ALL')"
                                style="width: 48px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                       </div>
@@ -1582,6 +1618,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="any" value="${sfpdData.scrapResultInput}" class="font-mono kpi-result-input-scrap" placeholder="-"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalResultChange(this, 'scrap', 'SFPD', 'SFPD', 'ALL')"
                                title="Nhập kết quả Scrap (%) thực tế"
                                style="width: 54px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${sfpdScrapPass === true ? '#34d399' : (sfpdScrapPass === false ? '#f87171' : '#ffffff')}; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 3px; text-align: right; outline: none;">
@@ -1600,6 +1637,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(34, 197, 94, 0.6);">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="1" value="${sfpdData.blockedTarget}" class="font-mono kpi-target-input-blocked" placeholder="-"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalTargetChange(this, 'blocked', 'SFPD', 'SFPD', 'ALL')"
                                style="width: 48px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                       </div>
@@ -1607,6 +1645,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="any" value="${sfpdData.blockedResultInput}" class="font-mono kpi-result-input-blocked" placeholder="-"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalResultChange(this, 'blocked', 'SFPD', 'SFPD', 'ALL')"
                                title="Nhập kết quả Blocked batches thực tế"
                                style="width: 54px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${sfpdBlockedPass === true ? '#34d399' : (sfpdBlockedPass === false ? '#f87171' : '#ffffff')}; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(244, 63, 94, 0.45); border-radius: 3px; text-align: right; outline: none;">
@@ -1625,6 +1664,7 @@
                     <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(34, 197, 94, 0.6);">
                       <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                         <input type="number" step="0.1" value="${sfpdData.clipTarget}" class="font-mono"
+                               ${kpiDisAttr}
                                oninput="handleKpiUniversalTargetChange(this, 'clip', 'SFPD', 'SFPD', 'ALL')"
                                style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                       </div>
@@ -1836,6 +1876,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(59, 130, 246, 0.25);">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="0.1" value="${prodTarget}" class="font-mono"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalTargetChange(this, 'prod', '${item.district}', '${item.stage}', '${item.team}')"
                                    style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
                           </div>
@@ -1853,6 +1894,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(168, 85, 247, 0.25);">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="0.1" value="${remTarget}" class="font-mono"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalTargetChange(this, 'rem', '${item.district}', '${item.stage}', '${item.team}')"
                                    style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
                           </div>
@@ -1870,6 +1912,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(6, 182, 212, 0.25);">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="0.1" value="${attTarget}" class="font-mono kpi-target-input-att"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalTargetChange(this, 'att', '${item.district}', '${item.stage}', '${item.team}')"
                                    style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
                           </div>
@@ -1877,6 +1920,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="any" value="${attResultInput}" class="font-mono kpi-result-input-att" placeholder="-"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalResultChange(this, 'att', '${item.district}', '${item.stage}', '${item.team}')"
                                    title="Nhập kết quả Attendance (%) cho ${item.team}"
                                    style="width: 50px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${attPass === true ? '#34d399' : (attPass === false ? '#f87171' : '#f8fafc')}; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(6, 182, 212, 0.35); border-radius: 3px; text-align: right; outline: none;">
@@ -1895,6 +1939,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(245, 158, 11, 0.25);">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="any" value="${scrapTarget}" class="font-mono kpi-target-input-scrap" placeholder="-"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalTargetChange(this, 'scrap', '${item.district}', '${item.stage}', '${item.team}')"
                                    style="width: 48px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
                           </div>
@@ -1902,6 +1947,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="any" value="${scrapResultInput}" class="font-mono kpi-result-input-scrap" placeholder="-"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalResultChange(this, 'scrap', '${item.district}', '${item.stage}', '${item.team}')"
                                    title="Nhập kết quả Scrap (%) cho ${item.team}"
                                    style="width: 54px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${scrapPass === true ? '#34d399' : (scrapPass === false ? '#f87171' : '#f8fafc')}; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
@@ -1920,6 +1966,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(244, 63, 94, 0.25);">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="1" value="${blockedTarget}" class="font-mono kpi-target-input-blocked" placeholder="-"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalTargetChange(this, 'blocked', '${item.district}', '${item.stage}', '${item.team}')"
                                    style="width: 48px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
                           </div>
@@ -1927,6 +1974,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="any" value="${blockedResultInput}" class="font-mono kpi-result-input-blocked" placeholder="-"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalResultChange(this, 'blocked', '${item.district}', '${item.stage}', '${item.team}')"
                                    title="Nhập kết quả Blocked batches cho ${item.team}"
                                    style="width: 54px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${blockedPass === true ? '#34d399' : (blockedPass === false ? '#f87171' : '#f8fafc')}; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 3px; text-align: right; outline: none;">
@@ -1945,6 +1993,7 @@
                         <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(16, 185, 129, 0.25);">
                           <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                             <input type="number" step="0.1" value="${clipTarget}" class="font-mono" placeholder="-"
+                                   ${kpiDisAttr}
                                    oninput="handleKpiUniversalTargetChange(this, 'clip', '${item.district}', '${item.stage}', '${item.team}')"
                                    style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 3px; text-align: right; outline: none;">
                           </div>
@@ -1994,6 +2043,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(234, 179, 8, 0.5);">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="0.1" value="${aveProdTarget}" class="font-mono"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalTargetChange(this, 'prod', '${group.district}', '${group.stage}', 'Ave')"
                                  style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                         </div>
@@ -2011,6 +2061,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(234, 179, 8, 0.5);">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="0.1" value="${aveRemTarget}" class="font-mono"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalTargetChange(this, 'rem', '${group.district}', '${group.stage}', 'Ave')"
                                  style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                         </div>
@@ -2028,6 +2079,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(234, 179, 8, 0.5);">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="0.1" value="${aveAttTarget}" class="font-mono kpi-target-input-att"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalTargetChange(this, 'att', '${group.district}', '${group.stage}', 'Ave')"
                                  style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                         </div>
@@ -2035,6 +2087,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="any" value="${aveAttResultInput}" class="font-mono kpi-result-input-att" placeholder="-"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalResultChange(this, 'att', '${group.district}', '${group.stage}', 'Ave')"
                                  title="Nhập kết quả Attendance (%) trung bình cho Stage ${group.stage}"
                                  style="width: 50px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${aveAttPass === true ? '#34d399' : (aveAttPass === false ? '#f87171' : '#fef08a')}; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(6, 182, 212, 0.45); border-radius: 3px; text-align: right; outline: none;">
@@ -2053,6 +2106,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(234, 179, 8, 0.5);">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="any" value="${aveScrapTarget}" class="font-mono kpi-target-input-scrap" placeholder="-"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalTargetChange(this, 'scrap', '${group.district}', '${group.stage}', 'Ave')"
                                  style="width: 48px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                         </div>
@@ -2060,6 +2114,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="any" value="${aveScrapResultInput}" class="font-mono kpi-result-input-scrap" placeholder="-"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalResultChange(this, 'scrap', '${group.district}', '${group.stage}', 'Ave')"
                                  title="Nhập kết quả Scrap (%) trung bình cho Stage ${group.stage}"
                                  style="width: 54px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${aveScrapPass === true ? '#34d399' : (aveScrapPass === false ? '#f87171' : '#fef08a')}; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 3px; text-align: right; outline: none;">
@@ -2078,6 +2133,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(234, 179, 8, 0.5);">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="1" value="${aveBlockedTarget}" class="font-mono kpi-target-input-blocked" placeholder="-"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalTargetChange(this, 'blocked', '${group.district}', '${group.stage}', 'Ave')"
                                  style="width: 48px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                         </div>
@@ -2085,6 +2141,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap;">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="any" value="${aveBlockedResultInput}" class="font-mono kpi-result-input-blocked" placeholder="-"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalResultChange(this, 'blocked', '${group.district}', '${group.stage}', 'Ave')"
                                  title="Nhập kết quả Blocked batches trung bình cho Stage ${group.stage}"
                                  style="width: 54px; padding: 0.15rem 0.25rem; font-size: 0.725rem; font-weight: 800; color: ${aveBlockedPass === true ? '#34d399' : (aveBlockedPass === false ? '#f87171' : '#fef08a')}; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(244, 63, 94, 0.45); border-radius: 3px; text-align: right; outline: none;">
@@ -2103,6 +2160,7 @@
                       <td style="padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; border-left: 2px solid rgba(234, 179, 8, 0.5);">
                         <div style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.2rem;">
                           <input type="number" step="0.1" value="${aveClipTarget}" class="font-mono" placeholder="-"
+                                 ${kpiDisAttr}
                                  oninput="handleKpiUniversalTargetChange(this, 'clip', '${group.district}', '${group.stage}', 'Ave')"
                                  style="width: 44px; padding: 0.15rem 0.25rem; font-size: 0.7rem; font-weight: 800; color: #fbbf24; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 3px; text-align: right; outline: none;">
                         </div>
@@ -2371,6 +2429,10 @@
    * Quản lý Modal Upload Data
    */
   window.openKpiUploadModal = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp hoặc cập nhật dữ liệu KPI!');
+      return;
+    }
     const m = document.getElementById('kpiUploadModalOverlay');
     if (m) m.style.display = 'flex';
   };
@@ -2550,6 +2612,10 @@
    * Ưu tiên gọi API /api/sync-kpi trên máy chủ local, fallback sang CSV Google Sheets
    */
   window.handleKpiLiveSyncGoogleSheet = async function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền đồng bộ dữ liệu KPI!');
+      return;
+    }
     const btn = document.getElementById('btnKpiLiveSync');
     if (btn) {
       btn.disabled = true;
@@ -2634,6 +2700,10 @@
    * Xử lý đọc file CSV upload
    */
   window.handleKpiFileInputChange = function(event) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp file KPI!');
+      return;
+    }
     const file = event.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
@@ -2649,6 +2719,10 @@
    * Áp dụng dữ liệu dán từ textarea
    */
   window.handleApplyKpiPasteData = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền áp dụng dữ liệu KPI!');
+      return;
+    }
     const textarea = document.getElementById('kpiPasteTextarea');
     const text = textarea?.value?.trim();
     if (!text) {
@@ -2723,6 +2797,10 @@
    * Khôi phục dữ liệu gốc
    */
   window.handleResetKpiProductivityDefault = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền khôi phục dữ liệu KPI!');
+      return;
+    }
     window.KpiResultStore.customProductivityData = null;
     window.KpiResultStore.customRemarksData = null;
     window.KpiResultStore.customScrapData = null;

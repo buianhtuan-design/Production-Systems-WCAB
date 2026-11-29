@@ -782,6 +782,8 @@
     const container = document.getElementById(containerId);
     if (!container) return;
 
+    const canEditClips = window.UserAuth ? window.UserAuth.canEdit() : true;
+
     const dataObj = window.buildClipsAllPlanData();
     const allRows = dataObj.rows;
     const stats = dataObj.stats;
@@ -949,6 +951,7 @@
             <!-- ACTION BUTTONS -->
             <div class="clips-actions-wrap">
               <!-- Nút Loading Plan Mới (Chuẩn bị cho T11) -->
+              ${canEditClips ? `
               <button type="button" 
                 id="btnLoadingClipsPlan"
                 class="btn btn-sm btn-accent clips-btn-action clips-btn-loading-plan"
@@ -957,6 +960,11 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 <span>📥 Loading Plan Mới</span>
               </button>
+              ` : `
+              <span class="badge" style="background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.725rem; font-weight: 700; padding: 0.3rem 0.65rem; display: inline-flex; align-items: center; gap: 0.35rem;">
+                👁️ Viewer (Chỉ xem)
+              </span>
+              `}
 
               <!-- Nút Copy Google Sheet -->
               <button type="button" 
@@ -1616,6 +1624,12 @@
    * Mở modal Loading Kế hoạch Clips All mới
    */
   window.handleOpenLoadingClipsPlanModal = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp kế hoạch Clips All mới!', 'warning');
+      }
+      return;
+    }
     const modal = document.getElementById('clipsLoadingPlanModal');
     if (modal) {
       modal.style.display = 'flex';
@@ -1745,6 +1759,12 @@
    * Thực hiện Loading Plan trực tiếp từ Google Sheet ("Clip Alls")
    */
   window.handleExecuteLoadingClipsOnline = async function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp kế hoạch Clips All mới!', 'warning');
+      }
+      return;
+    }
     const monthKey = (document.getElementById('inputClipsNewMonthKey')?.value || '2026-11').trim();
     const monthLabel = (document.getElementById('inputClipsNewMonthLabel')?.value || 'Tháng 11/2026 (01/Nov - 30/Nov)').trim();
     const progressEl = document.getElementById('clipsOnlineSyncProgress');
@@ -1867,6 +1887,12 @@
    * Nạp Plan qua ô dán dữ liệu thủ công
    */
   window.handleExecuteLoadingClipsManual = function() {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp kế hoạch Clips All mới!', 'warning');
+      }
+      return;
+    }
     const text = document.getElementById('clipsManualPasteText')?.value || '';
     const monthKey = (document.getElementById('inputClipsNewMonthKey')?.value || '2026-11').trim();
     const monthLabel = (document.getElementById('inputClipsNewMonthLabel')?.value || 'Tháng 11/2026 (01/Nov - 30/Nov)').trim();
@@ -1957,6 +1983,12 @@
    * Đọc file CSV/JSON tải lên
    */
   window.handleClipsFileUpload = function(e) {
+    if (window.UserAuth && !window.UserAuth.canEdit()) {
+      if (typeof window.showToast === 'function') {
+        window.showToast('⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền tải tệp Clips All mới!', 'warning');
+      }
+      return;
+    }
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
