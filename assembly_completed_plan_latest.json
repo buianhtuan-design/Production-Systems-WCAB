@@ -1,15 +1,15 @@
 {
-  "id": "PLAN_1795918731042_en8g",
-  "createdAt": "2026-11-29T02:18:50.131Z",
+  "id": "PLAN_1795960762438_e82c",
+  "createdAt": "2026-11-29T13:59:21.494Z",
   "dateStr": "29/11/2026",
-  "timeStr": "09:18:50",
+  "timeStr": "20:59:21",
   "planner": "Nguyễn Tuấn Lịch",
-  "stage": "ASSEMBLY",
-  "modelsCount": 57,
-  "grandPlan": 48115,
-  "grandFact": 39620,
-  "grandPlanDay": 5349,
-  "grandPlanNight": 3878,
+  "stage": "TOTAL_HARDTEST",
+  "modelsCount": 8,
+  "grandPlan": 44663,
+  "grandFact": 39190,
+  "grandPlanDay": 6301,
+  "grandPlanNight": 4881,
   "workingLinesDay": [
     "1",
     "2",
@@ -34,7 +34,7 @@
   ],
   "snapshot": {
     "plannerName": "Nguyễn Tuấn Lịch",
-    "selectedCapacityStage": "ASSEMBLY",
+    "selectedCapacityStage": "TOTAL_HARDTEST",
     "stageFilter": "ASSEMBLY",
     "simFromDate": "2026-11-26",
     "simToDate": "2026-11-29",
@@ -678,7 +678,7 @@
       "ASSEMBLY___MotionProtect Outdoor (9AU) white___Ajax MotionProtect Outdoor (9AU) white (напівфабрикат)": "không có mạch",
       "ASSEMBLY___Hub 2 Plus (AU/AUX)___Ajax Hub 2 Plus (9AU/AUX) black (напівфабрикат)": "không có mạch",
       "ASSEMBLY___Keypad white(9xx)___Ajax Keypad (9NA) white (напівфабрикат)": "Không có mạch",
-      "HARD TEST___KeyPad TouchScreen (8xx)___Ajax, KPG.001.PRX.000v4_KPTJ_HRD": "Mạch sữa chữa",
+      "HARD TEST___KeyPad TouchScreen (8xx)___Ajax, KPG.001.PRX.000v4_KPTJ_HRD": "Mạch chưa Lag, mạch đã được cắt ra cần phải lag  bằng tay, thứ 2 cần các bên xác nhận",
       "HARD TEST___Hub 4G white (915)_ULA___Ajax, HB3.002.MBR.001v5_[HB1-9xx-66W-ULA]_white_HRD": "lỗi NG báo phế",
       "HARD TEST___Hub 4G black (915)_ULA___Ajax, HB3.002.MBR.001v5_[HB1-9xx-66W-ULA]_black_HRD": "lỗi NG báo sửa chữa",
       "ASSEMBLY___MotionCam HDR (8xx) white___Ajax MotionCam HDR (8EU) white (напівфабрикат)": "không có mạch",
@@ -762,17 +762,17 @@
     },
     "hardtestState": {
       "hardtestSimFromDate": "2026-11-26",
-      "hardtestSimToDate": "2026-11-28",
+      "hardtestSimToDate": "2026-11-29",
       "hardtestSimShiftType": "FULL_DAY",
       "hardtestSimStageFilter": "ALL",
       "hardtestSimGroupFilter": "ALL",
       "hardtestSimStatusFilter": "GAP_NEGATIVE",
       "hardtestSimSearchVal": "",
       "hardtestWorkingKipsDay": [
-        "HT C"
+        "HT B"
       ],
       "hardtestWorkingKipsNight": [
-        "HT D"
+        "HT A"
       ],
       "_htKipsManualConfigured": true,
       "hardtestManpowerOverrideDay": null,
@@ -904,7 +904,9 @@
         "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.MBR.001v5_DCOJ_8EU_white_HRD": 2,
         "HARD TEST___Hub 2 4G white___Ajax, HB2.006.MBR.001v0_HB2_66A_ECG_8EU_white_HRD": 2,
         "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD": 5,
-        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8MA_white_HRD": 4
+        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8MA_white_HRD": 4,
+        "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD": 4,
+        "HARD TEST___KeyPad TouchScreen (8xx)___Ajax, KPG.001.PRX.000v4_KPTJ_HRD": 0
       },
       "hardtestManualManNight": {
         "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD": 2,
@@ -928,7 +930,9 @@
         "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.MBR.001v5_DCOJ_8EU_white_HRD": 1,
         "HARD TEST___Hub 2 4G white___Ajax, HB2.006.MBR.001v0_HB2_66A_ECG_8EU_white_HRD": 1,
         "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD": 1,
-        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8MA_white_HRD": 2
+        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8MA_white_HRD": 2,
+        "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD": 2,
+        "HARD TEST___KeyPad TouchScreen (8xx)___Ajax, KPG.001.PRX.000v4_KPTJ_HRD": 1
       },
       "hardtestManualPlanNight": {
         "HARD TEST___MotionCam Outdoor (915) white___Ajax, MCO.001.MBR.001v13_MCOJ_9AU_white_HRD": 2,
@@ -938,14 +942,15 @@
         "HARD TEST___HomeSiren white___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_WL_white_HRD": 132,
         "FOCUS___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD": 479,
         "HARD TEST___Hub 2 4G white___Ajax, HB2.006.MBR.001v0_HB2_66A_ECG_8EU_white_HRD": 692,
-        "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP": 780,
+        "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP": 1050,
         "HARD TEST___DualCurtain Outdoor___Ajax, DCO.001.MBR.001v5_DCOJ_9AU_white_HRD": 1,
         "HARD TEST___StreetSiren black___Ajax, SS.005.MBR.001v2_SSJ_8EU_black_HRD": 1600,
         "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_WL_white_HRD": 111,
         "HARD TEST___KeyPad TouchScreen___Ajax, KeypadDisplayModule_5.0LCD_CapacitiveTouch_HRD___WCB": 780,
         "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP___WCA": 960,
         "FOCUS___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 900,
-        "HARD TEST___KeyPad TouchScreen white NA___Ajax, KPG.001.MBU.001v1_KPTJ_9NA_white_HRD___WCB": 60
+        "HARD TEST___KeyPad TouchScreen white NA___Ajax, KPG.001.MBU.001v1_KPTJ_9NA_white_HRD___WCB": 60,
+        "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD": 3250
       },
       "hardtestManualTb": {
         "HARD TEST___DoorProtect___Ajax, DP.011.MBR.001v3_DPJ_8EU_white_HRD": 6,
@@ -999,11 +1004,8 @@
         "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.PIR.001v4_DIP": 0
       },
       "hardtestManualSeqsDay": {
-        "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP": "1C",
         "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_white_HRD": "1C",
-        "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_WL_white_HRD": "1C",
         "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8IN_white_HRD": "1C",
-        "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD": "1C",
         "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.MBR.001v5_DCOJ_8EU_white_HRD": "1C",
         "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_WL_white_HRD": "1C",
         "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP___WCA": "1C",
@@ -1019,7 +1021,8 @@
         "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8MA_white_HRD___WCB": "1C"
       },
       "hardtestManualSeqsNight": {
-        "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_WL_white_HRD": "1D"
+        "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_WL_white_HRD": "1D",
+        "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP": "1"
       }
     }
   }
