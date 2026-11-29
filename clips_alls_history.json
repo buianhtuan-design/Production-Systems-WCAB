@@ -7,10 +7,10 @@
     "2026-11": {
       "month": "2026-11",
       "monthLabel": "Tháng 11/2026",
-      "archivedAt": "2026-11-30 03:32:47",
+      "archivedAt": "2026-11-30 04:24:45",
       "totalItems": 278,
       "totalPlan": 485822.0,
-      "totalSheetFact": 483976.0,
+      "totalSheetFact": 484865.0,
       "qtyAllDevice": 278,
       "qtyDoneDevice": 237,
       "qtyNotDoneDevice": 41,
@@ -362,7 +362,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9NA) white датчик диму та температури",
           "plan": 222.0,
-          "sheetFact": 214.0,
+          "sheetFact": 533.0,
           "done": 1,
           "isDone": true
         },
@@ -422,7 +422,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP white датчик диму, температури та чадного газу",
           "plan": 27.0,
-          "sheetFact": 2839.0,
+          "sheetFact": 3316.0,
           "done": 1,
           "isDone": true
         },
@@ -642,7 +642,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 16298.0,
-          "sheetFact": 16092.0,
+          "sheetFact": 16185.0,
           "done": 1,
           "isDone": true
         },
@@ -3144,7 +3144,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9NA) white датчик диму та температури",
           "plan": 222.0,
-          "sheetFact": 214.0,
+          "sheetFact": 533.0,
           "done": 1,
           "isDone": true
         },
@@ -3204,7 +3204,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP white датчик диму, температури та чадного газу",
           "plan": 27.0,
-          "sheetFact": 2839.0,
+          "sheetFact": 3316.0,
           "done": 1,
           "isDone": true
         },
@@ -3424,7 +3424,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 16298.0,
-          "sheetFact": 16092.0,
+          "sheetFact": 16185.0,
           "done": 1,
           "isDone": true
         },
