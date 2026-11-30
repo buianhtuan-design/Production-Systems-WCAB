@@ -19,5 +19,16 @@
     "createdAt": "2026-11-30T12:46:41.000Z",
     "description": "Nhân Viên - Sản Xuất",
     "updatedAt": "2026-11-30T12:46:51.000Z"
+  },
+  {
+    "username": "testuser1",
+    "fullName": "Test User 1",
+    "employeeId": "",
+    "position": "",
+    "team": "",
+    "role": "ktv",
+    "password": "123",
+    "createdAt": "2026-11-30T16:36:31.000Z",
+    "description": ""
   }
 ]
