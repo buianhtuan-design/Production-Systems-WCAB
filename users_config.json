@@ -64,5 +64,16 @@
     "password": "Giahuy2026#",
     "status": "active",
     "createdAt": "2026-11-30T10:24:22.732Z"
+  },
+  {
+    "username": "Que",
+    "fullName": "Dang Quang Que",
+    "employeeId": "Ajax12345",
+    "position": "WC",
+    "team": "Fire",
+    "role": "viewer",
+    "password": "que123",
+    "status": "active",
+    "createdAt": "2026-11-30T10:24:31.618Z"
   }
 ]
