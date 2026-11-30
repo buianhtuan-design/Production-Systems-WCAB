@@ -222,6 +222,13 @@
   }
 
   function showRequireAuthModal() {
+    if (typeof window.openRoleSwitchModal === 'function') {
+      window.openRoleSwitchModal();
+      if (window.showToast) {
+        window.showToast('warning', '🔒 Bạn cần đăng nhập tài khoản KTV hoặc Admin để tiếp nhận và lưu dữ liệu sửa chữa!');
+      }
+      return;
+    }
     const modal = document.getElementById('authRequireModal');
     if (modal) {
       modal.style.display = 'flex';

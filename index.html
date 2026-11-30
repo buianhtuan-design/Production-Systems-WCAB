@@ -288,16 +288,19 @@
           </span>
         </div>
 
-        <div class="top-nav-actions">
-          <!-- User Role Status Badge (Click to Switch Role) -->
-          <div id="topNavRoleBadge" class="top-nav-role-badge role-admin" onclick="openRoleSwitchModal()" title="Bấm để xem quyền hạn hoặc đổi vai trò (Admin / Chỉnh sửa / Chỉ xem)">
-            <span class="role-icon">👑</span>
+        <div class="top-nav-actions" style="display: flex; align-items: center; gap: 0.5rem;">
+          <!-- User Role Status Badge & Action -->
+          <div id="topNavRoleBadge" class="top-nav-role-badge role-viewer" onclick="openRoleSwitchModal()" title="Bấm để xem quyền hạn hoặc đăng nhập (Lập KH / KTV / Admin)">
+            <span class="role-icon">👁️</span>
             <div class="role-text-wrap">
-              <span class="role-name">Admin</span>
-              <span class="role-tag">Toàn quyền</span>
+              <span class="role-name">Khách Xem</span>
+              <span class="role-tag">Chỉ Xem</span>
             </div>
             <span class="role-arrow">▾</span>
           </div>
+          <button id="topNavLoginBtn" type="button" class="btn btn-primary" onclick="openRoleSwitchModal()" style="font-size: 0.75rem; padding: 0.35rem 0.7rem; font-weight: 700; background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;">
+            <span>🔑 Đăng Nhập</span>
+          </button>
 
           <!-- Version Switcher Pill (V00 vs V01) -->
           <div class="scale-switcher version-switcher-group" id="versionSwitcherGroup" title="Chuyển đổi phiên bản phần mềm (V00: Gốc, V01: Tách WCA/WCB từ 27/11/2026)">
@@ -1704,7 +1707,7 @@
                   <!-- Mật Khẩu -->
                   <div class="form-group" style="margin: 0;">
                     <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Mật Khẩu Đăng Nhập *</label>
-                    <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Mật khẩu đăng nhập (mặc định: 123456)..." required value="123456" style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+                    <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Nhập mật khẩu tài khoản..." required value="" style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
                   </div>
                   <!-- Phân Quyền -->
                   <div class="form-group" style="margin: 0;">
@@ -2241,89 +2244,92 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- ROLE MANAGEMENT & SWITCH MODAL             -->
+  <!-- ROLE MANAGEMENT & LOGIN MODAL              -->
   <!-- ========================================== -->
-  <div id="roleSwitchModal" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 99999;">
-    <div class="modal-card role-modal-card">
-      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-glass);">
-        <div class="modal-title-wrap" style="display: flex; align-items: center; gap: 0.5rem;">
-          <span style="font-size: 1.25rem;">🛡️</span>
-          <h3 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: #fff;">Quản Lý Phân Quyền &amp; Đổi Vai Trò</h3>
+  <div id="roleSwitchModal" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+    <div class="modal-card role-modal-card" style="max-width: 520px; width: 100%; background: #1e293b; border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.65); overflow: hidden;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(15, 23, 42, 0.75);">
+        <div class="modal-title-wrap" style="display: flex; align-items: center; gap: 0.6rem;">
+          <span style="font-size: 1.35rem;">🛡️</span>
+          <div>
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #fff;">Đăng Nhập &amp; Phân Quyền Hệ Thống</h3>
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 2px;">Chế độ xem tự do (Viewer) — Đăng nhập để kích hoạt quyền Lập KH / KTV</div>
+          </div>
         </div>
-        <button type="button" class="btn-close-modal" onclick="closeRoleSwitchModal()" style="background: none; border: none; color: #94a3b8; font-size: 1.15rem; cursor: pointer;">✕</button>
+        <button type="button" class="btn-close-modal" onclick="closeRoleSwitchModal()" style="background: none; border: none; color: #94a3b8; font-size: 1.25rem; cursor: pointer; padding: 4px;">✕</button>
       </div>
 
-      <div class="role-modal-body" style="padding: 1.25rem;">
+      <div class="role-modal-body" style="padding: 1.25rem 1.4rem;">
         <!-- Current Active Role Banner -->
-        <div class="current-role-banner" id="currentRoleBanner">
-          <div class="current-role-left">
-            <span class="current-role-avatar" id="modalRoleAvatar">👑</span>
+        <div class="current-role-banner" id="currentRoleBanner" style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; border-radius: 10px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.25); margin-bottom: 1.15rem;">
+          <div class="current-role-left" style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="current-role-avatar" id="modalRoleAvatar" style="font-size: 1.75rem;">👁️</span>
             <div>
-              <div class="current-role-title" id="modalRoleTitle">Quản Trị Viên (Admin)</div>
-              <div class="current-role-desc" id="modalRoleDesc">Đang có toàn quyền quản trị, đồng bộ Google Sheets và cấu hình hệ thống.</div>
+              <div class="current-role-title" id="modalRoleTitle" style="font-weight: 800; font-size: 0.95rem; color: #38bdf8;">Chỉ Xem (Viewer)</div>
+              <div class="current-role-desc" id="modalRoleDesc" style="font-size: 0.75rem; color: #cbd5e1; line-height: 1.35;">Đang ở chế độ xem tự do tra cứu toàn bộ kế hoạch, năng lực và lịch sử lỗi.</div>
             </div>
           </div>
-          <span class="current-role-status-badge">Đang dùng</span>
+          <span class="current-role-status-badge" style="font-size: 0.725rem; padding: 0.2rem 0.55rem; border-radius: 20px; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700; white-space: nowrap;">Đang dùng</span>
         </div>
 
-        <div style="font-size: 0.8rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.65rem;">
-          Chọn vai trò muốn chuyển sang:
+        <!-- Role Tab Switcher -->
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.15rem; background: rgba(15, 23, 42, 0.6); padding: 4px; border-radius: 8px;">
+          <button type="button" id="tabBtnRoleUser" onclick="switchRoleModalTab('user')" class="btn" style="flex: 1; font-size: 0.8rem; font-weight: 800; padding: 0.5rem; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s; background: #0284c7; color: #fff;">
+            👤 Nhân Viên (Lập KH / KTV)
+          </button>
+          <button type="button" id="tabBtnRoleAdmin" onclick="switchRoleModalTab('admin')" class="btn" style="flex: 1; font-size: 0.8rem; font-weight: 800; padding: 0.5rem; border-radius: 6px; border: none; cursor: pointer; transition: all 0.2s; background: transparent; color: #94a3b8;">
+            👑 Quản Trị Viên (Admin)
+          </button>
         </div>
 
-        <!-- Role Selection Grid -->
-        <div class="role-selection-grid">
-          <!-- Admin Option -->
-          <div class="role-card-opt" data-role="admin" onclick="selectModalTargetRole('admin')">
-            <div class="role-opt-header">
-              <span class="role-opt-icon">👑</span>
-              <span class="role-opt-name">Admin</span>
-            </div>
-            <p class="role-opt-detail">Toàn quyền: Đồng bộ Cloud, Khôi phục dữ liệu gốc, phân bổ và chỉnh sửa chuyền.</p>
-            <span class="role-opt-pill admin-pill">Toàn quyền</span>
+        <!-- FORM 1: NHÂN VIÊN (LẬP KH / KTV) -->
+        <form id="formRoleModalUser" onsubmit="handleRoleModalUserLogin(event)" style="display: block;">
+          <div style="margin-bottom: 0.85rem;">
+            <label style="display: block; font-size: 0.775rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.35rem;">Tên Đăng Nhập (Username) *</label>
+            <input type="text" id="roleModalUsernameInput" class="form-control font-mono" placeholder="Nhập tên đăng nhập (ví dụ: nguyen.xuan.duy)..." required style="width: 100%; box-sizing: border-box; font-size: 0.85rem; padding: 0.55rem 0.75rem; background: #0b1329; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px;" />
           </div>
-
-          <!-- Editor Option -->
-          <div class="role-card-opt" data-role="editor" onclick="selectModalTargetRole('editor')">
-            <div class="role-opt-header">
-              <span class="role-opt-icon">✍️</span>
-              <span class="role-opt-name">Chỉnh Sửa</span>
-            </div>
-            <p class="role-opt-detail">Nhập liệu, chọn Line Ca Ngày/Đêm, chọn Line Support (1, 2, 3), chạy Simulator, xuất CSV.</p>
-            <span class="role-opt-pill editor-pill">Nhập data</span>
+          <div style="margin-bottom: 0.85rem;">
+            <label style="display: block; font-size: 0.775rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Mật Khẩu Tài Khoản *</label>
+            <input type="password" id="roleModalPasswordInput" class="form-control font-mono" placeholder="Nhập mật khẩu tài khoản..." required style="width: 100%; box-sizing: border-box; font-size: 0.85rem; padding: 0.55rem 0.75rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;" />
           </div>
+          <div id="roleModalUserError" class="auth-error-msg" style="display: none; font-size: 0.775rem; color: #f87171; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.45rem 0.75rem; border-radius: 6px; margin-bottom: 0.85rem;"></div>
 
-          <!-- Viewer Option -->
-          <div class="role-card-opt" data-role="viewer" onclick="selectModalTargetRole('viewer')">
-            <div class="role-opt-header">
-              <span class="role-opt-icon">👁️</span>
-              <span class="role-opt-name">Chỉ Xem</span>
-            </div>
-            <p class="role-opt-detail">Tra cứu, xem kế hoạch, báo cáo năng lực chuyền, thứ tự sản xuất, xuất CSV. Khóa sửa.</p>
-            <span class="role-opt-pill viewer-pill">Viewer</span>
-          </div>
-        </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.875rem; font-weight: 800; padding: 0.6rem; background: #0284c7; color: #fff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);">
+            🚀 Đăng Nhập Tài Khoản
+          </button>
 
-        <!-- Role Switch Form -->
-        <form id="roleSwitchForm" onsubmit="handleRoleSwitchSubmit(event)">
-          <div id="roleSwitchPwdGroup" class="form-group" style="margin-top: 1rem;">
-            <label for="roleSwitchPasswordInput" id="roleSwitchPwdLabel" style="display: block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.45rem;">Nhập mật khẩu cho vai trò đã chọn:</label>
-            <div class="auth-input-wrapper">
-              <span class="auth-input-icon">🔑</span>
-              <input type="password" id="roleSwitchPasswordInput" class="auth-password-input" placeholder="Nhập mật khẩu..." style="font-size: 0.875rem; padding: 0.6rem 1rem 0.6rem 2.4rem;" />
-            </div>
-          </div>
-          <div id="roleSwitchErrorMsg" class="auth-error-msg" style="display: none; margin-top: 0.5rem;"></div>
-
-          <div class="modal-actions-row" style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-            <button type="button" class="btn btn-secondary" onclick="window.UserAuth.logout()" style="color: #f87171; border-color: rgba(239, 68, 68, 0.4); font-size: 0.8rem;">
-              <span>🔒 Đăng Xuất / Khóa</span>
+          <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed rgba(255,255,255,0.1); text-align: center;">
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.4rem;">Chưa có tài khoản Lập KH hoặc Kỹ Thuật Viên?</div>
+            <button type="button" onclick="closeRoleSwitchModal(); window.handleOpenAccessRequestModal();" class="btn" style="font-size: 0.775rem; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); padding: 0.45rem 1rem; border-radius: 6px; cursor: pointer;">
+              📝 Đăng Ký &amp; Xin Cấp Quyền (Lập KH / KT)
             </button>
-            <div style="display: flex; gap: 0.5rem;">
-              <button type="button" class="btn btn-secondary" onclick="closeRoleSwitchModal()" style="font-size: 0.8rem;">Hủy</button>
-              <button type="submit" class="btn btn-primary" id="btnConfirmRoleSwitch" style="font-size: 0.8rem;">Xác Nhận Đổi Vai Trò</button>
-            </div>
           </div>
         </form>
+
+        <!-- FORM 2: ADMIN -->
+        <form id="formRoleModalAdmin" onsubmit="handleRoleModalAdminLogin(event)" style="display: none;">
+          <div style="margin-bottom: 0.85rem;">
+            <label style="display: block; font-size: 0.775rem; font-weight: 700; color: #fbbf24; margin-bottom: 0.35rem;">Mật Khẩu Quản Trị Viên (Admin) *</label>
+            <input type="password" id="roleModalAdminPasswordInput" class="form-control font-mono" placeholder="Nhập mật khẩu Admin..." required style="width: 100%; box-sizing: border-box; font-size: 0.85rem; padding: 0.55rem 0.75rem; background: #0b1329; color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.4); border-radius: 6px;" />
+          </div>
+          <div id="roleModalAdminError" class="auth-error-msg" style="display: none; font-size: 0.775rem; color: #f87171; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.45rem 0.75rem; border-radius: 6px; margin-bottom: 0.85rem;"></div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.875rem; font-weight: 800; padding: 0.6rem; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);">
+            👑 Đăng Nhập Quản Trị Viên (Admin)
+          </button>
+        </form>
+
+        <!-- FOOTER ACTIONS -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08);">
+          <button type="button" id="btnRoleModalLogout" onclick="window.UserAuth.logoutToViewer()" class="btn btn-secondary" style="font-size: 0.775rem; padding: 0.4rem 0.75rem; color: #f87171; border-color: rgba(239, 68, 68, 0.3); display: none;">
+            🚪 Đăng Xuất (Về Khách Xem)
+          </button>
+          <div style="margin-left: auto;">
+            <button type="button" class="btn btn-secondary" onclick="closeRoleSwitchModal()" style="font-size: 0.775rem; padding: 0.4rem 0.95rem;">
+              ✕ Đóng (Tiếp Tục Xem)
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2775,9 +2781,8 @@
         <div class="form-group" style="margin-top: 0.75rem;">
           <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Chức Năng Yêu Cầu (Quyền Truy Cập) *</label>
           <select id="reqRequestedRole" class="form-control" required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; cursor: pointer;">
-            <option value="KTV Sửa Chữa (Nhập lỗi QR)">🔧 Kỹ Thuật Viên Sửa Chữa (Quét QR, tiếp nhận &amp; sửa sản phẩm lỗi)</option>
             <option value="Lập Kế Hoạch Sản Xuất (Planner)">📋 Lập Kế Hoạch Sản Xuất (Điều độ ca kíp, chuyền, Simulator, WIP)</option>
-            <option value="Chỉ Xem (Viewer)">👁️ Chỉ Xem / Tra Cứu (Báo cáo &amp; Giám sát hệ thống)</option>
+            <option value="KTV Sửa Chữa (Nhập lỗi QR)">🔧 Kỹ Thuật Viên Sửa Chữa (Quét QR, tiếp nhận &amp; sửa sản phẩm lỗi)</option>
           </select>
         </div>
 

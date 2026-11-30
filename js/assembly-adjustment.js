@@ -362,6 +362,8 @@
    */
   function canUserPlanOvertime() {
     if (isAdjustmentAdmin()) return true;
+    const r = window.UserAuth ? window.UserAuth.getCurrentRole() : (localStorage.getItem('AJAX_USER_ROLE') || 'viewer');
+    if (r === 'planner' || r === 'editor' || r === 'admin') return true;
 
     const store = window.AssemblyAdjustmentStore;
     const approvedList = (store && Array.isArray(store.approvedOtPlanners)) ? store.approvedOtPlanners : [];
