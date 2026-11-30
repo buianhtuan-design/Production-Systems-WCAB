@@ -7,12 +7,12 @@
     "2026-11": {
       "month": "2026-11",
       "monthLabel": "Tháng 11/2026",
-      "archivedAt": "2026-11-30 05:17:59",
-      "totalItems": 278,
+      "archivedAt": "2026-11-30 07:00:14",
+      "totalItems": 279,
       "totalPlan": 485822.0,
-      "totalSheetFact": 484865.0,
-      "qtyAllDevice": 278,
-      "qtyDoneDevice": 237,
+      "totalSheetFact": 485779.0,
+      "qtyAllDevice": 279,
+      "qtyDoneDevice": 238,
       "qtyNotDoneDevice": 41,
       "clipAllPlant": "85.3%",
       "items": [
@@ -450,6 +450,16 @@
           "category": "",
           "group": "",
           "agg": "",
+          "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8IN) white датчик диму, температури та чадного газу",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8MA) white датчик диму, температури та чадного газу",
           "plan": 0.0,
           "sheetFact": 30.0,
@@ -572,7 +582,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
           "plan": 224.0,
-          "sheetFact": 223.0,
+          "sheetFact": 224.0,
           "done": 1,
           "isDone": true
         },
@@ -2222,7 +2232,7 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
           "plan": 28086.0,
-          "sheetFact": 35382.0,
+          "sheetFact": 36048.0,
           "done": 1,
           "isDone": true
         },
@@ -2452,7 +2462,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 29553.0,
-          "sheetFact": 25269.0,
+          "sheetFact": 25342.0,
           "done": 0,
           "isDone": false
         },
@@ -2462,7 +2472,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8IN) white вулична сирена",
           "plan": 563.0,
-          "sheetFact": 90.0,
+          "sheetFact": 263.0,
           "done": 0,
           "isDone": false
         },
@@ -3228,6 +3238,16 @@
           "done": 0,
           "isDone": false
         },
+        "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8IN) white датчик диму, температури та чадного газу": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8IN) white датчик диму, температури та чадного газу",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
         "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8MA) white датчик диму, температури та чадного газу": {
           "category": "",
           "group": "",
@@ -3354,7 +3374,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
           "plan": 224.0,
-          "sheetFact": 223.0,
+          "sheetFact": 224.0,
           "done": 1,
           "isDone": true
         },
@@ -5004,7 +5024,7 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
           "plan": 28086.0,
-          "sheetFact": 35382.0,
+          "sheetFact": 36048.0,
           "done": 1,
           "isDone": true
         },
@@ -5234,7 +5254,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 29553.0,
-          "sheetFact": 25269.0,
+          "sheetFact": 25342.0,
           "done": 0,
           "isDone": false
         },
@@ -5244,7 +5264,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8IN) white вулична сирена",
           "plan": 563.0,
-          "sheetFact": 90.0,
+          "sheetFact": 263.0,
           "done": 0,
           "isDone": false
         },
