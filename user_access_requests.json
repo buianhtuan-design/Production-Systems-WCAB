@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796019648475",
+    "fullName": "Nguyễn Thị Uyên",
+    "employeeId": "18079",
+    "position": "GR Leader",
+    "team": "Workcell B",
+    "username": "Uyen Nguyen",
+    "password": "Giahuy2026#",
+    "requestedRole": "Chỉ Xem (Viewer)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-11-30 06:20:48"
+  },
+  {
     "id": "REQ_1796008500000",
     "fullName": "Nguyễn Xuân Duy",
     "employeeId": "NV-DUY",
