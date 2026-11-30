@@ -72,51 +72,46 @@
       </div>
 
       <div class="auth-header">
-        <h2>Phân Quyền & Xác Thực</h2>
-        <span class="auth-subtitle">Ajax ProPlan MES — Chọn vai trò đăng nhập của bạn</span>
-        <div class="auth-tag">🔒 Nội Bộ Ajax Systems</div>
+        <h2>Phân Quyền &amp; Xác Thực</h2>
+        <span class="auth-subtitle">Ajax ProPlan MES — Yêu cầu tài khoản được Admin phê duyệt</span>
+        <div class="auth-tag">🔒 Chỉ Người Dùng Được Admin Duyệt Mới Sử Dụng Web</div>
       </div>
 
       <!-- Selectable Role Tabs -->
       <div class="auth-role-tabs" id="authRoleTabs">
-        <div class="auth-role-tab active" data-role="admin" onclick="selectAuthRole('admin')" title="Toàn quyền quản trị, đồng bộ và khôi phục dữ liệu">
+        <div class="auth-role-tab active" data-role="user" onclick="selectAuthRole('user')" title="Dành cho Nhân viên / KTV đã được Admin phê duyệt tài khoản">
+          <span class="auth-tab-icon">👤</span>
+          <span class="auth-tab-title">Nhân Viên / KTV</span>
+          <span class="auth-tab-sub">Cần Admin duyệt</span>
+        </div>
+        <div class="auth-role-tab" data-role="admin" onclick="selectAuthRole('admin')" title="Dành cho Quản Trị Viên Bùi Anh Tuấn">
           <span class="auth-tab-icon">👑</span>
           <span class="auth-tab-title">Admin</span>
           <span class="auth-tab-sub">Toàn quyền</span>
-        </div>
-        <div class="auth-role-tab" data-role="editor" onclick="selectAuthRole('editor')" title="Được nhập dữ liệu, điều chỉnh chuyền, chọn Line Support và chạy Simulator">
-          <span class="auth-tab-icon">✍️</span>
-          <span class="auth-tab-title">Chỉnh Sửa</span>
-          <span class="auth-tab-sub">Nhập data</span>
-        </div>
-        <div class="auth-role-tab" data-role="viewer" onclick="selectAuthRole('viewer')" title="Chỉ xem báo cáo, tra cứu kế hoạch, khóa sửa đổi dữ liệu">
-          <span class="auth-tab-icon">👁️</span>
-          <span class="auth-tab-title">Chỉ Xem</span>
-          <span class="auth-tab-sub">Viewer</span>
         </div>
       </div>
 
       <!-- Dynamic Role Description Box -->
       <div id="authRoleDescBox" class="auth-role-desc-box">
-        <strong>👑 Quyền Admin:</strong> Toàn quyền quản trị hệ thống, đồng bộ Google Sheets, khôi phục dữ liệu gốc, phân bổ và điều chỉnh mọi kế hoạch.
+        <strong>👤 Nhân Viên / Kỹ Thuật Viên:</strong> Nhập Tên Đăng Nhập &amp; Mật Khẩu đã được Admin phê duyệt. Chưa có tài khoản hãy bấm <strong>"Đăng Ký &amp; Xin Cấp Quyền"</strong> bên dưới.
       </div>
 
       <form id="authLockForm" onsubmit="handleAuthSubmit(event)">
         <div class="auth-field-group" id="authUsernameGroup" style="margin-bottom: 0.65rem;">
-          <label for="authUsernameInput" style="font-size: 0.8rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;">Tên Đăng Nhập (Username):</label>
+          <label for="authUsernameInput" style="font-size: 0.8rem; font-weight: 700; color: #cbd5e1; display: block; margin-bottom: 0.25rem;">Tên Đăng Nhập (Username) *:</label>
           <div class="auth-input-wrapper">
             <span class="auth-input-icon">👤</span>
             <input type="text" id="authUsernameInput" class="auth-password-input" 
-                   placeholder="Nhập username (VD: admin, hung.ktv...)" autocomplete="username" />
+                   placeholder="Nhập username đã được duyệt (vd: hung.ktv, tuan_plan...)" autocomplete="username" />
           </div>
         </div>
 
         <div class="auth-field-group" id="authPasswordGroup">
-          <label for="authPasswordInput" id="authPasswordLabel">Mật khẩu truy cập:</label>
+          <label for="authPasswordInput" id="authPasswordLabel">Mật khẩu truy cập *:</label>
           <div class="auth-input-wrapper">
             <span class="auth-input-icon">🔑</span>
             <input type="password" id="authPasswordInput" class="auth-password-input" 
-                   placeholder="Nhập mật khẩu để mở khóa..." autocomplete="current-password" autofocus />
+                   placeholder="Nhập mật khẩu..." autocomplete="current-password" autofocus />
             <button type="button" class="btn-toggle-pwd" onclick="toggleAuthPasswordVisibility()" title="Ẩn/Hiện mật khẩu">
               👁️
             </button>
@@ -124,7 +119,7 @@
         </div>
 
         <div id="authErrorMessage" class="auth-error-msg" style="display: none;">
-          ⚠️ Mật khẩu không chính xác cho vai trò này. Vui lòng thử lại!
+          ⚠️ Mật khẩu không chính xác hoặc tài khoản chưa được Admin phê duyệt. Vui lòng thử lại!
         </div>
 
         <div class="auth-options-row">
@@ -137,24 +132,19 @@
         <button type="submit" id="btnAuthSubmit" class="btn-auth-unlock">
           <span>🔓 Đăng Nhập Hệ Thống</span>
         </button>
-
-        <!-- Quick Viewer Login Button (Always accessible) -->
-        <button type="button" class="btn-quick-viewer" onclick="handleQuickViewerLogin()" title="Vào xem báo cáo ngay không cần mật khẩu">
-          <span>👁️ Vào Xem Nhanh (Quyền Viewer)</span>
-        </button>
       </form>
 
       <!-- NÚT XIN CẤP QUYỀN MỚI DÀNH CHO NHÂN VIÊN MỚI / KTV -->
       <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed rgba(255,255,255,0.15); text-align: center;">
-        <div style="font-size: 0.775rem; color: #94a3b8; margin-bottom: 0.4rem;">Bạn là nhân viên mới hoặc cần xin cấp quyền?</div>
-        <button type="button" class="btn" onclick="window.handleOpenAccessRequestModal()" style="font-size: 0.8rem; font-weight: 800; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.12); padding: 0.5rem 1.15rem; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
-          <span>📝</span>
-          <span>Đăng Ký &amp; Xin Cấp Quyền Truy Cập</span>
+        <div style="font-size: 0.775rem; color: #cbd5e1; margin-bottom: 0.45rem; font-weight: 600;">Bạn chưa có tài khoản hoặc chưa được Admin cấp quyền?</div>
+        <button type="button" class="btn" onclick="window.handleOpenAccessRequestModal()" style="font-size: 0.825rem; font-weight: 800; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.6); background: rgba(56, 189, 248, 0.16); padding: 0.6rem 1.25rem; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2); transition: all 0.2s;">
+          <span style="font-size: 1.05rem;">📝</span>
+          <span>ĐĂNG KÝ &amp; XIN CẤP QUYỀN TRUY CẬP (Chờ Admin Duyệt)</span>
         </button>
       </div>
 
-      <div class="auth-footer-note">
-        🛡️ Phân quyền 3 cấp độ: <strong>Admin</strong> (Toàn quyền) • <strong>Chỉnh sửa</strong> (Nhập data) • <strong>Viewer</strong> (Chỉ xem).
+      <div class="auth-footer-note" style="margin-top: 0.75rem; font-size: 0.725rem; color: #94a3b8; text-align: center; line-height: 1.4;">
+        🛡️ Chính sách bảo mật: Tất cả người dùng phải gửi yêu cầu và được <strong>Admin Bùi Anh Tuấn</strong> phê duyệt trước khi có thể sử dụng web.
       </div>
     </div>
   </div>
@@ -2701,7 +2691,7 @@
   <!-- ======================================================== -->
   <!-- MODAL: ĐĂNG KÝ & XIN CẤP QUYỀN TRUY CẬP (ACCESS REQUEST) -->
   <!-- ======================================================== -->
-  <div id="userAccessRequestModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10002; align-items: center; justify-content: center; padding: 1rem;">
+  <div id="userAccessRequestModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000005; align-items: center; justify-content: center; padding: 1rem;">
     <div class="modal-card" style="background: #1e293b; border: 1.5px solid #38bdf8; border-radius: 12px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 1.25rem 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.6); color: #f1f5f9;">
       <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem; margin-bottom: 1rem;">
         <div style="font-weight: 900; font-size: 1.05rem; color: #38bdf8; display: flex; align-items: center; gap: 0.4rem;">

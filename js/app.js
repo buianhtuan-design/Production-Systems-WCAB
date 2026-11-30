@@ -293,7 +293,7 @@ window.USER_ROLES = {
     shortName: 'Chỉnh Sửa',
     roleTag: 'Nhập data',
     icon: '✍️',
-    passwords: ['editor123', 'nhaplieu123', 'edit123', 'editor@ajax'],
+    passwords: [], // Bắt buộc tài khoản cá nhân được Admin phê duyệt, không dùng mật khẩu chung
     canEdit: true,
     canReset: false,
     canSync: true,
@@ -306,7 +306,7 @@ window.USER_ROLES = {
     shortName: 'Chỉ Xem',
     roleTag: 'Viewer',
     icon: '👁️',
-    passwords: ['viewer123', 'xem123', 'guest', 'viewer@ajax', ''],
+    passwords: [], // Bắt buộc tài khoản cá nhân được Admin phê duyệt, không dùng mật khẩu chung
     canEdit: false,
     canReset: false,
     canSync: false,
@@ -330,39 +330,83 @@ window.UserAuth = {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const paramRole = (urlParams.get('role') || '').toLowerCase();
-      if (paramRole && (paramRole === 'admin' || paramRole === 'editor' || paramRole === 'viewer')) {
-        return paramRole;
+      if (paramRole === 'admin') {
+        const auth = localStorage.getItem('AJAX_PROPLAN_AUTH') || sessionStorage.getItem('AJAX_PROPLAN_AUTH');
+        if (auth === AUTH_PASSWORD_HASH) return 'admin';
       }
     } catch(e) {}
+
     const r = localStorage.getItem('AJAX_USER_ROLE') || sessionStorage.getItem('AJAX_USER_ROLE');
-    if (r && (r === 'admin' || r === 'editor' || r === 'viewer')) return r;
-    // Backward compatibility with previous single password session
+    
+    // Invalidate old unapproved viewer or generic editor sessions
+    let userInfo = null;
+    try {
+      const saved = localStorage.getItem('AJAX_CURRENT_USER_INFO') || sessionStorage.getItem('AJAX_CURRENT_USER_INFO');
+      if (saved) userInfo = JSON.parse(saved);
+    } catch(e) {}
+
+    // Admin via password hash
     if (localStorage.getItem('AJAX_PROPLAN_AUTH') === AUTH_PASSWORD_HASH || 
-        sessionStorage.getItem('AJAX_PROPLAN_AUTH') === AUTH_PASSWORD_HASH) {
+        sessionStorage.getItem('AJAX_PROPLAN_AUTH') === AUTH_PASSWORD_HASH ||
+        (r === 'admin' && userInfo && userInfo.username === 'admin')) {
       return 'admin';
     }
+
+    // Generic unauthenticated viewer or input user without valid approved account is strictly barred
+    if (r === 'viewer' && (!userInfo || userInfo.username === 'viewer' || !userInfo.username)) {
+      this.clearSession();
+      return null;
+    }
+    if (r === 'editor' && (!userInfo || userInfo.username === 'editor' || userInfo.username === 'Lich GLD' || !userInfo.username)) {
+      this.clearSession();
+      return null;
+    }
+
+    if (r && (r === 'admin' || r === 'editor' || r === 'viewer')) {
+      if (userInfo && userInfo.username) {
+        return r;
+      }
+    }
+
     return null;
   },
 
+  clearSession: function() {
+    localStorage.removeItem('AJAX_USER_ROLE');
+    sessionStorage.removeItem('AJAX_USER_ROLE');
+    localStorage.removeItem('AJAX_CURRENT_USER_INFO');
+    sessionStorage.removeItem('AJAX_CURRENT_USER_INFO');
+    localStorage.removeItem('AJAX_PROPLAN_AUTH');
+    sessionStorage.removeItem('AJAX_PROPLAN_AUTH');
+    localStorage.removeItem('AJAX_SIM_PLANNER_NAME');
+    sessionStorage.removeItem('AJAX_SIM_PLANNER_NAME');
+  },
+
   getCurrentRole: function() {
-    return this.getRole() || 'viewer';
+    return this.getRole() || null;
   },
 
   getRoleMeta: function(roleKey) {
-    const key = (roleKey || this.getCurrentRole()).toUpperCase();
+    const key = (roleKey || this.getCurrentRole() || 'VIEWER').toUpperCase();
     return window.USER_ROLES[key] || window.USER_ROLES.VIEWER;
   },
 
   canEdit: function() {
-    return !!this.getRoleMeta().canEdit;
+    const role = this.getCurrentRole();
+    if (!role) return false;
+    return !!this.getRoleMeta(role).canEdit;
   },
 
   canReset: function() {
-    return !!this.getRoleMeta().canReset;
+    const role = this.getCurrentRole();
+    if (!role) return false;
+    return !!this.getRoleMeta(role).canReset;
   },
 
   canSync: function() {
-    return !!this.getRoleMeta().canSync;
+    const role = this.getCurrentRole();
+    if (!role) return false;
+    return !!this.getRoleMeta(role).canSync;
   },
 
   isAdmin: function() {
@@ -375,11 +419,11 @@ window.UserAuth = {
       if (saved) return JSON.parse(saved);
     } catch(e) {}
     const role = this.getCurrentRole();
-    const name = localStorage.getItem('AJAX_SIM_PLANNER_NAME') || sessionStorage.getItem('AJAX_SIM_PLANNER_NAME') || (role === 'admin' ? 'Bùi Anh Tuấn (Admin)' : (role === 'editor' ? 'Nguyễn Văn Editor' : 'Người Xem'));
+    const name = localStorage.getItem('AJAX_SIM_PLANNER_NAME') || sessionStorage.getItem('AJAX_SIM_PLANNER_NAME') || (role === 'admin' ? 'Bùi Anh Tuấn (Admin)' : 'Người Dùng');
     return {
-      username: role === 'admin' ? 'admin' : (role === 'editor' ? 'editor' : 'viewer'),
+      username: role === 'admin' ? 'admin' : (role || 'guest'),
       fullName: name,
-      role: role
+      role: role || 'guest'
     };
   },
 
@@ -396,14 +440,7 @@ window.UserAuth = {
   },
 
   logout: function() {
-    localStorage.removeItem('AJAX_USER_ROLE');
-    sessionStorage.removeItem('AJAX_USER_ROLE');
-    localStorage.removeItem('AJAX_PROPLAN_AUTH');
-    sessionStorage.removeItem('AJAX_PROPLAN_AUTH');
-    try {
-      localStorage.removeItem('AJAX_CURRENT_USER_INFO');
-      sessionStorage.removeItem('AJAX_CURRENT_USER_INFO');
-    } catch(e) {}
+    this.clearSession();
     document.body.removeAttribute('data-user-role');
     const settingsNavLink = document.getElementById('navLinkSettings') || document.querySelector('.nav-link[data-tab="settings"]');
     if (settingsNavLink) settingsNavLink.style.display = 'none';
@@ -421,12 +458,21 @@ window.UserAuth = {
       }
     }
     if (window.showToast) {
-      window.showToast('info', '🔒 Đã khóa màn hình bảo mật!');
+      window.showToast('info', '🔒 Đã đăng xuất & khóa màn hình bảo mật!');
     }
   },
 
   applyRoleToUI: function() {
     const role = this.getCurrentRole();
+    if (!role) {
+      document.body.removeAttribute('data-user-role');
+      const overlay = document.getElementById('authLockOverlay');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.style.opacity = '1';
+      }
+      return;
+    }
     const meta = this.getRoleMeta(role);
     document.body.setAttribute('data-user-role', role);
 
@@ -598,7 +644,7 @@ window.UserAuth = {
   }
 };
 
-window.selectedAuthRole = 'admin';
+window.selectedAuthRole = 'user';
 
 window.selectAuthRole = function(role) {
   window.selectedAuthRole = role;
@@ -609,42 +655,29 @@ window.selectAuthRole = function(role) {
   const descBox = document.getElementById('authRoleDescBox');
   const pwdLabel = document.getElementById('authPasswordLabel');
   const pwdInput = document.getElementById('authPasswordInput');
+  const unameInput = document.getElementById('authUsernameInput');
   const errorEl = document.getElementById('authErrorMessage');
   if (errorEl) errorEl.style.display = 'none';
 
   if (role === 'admin') {
-    if (descBox) descBox.innerHTML = '<strong>👑 Quyền Admin:</strong> Toàn quyền quản trị hệ thống, đồng bộ Google Sheets, khôi phục dữ liệu gốc, phân bổ và điều chỉnh mọi kế hoạch.';
-    if (pwdLabel) pwdLabel.innerText = 'Mật khẩu truy cập Admin:';
-    if (pwdInput) { pwdInput.placeholder = 'Nhập mật khẩu Admin (mặc định: 1!2@3#4$5% hoặc admin123)...'; pwdInput.focus(); }
-  } else if (role === 'editor') {
-    if (descBox) descBox.innerHTML = '<strong>✍️ Quyền Chỉnh Sửa / Nhập Data:</strong> Được nhập số liệu, chọn Line Ca Ngày/Đêm, chọn Line Support (1, 2, 3), chạy Simulator, xuất CSV.';
-    if (pwdLabel) pwdLabel.innerText = 'Mật khẩu Chỉnh Sửa / Nhập Data:';
-    if (pwdInput) { pwdInput.placeholder = 'Nhập mật khẩu Chỉnh Sửa (mặc định: editor123)...'; pwdInput.focus(); }
+    if (descBox) descBox.innerHTML = '<strong>👑 Quản Trị Viên (Admin):</strong> Đăng nhập bằng tài khoản hoặc mật khẩu Admin tối cao (Toàn quyền quản trị, phê duyệt tài khoản, đồng bộ dữ liệu).';
+    if (pwdLabel) pwdLabel.innerText = 'Mật khẩu Admin *:';
+    if (pwdInput) { pwdInput.placeholder = 'Nhập mật khẩu Admin (mặc định: admin123 hoặc 1!2@3#4$5%)...'; pwdInput.focus(); }
+    if (unameInput && !unameInput.value) unameInput.value = 'admin';
   } else {
-    if (descBox) descBox.innerHTML = '<strong>👁️ Quyền Chỉ Xem (Viewer):</strong> Xem toàn bộ kế hoạch và năng lực sản xuất, tra cứu, xuất CSV. Khóa chức năng chỉnh sửa dữ liệu.';
-    if (pwdLabel) pwdLabel.innerText = 'Mật khẩu Viewer (hoặc bấm nút Vào Xem Nhanh):';
-    if (pwdInput) { pwdInput.placeholder = 'Nhập mật khẩu Viewer (mặc định: viewer123)...'; pwdInput.focus(); }
+    if (descBox) descBox.innerHTML = '<strong>👤 Nhân Viên / Kỹ Thuật Viên:</strong> Nhập Tên Đăng Nhập &amp; Mật Khẩu đã được Admin phê duyệt. Chưa có tài khoản hãy bấm <strong>"Đăng Ký &amp; Xin Cấp Quyền"</strong> bên dưới.';
+    if (pwdLabel) pwdLabel.innerText = 'Mật khẩu tài khoản cá nhân *:';
+    if (pwdInput) { pwdInput.placeholder = 'Nhập mật khẩu tài khoản của bạn...'; }
+    if (unameInput && unameInput.value === 'admin') unameInput.value = '';
+    setTimeout(() => unameInput?.focus(), 100);
   }
 };
 
 window.handleQuickViewerLogin = function() {
-  const rememberEl = document.getElementById('authRememberDevice');
-  const isRemember = rememberEl ? rememberEl.checked : true;
-  window.UserAuth.setRole('viewer', isRemember);
-
+  alert('🔒 Tính năng vào xem tự do (Quick Viewer) đã bị vô hiệu hóa.\nTất cả người dùng phải gửi yêu cầu cấp quyền và được Admin Bùi Anh Tuấn phê duyệt mới có thể sử dụng web.');
   const overlay = document.getElementById('authLockOverlay');
-  if (overlay) {
-    overlay.style.transition = 'opacity 0.25s ease-out';
-    overlay.style.opacity = '0';
-    setTimeout(() => {
-      overlay.style.display = 'none';
-      overlay.style.opacity = '1';
-    }, 250);
-  }
-
-  if (window.showToast) {
-    window.showToast('success', '👁️ Chào mừng bạn! Bạn đang xem hệ thống với quyền Viewer (Chỉ xem).');
-  }
+  if (overlay) overlay.style.display = 'flex';
+  window.selectAuthRole('user');
 };
 
 window.initSecurityLock = function() {
@@ -657,9 +690,10 @@ window.initSecurityLock = function() {
     window.UserAuth.applyRoleToUI();
   } else {
     overlay.style.display = 'flex';
-    window.selectAuthRole('admin');
+    overlay.style.opacity = '1';
+    window.selectAuthRole('user');
     setTimeout(() => {
-      document.getElementById('authPasswordInput')?.focus();
+      document.getElementById('authUsernameInput')?.focus();
     }, 150);
   }
 };
@@ -676,29 +710,27 @@ window.handleAuthSubmit = async function(e) {
   if (!inputEl) return;
   const val = inputEl.value.trim();
   const enteredUsername = (usernameInput ? usernameInput.value : '').trim();
-  const selectedRole = window.selectedAuthRole || 'admin';
   const isRemember = rememberEl ? rememberEl.checked : true;
 
-  function doUnlock(roleToAssign, fullName) {
+  function doUnlock(roleToAssign, fullName, uname) {
     if (errorEl) errorEl.style.display = 'none';
-    window.UserAuth.setRole(roleToAssign, isRemember);
+    const effectiveUname = uname || enteredUsername || roleToAssign;
+    const effectiveFullName = fullName || (window.UserAuth ? window.UserAuth.getRoleMeta(roleToAssign).name : roleToAssign);
 
-    if (fullName) {
-      try {
-        localStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
-        sessionStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
-        if (window.AppStore) window.AppStore.simPlannerName = fullName;
-      } catch (e) {}
-    }
+    const uInfo = {
+      username: effectiveUname,
+      fullName: effectiveFullName,
+      role: roleToAssign
+    };
     try {
-      const uInfo = {
-        username: enteredUsername || roleToAssign,
-        fullName: fullName || (window.UserAuth ? window.UserAuth.getRoleMeta(roleToAssign).name : roleToAssign),
-        role: roleToAssign
-      };
       localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
       sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
+      localStorage.setItem('AJAX_SIM_PLANNER_NAME', effectiveFullName);
+      sessionStorage.setItem('AJAX_SIM_PLANNER_NAME', effectiveFullName);
+      if (window.AppStore) window.AppStore.simPlannerName = effectiveFullName;
     } catch(e) {}
+
+    window.UserAuth.setRole(roleToAssign, isRemember);
 
     if (overlay) {
       overlay.style.transition = 'opacity 0.25s ease-out';
@@ -710,13 +742,13 @@ window.handleAuthSubmit = async function(e) {
     }
     const meta = window.UserAuth.getRoleMeta(roleToAssign);
     if (window.showToast) {
-      window.showToast('success', `${meta.icon} Chào mừng ${fullName || meta.name}! Đăng nhập thành công với vai trò: ${meta.name}`);
+      window.showToast('success', `${meta.icon} Chào mừng ${effectiveFullName}! Đăng nhập thành công với vai trò: ${meta.name}`);
     }
   }
 
   function doFail(msg) {
     if (errorEl) {
-      errorEl.innerText = msg || '⚠️ Mật khẩu không chính xác cho vai trò này. Vui lòng thử lại!';
+      errorEl.innerText = msg || '⚠️ Mật khẩu không chính xác hoặc tài khoản chưa được Admin phê duyệt. Vui lòng thử lại!';
       errorEl.style.display = 'block';
     }
     if (cardEl) {
@@ -728,88 +760,10 @@ window.handleAuthSubmit = async function(e) {
     inputEl.select();
   }
 
-  // 1. Nếu có nhập Username, kiểm tra xác thực người dùng đầy đủ
+  // 1. Nếu có nhập Username, kiểm tra xác thực người dùng trong users_config
   if (enteredUsername) {
     try {
       let usersList = window._serverUsersList;
-      if (!usersList || !Array.isArray(usersList) || usersList.length === 0) {
-        const res = await fetch('/api/users?t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.users)) {
-            usersList = data.users;
-            window._serverUsersList = usersList;
-          }
-        }
-      }
-
-      if (Array.isArray(usersList)) {
-        const matched = usersList.find(u => u && u.username && u.username.toLowerCase() === enteredUsername.toLowerCase());
-        if (matched) {
-          if (matched.password === val || (matched.role === 'admin' && val === AUTH_PLAIN_FALLBACK)) {
-            doUnlock(matched.role || 'editor', matched.fullName || matched.username);
-            return;
-          } else {
-            doFail('⚠️ Mật khẩu không chính xác cho tài khoản "' + enteredUsername + '". Vui lòng thử lại!');
-            return;
-          }
-        }
-      }
-
-      // Nếu không có trong danh sách users chính thức, kiểm tra xem có yêu cầu cấp quyền nào đang chờ duyệt không
-      const reqRes = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
-      if (reqRes.ok) {
-        const reqData = await reqRes.json();
-        if (reqData && Array.isArray(reqData.requests)) {
-          const myReq = reqData.requests.find(r => r && r.username && r.username.toLowerCase() === enteredUsername.toLowerCase());
-          if (myReq) {
-            if (myReq.status === 'PENDING') {
-              doFail('⏳ Tài khoản "' + enteredUsername + '" đang chờ Admin Bùi Anh Tuấn phê duyệt quyền. Vui lòng liên hệ Admin!');
-              return;
-            } else if (myReq.status === 'REJECTED') {
-              doFail('❌ Yêu cầu cấp quyền của tài khoản "' + enteredUsername + '" đã bị Admin từ chối' + (myReq.rejectReason ? ': ' + myReq.rejectReason : ''));
-              return;
-            }
-          }
-        }
-      }
-
-      doFail('⚠️ Tài khoản "' + enteredUsername + '" chưa được đăng ký trên hệ thống. Hãy bấm "Đăng Ký / Xin Cấp Quyền" bên dưới!');
-      return;
-
-    } catch (err) {
-      console.warn('[Auth] Server users check error:', err);
-    }
-  }
-
-  // 2. Direct role match with selected role (Dành cho đăng nhập nhanh qua mật khẩu chung)
-  const targetMeta = window.UserAuth.getRoleMeta(selectedRole);
-  if (targetMeta.passwords.includes(val) || (selectedRole === 'admin' && val === AUTH_PLAIN_FALLBACK)) {
-    doUnlock(selectedRole);
-    return;
-  }
-
-  // 3. Fallback SHA-256 for admin
-  if (selectedRole === 'admin') {
-    const hash = await computeSha256(val);
-    if (hash === AUTH_PASSWORD_HASH) {
-      doUnlock('admin');
-      return;
-    }
-  }
-
-  // 4. Smart role detection: If user entered another valid role's password, log them into that role!
-  for (const [rKey, rMeta] of Object.entries(window.USER_ROLES)) {
-    if (rMeta.passwords && rMeta.passwords.includes(val)) {
-      doUnlock(rMeta.id);
-      return;
-    }
-  }
-
-  // 5. Kiểm tra mật khẩu của bất kỳ user nào trong users_config
-  try {
-    let usersList = window._serverUsersList;
-    if (!usersList || !Array.isArray(usersList) || usersList.length === 0) {
       const res = await fetch('/api/users?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
@@ -818,17 +772,58 @@ window.handleAuthSubmit = async function(e) {
           window._serverUsersList = usersList;
         }
       }
-    }
-    if (Array.isArray(usersList)) {
-      const matchedUser = usersList.find(u => u && u.password && u.password === val);
-      if (matchedUser) {
-        doUnlock(matchedUser.role || 'viewer', matchedUser.fullName || matchedUser.username);
-        return;
-      }
-    }
-  } catch (e) {}
 
-  doFail();
+      if (Array.isArray(usersList)) {
+        const matched = usersList.find(u => u && u.username && u.username.toLowerCase() === enteredUsername.toLowerCase());
+        if (matched) {
+          if (matched.password === val || (matched.role === 'admin' && (val === AUTH_PLAIN_FALLBACK || val === 'admin123'))) {
+            doUnlock(matched.role || 'editor', matched.fullName || matched.username, matched.username);
+            return;
+          } else {
+            doFail(`⚠️ Mật khẩu không chính xác cho tài khoản "${enteredUsername}". Vui lòng thử lại!`);
+            return;
+          }
+        }
+      }
+
+      // Kiểm tra trong danh sách yêu cầu cấp quyền xem đang PENDING hay REJECTED
+      const reqRes = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
+      if (reqRes.ok) {
+        const reqData = await reqRes.json();
+        if (reqData && Array.isArray(reqData.requests)) {
+          const myReq = reqData.requests.find(r => r && r.username && r.username.toLowerCase() === enteredUsername.toLowerCase());
+          if (myReq) {
+            if (myReq.status === 'PENDING') {
+              doFail(`⏳ Tài khoản "${enteredUsername}" đang chờ Admin Bùi Anh Tuấn phê duyệt quyền. Vui lòng liên hệ Admin!`);
+              return;
+            } else if (myReq.status === 'REJECTED') {
+              doFail(`❌ Yêu cầu cấp quyền của tài khoản "${enteredUsername}" đã bị Admin từ chối${myReq.rejectReason ? ': ' + myReq.rejectReason : ''}.`);
+              return;
+            }
+          }
+        }
+      }
+
+      doFail(`⚠️ Tài khoản "${enteredUsername}" chưa được đăng ký hoặc chưa được Admin phê duyệt. Vui lòng bấm "Đăng Ký & Xin Cấp Quyền" bên dưới!`);
+      return;
+
+    } catch (err) {
+      console.warn('[Auth] Server users check error:', err);
+    }
+  }
+
+  // 2. Nếu không nhập username mà nhập mật khẩu Admin
+  if (val === AUTH_PLAIN_FALLBACK || val === 'admin123' || val === 'admin@ajax') {
+    doUnlock('admin', 'Bùi Anh Tuấn (Admin)', 'admin');
+    return;
+  }
+  const hash = await computeSha256(val);
+  if (hash === AUTH_PASSWORD_HASH) {
+    doUnlock('admin', 'Bùi Anh Tuấn (Admin)', 'admin');
+    return;
+  }
+
+  doFail('⚠️ Vui lòng nhập Tên Đăng Nhập (Username) và Mật Khẩu đã được Admin phê duyệt để sử dụng web!');
 };
 
 // Modal Role Switcher Controller
@@ -848,7 +843,7 @@ window.openRoleSwitchModal = function() {
   if (title) title.innerText = currentMeta.name;
   if (desc) desc.innerText = currentMeta.desc;
 
-  window.selectModalTargetRole(currentRole === 'viewer' ? 'editor' : 'viewer');
+  window.selectModalTargetRole('admin');
   modal.style.display = 'flex';
 };
 
@@ -869,33 +864,35 @@ window.selectModalTargetRole = function(role) {
   const errorMsg = document.getElementById('roleSwitchErrorMsg');
   if (errorMsg) errorMsg.style.display = 'none';
 
-  if (role === 'viewer') {
-    if (pwdGroup) pwdGroup.style.display = 'none';
-  } else {
+  if (role === 'admin') {
     if (pwdGroup) pwdGroup.style.display = 'block';
     if (pwdLabel) {
-      pwdLabel.innerText = role === 'admin' 
-        ? 'Nhập mật khẩu Admin (mặc định: 1!2@3#4$5% hoặc admin123):' 
-        : 'Nhập mật khẩu Chỉnh Sửa (mặc định: editor123):';
+      pwdLabel.innerText = 'Nhập mật khẩu Admin (mặc định: admin123 hoặc 1!2@3#4$5%):';
     }
     if (pwdInput) {
       pwdInput.value = '';
       setTimeout(() => pwdInput.focus(), 100);
     }
+  } else {
+    if (pwdGroup) pwdGroup.style.display = 'block';
+    if (pwdLabel) {
+      pwdLabel.innerText = 'Đổi tài khoản: Vui lòng bấm Đăng Xuất và đăng nhập bằng tài khoản cá nhân.';
+    }
+    if (pwdInput) pwdInput.value = '';
   }
 };
 
 window.handleRoleSwitchSubmit = async function(e) {
   if (e && e.preventDefault) e.preventDefault();
-  const targetRole = window.modalTargetRole || 'viewer';
+  const targetRole = window.modalTargetRole || 'admin';
   const pwdInput = document.getElementById('roleSwitchPasswordInput');
   const errorMsg = document.getElementById('roleSwitchErrorMsg');
   const val = (pwdInput?.value || '').trim();
 
-  function doSwitch() {
-    window.UserAuth.setRole(targetRole, true);
+  function doSwitch(role, name) {
+    window.UserAuth.setRole(role, true);
     window.closeRoleSwitchModal();
-    const meta = window.UserAuth.getRoleMeta(targetRole);
+    const meta = window.UserAuth.getRoleMeta(role);
     if (window.showToast) {
       window.showToast('success', `${meta.icon} Đã chuyển sang vai trò: ${meta.name}`);
     }
@@ -903,7 +900,7 @@ window.handleRoleSwitchSubmit = async function(e) {
 
   function doFail(msg) {
     if (errorMsg) {
-      errorMsg.innerText = msg || '⚠️ Mật khẩu không chính xác cho vai trò này!';
+      errorMsg.innerText = msg || '⚠️ Mật khẩu không chính xác hoặc quyền chưa được phê duyệt!';
       errorMsg.style.display = 'block';
     }
     if (pwdInput) {
@@ -912,26 +909,21 @@ window.handleRoleSwitchSubmit = async function(e) {
     }
   }
 
-  if (targetRole === 'viewer') {
-    doSwitch();
-    return;
-  }
-
-  const targetMeta = window.UserAuth.getRoleMeta(targetRole);
-  if (targetMeta.passwords.includes(val) || (targetRole === 'admin' && val === AUTH_PLAIN_FALLBACK)) {
-    doSwitch();
-    return;
-  }
-
   if (targetRole === 'admin') {
-    const hash = await computeSha256(val);
-    if (hash === AUTH_PASSWORD_HASH) {
-      doSwitch();
+    if (val === 'admin123' || val === AUTH_PLAIN_FALLBACK || val === 'admin@ajax') {
+      doSwitch('admin', 'Bùi Anh Tuấn (Admin)');
       return;
     }
+    const hash = await computeSha256(val);
+    if (hash === AUTH_PASSWORD_HASH) {
+      doSwitch('admin', 'Bùi Anh Tuấn (Admin)');
+      return;
+    }
+    doFail('⚠️ Mật khẩu Admin không chính xác!');
+    return;
   }
 
-  doFail();
+  doFail('⚠️ Để đổi sang tài khoản khác, vui lòng bấm "Đăng Xuất / Khóa" và đăng nhập bằng tài khoản cá nhân đã được Admin phê duyệt.');
 };
 
 window.handleAppLock = function() {

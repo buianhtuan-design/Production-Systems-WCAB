@@ -1189,7 +1189,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             except Exception as e:
                 print(f"[Error reading users]: {e}")
 
-        # Nếu file rỗng thì nạp default
+        # Nếu file rỗng thì nạp default (Chỉ Admin mặc định, các user khác phải xin cấp quyền)
         if not users:
             users = [
                 {
@@ -1199,22 +1199,6 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "password": "admin123",
                     "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
                     "description": "Quản trị viên tối cao, toàn quyền hệ thống"
-                },
-                {
-                    "username": "planner",
-                    "fullName": "Nguyễn Văn Lập (Kế Hoạch)",
-                    "role": "editor",
-                    "password": "editor123",
-                    "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
-                    "description": "Chuyên viên lập kế hoạch & phân bổ chuyền sản xuất"
-                },
-                {
-                    "username": "viewer",
-                    "fullName": "Khách Tham Quan (Viewer)",
-                    "role": "viewer",
-                    "password": "viewer123",
-                    "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
-                    "description": "Tài khoản tra cứu tiến độ và sản lượng, chỉ xem"
                 }
             ]
             try:
