@@ -1056,7 +1056,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
       "plan": 9569.0,
-      "sheetFact": 10353.0,
+      "sheetFact": 10440.0,
       "done": 1,
       "isDone": true
     },
@@ -1206,7 +1206,7 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (8EU/ECG) NO WL Gjensidige white охоронна централь",
       "plan": 1327.0,
-      "sheetFact": 999.0,
+      "sheetFact": 1186.0,
       "done": 0,
       "isDone": false
     },
@@ -1476,7 +1476,7 @@
       "agg": "MultiTransmitter",
       "device": "Ajax MultiTransmitter (8EU) ASP black трансміттер",
       "plan": 365.0,
-      "sheetFact": 454.0,
+      "sheetFact": 621.0,
       "done": 1,
       "isDone": true
     },
@@ -2476,7 +2476,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
       "plan": 29553.0,
-      "sheetFact": 26063.0,
+      "sheetFact": 26372.0,
       "done": 0,
       "isDone": false
     },
@@ -3878,7 +3878,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
       "plan": 9569.0,
-      "sheetFact": 10353.0,
+      "sheetFact": 10440.0,
       "done": 1,
       "isDone": true
     },
@@ -4028,7 +4028,7 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (8EU/ECG) NO WL Gjensidige white охоронна централь",
       "plan": 1327.0,
-      "sheetFact": 999.0,
+      "sheetFact": 1186.0,
       "done": 0,
       "isDone": false
     },
@@ -4298,7 +4298,7 @@
       "agg": "MultiTransmitter",
       "device": "Ajax MultiTransmitter (8EU) ASP black трансміттер",
       "plan": 365.0,
-      "sheetFact": 454.0,
+      "sheetFact": 621.0,
       "done": 1,
       "isDone": true
     },
@@ -5298,7 +5298,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
       "plan": 29553.0,
-      "sheetFact": 26063.0,
+      "sheetFact": 26372.0,
       "done": 0,
       "isDone": false
     },
@@ -5650,7 +5650,7 @@
   "clipAllPlant": "89.7%",
   "clipAllPlantPct": 89.7,
   "totalPlan": 485822.0,
-  "totalSheetFact": 495050.0,
+  "totalSheetFact": 495800.0,
   "hasPlanCount": 219,
   "gt90Count": 253,
   "lt90Count": 29,
@@ -5663,10 +5663,10 @@
       "2026-11": {
         "month": "2026-11",
         "monthLabel": "Tháng 11/2026",
-        "archivedAt": "2026-11-30 21:06:29",
+        "archivedAt": "2026-11-30 22:19:34",
         "totalItems": 282,
         "totalPlan": 485822.0,
-        "totalSheetFact": 495050.0,
+        "totalSheetFact": 495800.0,
         "qtyAllDevice": 282,
         "qtyDoneDevice": 253,
         "qtyNotDoneDevice": 29,
@@ -6728,7 +6728,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
             "plan": 9569.0,
-            "sheetFact": 10353.0,
+            "sheetFact": 10440.0,
             "done": 1,
             "isDone": true
           },
@@ -6878,7 +6878,7 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (8EU/ECG) NO WL Gjensidige white охоронна централь",
             "plan": 1327.0,
-            "sheetFact": 999.0,
+            "sheetFact": 1186.0,
             "done": 0,
             "isDone": false
           },
@@ -7148,7 +7148,7 @@
             "agg": "MultiTransmitter",
             "device": "Ajax MultiTransmitter (8EU) ASP black трансміттер",
             "plan": 365.0,
-            "sheetFact": 454.0,
+            "sheetFact": 621.0,
             "done": 1,
             "isDone": true
           },
@@ -8148,7 +8148,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
             "plan": 29553.0,
-            "sheetFact": 26063.0,
+            "sheetFact": 26372.0,
             "done": 0,
             "isDone": false
           },
@@ -9550,7 +9550,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
             "plan": 9569.0,
-            "sheetFact": 10353.0,
+            "sheetFact": 10440.0,
             "done": 1,
             "isDone": true
           },
@@ -9700,7 +9700,7 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (8EU/ECG) NO WL Gjensidige white охоронна централь",
             "plan": 1327.0,
-            "sheetFact": 999.0,
+            "sheetFact": 1186.0,
             "done": 0,
             "isDone": false
           },
@@ -9970,7 +9970,7 @@
             "agg": "MultiTransmitter",
             "device": "Ajax MultiTransmitter (8EU) ASP black трансміттер",
             "plan": 365.0,
-            "sheetFact": 454.0,
+            "sheetFact": 621.0,
             "done": 1,
             "isDone": true
           },
@@ -10970,7 +10970,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
             "plan": 29553.0,
-            "sheetFact": 26063.0,
+            "sheetFact": 26372.0,
             "done": 0,
             "isDone": false
           },
