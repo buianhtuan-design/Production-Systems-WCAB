@@ -1247,22 +1247,33 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     raise ValueError("Thiếu thông tin tên đăng nhập (username)!")
                 raw_uname = str(new_user['username']).strip()
                 uname_check = raw_uname.lower()
-                # Kiểm tra trùng username (không phân biệt hoa thường)
-                if any(u.get('username', '').strip().lower() == uname_check for u in current_users):
-                    raise ValueError(f"Tên đăng nhập '{raw_uname}' đã tồn tại trên hệ thống!")
-
-                user_obj = {
-                    "username": raw_uname,
-                    "fullName": (new_user.get('fullName') or raw_uname).strip(),
-                    "employeeId": (new_user.get('employeeId') or '').strip(),
-                    "position": (new_user.get('position') or '').strip(),
-                    "team": (new_user.get('team') or '').strip(),
-                    "role": new_user.get('role', 'planner').strip().lower(),
-                    "password": (new_user.get('password') or '123456').strip(),
-                    "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
-                    "description": (new_user.get('description') or '').strip()
-                }
-                current_users.append(user_obj)
+                # Nếu đã tồn tại username thì cập nhật thông tin (Upsert an toàn)
+                found = False
+                for u in current_users:
+                    if u.get('username', '').strip().lower() == uname_check:
+                        if new_user.get('fullName'): u['fullName'] = new_user['fullName'].strip()
+                        if new_user.get('role'): u['role'] = new_user['role'].strip().lower()
+                        if new_user.get('password'): u['password'] = new_user['password'].strip()
+                        if 'employeeId' in new_user: u['employeeId'] = str(new_user['employeeId']).strip()
+                        if 'position' in new_user: u['position'] = str(new_user['position']).strip()
+                        if 'team' in new_user: u['team'] = str(new_user['team']).strip()
+                        if 'description' in new_user: u['description'] = new_user['description'].strip()
+                        u['updatedAt'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+                        found = True
+                        break
+                if not found:
+                    user_obj = {
+                        "username": raw_uname,
+                        "fullName": (new_user.get('fullName') or raw_uname).strip(),
+                        "employeeId": (new_user.get('employeeId') or '').strip(),
+                        "position": (new_user.get('position') or '').strip(),
+                        "team": (new_user.get('team') or '').strip(),
+                        "role": new_user.get('role', 'planner').strip().lower(),
+                        "password": (new_user.get('password') or '123456').strip(),
+                        "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
+                        "description": (new_user.get('description') or '').strip()
+                    }
+                    current_users.append(user_obj)
 
             elif action == 'update':
                 updated_user = payload.get('user')

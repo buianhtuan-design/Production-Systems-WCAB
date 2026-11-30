@@ -41,9 +41,7 @@ DATA_FILE_PATHS = [
     'assembly_plan_history.json',
     'overtime_adjustment_latest.json',
     'overtime_adjustment_history.json',
-    'cloud_sync_config.json',
-    'users_config.json',
-    'user_access_requests.json'
+    'cloud_sync_config.json'
 ]
 
 def load_credentials():

@@ -1633,6 +1633,7 @@
                   </button>
                 </div>
               </div>
+            </form>
           </div>
 
           <!-- ======================================================== -->
@@ -1706,8 +1707,8 @@
                   </div>
                   <!-- Mật Khẩu -->
                   <div class="form-group" style="margin: 0;">
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Mật Khẩu Đăng Nhập *</label>
-                    <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Nhập mật khẩu tài khoản..." required value="" style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Mật Khẩu Đăng Nhập</label>
+                    <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Nhập mật khẩu (để trống mặc định: 123456)..." value="" style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
                   </div>
                   <!-- Phân Quyền -->
                   <div class="form-group" style="margin: 0;">
@@ -1730,7 +1731,7 @@
                   <button type="button" class="btn btn-secondary" onclick="handleToggleAddUserForm(false)" style="font-size: 0.75rem; padding: 0.35rem 0.85rem; border-radius: 6px;">
                     ✕ Hủy Bỏ
                   </button>
-                  <button type="submit" class="btn btn-primary" style="font-size: 0.75rem; padding: 0.35rem 1.15rem; font-weight: 800; background: #0284c7; color: #fff; border: none; border-radius: 6px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);">
+                  <button id="btnSubmitAddNewUser" type="submit" onclick="handleCreateNewUserSubmit(event)" class="btn btn-primary" style="font-size: 0.75rem; padding: 0.35rem 1.15rem; font-weight: 800; background: #0284c7; color: #fff; border: none; border-radius: 6px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4); cursor: pointer;">
                     💾 Lưu &amp; Cấp Quyền Người Dùng
                   </button>
                 </div>

@@ -90,8 +90,8 @@ window.handleSubmitAccessRequest = async function(e) {
     console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh / GitHub Pages):', apiErr);
   }
 
-  // 3. Nếu chạy trên GitHub Pages (không có backend API), đẩy trực tiếp yêu cầu lên GitHub repo qua GitHub Contents API
-  if (!apiSucceeded && typeof window.syncRequestToGitHubCloud === 'function') {
+  // 3. Luôn đồng bộ yêu cầu lên GitHub Cloud qua GitHub Contents API để lưu trữ tập trung
+  if (typeof window.syncRequestToGitHubCloud === 'function') {
     try {
       await window.syncRequestToGitHubCloud(reqObj);
     } catch (cloudErr) {
@@ -362,10 +362,36 @@ window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or
 
 // ==========================================
 // UNIFIED DATA LOADERS FOR MULTI-TIER STORAGE
-// (Backend API -> GitHub Contents API -> Static JSON on GitHub Pages -> LocalStorage -> Built-in defaults)
+// (Backend API + GitHub Contents API + Static JSON on GitHub Pages + LocalStorage)
+// Luôn tải và hợp nhất (merge) dữ liệu từ mọi nguồn để đảm bảo không sót bất kỳ request/user nào.
 // ==========================================
 window.loadUnifiedRequestsList = async function() {
-  let requests = [];
+  const mergedMap = new Map();
+
+  function addOrMergeRequest(r) {
+    if (!r) return;
+    const key = (r.username ? r.username.trim().toLowerCase() : (r.id || '')).trim().toLowerCase();
+    if (!key) return;
+
+    if (!mergedMap.has(key)) {
+      mergedMap.set(key, r);
+    } else {
+      const existing = mergedMap.get(key);
+      // Ưu tiên trạng thái đã được xử lý (APPROVED hoặc REJECTED)
+      if (existing.status === 'PENDING' && (r.status === 'APPROVED' || r.status === 'REJECTED')) {
+        mergedMap.set(key, r);
+      } else if ((existing.status === 'APPROVED' || existing.status === 'REJECTED') && r.status === 'PENDING') {
+        // Giữ trạng thái đã duyệt/từ chối
+      } else {
+        // Nếu cùng status, ưu tiên bản ghi có thời gian mới hơn
+        const existingTime = new Date(existing.reviewedAt || existing.createdAt || 0).getTime();
+        const rTime = new Date(r.reviewedAt || r.createdAt || 0).getTime();
+        if (rTime >= existingTime) {
+          mergedMap.set(key, r);
+        }
+      }
+    }
+  }
 
   // 1. Thử lấy từ Backend API nếu có
   try {
@@ -375,43 +401,39 @@ window.loadUnifiedRequestsList = async function() {
       try {
         const data = JSON.parse(text);
         if (data && Array.isArray(data.requests)) {
-          requests = data.requests;
+          data.requests.forEach(addOrMergeRequest);
         }
       } catch (e) {}
     }
   } catch (e) {}
 
-  // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime, không bị cache 5 phút như GitHub Raw)
-  if (requests.length === 0) {
-    try {
-      const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json?ref=main&t=' + Date.now(), {
-        headers: { 'Accept': 'application/vnd.github+json' }
-      });
-      if (ghRes && ghRes.ok) {
-        const ghData = await ghRes.json();
-        if (ghData && ghData.content) {
-          const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
-          const parsed = JSON.parse(decoded);
-          if (Array.isArray(parsed)) requests = parsed;
-        }
+  // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime trên cloud repo)
+  try {
+    const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json?ref=main&t=' + Date.now(), {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if (ghRes && ghRes.ok) {
+      const ghData = await ghRes.json();
+      if (ghData && ghData.content) {
+        const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
+        const parsed = JSON.parse(decoded);
+        if (Array.isArray(parsed)) parsed.forEach(addOrMergeRequest);
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 
   // 3. Thử lấy từ file tĩnh ./user_access_requests.json (dành cho GitHub Pages)
-  if (requests.length === 0) {
-    try {
-      const res = await fetch('./user_access_requests.json?t=' + Date.now(), { cache: 'no-store' });
-      if (res && res.ok) {
-        const text = await res.text();
-        try {
-          const data = JSON.parse(text);
-          if (Array.isArray(data)) requests = data;
-          else if (data && Array.isArray(data.requests)) requests = data.requests;
-        } catch (e) {}
-      }
-    } catch (e) {}
-  }
+  try {
+    const res = await fetch('./user_access_requests.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res && res.ok) {
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        if (Array.isArray(data)) data.forEach(addOrMergeRequest);
+        else if (data && Array.isArray(data.requests)) data.requests.forEach(addOrMergeRequest);
+      } catch (e) {}
+    }
+  } catch (e) {}
 
   // 4. Hợp nhất với localStorage
   try {
@@ -419,20 +441,59 @@ window.loadUnifiedRequestsList = async function() {
     if (cached) {
       const parsed = JSON.parse(cached);
       if (Array.isArray(parsed)) {
-        parsed.forEach(p => {
-          if (!requests.some(r => (r && r.id && p && p.id && r.id === p.id) || (r && r.username && p && p.username && r.username.toLowerCase() === p.username.toLowerCase()))) {
-            requests.push(p);
-          }
-        });
+        parsed.forEach(addOrMergeRequest);
       }
     }
   } catch (e) {}
 
-  return requests;
+  const mergedList = Array.from(mergedMap.values());
+  // Sắp xếp: Yêu cầu PENDING lên đầu, sau đó sắp theo thời gian giảm dần
+  mergedList.sort((a, b) => {
+    if (a.status === 'PENDING' && b.status !== 'PENDING') return -1;
+    if (a.status !== 'PENDING' && b.status === 'PENDING') return 1;
+    return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+  });
+
+  // Đồng bộ lại vào localStorage để cache
+  try {
+    localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(mergedList));
+  } catch (e) {}
+
+  return mergedList;
 };
 
 window.loadUnifiedUsersList = async function() {
-  let users = [];
+  const userMap = new Map();
+
+  function addOrMergeUser(u) {
+    if (!u || !u.username) return;
+    const key = u.username.trim().toLowerCase();
+    if (!key) return;
+
+    if (!userMap.has(key)) {
+      userMap.set(key, u);
+    } else {
+      const existing = userMap.get(key);
+      if (key === 'admin') {
+        return; // Luôn giữ thông tin admin chuẩn
+      }
+      const existingTime = new Date(existing.updatedAt || existing.createdAt || 0).getTime();
+      const uTime = new Date(u.updatedAt || u.createdAt || 0).getTime();
+      if (uTime >= existingTime) {
+        userMap.set(key, { ...existing, ...u });
+      }
+    }
+  }
+
+  // Luôn đảm bảo tài khoản Admin tối cao
+  userMap.set('admin', {
+    username: "admin",
+    fullName: "Bùi Anh Tuấn (Admin)",
+    role: "admin",
+    password: "admin123",
+    createdAt: "2026-11-06T00:00:00.000Z",
+    description: "Quản trị viên tối cao, toàn quyền hệ thống"
+  });
 
   // 1. Thử lấy từ Backend API
   try {
@@ -442,43 +503,39 @@ window.loadUnifiedUsersList = async function() {
       try {
         const data = JSON.parse(text);
         if (data && Array.isArray(data.users)) {
-          users = data.users;
+          data.users.forEach(addOrMergeUser);
         }
       } catch (e) {}
     }
   } catch (e) {}
 
   // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime)
-  if (users.length === 0) {
-    try {
-      const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json?ref=main&t=' + Date.now(), {
-        headers: { 'Accept': 'application/vnd.github+json' }
-      });
-      if (ghRes && ghRes.ok) {
-        const ghData = await ghRes.json();
-        if (ghData && ghData.content) {
-          const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
-          const parsed = JSON.parse(decoded);
-          if (Array.isArray(parsed)) users = parsed;
-        }
+  try {
+    const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json?ref=main&t=' + Date.now(), {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    });
+    if (ghRes && ghRes.ok) {
+      const ghData = await ghRes.json();
+      if (ghData && ghData.content) {
+        const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
+        const parsed = JSON.parse(decoded);
+        if (Array.isArray(parsed)) parsed.forEach(addOrMergeUser);
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 
   // 3. Thử lấy từ file tĩnh ./users_config.json (GitHub Pages)
-  if (users.length === 0) {
-    try {
-      const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' });
-      if (res && res.ok) {
-        const text = await res.text();
-        try {
-          const data = JSON.parse(text);
-          if (Array.isArray(data)) users = data;
-          else if (data && Array.isArray(data.users)) users = data.users;
-        } catch (e) {}
-      }
-    } catch (e) {}
-  }
+  try {
+    const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res && res.ok) {
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        if (Array.isArray(data)) data.forEach(addOrMergeUser);
+        else if (data && Array.isArray(data.users)) data.users.forEach(addOrMergeUser);
+      } catch (e) {}
+    }
+  } catch (e) {}
 
   // 4. Hợp nhất với localStorage
   try {
@@ -486,31 +543,25 @@ window.loadUnifiedUsersList = async function() {
     if (cached) {
       const parsed = JSON.parse(cached);
       if (Array.isArray(parsed)) {
-        parsed.forEach(pu => {
-          if (!users.some(u => u && u.username && pu && pu.username && u.username.toLowerCase() === pu.username.toLowerCase())) {
-            users.push(pu);
-          }
-        });
+        parsed.forEach(addOrMergeUser);
       }
     }
   } catch (e) {}
 
-  // 5. Default admin user fallback if empty
-  if (users.length === 0) {
-    users = [
-      {
-        username: "admin",
-        fullName: "Bùi Anh Tuấn (Admin)",
-        role: "admin",
-        password: "admin123",
-        createdAt: "2026-11-06T00:00:00.000Z",
-        description: "Quản trị viên tối cao, toàn quyền hệ thống"
-      }
-    ];
-  }
+  const mergedUsers = Array.from(userMap.values());
+  // Đưa admin lên đầu
+  mergedUsers.sort((a, b) => {
+    if (a.username.toLowerCase() === 'admin') return -1;
+    if (b.username.toLowerCase() === 'admin') return 1;
+    return (a.fullName || '').localeCompare(b.fullName || '');
+  });
 
-  window._serverUsersList = users;
-  return users;
+  try {
+    localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(mergedUsers));
+  } catch (e) {}
+
+  window._serverUsersList = mergedUsers;
+  return mergedUsers;
 };
 
 window.handleFetchAccessRequests = async function() {
@@ -691,8 +742,8 @@ window.handleApproveUserRequest = async function(requestId) {
     console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh):', err);
   }
 
-  // 4. Nếu chạy trên GitHub Pages (hoặc API backend không phản hồi), cập nhật trực tiếp lên GitHub repo
-  if (!apiSucceeded && typeof window.syncApprovalToGitHubCloud === 'function' && targetReq) {
+  // 4. Luôn đồng bộ phê duyệt lên GitHub Cloud (để cập nhật tức thì cho người dùng trên GitHub Pages / Mobile)
+  if (typeof window.syncApprovalToGitHubCloud === 'function' && targetReq) {
     try {
       await window.syncApprovalToGitHubCloud(targetReq, 'approve', assignedRole);
     } catch (cloudErr) {
@@ -756,8 +807,8 @@ window.handleRejectUserRequest = async function(requestId) {
     console.warn('Backend API /api/user-requests không phản hồi:', err);
   }
 
-  // 3. Nếu chạy trên GitHub Pages, cập nhật từ chối lên GitHub repo
-  if (!apiSucceeded && typeof window.syncApprovalToGitHubCloud === 'function') {
+  // 3. Luôn cập nhật từ chối lên GitHub Cloud
+  if (typeof window.syncApprovalToGitHubCloud === 'function') {
     try {
       await window.syncApprovalToGitHubCloud(targetReq || { id: requestId }, 'reject', '', reason.trim());
     } catch (cloudErr) {
@@ -1074,42 +1125,24 @@ window.UserAuth = {
       }
     }
 
-    // Toggle Version Switcher Buttons (Admin only)
+    // Toggle Version Switcher Buttons (Mở quyền cho tất cả người dùng)
     const btnV00 = document.getElementById('btnVersionV00');
     const btnV01 = document.getElementById('btnVersionV01');
     const versionGroup = document.getElementById('versionSwitcherGroup');
-    if (role === 'admin') {
-      if (btnV00) {
-        btnV00.disabled = false;
-        btnV00.style.cursor = 'pointer';
-        btnV00.style.opacity = '1';
-        btnV00.title = 'Phiên bản V00 (Gốc): Hoạt động nguyên bản với dữ liệu gốc';
-      }
-      if (btnV01) {
-        btnV01.disabled = false;
-        btnV01.style.cursor = 'pointer';
-        btnV01.style.opacity = '1';
-        btnV01.title = 'Phiên bản V01: Phân tách dữ liệu theo xưởng WCA và WCB từ ngày 27/11/2026';
-      }
-      if (versionGroup) {
-        versionGroup.title = 'Chuyển đổi phiên bản phần mềm (V00: Gốc, V01: Tách WCA/WCB từ 27/11/2026)';
-      }
-    } else {
-      if (btnV00) {
-        btnV00.disabled = true;
-        btnV00.style.cursor = 'not-allowed';
-        btnV00.style.opacity = '0.6';
-        btnV00.title = '🔒 Chỉ Quản Trị Viên (Admin) mới có quyền chuyển đổi phiên bản hệ thống';
-      }
-      if (btnV01) {
-        btnV01.disabled = true;
-        btnV01.style.cursor = 'not-allowed';
-        btnV01.style.opacity = '0.6';
-        btnV01.title = '🔒 Chỉ Quản Trị Viên (Admin) mới có quyền chuyển đổi phiên bản hệ thống';
-      }
-      if (versionGroup) {
-        versionGroup.title = '🔒 Chức năng chuyển đổi phiên bản chỉ dành riêng cho Admin';
-      }
+    if (btnV00) {
+      btnV00.disabled = false;
+      btnV00.style.cursor = 'pointer';
+      btnV00.style.opacity = '1';
+      btnV00.title = 'Phiên bản V00 (Gốc): Hoạt động nguyên bản với dữ liệu gốc';
+    }
+    if (btnV01) {
+      btnV01.disabled = false;
+      btnV01.style.cursor = 'pointer';
+      btnV01.style.opacity = '1';
+      btnV01.title = 'Phiên bản V01: Phân tách dữ liệu theo xưởng WCA và WCB từ ngày 27/11/2026';
+    }
+    if (versionGroup) {
+      versionGroup.title = 'Chuyển đổi phiên bản phần mềm (V00: Gốc, V01: Tách WCA/WCB từ 27/11/2026)';
     }
 
     // Toggle Customizer Buttons (Admin only)
@@ -8032,12 +8065,10 @@ function initVersionSwitcherUI() {
 window.initVersionSwitcherUI = initVersionSwitcherUI;
 
 window.switchAppVersion = function(ver) {
-  if (window.UserAuth && !window.UserAuth.isAdmin()) {
-    if (window.showToast) window.showToast('warning', '⚠️ Chỉ Quản Trị Viên (Admin) mới có quyền chuyển đổi phiên bản hệ thống (V00 / V01)!');
-    return;
-  }
+  // Mở quyền chuyển đổi phiên bản/xưởng V00 & V01 cho tất cả người dùng (Viewer, KTV, Planner, Admin)
   if (ver !== 'V00' && ver !== 'V01') ver = 'V00';
   window.AppStore.setAppVersion(ver);
+  try { localStorage.setItem('AJAX_APP_VERSION', ver); } catch(e) {}
 
   const btnV00 = document.getElementById('btnVersionV00');
   const btnV01 = document.getElementById('btnVersionV01');
@@ -9764,7 +9795,7 @@ window.handleCreateNewUserSubmit = async function(e) {
   const employeeId = empIdInput ? empIdInput.value.trim() : '';
   const position = posInput ? posInput.value.trim() : '';
   const team = teamInput ? teamInput.value.trim() : '';
-  const password = passwordInput.value.trim();
+  const password = passwordInput.value.trim() || '123456';
   const role = roleSelect.value;
   const description = descInput ? descInput.value.trim() : '';
 
@@ -9778,27 +9809,16 @@ window.handleCreateNewUserSubmit = async function(e) {
     return;
   }
 
-  if (!password || password.length < 2) {
-    if (window.showToast) {
-      window.showToast('danger', '⚠️ Vui lòng nhập Mật khẩu đăng nhập (tối thiểu 2 ký tự)!');
-    } else {
-      window.alert('Vui lòng nhập Mật khẩu đăng nhập (tối thiểu 2 ký tự)!');
-    }
-    passwordInput.focus();
-    return;
-  }
-
   // Kiểm tra trùng username trước khi tạo
+  let isExisting = false;
   try {
     const existingUsers = await window.loadUnifiedUsersList();
     if (Array.isArray(existingUsers) && existingUsers.some(u => u && u.username && u.username.toLowerCase() === username.toLowerCase())) {
-      if (window.showToast) {
-        window.showToast('danger', `⚠️ Tên đăng nhập "${username}" đã tồn tại trên hệ thống! Vui lòng chọn tên khác.`);
-      } else {
-        window.alert(`Tên đăng nhập "${username}" đã tồn tại!`);
+      isExisting = true;
+      if (!window.confirm(`⚠️ Tên đăng nhập "${username}" đã tồn tại trên hệ thống!\n\nBạn có muốn CẬP NHẬT thông tin & vai trò (${role.toUpperCase()}) cho người dùng này không?`)) {
+        usernameInput.focus();
+        return;
       }
-      usernameInput.focus();
-      return;
     }
   } catch(e) {}
 
@@ -9832,7 +9852,7 @@ window.handleCreateNewUserSubmit = async function(e) {
     const res = await fetch('/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'create', user: newUserObj })
+      body: JSON.stringify({ action: isExisting ? 'update' : 'create', user: newUserObj })
     });
     if (res && res.ok) {
       backendOk = true;
@@ -9853,11 +9873,14 @@ window.handleCreateNewUserSubmit = async function(e) {
   }
 
   if (window.showToast) {
-    window.showToast('success', `🎉 Đã tạo thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()} và đồng bộ dữ liệu!`);
+    window.showToast('success', `🎉 Đã lưu thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()} và đồng bộ dữ liệu!`);
   }
 
   // Reset and hide form
   handleToggleAddUserForm(false);
+  try {
+    document.getElementById('formAddNewUser')?.reset();
+  } catch(e) {}
 
   // Refresh users table
   await handleFetchUsersList();
