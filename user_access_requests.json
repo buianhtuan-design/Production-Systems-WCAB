@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "REQ_1796008500000",
+    "fullName": "Nguyễn Xuân Duy",
+    "employeeId": "NV-DUY",
+    "position": "Nhân Viên",
+    "team": "Sản Xuất",
+    "username": "nguyen.xuan.duy",
+    "password": "123",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "Xin cấp quyền truy cập hệ thống",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-11-30 10:15:00"
+  }
+]
