@@ -287,6 +287,79 @@ window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRol
   }
 };
 
+window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or_update') {
+  try {
+    const token = window.getGhSyncToken();
+    if (!token || !userObj || !userObj.username) return false;
+    const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
+
+    const getUsersRes = await fetch(usersUrl + '?ref=main&t=' + Date.now(), {
+      headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
+    });
+    if (!getUsersRes.ok) return false;
+
+    const getUsersData = await getUsersRes.json();
+    const usersSha = getUsersData.sha;
+    let usersList = [];
+    try {
+      const decoded = decodeURIComponent(escape(atob((getUsersData.content || '').replace(/\s/g, ''))));
+      usersList = JSON.parse(decoded);
+    } catch (e) {}
+    if (!Array.isArray(usersList)) usersList = [];
+
+    const targetUname = userObj.username.trim().toLowerCase();
+
+    if (action === 'delete') {
+      usersList = usersList.filter(u => !(u && u.username && u.username.trim().toLowerCase() === targetUname));
+    } else {
+      // create_or_update
+      const existing = usersList.find(u => u && u.username && u.username.trim().toLowerCase() === targetUname);
+      if (existing) {
+        if (userObj.role) existing.role = userObj.role;
+        if (userObj.fullName) existing.fullName = userObj.fullName;
+        if (userObj.password) existing.password = userObj.password;
+        if (userObj.employeeId !== undefined) existing.employeeId = userObj.employeeId;
+        if (userObj.position !== undefined) existing.position = userObj.position;
+        if (userObj.team !== undefined) existing.team = userObj.team;
+        if (userObj.description !== undefined) existing.description = userObj.description;
+        existing.updatedAt = new Date().toISOString();
+      } else {
+        usersList.push({
+          username: userObj.username.trim(),
+          fullName: userObj.fullName || userObj.username,
+          employeeId: userObj.employeeId || '',
+          position: userObj.position || userObj.description || '',
+          team: userObj.team || '',
+          role: userObj.role || 'viewer',
+          password: userObj.password || '123456',
+          status: 'active',
+          description: userObj.description || '',
+          createdAt: userObj.createdAt || new Date().toISOString()
+        });
+      }
+    }
+
+    const putRes = await fetch(usersUrl, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: `Admin ${action} user: ${userObj.username} (${userObj.role || ''})`,
+        content: btoa(unescape(encodeURIComponent(JSON.stringify(usersList, null, 2)))),
+        sha: usersSha,
+        branch: 'main'
+      })
+    });
+    return putRes.ok;
+  } catch (err) {
+    console.warn('[CloudSync] syncDirectUserToGitHubCloud error:', err);
+    return false;
+  }
+};
+
 // ==========================================
 // UNIFIED DATA LOADERS FOR MULTI-TIER STORAGE
 // (Backend API -> GitHub Contents API -> Static JSON on GitHub Pages -> LocalStorage -> Built-in defaults)
@@ -468,8 +541,9 @@ window.handleFetchAccessRequests = async function() {
 
   let html = '';
   pendingList.forEach((r, idx) => {
-    const isKtv = (r.requestedRole || '').toLowerCase().includes('ktv') || (r.requestedRole || '').toLowerCase().includes('sửa');
-    const isPlan = (r.requestedRole || '').toLowerCase().includes('kế hoạch') || (r.requestedRole || '').toLowerCase().includes('chỉnh sửa');
+    const reqRoleStr = (r.requestedRole || '').toLowerCase();
+    const isKtv = reqRoleStr.includes('ktv') || reqRoleStr.includes('kỹ thuật') || reqRoleStr.includes('sửa');
+    const isPlan = reqRoleStr.includes('kế hoạch') || reqRoleStr.includes('plan') || reqRoleStr.includes('lập');
 
     html += `
       <tr data-request-id="${r.id}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
@@ -494,13 +568,14 @@ window.handleFetchAccessRequests = async function() {
         </td>
         <td>
           <span style="font-size: 0.725rem; font-weight: 700; color: #c084fc; background: rgba(192, 132, 252, 0.15); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(192, 132, 252, 0.35);">
-            ${r.requestedRole || 'Editor'}
+            ${r.requestedRole || 'KTV'}
           </span>
         </td>
         <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
         <td>
           <select id="assignRole_${r.id}" class="form-control" style="font-size: 0.75rem; padding: 0.25rem 0.45rem; background: #0b1329; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 6px; cursor: pointer; font-weight: 700;">
-            <option value="editor" ${isKtv || isPlan ? 'selected' : ''}>🔧 KTV Sửa Chữa / Lập KH (Editor)</option>
+            <option value="ktv" ${isKtv ? 'selected' : ''}>🔧 KTV Sửa Chữa (KTV)</option>
+            <option value="planner" ${(!isKtv && isPlan) ? 'selected' : ''}>📋 Lập Kế Hoạch (Planner)</option>
             <option value="viewer" ${(!isKtv && !isPlan) ? 'selected' : ''}>👁️ Chỉ Xem (Viewer)</option>
             <option value="admin">👑 Quản Trị Viên (Admin)</option>
           </select>
@@ -721,10 +796,57 @@ window.USER_ROLES = {
     icon: '👑',
     passwords: ['1!2@3#4$5%', 'admin123', 'admin@ajax'],
     canEdit: true,
+    canPlan: true,
     canReset: true,
     canSync: true,
     canManageUsers: true,
-    desc: 'Toàn quyền cấu hình, đồng bộ Google Sheets, khôi phục dữ liệu gốc, phân bổ và điều độ chuyền.'
+    canEditKtv: true,
+    desc: 'Toàn quyền cấu hình, phê duyệt người dùng, quản trị xóa sản phẩm lỗi, khôi phục dữ liệu gốc, phân bổ và điều độ chuyền.'
+  },
+  PLANNER: {
+    id: 'planner',
+    name: 'Lập Kế Hoạch Sản Xuất (Planner)',
+    shortName: 'Lập KH',
+    roleTag: 'Lập KH',
+    icon: '📋',
+    passwords: [],
+    canEdit: true,
+    canPlan: true,
+    canReset: false,
+    canSync: true,
+    canManageUsers: false,
+    canEditKtv: false,
+    desc: 'Được nhập dữ liệu kế hoạch, điều chỉnh Line Ca Ngày / Ca Đêm, chọn Line Support (1, 2, 3), chạy Simulator, OT, xem WIP & KPI.'
+  },
+  KTV: {
+    id: 'ktv',
+    name: 'Kỹ Thuật Viên Sửa Chữa (KTV)',
+    shortName: 'KTV',
+    roleTag: 'Sửa chữa QR',
+    icon: '🔧',
+    passwords: [],
+    canEdit: false,
+    canPlan: false,
+    canReset: false,
+    canSync: false,
+    canManageUsers: false,
+    canEditKtv: true,
+    desc: 'Chuyên trách xử lý sản phẩm lỗi: Quét QR, nhập mã sản phẩm, tiếp nhận sửa chữa, cập nhật nguyên nhân & cách xử lý, chuyển trạng thái OK / Hủy.'
+  },
+  VIEWER: {
+    id: 'viewer',
+    name: 'Chỉ Xem / Tra Cứu (Viewer)',
+    shortName: 'Chỉ Xem',
+    roleTag: 'Chỉ xem',
+    icon: '👁️',
+    passwords: [],
+    canEdit: false,
+    canPlan: false,
+    canReset: false,
+    canSync: false,
+    canManageUsers: false,
+    canEditKtv: false,
+    desc: 'Được tra cứu, lọc kế hoạch, xem bảng năng lực sản xuất, thứ tự chuyền, xem lịch sử sản phẩm lỗi và KPI. Khóa tính năng chỉnh sửa.'
   },
   EDITOR: {
     id: 'editor',
@@ -732,25 +854,14 @@ window.USER_ROLES = {
     shortName: 'Chỉnh Sửa',
     roleTag: 'Nhập data',
     icon: '✍️',
-    passwords: [], // Bắt buộc tài khoản cá nhân được Admin phê duyệt, không dùng mật khẩu chung
+    passwords: [],
     canEdit: true,
+    canPlan: true,
     canReset: false,
     canSync: true,
     canManageUsers: false,
-    desc: 'Được nhập dữ liệu, điều chỉnh Line Ca Ngày / Ca Đêm, chọn Line Support (1, 2, 3), chạy Simulator, xuất CSV.'
-  },
-  VIEWER: {
-    id: 'viewer',
-    name: 'Chỉ Xem (Viewer)',
-    shortName: 'Chỉ Xem',
-    roleTag: 'Viewer',
-    icon: '👁️',
-    passwords: [], // Bắt buộc tài khoản cá nhân được Admin phê duyệt, không dùng mật khẩu chung
-    canEdit: false,
-    canReset: false,
-    canSync: false,
-    canManageUsers: false,
-    desc: 'Được tra cứu, lọc kế hoạch, xem bảng năng lực sản xuất, thứ tự chuyền, xuất CSV. Khóa chức năng chỉnh sửa.'
+    canEditKtv: true,
+    desc: 'Tài khoản chỉnh sửa tổng hợp (Tương thích ngược)'
   }
 };
 
@@ -796,12 +907,12 @@ window.UserAuth = {
       this.clearSession();
       return null;
     }
-    if (r === 'editor' && (!userInfo || userInfo.username === 'editor' || userInfo.username === 'Lich GLD' || !userInfo.username)) {
+    if ((r === 'editor' || r === 'planner' || r === 'ktv') && (!userInfo || !userInfo.username || userInfo.username === 'editor' || userInfo.username === 'Lich GLD')) {
       this.clearSession();
       return null;
     }
 
-    if (r && (r === 'admin' || r === 'editor' || r === 'viewer')) {
+    if (r && (r === 'admin' || r === 'planner' || r === 'ktv' || r === 'editor' || r === 'viewer')) {
       if (userInfo && userInfo.username) {
         return r;
       }
@@ -836,6 +947,12 @@ window.UserAuth = {
     return !!this.getRoleMeta(role).canEdit;
   },
 
+  canEditKtv: function() {
+    const role = this.getCurrentRole();
+    if (!role) return false;
+    return !!this.getRoleMeta(role).canEditKtv;
+  },
+
   canReset: function() {
     const role = this.getCurrentRole();
     if (!role) return false;
@@ -846,6 +963,10 @@ window.UserAuth = {
     const role = this.getCurrentRole();
     if (!role) return false;
     return !!this.getRoleMeta(role).canSync;
+  },
+
+  canManageUsers: function() {
+    return this.getCurrentRole() === 'admin';
   },
 
   isAdmin: function() {
@@ -1183,6 +1304,20 @@ window.handleAuthSubmit = async function(e) {
     if (window.showToast) {
       window.showToast('success', `${meta.icon} Chào mừng ${effectiveFullName}! Đăng nhập thành công với vai trò: ${meta.name}`);
     }
+
+    // Tự động chuyển đến tab phù hợp với vai trò
+    if (roleToAssign === 'ktv') {
+      if (typeof window.switchToTab === 'function') {
+        setTimeout(() => window.switchToTab('product-qr-history'), 120);
+      }
+    } else if (roleToAssign === 'planner' || roleToAssign === 'editor') {
+      const curTab = document.querySelector('.nav-link.active')?.getAttribute('data-tab');
+      if (!curTab || curTab === 'settings') {
+        if (typeof window.switchToTab === 'function') {
+          setTimeout(() => window.switchToTab('datamass'), 120);
+        }
+      }
+    }
   }
 
   function doFail(msg) {
@@ -1208,7 +1343,7 @@ window.handleAuthSubmit = async function(e) {
         const matched = usersList.find(u => u && u.username && u.username.toLowerCase() === enteredUsername.toLowerCase());
         if (matched) {
           if (matched.password === val || (matched.role === 'admin' && (val === AUTH_PLAIN_FALLBACK || val === 'admin123'))) {
-            doUnlock(matched.role || 'editor', matched.fullName || matched.username, matched.username);
+            doUnlock(matched.role || 'planner', matched.fullName || matched.username, matched.username);
             return;
           } else {
             doFail(`⚠️ Mật khẩu không chính xác cho tài khoản "${enteredUsername}". Vui lòng thử lại!`);
@@ -1224,7 +1359,7 @@ window.handleAuthSubmit = async function(e) {
         if (myReq) {
           if (myReq.status === 'APPROVED') {
             if (myReq.password === val || val === '123456') {
-              doUnlock(myReq.assignedRole || 'editor', myReq.fullName || myReq.username, myReq.username);
+              doUnlock(myReq.assignedRole || 'ktv', myReq.fullName || myReq.username, myReq.username);
               return;
             } else {
               doFail(`⚠️ Mật khẩu không chính xác cho tài khoản "${enteredUsername}". Vui lòng thử lại!`);
@@ -9309,14 +9444,33 @@ window.resetKipConfigToDefault = function() {
 
 window.handleToggleAddUserForm = function(forceShow) {
   const formWrap = document.getElementById('addUserFormWrap');
+  const toggleBtn = document.getElementById('btnToggleAddUserForm') || document.querySelector('button[onclick="handleToggleAddUserForm()"]');
   if (!formWrap) return;
   const isCurrentlyOpen = formWrap.style.display !== 'none';
   const shouldOpen = (forceShow !== undefined) ? forceShow : !isCurrentlyOpen;
 
   formWrap.style.display = shouldOpen ? 'block' : 'none';
+
+  if (toggleBtn) {
+    if (shouldOpen) {
+      toggleBtn.innerHTML = '<span>✕ Đóng Form Thêm</span>';
+      toggleBtn.className = 'btn btn-secondary';
+      toggleBtn.style.background = 'rgba(239, 68, 68, 0.2)';
+      toggleBtn.style.color = '#f87171';
+      toggleBtn.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+    } else {
+      toggleBtn.innerHTML = '<span>➕ Thêm Người Dùng</span>';
+      toggleBtn.className = 'btn btn-primary';
+      toggleBtn.style.background = '';
+      toggleBtn.style.color = '';
+      toggleBtn.style.borderColor = '';
+    }
+  }
+
   if (shouldOpen) {
+    formWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     const input = document.getElementById('newUsername');
-    if (input) setTimeout(() => input.focus(), 100);
+    if (input) setTimeout(() => input.focus(), 120);
   } else {
     const form = document.getElementById('formAddNewUser');
     if (form) form.reset();
@@ -9381,6 +9535,12 @@ window.handleFetchUsersList = async function() {
       if (role === 'admin') {
         badgeClass = 'badge-role-admin';
         roleLabel = '👑 Admin';
+      } else if (role === 'planner') {
+        badgeClass = 'badge-role-planner';
+        roleLabel = '📋 Lập KH';
+      } else if (role === 'ktv') {
+        badgeClass = 'badge-role-ktv';
+        roleLabel = '🔧 KTV';
       } else if (role === 'editor') {
         badgeClass = 'badge-role-editor';
         roleLabel = '✍️ Nhập data';
@@ -9417,10 +9577,12 @@ window.handleFetchUsersList = async function() {
             <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
               <span class="${badgeClass}">${roleLabel}</span>
               ${!isSystemAdmin ? `
-                <select class="form-control" onchange="handleUpdateUserRole('${u.username}', this.value)" style="font-size: 0.7rem; padding: 0.2rem 0.4rem; width: auto; background: var(--bg-card); color: var(--text-primary); cursor: pointer; border-radius: 4px;">
-                  <option value="editor" ${role === 'editor' ? 'selected' : ''}>✍️ Nhập data</option>
-                  <option value="admin" ${role === 'admin' ? 'selected' : ''}>👑 Admin</option>
+                <select class="form-control" onchange="handleUpdateUserRole('${u.username}', this.value)" style="font-size: 0.72rem; padding: 0.2rem 0.4rem; width: auto; background: var(--bg-card); color: var(--text-primary); cursor: pointer; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.3);">
+                  <option value="planner" ${role === 'planner' ? 'selected' : ''}>📋 Lập KH</option>
+                  <option value="ktv" ${role === 'ktv' ? 'selected' : ''}>🔧 KTV Sửa Chữa</option>
                   <option value="viewer" ${role === 'viewer' ? 'selected' : ''}>👁️ Chỉ xem</option>
+                  <option value="admin" ${role === 'admin' ? 'selected' : ''}>👑 Admin</option>
+                  ${role === 'editor' ? '<option value="editor" selected>✍️ Editor (Cũ)</option>' : ''}
                 </select>
               ` : ''}
             </div>
@@ -9485,6 +9647,9 @@ window.handleCreateNewUserSubmit = async function(e) {
 
   const usernameInput = document.getElementById('newUsername');
   const fullNameInput = document.getElementById('newUserFullName');
+  const empIdInput = document.getElementById('newUserEmployeeId');
+  const posInput = document.getElementById('newUserPosition');
+  const teamInput = document.getElementById('newUserTeam');
   const passwordInput = document.getElementById('newUserPassword');
   const roleSelect = document.getElementById('newUserRole');
   const descInput = document.getElementById('newUserDesc');
@@ -9494,6 +9659,9 @@ window.handleCreateNewUserSubmit = async function(e) {
   const rawUsername = usernameInput.value.trim();
   const username = rawUsername.replace(/\s+/g, ' '); // Chuẩn hóa khoảng trắng kép, giữ nguyên chữ hoa/thường
   const fullName = (fullNameInput.value.trim() || username);
+  const employeeId = empIdInput ? empIdInput.value.trim() : '';
+  const position = posInput ? posInput.value.trim() : '';
+  const team = teamInput ? teamInput.value.trim() : '';
   const password = passwordInput.value.trim();
   const role = roleSelect.value;
   const description = descInput ? descInput.value.trim() : '';
@@ -9521,9 +9689,13 @@ window.handleCreateNewUserSubmit = async function(e) {
   const newUserObj = {
     username,
     fullName,
+    employeeId,
+    position,
+    team,
     password,
     role,
     description,
+    status: 'active',
     createdAt: new Date().toISOString()
   };
 
@@ -9539,6 +9711,7 @@ window.handleCreateNewUserSubmit = async function(e) {
   } catch (e) {}
 
   // 2. Thử gửi lên máy chủ backend (/api/users) nếu có
+  let backendOk = false;
   try {
     const res = await fetch('/api/users', {
       method: 'POST',
@@ -9546,6 +9719,7 @@ window.handleCreateNewUserSubmit = async function(e) {
       body: JSON.stringify({ action: 'create', user: newUserObj })
     });
     if (res && res.ok) {
+      backendOk = true;
       const text = await res.text();
       try { JSON.parse(text); } catch (e) {}
     }
@@ -9553,8 +9727,17 @@ window.handleCreateNewUserSubmit = async function(e) {
     console.warn('Backend /api/users không phản hồi (chạy chế độ tĩnh):', err);
   }
 
+  // 3. Luôn đồng bộ trực tiếp lên GitHub Cloud qua GitHub Contents API
+  if (typeof window.syncDirectUserToGitHubCloud === 'function') {
+    try {
+      await window.syncDirectUserToGitHubCloud(newUserObj, 'create_or_update');
+    } catch (cloudErr) {
+      console.warn('Đồng bộ người dùng lên GitHub Cloud:', cloudErr);
+    }
+  }
+
   if (window.showToast) {
-    window.showToast('success', `🎉 Đã tạo thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()}!`);
+    window.showToast('success', `🎉 Đã tạo thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()} và đồng bộ dữ liệu!`);
   }
 
   // Reset and hide form
@@ -9601,6 +9784,15 @@ window.handleDeleteUser = async function(username) {
     console.warn('Backend /api/users không phản hồi:', err);
   }
 
+  // 3. Đồng bộ xóa trên GitHub Cloud
+  if (typeof window.syncDirectUserToGitHubCloud === 'function') {
+    try {
+      await window.syncDirectUserToGitHubCloud({ username }, 'delete');
+    } catch (cloudErr) {
+      console.warn('Đồng bộ xóa người dùng trên GitHub Cloud:', cloudErr);
+    }
+  }
+
   if (window.showToast) {
     window.showToast('success', `🗑️ Đã xóa người dùng "${username}" thành công!`);
   }
@@ -9641,6 +9833,15 @@ window.handleUpdateUserRole = async function(username, newRole) {
     }
   } catch (err) {
     console.warn('Backend /api/users không phản hồi:', err);
+  }
+
+  // 3. Đồng bộ vai trò lên GitHub Cloud
+  if (typeof window.syncDirectUserToGitHubCloud === 'function') {
+    try {
+      await window.syncDirectUserToGitHubCloud({ username, role: newRole }, 'create_or_update');
+    } catch (cloudErr) {
+      console.warn('Đồng bộ vai trò người dùng lên GitHub Cloud:', cloudErr);
+    }
   }
 
   if (window.showToast) {

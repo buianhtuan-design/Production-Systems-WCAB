@@ -210,13 +210,15 @@
     }
     const role = getCurrentUserRole();
     if (role === 'admin') return 'Bùi Anh Tuấn (Admin)';
+    if (role === 'ktv') return 'Kỹ Thuật Viên Sửa Chữa (KTV)';
+    if (role === 'planner') return 'Lập Kế Hoạch (Planner)';
     if (role === 'editor') return 'KTV Sửa Chữa (Editor)';
     return 'Khách (Chỉ xem)';
   }
 
   function canUserInputData() {
     const role = getCurrentUserRole();
-    return (role === 'admin' || role === 'editor');
+    return (role === 'admin' || role === 'ktv' || role === 'editor');
   }
 
   function showRequireAuthModal() {

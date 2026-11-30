@@ -1657,10 +1657,81 @@
                 <button type="button" class="btn btn-secondary" onclick="window.handleOpenAccessRequestModal()" style="font-size: 0.75rem; padding: 0.35rem 0.75rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);" title="Mở form gửi yêu cầu cấp quyền mới">
                   <span>📝 Form Xin Quyền</span>
                 </button>
-                <button type="button" class="btn btn-primary" onclick="handleToggleAddUserForm()" style="font-size: 0.75rem; padding: 0.35rem 0.85rem; font-weight: 700;">
+                <button id="btnToggleAddUserForm" type="button" class="btn btn-primary" onclick="handleToggleAddUserForm()" style="font-size: 0.75rem; padding: 0.35rem 0.85rem; font-weight: 700; transition: all 0.2s ease;">
                   <span>➕ Thêm Người Dùng</span>
                 </button>
               </div>
+            </div>
+
+            <!-- ======================================================== -->
+            <!-- FORM THÊM NGƯỜI DÙNG MỚI (TOGGLE NGAY DƯỚI HEADER)        -->
+            <!-- ======================================================== -->
+            <div id="addUserFormWrap" class="user-add-form-wrap" style="display: none; margin-bottom: 1.5rem; background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.45); padding: 1.25rem;">
+              <div style="font-weight: 800; color: #38bdf8; font-size: 0.95rem; margin-bottom: 0.85rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.45rem;">
+                  <span style="font-size: 1.15rem;">✨</span>
+                  <span>Tạo Tài Khoản &amp; Phân Quyền Mới Trực Tiếp</span>
+                </div>
+                <button type="button" class="btn-close-modal" onclick="handleToggleAddUserForm(false)" style="font-size: 0.85rem; cursor: pointer; color: #94a3b8; background: none; border: none;">✕</button>
+              </div>
+              <form id="formAddNewUser" onsubmit="handleCreateNewUserSubmit(event)">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
+                  <!-- Username -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8;">Tên Đăng Nhập (Username) *</label>
+                    <input id="newUsername" type="text" class="form-control font-mono" placeholder="vd: nguyen_van_a, duy_ktv, linh_plan..." required style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0b1329; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px;">
+                  </div>
+                  <!-- Họ & Tên -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Họ &amp; Tên Hiển Thị (Người Lập) *</label>
+                    <input id="newUserFullName" type="text" class="form-control" placeholder="vd: Nguyễn Xuân Duy, Bùi Anh Tuấn..." required style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+                  </div>
+                  <!-- Mã NV -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8;">Mã Nhân Viên (Mã NV)</label>
+                    <input id="newUserEmployeeId" type="text" class="form-control font-mono" placeholder="vd: NV-1024, AJAX-56..." style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px;">
+                  </div>
+                  <!-- Chức Vụ -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Chức Vụ / Vị Trí</label>
+                    <input id="newUserPosition" type="text" class="form-control" placeholder="vd: KTV Sửa Chữa, Lập Kế Hoạch, GL..." style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+                  </div>
+                  <!-- Team / Xưởng -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #fbbf24;">Team / Xưởng</label>
+                    <input id="newUserTeam" type="text" class="form-control" placeholder="vd: WCA, WCB, Hardtest, Assembly..." style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 6px;">
+                  </div>
+                  <!-- Mật Khẩu -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Mật Khẩu Đăng Nhập *</label>
+                    <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Mật khẩu đăng nhập (mặc định: 123456)..." required value="123456" style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+                  </div>
+                  <!-- Phân Quyền -->
+                  <div class="form-group" style="margin: 0;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #a855f7;">Phân Quyền (Vai Trò) *</label>
+                    <select id="newUserRole" class="form-control" required style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0b1329; color: #c084fc; border: 1.5px solid rgba(168, 85, 247, 0.5); border-radius: 6px; cursor: pointer; font-weight: 700;">
+                      <option value="planner">📋 Lập Kế Hoạch Sản Xuất (Planner)</option>
+                      <option value="ktv">🔧 Kỹ Thuật Viên Sửa Chữa (KTV)</option>
+                      <option value="viewer">👁️ Chỉ Xem / Tra Cứu (Viewer)</option>
+                      <option value="admin">👑 Quản Trị Viên Tối Cao (Admin)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 0.75rem;">
+                  <label class="form-label" style="font-size: 0.75rem; color: #94a3b8;">Ghi Chú / Phân Công (Tùy chọn)</label>
+                  <input id="newUserDesc" type="text" class="form-control" placeholder="vd: Trực line Assembly 1A & 1B xưởng WCA..." style="font-size: 0.8rem; padding: 0.35rem 0.6rem; background: #0f172a; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px;">
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.65rem;">
+                  <button type="button" class="btn btn-secondary" onclick="handleToggleAddUserForm(false)" style="font-size: 0.75rem; padding: 0.35rem 0.85rem; border-radius: 6px;">
+                    ✕ Hủy Bỏ
+                  </button>
+                  <button type="submit" class="btn btn-primary" style="font-size: 0.75rem; padding: 0.35rem 1.15rem; font-weight: 800; background: #0284c7; color: #fff; border: none; border-radius: 6px; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);">
+                    💾 Lưu &amp; Cấp Quyền Người Dùng
+                  </button>
+                </div>
+              </form>
             </div>
 
             <!-- ======================================================== -->
@@ -1720,50 +1791,6 @@
             <div style="font-weight: 800; font-size: 0.9rem; color: #38bdf8; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
               <span>👥 DANH SÁCH TÀI KHOẢN NGƯỜI DÙNG CHÍNH THỨC ĐANG HOẠT ĐỘNG</span>
               <span id="activeUsersCountBadge" style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;"></span>
-            </div>
-
-            <!-- Form Thêm Người Dùng Mới (Toggle) -->
-            <div id="addUserFormWrap" class="user-add-form-wrap" style="display: none;">
-              <div style="font-weight: 800; color: #38bdf8; font-size: 0.875rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
-                <span>✨ Tạo Tài Khoản &amp; Phân Quyền Mới</span>
-                <button type="button" class="btn-close-modal" onclick="handleToggleAddUserForm(false)" style="font-size: 0.75rem;">✕</button>
-              </div>
-              <form id="formAddNewUser" onsubmit="handleCreateNewUserSubmit(event)">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem;">
-                  <div class="form-group" style="margin: 0;">
-                    <label class="form-label" style="font-size: 0.75rem;">Tên Đăng Nhập (Username) *</label>
-                    <input id="newUsername" type="text" class="form-control font-mono" placeholder="vd: Lich GLD, tuan_plan, nguyen_van_a..." required style="font-size: 0.8rem; padding: 0.35rem 0.6rem;">
-                  </div>
-                  <div class="form-group" style="margin: 0;">
-                    <label class="form-label" style="font-size: 0.75rem;">Họ &amp; Tên Hiển Thị (Tên Người Lập) *</label>
-                    <input id="newUserFullName" type="text" class="form-control" placeholder="vd: Nguyen Tuan Lich, Bùi Anh Tuấn..." required style="font-size: 0.8rem; padding: 0.35rem 0.6rem;">
-                  </div>
-                  <div class="form-group" style="margin: 0;">
-                    <label class="form-label" style="font-size: 0.75rem;">Mật Khẩu Đăng Nhập *</label>
-                    <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Mật khẩu đăng nhập..." required style="font-size: 0.8rem; padding: 0.35rem 0.6rem;">
-                  </div>
-                  <div class="form-group" style="margin: 0;">
-                    <label class="form-label" style="font-size: 0.75rem;">Phân Quyền (Vai Trò) *</label>
-                    <select id="newUserRole" class="form-control font-mono" required style="font-size: 0.8rem; padding: 0.35rem 0.6rem; cursor: pointer;">
-                      <option value="editor">✍️ Nhập data / Lập Kế Hoạch (Editor)</option>
-                      <option value="admin">👑 Quản Trị Viên Tối Cao (Admin)</option>
-                      <option value="viewer">👁️ Khách Xem / Tra Cứu (Viewer)</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group" style="margin-top: 0.75rem;">
-                  <label class="form-label" style="font-size: 0.75rem;">Ghi Chú / Chức Vụ (Tùy chọn)</label>
-                  <input id="newUserDesc" type="text" class="form-control" placeholder="vd: Trưởng ca lắp ráp 1, Kế hoạch chuyền 2..." style="font-size: 0.8rem; padding: 0.35rem 0.6rem;">
-                </div>
-                <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.85rem;">
-                  <button type="button" class="btn btn-secondary" onclick="handleToggleAddUserForm(false)" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">
-                    Hủy Bỏ
-                  </button>
-                  <button type="submit" class="btn btn-primary" style="font-size: 0.75rem; padding: 0.35rem 1rem; font-weight: 700;">
-                    💾 Lưu &amp; Cấp Quyền Người Dùng
-                  </button>
-                </div>
-              </form>
             </div>
 
             <!-- Bảng Danh Sách Người Dùng Hiện Tại -->
@@ -2748,9 +2775,9 @@
         <div class="form-group" style="margin-top: 0.75rem;">
           <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Chức Năng Yêu Cầu (Quyền Truy Cập) *</label>
           <select id="reqRequestedRole" class="form-control" required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; cursor: pointer;">
-            <option value="KTV Sửa Chữa (Nhập lỗi QR)">🔧 KTV Sửa Chữa (Quét QR &amp; Ghi nhận lỗi sửa chữa)</option>
-            <option value="Chỉnh Sửa / Lập Kế Hoạch">✍️ Chỉnh Sửa (Nhập dữ liệu &amp; Lập kế hoạch sản xuất)</option>
-            <option value="Chỉ Xem (Viewer)">👁️ Chỉ Xem (Tra cứu tiến độ &amp; Báo cáo chất lượng)</option>
+            <option value="KTV Sửa Chữa (Nhập lỗi QR)">🔧 Kỹ Thuật Viên Sửa Chữa (Quét QR, tiếp nhận &amp; sửa sản phẩm lỗi)</option>
+            <option value="Lập Kế Hoạch Sản Xuất (Planner)">📋 Lập Kế Hoạch Sản Xuất (Điều độ ca kíp, chuyền, Simulator, WIP)</option>
+            <option value="Chỉ Xem (Viewer)">👁️ Chỉ Xem / Tra Cứu (Báo cáo &amp; Giám sát hệ thống)</option>
           </select>
         </div>
 

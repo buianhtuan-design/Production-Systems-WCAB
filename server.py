@@ -1254,7 +1254,10 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 user_obj = {
                     "username": raw_uname,
                     "fullName": (new_user.get('fullName') or raw_uname).strip(),
-                    "role": new_user.get('role', 'editor').strip().lower(),
+                    "employeeId": (new_user.get('employeeId') or '').strip(),
+                    "position": (new_user.get('position') or '').strip(),
+                    "team": (new_user.get('team') or '').strip(),
+                    "role": new_user.get('role', 'planner').strip().lower(),
                     "password": (new_user.get('password') or '123456').strip(),
                     "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
                     "description": (new_user.get('description') or '').strip()
@@ -1272,6 +1275,9 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                         if updated_user.get('fullName'): u['fullName'] = updated_user['fullName'].strip()
                         if updated_user.get('role'): u['role'] = updated_user['role'].strip().lower()
                         if updated_user.get('password'): u['password'] = updated_user['password'].strip()
+                        if 'employeeId' in updated_user: u['employeeId'] = str(updated_user['employeeId']).strip()
+                        if 'position' in updated_user: u['position'] = str(updated_user['position']).strip()
+                        if 'team' in updated_user: u['team'] = str(updated_user['team']).strip()
                         if 'description' in updated_user: u['description'] = updated_user['description'].strip()
                         u['updatedAt'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z')
                         found = True
