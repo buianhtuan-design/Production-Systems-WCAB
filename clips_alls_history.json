@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-01 03:40:50",
+      "archivedAt": "2026-12-01 04:38:54",
       "totalItems": 282,
       "totalPlan": 485822.0,
-      "totalSheetFact": 500640.0,
+      "totalSheetFact": 502102.0,
       "qtyAllDevice": 282,
-      "qtyDoneDevice": 254,
-      "qtyNotDoneDevice": 28,
-      "clipAllPlant": "90.1%",
+      "qtyDoneDevice": 256,
+      "qtyNotDoneDevice": 26,
+      "clipAllPlant": "90.8%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6379,7 +6379,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 2454.0,
-          "sheetFact": 2327.0,
+          "sheetFact": 2369.0,
           "done": 1,
           "isDone": true
         },
@@ -6389,7 +6389,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 10769.0,
-          "sheetFact": 11228.0,
+          "sheetFact": 11330.0,
           "done": 1,
           "isDone": true
         },
@@ -6459,7 +6459,7 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Green) (9SA) ручний сповіщувач",
           "plan": 20.0,
-          "sheetFact": 19.0,
+          "sheetFact": 20.0,
           "done": 1,
           "isDone": true
         },
@@ -6729,7 +6729,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 9569.0,
-          "sheetFact": 10440.0,
+          "sheetFact": 11242.0,
           "done": 1,
           "isDone": true
         },
@@ -6769,7 +6769,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь",
           "plan": 120.0,
-          "sheetFact": 115.0,
+          "sheetFact": 116.0,
           "done": 1,
           "isDone": true
         },
@@ -6789,7 +6789,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8IN/ECG) white охоронна централь",
           "plan": 160.0,
-          "sheetFact": 159.0,
+          "sheetFact": 160.0,
           "done": 1,
           "isDone": true
         },
@@ -6799,9 +6799,9 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8MA/ECG) black охоронна централь",
           "plan": 40.0,
-          "sheetFact": 0.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 40.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -6819,7 +6819,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) black охоронна централь",
           "plan": 74.0,
-          "sheetFact": 75.0,
+          "sheetFact": 78.0,
           "done": 1,
           "isDone": true
         },
@@ -6839,7 +6839,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) white охоронна централь",
           "plan": 606.0,
-          "sheetFact": 593.0,
+          "sheetFact": 600.0,
           "done": 1,
           "isDone": true
         },
@@ -6859,7 +6859,7 @@
           "agg": "Hub 2 Plus",
           "device": "Ajax Hub 2 Plus (8EU/ECG) ASP black охоронна централь",
           "plan": 157.0,
-          "sheetFact": 156.0,
+          "sheetFact": 157.0,
           "done": 1,
           "isDone": true
         },
@@ -6869,7 +6869,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (8EU/ECG) ASP white охоронна централь",
           "plan": 3680.0,
-          "sheetFact": 3672.0,
+          "sheetFact": 3673.0,
           "done": 1,
           "isDone": true
         },
@@ -6879,9 +6879,9 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (8EU/ECG) NO WL Gjensidige white охоронна централь",
           "plan": 1327.0,
-          "sheetFact": 1186.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 1239.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -6929,7 +6929,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
           "plan": 140.0,
-          "sheetFact": 136.0,
+          "sheetFact": 138.0,
           "done": 1,
           "isDone": true
         },
@@ -6949,7 +6949,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (9AU/AUX) white охоронна централь",
           "plan": 288.0,
-          "sheetFact": 276.0,
+          "sheetFact": 281.0,
           "done": 1,
           "isDone": true
         },
@@ -6969,7 +6969,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (9NA/AFA) UPC with SIM white охоронна централь",
           "plan": 1149.0,
-          "sheetFact": 1139.0,
+          "sheetFact": 1144.0,
           "done": 1,
           "isDone": true
         },
@@ -7009,7 +7009,7 @@
           "agg": "Hub 4G",
           "device": "Ajax Hub 4G (8EU/UEU) ASP white охоронна централь",
           "plan": 1834.0,
-          "sheetFact": 1822.0,
+          "sheetFact": 1825.0,
           "done": 1,
           "isDone": true
         },
@@ -7019,7 +7019,7 @@
           "agg": "",
           "device": "Ajax Hub 4G (8MA/UEU) white охоронна централь",
           "plan": 100.0,
-          "sheetFact": 97.0,
+          "sheetFact": 99.0,
           "done": 1,
           "isDone": true
         },
@@ -7419,7 +7419,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (8EU) ASP white датчик руху з камерою",
           "plan": 15498.0,
-          "sheetFact": 15457.0,
+          "sheetFact": 15463.0,
           "done": 1,
           "isDone": true
         },
@@ -7449,7 +7449,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 12585.0,
-          "sheetFact": 12388.0,
+          "sheetFact": 12549.0,
           "done": 1,
           "isDone": true
         },
@@ -8269,7 +8269,7 @@
           "agg": "BulletCam",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 378.0,
-          "sheetFact": 84.0,
+          "sheetFact": 85.0,
           "done": 0,
           "isDone": false
         },
@@ -8289,7 +8289,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 260.0,
-          "sheetFact": 171.0,
+          "sheetFact": 172.0,
           "done": 0,
           "isDone": false
         },
@@ -8309,7 +8309,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 130.0,
-          "sheetFact": 77.0,
+          "sheetFact": 78.0,
           "done": 0,
           "isDone": false
         },
@@ -8319,7 +8319,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 530.0,
-          "sheetFact": 403.0,
+          "sheetFact": 404.0,
           "done": 0,
           "isDone": false
         },
@@ -8329,7 +8329,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 130.0,
-          "sheetFact": 42.0,
+          "sheetFact": 52.0,
           "done": 0,
           "isDone": false
         },
@@ -8339,7 +8339,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 260.0,
-          "sheetFact": 78.0,
+          "sheetFact": 158.0,
           "done": 0,
           "isDone": false
         },
@@ -8359,7 +8359,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 1675.0,
-          "sheetFact": 1384.0,
+          "sheetFact": 1480.0,
           "done": 0,
           "isDone": false
         },
@@ -8379,7 +8379,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 126.0,
-          "sheetFact": 122.0,
+          "sheetFact": 124.0,
           "done": 1,
           "isDone": true
         },
@@ -8389,7 +8389,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 528.0,
-          "sheetFact": 489.0,
+          "sheetFact": 495.0,
           "done": 1,
           "isDone": true
         },
@@ -8399,7 +8399,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 528.0,
-          "sheetFact": 568.0,
+          "sheetFact": 586.0,
           "done": 1,
           "isDone": true
         },
@@ -8409,7 +8409,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 252.0,
-          "sheetFact": 233.0,
+          "sheetFact": 237.0,
           "done": 1,
           "isDone": true
         },
@@ -8419,7 +8419,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 252.0,
-          "sheetFact": 256.0,
+          "sheetFact": 260.0,
           "done": 1,
           "isDone": true
         },
@@ -9201,7 +9201,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 2454.0,
-          "sheetFact": 2327.0,
+          "sheetFact": 2369.0,
           "done": 1,
           "isDone": true
         },
@@ -9211,7 +9211,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 10769.0,
-          "sheetFact": 11228.0,
+          "sheetFact": 11330.0,
           "done": 1,
           "isDone": true
         },
@@ -9281,7 +9281,7 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Green) (9SA) ручний сповіщувач",
           "plan": 20.0,
-          "sheetFact": 19.0,
+          "sheetFact": 20.0,
           "done": 1,
           "isDone": true
         },
@@ -9551,7 +9551,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 9569.0,
-          "sheetFact": 10440.0,
+          "sheetFact": 11242.0,
           "done": 1,
           "isDone": true
         },
@@ -9591,7 +9591,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь",
           "plan": 120.0,
-          "sheetFact": 115.0,
+          "sheetFact": 116.0,
           "done": 1,
           "isDone": true
         },
@@ -9611,7 +9611,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8IN/ECG) white охоронна централь",
           "plan": 160.0,
-          "sheetFact": 159.0,
+          "sheetFact": 160.0,
           "done": 1,
           "isDone": true
         },
@@ -9621,9 +9621,9 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8MA/ECG) black охоронна централь",
           "plan": 40.0,
-          "sheetFact": 0.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 40.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax Hub 2 4G (8MA/ECG) white охоронна централь": {
           "category": "",
@@ -9641,7 +9641,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) black охоронна централь",
           "plan": 74.0,
-          "sheetFact": 75.0,
+          "sheetFact": 78.0,
           "done": 1,
           "isDone": true
         },
@@ -9661,7 +9661,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) white охоронна централь",
           "plan": 606.0,
-          "sheetFact": 593.0,
+          "sheetFact": 600.0,
           "done": 1,
           "isDone": true
         },
@@ -9681,7 +9681,7 @@
           "agg": "Hub 2 Plus",
           "device": "Ajax Hub 2 Plus (8EU/ECG) ASP black охоронна централь",
           "plan": 157.0,
-          "sheetFact": 156.0,
+          "sheetFact": 157.0,
           "done": 1,
           "isDone": true
         },
@@ -9691,7 +9691,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (8EU/ECG) ASP white охоронна централь",
           "plan": 3680.0,
-          "sheetFact": 3672.0,
+          "sheetFact": 3673.0,
           "done": 1,
           "isDone": true
         },
@@ -9701,9 +9701,9 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (8EU/ECG) NO WL Gjensidige white охоронна централь",
           "plan": 1327.0,
-          "sheetFact": 1186.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 1239.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax Hub 2 Plus (8EU/ECG) plug type G white охоронна централь": {
           "category": "",
@@ -9751,7 +9751,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
           "plan": 140.0,
-          "sheetFact": 136.0,
+          "sheetFact": 138.0,
           "done": 1,
           "isDone": true
         },
@@ -9771,7 +9771,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (9AU/AUX) white охоронна централь",
           "plan": 288.0,
-          "sheetFact": 276.0,
+          "sheetFact": 281.0,
           "done": 1,
           "isDone": true
         },
@@ -9791,7 +9791,7 @@
           "agg": "",
           "device": "Ajax Hub 2 Plus (9NA/AFA) UPC with SIM white охоронна централь",
           "plan": 1149.0,
-          "sheetFact": 1139.0,
+          "sheetFact": 1144.0,
           "done": 1,
           "isDone": true
         },
@@ -9831,7 +9831,7 @@
           "agg": "Hub 4G",
           "device": "Ajax Hub 4G (8EU/UEU) ASP white охоронна централь",
           "plan": 1834.0,
-          "sheetFact": 1822.0,
+          "sheetFact": 1825.0,
           "done": 1,
           "isDone": true
         },
@@ -9841,7 +9841,7 @@
           "agg": "",
           "device": "Ajax Hub 4G (8MA/UEU) white охоронна централь",
           "plan": 100.0,
-          "sheetFact": 97.0,
+          "sheetFact": 99.0,
           "done": 1,
           "isDone": true
         },
@@ -10241,7 +10241,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (8EU) ASP white датчик руху з камерою",
           "plan": 15498.0,
-          "sheetFact": 15457.0,
+          "sheetFact": 15463.0,
           "done": 1,
           "isDone": true
         },
@@ -10271,7 +10271,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 12585.0,
-          "sheetFact": 12388.0,
+          "sheetFact": 12549.0,
           "done": 1,
           "isDone": true
         },
@@ -11091,7 +11091,7 @@
           "agg": "BulletCam",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 378.0,
-          "sheetFact": 84.0,
+          "sheetFact": 85.0,
           "done": 0,
           "isDone": false
         },
@@ -11111,7 +11111,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 260.0,
-          "sheetFact": 171.0,
+          "sheetFact": 172.0,
           "done": 0,
           "isDone": false
         },
@@ -11131,7 +11131,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 130.0,
-          "sheetFact": 77.0,
+          "sheetFact": 78.0,
           "done": 0,
           "isDone": false
         },
@@ -11141,7 +11141,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 530.0,
-          "sheetFact": 403.0,
+          "sheetFact": 404.0,
           "done": 0,
           "isDone": false
         },
@@ -11151,7 +11151,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 130.0,
-          "sheetFact": 42.0,
+          "sheetFact": 52.0,
           "done": 0,
           "isDone": false
         },
@@ -11161,7 +11161,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 260.0,
-          "sheetFact": 78.0,
+          "sheetFact": 158.0,
           "done": 0,
           "isDone": false
         },
@@ -11181,7 +11181,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 1675.0,
-          "sheetFact": 1384.0,
+          "sheetFact": 1480.0,
           "done": 0,
           "isDone": false
         },
@@ -11201,7 +11201,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 126.0,
-          "sheetFact": 122.0,
+          "sheetFact": 124.0,
           "done": 1,
           "isDone": true
         },
@@ -11211,7 +11211,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 528.0,
-          "sheetFact": 489.0,
+          "sheetFact": 495.0,
           "done": 1,
           "isDone": true
         },
@@ -11221,7 +11221,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 528.0,
-          "sheetFact": 568.0,
+          "sheetFact": 586.0,
           "done": 1,
           "isDone": true
         },
@@ -11231,7 +11231,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 252.0,
-          "sheetFact": 233.0,
+          "sheetFact": 237.0,
           "done": 1,
           "isDone": true
         },
@@ -11241,7 +11241,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 252.0,
-          "sheetFact": 256.0,
+          "sheetFact": 260.0,
           "done": 1,
           "isDone": true
         },
