@@ -53,5 +53,16 @@
     "password": "hieu1234ok",
     "status": "active",
     "createdAt": "2026-11-30T10:24:21.082Z"
+  },
+  {
+    "username": "Uyen Nguyen",
+    "fullName": "Nguyễn Thị Uyên",
+    "employeeId": "18079",
+    "position": "GR Leader",
+    "team": "Workcell B",
+    "role": "viewer",
+    "password": "Giahuy2026#",
+    "status": "active",
+    "createdAt": "2026-11-30T10:24:22.732Z"
   }
 ]
