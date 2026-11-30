@@ -656,7 +656,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 16298.0,
-      "sheetFact": 16185.0,
+      "sheetFact": 16092.0,
       "done": 1,
       "isDone": true
     },
@@ -3468,7 +3468,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 16298.0,
-      "sheetFact": 16185.0,
+      "sheetFact": 16092.0,
       "done": 1,
       "isDone": true
     },
@@ -5630,7 +5630,7 @@
   "clipAllPlant": "89.7%",
   "clipAllPlantPct": 89.7,
   "totalPlan": 485822.0,
-  "totalSheetFact": 494926.0,
+  "totalSheetFact": 494833.0,
   "hasPlanCount": 219,
   "gt90Count": 252,
   "lt90Count": 29,
@@ -5643,10 +5643,10 @@
       "2026-11": {
         "month": "2026-11",
         "monthLabel": "Tháng 11/2026",
-        "archivedAt": "2026-11-30 17:46:11",
+        "archivedAt": "2026-11-30 17:47:34",
         "totalItems": 281,
         "totalPlan": 485822.0,
-        "totalSheetFact": 494926.0,
+        "totalSheetFact": 494833.0,
         "qtyAllDevice": 281,
         "qtyDoneDevice": 252,
         "qtyNotDoneDevice": 29,
@@ -6308,7 +6308,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 16298.0,
-            "sheetFact": 16185.0,
+            "sheetFact": 16092.0,
             "done": 1,
             "isDone": true
           },
@@ -9120,7 +9120,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 16298.0,
-            "sheetFact": 16185.0,
+            "sheetFact": 16092.0,
             "done": 1,
             "isDone": true
           },
