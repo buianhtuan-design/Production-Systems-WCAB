@@ -1,7 +1,12 @@
 {
   "success": true,
+<<<<<<< Updated upstream
   "timestamp": "2026-11-30 12:36:43",
   "version": 20261130123643,
+=======
+  "timestamp": "2026-11-30 12:37:47",
+  "version": 20261130123747,
+>>>>>>> Stashed changes
   "kpiSummary": [
     {
       "month": "Nov - 2026",
