@@ -5664,10 +5664,10 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-01 04:38:54",
+      "archivedAt": "2026-12-01 05:52:07",
       "totalItems": 282,
       "totalPlan": 485822.0,
-      "totalSheetFact": 502102.0,
+      "totalSheetFact": 502149.0,
       "qtyAllDevice": 282,
       "qtyDoneDevice": 256,
       "qtyNotDoneDevice": 26,
@@ -8159,7 +8159,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8IN) white вулична сирена",
           "plan": 563.0,
-          "sheetFact": 456.0,
+          "sheetFact": 503.0,
           "done": 0,
           "isDone": false
         },
@@ -10981,7 +10981,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8IN) white вулична сирена",
           "plan": 563.0,
-          "sheetFact": 456.0,
+          "sheetFact": 503.0,
           "done": 0,
           "isDone": false
         },
