@@ -42,5 +42,16 @@
     "password": "28111987",
     "status": "active",
     "createdAt": "2026-11-30T10:24:18.158Z"
+  },
+  {
+    "username": "Nguyễn Đức Hiếu",
+    "fullName": "Nguyễn Đức Hiếu",
+    "employeeId": "14942",
+    "position": "Sửa chữa",
+    "team": "Line 1B",
+    "role": "ktv",
+    "password": "hieu1234ok",
+    "status": "active",
+    "createdAt": "2026-11-30T10:24:21.082Z"
   }
 ]
