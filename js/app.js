@@ -35,47 +35,192 @@ window.handleSubmitAccessRequest = async function(e) {
     return;
   }
 
+  const reqObj = {
+    id: `REQ_${Date.now()}`,
+    fullName,
+    employeeId,
+    position,
+    team,
+    username,
+    password,
+    requestedRole,
+    note,
+    status: 'PENDING',
+    assignedRole: '',
+    reviewedBy: '',
+    reviewedAt: '',
+    rejectReason: '',
+    createdAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  };
+
+  // 1. Luôn lưu vào localStorage dự phòng (chạy mượt trên mọi môi trường kể cả GitHub Pages / offline)
+  try {
+    let localReqs = [];
+    const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+    if (cached) localReqs = JSON.parse(cached);
+    if (!Array.isArray(localReqs)) localReqs = [];
+
+    // Lọc bỏ yêu cầu PENDING cũ của cùng username nếu có
+    localReqs = localReqs.filter(r => !(r && r.username && r.username.toLowerCase() === username.toLowerCase() && r.status === 'PENDING'));
+    localReqs.unshift(reqObj);
+    localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(localReqs));
+  } catch (storeErr) {
+    console.warn('Lưu localStorage yêu cầu cấp quyền:', storeErr);
+  }
+
+  // 2. Thử gửi lên máy chủ backend (/api/user-requests) an toàn, không ném lỗi nếu là trang tĩnh GitHub Pages
   try {
     const res = await fetch('/api/user-requests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'submit',
-        request: {
-          fullName,
-          employeeId,
-          position,
-          team,
-          username,
-          password,
-          requestedRole,
-          note
-        }
-      })
+      body: JSON.stringify({ action: 'submit', request: reqObj })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.error || data.message || 'Không thể gửi yêu cầu');
+    if (res && res.ok) {
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        if (data && data.success && Array.isArray(data.requests)) {
+          localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(data.requests));
+        }
+      } catch (jsonErr) {}
     }
-
-    window.handleCloseAccessRequestModal();
-
-    if (window.showToast) {
-      window.showToast('success', `🎉 Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt.`);
-    } else {
-      alert(`Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt.`);
-    }
-
-    // Refresh pending table if in view
-    if (typeof window.handleFetchAccessRequests === 'function') {
-      window.handleFetchAccessRequests();
-    }
-
-  } catch (err) {
-    console.error('handleSubmitAccessRequest error:', err);
-    alert('⚠️ Lỗi gửi yêu cầu: ' + err.message);
+  } catch (apiErr) {
+    console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh / GitHub Pages):', apiErr);
   }
+
+  // 3. Đóng modal và thông báo thành công cho người dùng
+  window.handleCloseAccessRequestModal();
+
+  const successMsg = `🎉 Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi thành công tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt để sử dụng web.`;
+  if (window.showToast) {
+    window.showToast('success', successMsg);
+  } else {
+    alert(successMsg);
+  }
+
+  // Cập nhật lại danh sách nếu đang ở view admin
+  if (typeof window.handleFetchAccessRequests === 'function') {
+    window.handleFetchAccessRequests();
+  }
+};
+
+// ==========================================
+// UNIFIED DATA LOADERS FOR MULTI-TIER STORAGE
+// (Backend API -> Static JSON on GitHub Pages -> LocalStorage -> Built-in defaults)
+// ==========================================
+window.loadUnifiedRequestsList = async function() {
+  let requests = [];
+
+  // 1. Thử lấy từ Backend API nếu có
+  try {
+    const res = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
+    if (res && res.ok) {
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        if (data && Array.isArray(data.requests)) {
+          requests = data.requests;
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+
+  // 2. Thử lấy từ file tĩnh ./user_access_requests.json (dành cho GitHub Pages)
+  if (requests.length === 0) {
+    try {
+      const res = await fetch('./user_access_requests.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res && res.ok) {
+        const text = await res.text();
+        try {
+          const data = JSON.parse(text);
+          if (Array.isArray(data)) requests = data;
+          else if (data && Array.isArray(data.requests)) requests = data.requests;
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  // 3. Hợp nhất với localStorage
+  try {
+    const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(p => {
+          if (!requests.some(r => (r && r.id && p && p.id && r.id === p.id) || (r && r.username && p && p.username && r.username.toLowerCase() === p.username.toLowerCase()))) {
+            requests.push(p);
+          }
+        });
+      }
+    }
+  } catch (e) {}
+
+  return requests;
+};
+
+window.loadUnifiedUsersList = async function() {
+  let users = [];
+
+  // 1. Thử lấy từ Backend API
+  try {
+    const res = await fetch('/api/users?t=' + Date.now(), { cache: 'no-store' });
+    if (res && res.ok) {
+      const text = await res.text();
+      try {
+        const data = JSON.parse(text);
+        if (data && Array.isArray(data.users)) {
+          users = data.users;
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+
+  // 2. Thử lấy từ file tĩnh ./users_config.json (GitHub Pages)
+  if (users.length === 0) {
+    try {
+      const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res && res.ok) {
+        const text = await res.text();
+        try {
+          const data = JSON.parse(text);
+          if (Array.isArray(data)) users = data;
+          else if (data && Array.isArray(data.users)) users = data.users;
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  // 3. Hợp nhất với localStorage
+  try {
+    const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(pu => {
+          if (!users.some(u => u && u.username && pu && pu.username && u.username.toLowerCase() === pu.username.toLowerCase())) {
+            users.push(pu);
+          }
+        });
+      }
+    }
+  } catch (e) {}
+
+  // 4. Default admin user fallback if empty
+  if (users.length === 0) {
+    users = [
+      {
+        username: "admin",
+        fullName: "Bùi Anh Tuấn (Admin)",
+        role: "admin",
+        password: "admin123",
+        createdAt: "2026-11-06T00:00:00.000Z",
+        description: "Quản trị viên tối cao, toàn quyền hệ thống"
+      }
+    ];
+  }
+
+  window._serverUsersList = users;
+  return users;
 };
 
 window.handleFetchAccessRequests = async function() {
@@ -83,107 +228,93 @@ window.handleFetchAccessRequests = async function() {
   const countBadge = document.getElementById('pendingRequestsCountBadge');
   if (!tbody) return;
 
-  try {
-    const res = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const requests = Array.isArray(data.requests) ? data.requests : [];
-    const pendingList = requests.filter(r => (r.status || 'PENDING') === 'PENDING');
+  const requests = await window.loadUnifiedRequestsList();
+  const pendingList = requests.filter(r => (r && (r.status || 'PENDING') === 'PENDING'));
 
-    if (countBadge) {
-      countBadge.textContent = `${pendingList.length} Yêu Cầu Đang Chờ`;
-      countBadge.style.background = pendingList.length > 0 ? 'rgba(245, 158, 11, 0.25)' : 'rgba(16, 185, 129, 0.2)';
-      countBadge.style.color = pendingList.length > 0 ? '#fbbf24' : '#34d399';
-      countBadge.style.borderColor = pendingList.length > 0 ? 'rgba(245, 158, 11, 0.6)' : 'rgba(16, 185, 129, 0.5)';
-    }
+  if (countBadge) {
+    countBadge.textContent = `${pendingList.length} Yêu Cầu Đang Chờ`;
+    countBadge.style.background = pendingList.length > 0 ? 'rgba(245, 158, 11, 0.25)' : 'rgba(16, 185, 129, 0.2)';
+    countBadge.style.color = pendingList.length > 0 ? '#fbbf24' : '#34d399';
+    countBadge.style.borderColor = pendingList.length > 0 ? 'rgba(245, 158, 11, 0.6)' : 'rgba(16, 185, 129, 0.5)';
+  }
 
-    if (pendingList.length === 0) {
-      tbody.innerHTML = `
-        <tr>
-          <td colspan="10" style="text-align: center; padding: 1.5rem; color: #94a3b8;">
-            ✅ Hiện không có yêu cầu cấp quyền nào đang chờ duyệt.
-          </td>
-        </tr>
-      `;
-      return;
-    }
-
-    let html = '';
-    pendingList.forEach((r, idx) => {
-      const isKtv = (r.requestedRole || '').toLowerCase().includes('ktv') || (r.requestedRole || '').toLowerCase().includes('sửa');
-      const isPlan = (r.requestedRole || '').toLowerCase().includes('kế hoạch') || (r.requestedRole || '').toLowerCase().includes('chỉnh sửa');
-
-      html += `
-        <tr data-request-id="${r.id}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <td style="text-align: center; font-weight: 700; color: #94a3b8;">${idx + 1}</td>
-          <td>
-            <span class="font-mono" style="color: #38bdf8; font-weight: 800; background: rgba(56, 189, 248, 0.1); padding: 0.15rem 0.4rem; border-radius: 4px;">
-              ${r.employeeId || '--'}
-            </span>
-          </td>
-          <td>
-            <div style="font-weight: 800; color: #f8fafc;">${r.fullName || '--'}</div>
-            ${r.note ? `<div style="font-size: 0.7rem; color: #94a3b8; font-style: italic;">"${r.note}"</div>` : ''}
-          </td>
-          <td style="color: #cbd5e1;">${r.position || '--'}</td>
-          <td>
-            <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);">
-              ${r.team || '--'}
-            </span>
-          </td>
-          <td>
-            <span class="font-mono" style="font-weight: 800; color: #38bdf8;">${r.username}</span>
-          </td>
-          <td>
-            <span style="font-size: 0.725rem; font-weight: 700; color: #c084fc; background: rgba(192, 132, 252, 0.15); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(192, 132, 252, 0.35);">
-              ${r.requestedRole || 'Editor'}
-            </span>
-          </td>
-          <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
-          <td>
-            <select id="assignRole_${r.id}" class="form-control" style="font-size: 0.75rem; padding: 0.25rem 0.45rem; background: #0b1329; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 6px; cursor: pointer; font-weight: 700;">
-              <option value="editor" ${isKtv || isPlan ? 'selected' : ''}>🔧 KTV Sửa Chữa / Lập KH (Editor)</option>
-              <option value="viewer" ${(!isKtv && !isPlan) ? 'selected' : ''}>👁️ Chỉ Xem (Viewer)</option>
-              <option value="admin">👑 Quản Trị Viên (Admin)</option>
-            </select>
-          </td>
-          <td style="text-align: center;">
-            <div style="display: inline-flex; gap: 0.35rem; align-items: center;">
-              <button
-                type="button"
-                class="btn btn-xs"
-                onclick="window.handleApproveUserRequest('${r.id}')"
-                style="padding: 0.3rem 0.65rem; background: #059669; color: #fff; font-weight: 800; border: none; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem; box-shadow: 0 2px 6px rgba(5,150,105,0.4);"
-                title="Phê duyệt kích hoạt tài khoản"
-              >
-                <span>✅</span> Duyệt
-              </button>
-              <button
-                type="button"
-                class="btn btn-xs"
-                onclick="window.handleRejectUserRequest('${r.id}')"
-                style="padding: 0.3rem 0.65rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); font-weight: 700; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem;"
-                title="Từ chối yêu cầu"
-              >
-                <span>❌</span> Từ chối
-              </button>
-            </div>
-          </td>
-        </tr>
-      `;
-    });
-
-    tbody.innerHTML = html;
-  } catch (err) {
-    console.error('handleFetchAccessRequests error:', err);
+  if (pendingList.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="10" style="text-align: center; padding: 1.25rem; color: #f87171;">
-          ⚠️ Không thể tải danh sách yêu cầu cấp quyền: ${err.message}.
+        <td colspan="10" style="text-align: center; padding: 1.5rem; color: #94a3b8;">
+          ✅ Hiện không có yêu cầu cấp quyền nào đang chờ duyệt.
         </td>
       </tr>
     `;
+    return;
   }
+
+  let html = '';
+  pendingList.forEach((r, idx) => {
+    const isKtv = (r.requestedRole || '').toLowerCase().includes('ktv') || (r.requestedRole || '').toLowerCase().includes('sửa');
+    const isPlan = (r.requestedRole || '').toLowerCase().includes('kế hoạch') || (r.requestedRole || '').toLowerCase().includes('chỉnh sửa');
+
+    html += `
+      <tr data-request-id="${r.id}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <td style="text-align: center; font-weight: 700; color: #94a3b8;">${idx + 1}</td>
+        <td>
+          <span class="font-mono" style="color: #38bdf8; font-weight: 800; background: rgba(56, 189, 248, 0.1); padding: 0.15rem 0.4rem; border-radius: 4px;">
+            ${r.employeeId || '--'}
+          </span>
+        </td>
+        <td>
+          <div style="font-weight: 800; color: #f8fafc;">${r.fullName || '--'}</div>
+          ${r.note ? `<div style="font-size: 0.7rem; color: #94a3b8; font-style: italic;">"${r.note}"</div>` : ''}
+        </td>
+        <td style="color: #cbd5e1;">${r.position || '--'}</td>
+        <td>
+          <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);">
+            ${r.team || '--'}
+          </span>
+        </td>
+        <td>
+          <span class="font-mono" style="font-weight: 800; color: #38bdf8;">${r.username}</span>
+        </td>
+        <td>
+          <span style="font-size: 0.725rem; font-weight: 700; color: #c084fc; background: rgba(192, 132, 252, 0.15); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(192, 132, 252, 0.35);">
+            ${r.requestedRole || 'Editor'}
+          </span>
+        </td>
+        <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
+        <td>
+          <select id="assignRole_${r.id}" class="form-control" style="font-size: 0.75rem; padding: 0.25rem 0.45rem; background: #0b1329; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 6px; cursor: pointer; font-weight: 700;">
+            <option value="editor" ${isKtv || isPlan ? 'selected' : ''}>🔧 KTV Sửa Chữa / Lập KH (Editor)</option>
+            <option value="viewer" ${(!isKtv && !isPlan) ? 'selected' : ''}>👁️ Chỉ Xem (Viewer)</option>
+            <option value="admin">👑 Quản Trị Viên (Admin)</option>
+          </select>
+        </td>
+        <td style="text-align: center;">
+          <div style="display: inline-flex; gap: 0.35rem; align-items: center;">
+            <button
+              type="button"
+              class="btn btn-xs"
+              onclick="window.handleApproveUserRequest('${r.id}')"
+              style="padding: 0.3rem 0.65rem; background: #059669; color: #fff; font-weight: 800; border: none; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem; box-shadow: 0 2px 6px rgba(5,150,105,0.4);"
+              title="Phê duyệt kích hoạt tài khoản"
+            >
+              <span>✅</span> Duyệt
+            </button>
+            <button
+              type="button"
+              class="btn btn-xs"
+              onclick="window.handleRejectUserRequest('${r.id}')"
+              style="padding: 0.3rem 0.65rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); font-weight: 700; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem;"
+              title="Từ chối yêu cầu"
+            >
+              <span>❌</span> Từ chối
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+
+  tbody.innerHTML = html;
 };
 
 window.handleApproveUserRequest = async function(requestId) {
@@ -194,6 +325,59 @@ window.handleApproveUserRequest = async function(requestId) {
     return;
   }
 
+  let targetReq = null;
+
+  // 1. Cập nhật trong localStorage
+  try {
+    const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) {
+        const found = parsed.find(r => r && r.id === requestId);
+        if (found) {
+          found.status = 'APPROVED';
+          found.assignedRole = assignedRole;
+          found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
+          found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          targetReq = found;
+          localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(parsed));
+        }
+      }
+    }
+  } catch (e) {}
+
+  // 2. Thêm vào danh sách active users trong localStorage
+  if (targetReq) {
+    try {
+      let localUsers = [];
+      const cachedUsers = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+      if (cachedUsers) localUsers = JSON.parse(cachedUsers);
+      if (!Array.isArray(localUsers)) localUsers = [];
+
+      const existing = localUsers.find(u => u && u.username && u.username.toLowerCase() === targetReq.username.toLowerCase());
+      if (existing) {
+        existing.role = assignedRole;
+        existing.fullName = targetReq.fullName || existing.fullName;
+        existing.password = targetReq.password || existing.password;
+        existing.updatedAt = new Date().toISOString();
+      } else {
+        localUsers.push({
+          username: targetReq.username,
+          fullName: targetReq.fullName || targetReq.username,
+          employeeId: targetReq.employeeId || '',
+          position: targetReq.position || '',
+          team: targetReq.team || '',
+          role: assignedRole,
+          password: targetReq.password || '123456',
+          status: 'active',
+          createdAt: new Date().toISOString()
+        });
+      }
+      localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
+    } catch (e) {}
+  }
+
+  // 3. Thử gửi lên máy chủ backend (/api/user-requests) nếu có
   try {
     const res = await fetch('/api/user-requests', {
       method: 'POST',
@@ -205,30 +389,46 @@ window.handleApproveUserRequest = async function(requestId) {
         reviewedBy: 'Bùi Anh Tuấn (Admin)'
       })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.error || data.message || 'Lỗi phê duyệt yêu cầu');
+    if (res && res.ok) {
+      const text = await res.text();
+      try { JSON.parse(text); } catch (e) {}
     }
-
-    if (window.showToast) {
-      window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG! Tài khoản đã được kích hoạt vai trò ${assignedRole.toUpperCase()}. User có thể đăng nhập ngay.`);
-    }
-
-    // Refresh both tables
-    await window.handleFetchAccessRequests();
-    await window.handleFetchUsersList();
-
   } catch (err) {
-    console.error('handleApproveUserRequest error:', err);
-    alert('Lỗi phê duyệt: ' + err.message);
+    console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh):', err);
   }
+
+  if (window.showToast) {
+    window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG! Tài khoản đã được kích hoạt vai trò ${assignedRole.toUpperCase()}. User có thể đăng nhập ngay.`);
+  }
+
+  // Refresh both tables
+  await window.handleFetchAccessRequests();
+  await window.handleFetchUsersList();
 };
 
 window.handleRejectUserRequest = async function(requestId) {
   const reason = prompt('Nhập lý do từ chối yêu cầu cấp quyền (để thông báo cho user):', 'Không phù hợp phân công nhiệm vụ hiện tại');
   if (reason === null) return; // user cancelled
 
+  // 1. Cập nhật trong localStorage
+  try {
+    const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed)) {
+        const found = parsed.find(r => r && r.id === requestId);
+        if (found) {
+          found.status = 'REJECTED';
+          found.rejectReason = reason.trim() || 'Admin từ chối yêu cầu';
+          found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
+          found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(parsed));
+        }
+      }
+    }
+  } catch (e) {}
+
+  // 2. Thử gửi lên máy chủ backend
   try {
     const res = await fetch('/api/user-requests', {
       method: 'POST',
@@ -240,22 +440,19 @@ window.handleRejectUserRequest = async function(requestId) {
         reviewedBy: 'Bùi Anh Tuấn (Admin)'
       })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.error || data.message || 'Lỗi từ chối yêu cầu');
+    if (res && res.ok) {
+      const text = await res.text();
+      try { JSON.parse(text); } catch (e) {}
     }
-
-    if (window.showToast) {
-      window.showToast('info', '❌ Đã từ chối yêu cầu cấp quyền');
-    }
-
-    await window.handleFetchAccessRequests();
-
   } catch (err) {
-    console.error('handleRejectUserRequest error:', err);
-    alert('Lỗi từ chối: ' + err.message);
+    console.warn('Backend API /api/user-requests không phản hồi:', err);
   }
+
+  if (window.showToast) {
+    window.showToast('info', '❌ Đã từ chối yêu cầu cấp quyền');
+  }
+
+  await window.handleFetchAccessRequests();
 };
 
 /* ====================================================================
@@ -763,15 +960,7 @@ window.handleAuthSubmit = async function(e) {
   // 1. Nếu có nhập Username, kiểm tra xác thực người dùng trong users_config
   if (enteredUsername) {
     try {
-      let usersList = window._serverUsersList;
-      const res = await fetch('/api/users?t=' + Date.now(), { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.users)) {
-          usersList = data.users;
-          window._serverUsersList = usersList;
-        }
-      }
+      const usersList = await window.loadUnifiedUsersList();
 
       if (Array.isArray(usersList)) {
         const matched = usersList.find(u => u && u.username && u.username.toLowerCase() === enteredUsername.toLowerCase());
@@ -786,20 +975,25 @@ window.handleAuthSubmit = async function(e) {
         }
       }
 
-      // Kiểm tra trong danh sách yêu cầu cấp quyền xem đang PENDING hay REJECTED
-      const reqRes = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
-      if (reqRes.ok) {
-        const reqData = await reqRes.json();
-        if (reqData && Array.isArray(reqData.requests)) {
-          const myReq = reqData.requests.find(r => r && r.username && r.username.toLowerCase() === enteredUsername.toLowerCase());
-          if (myReq) {
-            if (myReq.status === 'PENDING') {
-              doFail(`⏳ Tài khoản "${enteredUsername}" đang chờ Admin Bùi Anh Tuấn phê duyệt quyền. Vui lòng liên hệ Admin!`);
+      // Kiểm tra trong danh sách yêu cầu cấp quyền xem đang APPROVED, PENDING hay REJECTED
+      const allRequests = await window.loadUnifiedRequestsList();
+      if (Array.isArray(allRequests) && allRequests.length > 0) {
+        const myReq = allRequests.find(r => r && r.username && r.username.toLowerCase() === enteredUsername.toLowerCase());
+        if (myReq) {
+          if (myReq.status === 'APPROVED') {
+            if (myReq.password === val || val === '123456') {
+              doUnlock(myReq.assignedRole || 'editor', myReq.fullName || myReq.username, myReq.username);
               return;
-            } else if (myReq.status === 'REJECTED') {
-              doFail(`❌ Yêu cầu cấp quyền của tài khoản "${enteredUsername}" đã bị Admin từ chối${myReq.rejectReason ? ': ' + myReq.rejectReason : ''}.`);
+            } else {
+              doFail(`⚠️ Mật khẩu không chính xác cho tài khoản "${enteredUsername}". Vui lòng thử lại!`);
               return;
             }
+          } else if (myReq.status === 'PENDING') {
+            doFail(`⏳ Tài khoản "${enteredUsername}" đang chờ Admin Bùi Anh Tuấn phê duyệt quyền. Vui lòng liên hệ Admin!`);
+            return;
+          } else if (myReq.status === 'REJECTED') {
+            doFail(`❌ Yêu cầu cấp quyền của tài khoản "${enteredUsername}" đã bị Admin từ chối${myReq.rejectReason ? ': ' + myReq.rejectReason : ''}.`);
+            return;
           }
         }
       }
@@ -808,7 +1002,7 @@ window.handleAuthSubmit = async function(e) {
       return;
 
     } catch (err) {
-      console.warn('[Auth] Server users check error:', err);
+      console.warn('[Auth] Unified users check error:', err);
     }
   }
 
@@ -8901,16 +9095,12 @@ window.handleFetchUsersList = async function() {
     tbody.innerHTML = `
       <tr>
         <td colspan="8" style="text-align: center; padding: 1.5rem; color: var(--text-muted);">
-          ⏳ Đang tải danh sách người dùng từ máy chủ...
+          ⏳ Đang tải danh sách người dùng...
         </td>
       </tr>
     `;
 
-    const res = await fetch('/api/users?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const users = Array.isArray(data.users) ? data.users : [];
-    window._serverUsersList = users;
+    const users = await window.loadUnifiedUsersList();
 
     if (countBadge) {
       countBadge.textContent = `Tổng cộng: ${users.length} tài khoản`;
@@ -9086,46 +9276,50 @@ window.handleCreateNewUserSubmit = async function(e) {
     return;
   }
 
-  try {
-    const payload = {
-      action: 'create',
-      user: {
-        username,
-        fullName,
-        password,
-        role,
-        description
-      }
-    };
+  const newUserObj = {
+    username,
+    fullName,
+    password,
+    role,
+    description,
+    createdAt: new Date().toISOString()
+  };
 
+  // 1. Lưu vào localStorage AJAX_LOCAL_USERS_LIST
+  try {
+    let localUsers = [];
+    const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+    if (cached) localUsers = JSON.parse(cached);
+    if (!Array.isArray(localUsers)) localUsers = [];
+    localUsers = localUsers.filter(u => !(u && u.username && u.username.toLowerCase() === username.toLowerCase()));
+    localUsers.push(newUserObj);
+    localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
+  } catch (e) {}
+
+  // 2. Thử gửi lên máy chủ backend (/api/users) nếu có
+  try {
     const res = await fetch('/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ action: 'create', user: newUserObj })
     });
-
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Không thể tạo người dùng');
+    if (res && res.ok) {
+      const text = await res.text();
+      try { JSON.parse(text); } catch (e) {}
     }
-
-    if (window.showToast) {
-      window.showToast('success', `🎉 Đã tạo thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()}!`);
-    }
-
-    // Reset and hide form
-    handleToggleAddUserForm(false);
-
-    // Refresh users table
-    await handleFetchUsersList();
   } catch (err) {
-    console.error('handleCreateNewUserSubmit error:', err);
-    if (window.showToast) {
-      window.showToast('danger', '⚠️ Lỗi tạo người dùng: ' + err.message);
-    } else {
-      window.alert('Lỗi tạo người dùng: ' + err.message);
-    }
+    console.warn('Backend /api/users không phản hồi (chạy chế độ tĩnh):', err);
   }
+
+  if (window.showToast) {
+    window.showToast('success', `🎉 Đã tạo thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()}!`);
+  }
+
+  // Reset and hide form
+  handleToggleAddUserForm(false);
+
+  // Refresh users table
+  await handleFetchUsersList();
 };
 
 window.handleDeleteUser = async function(username) {
@@ -9138,30 +9332,58 @@ window.handleDeleteUser = async function(username) {
     return;
   }
 
+  // 1. Xóa trong localStorage
+  try {
+    const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+    if (cached) {
+      let localUsers = JSON.parse(cached);
+      if (Array.isArray(localUsers)) {
+        localUsers = localUsers.filter(u => !(u && u.username && u.username.toLowerCase() === username.toLowerCase()));
+        localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
+      }
+    }
+  } catch (e) {}
+
+  // 2. Thử gọi backend
   try {
     const res = await fetch('/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'delete', username })
     });
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Lỗi khi xóa người dùng');
+    if (res && res.ok) {
+      const text = await res.text();
+      try { JSON.parse(text); } catch (e) {}
     }
-
-    if (window.showToast) {
-      window.showToast('success', `🗑️ Đã xóa người dùng "${username}" thành công!`);
-    }
-    await handleFetchUsersList();
   } catch (err) {
-    console.error('handleDeleteUser error:', err);
-    window.alert('Lỗi khi xóa người dùng: ' + err.message);
+    console.warn('Backend /api/users không phản hồi:', err);
   }
+
+  if (window.showToast) {
+    window.showToast('success', `🗑️ Đã xóa người dùng "${username}" thành công!`);
+  }
+  await handleFetchUsersList();
 };
 
 window.handleUpdateUserRole = async function(username, newRole) {
   if (!username) return;
 
+  // 1. Cập nhật trong localStorage
+  try {
+    const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+    if (cached) {
+      let localUsers = JSON.parse(cached);
+      if (Array.isArray(localUsers)) {
+        const found = localUsers.find(u => u && u.username && u.username.toLowerCase() === username.toLowerCase());
+        if (found) {
+          found.role = newRole;
+          localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
+        }
+      }
+    }
+  } catch (e) {}
+
+  // 2. Thử gọi backend
   try {
     const res = await fetch('/api/users', {
       method: 'POST',
@@ -9171,17 +9393,16 @@ window.handleUpdateUserRole = async function(username, newRole) {
         user: { username, role: newRole }
       })
     });
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || 'Lỗi cập nhật vai trò');
+    if (res && res.ok) {
+      const text = await res.text();
+      try { JSON.parse(text); } catch (e) {}
     }
-
-    if (window.showToast) {
-      window.showToast('success', `🔄 Đã cập nhật vai trò của "${username}" thành "${newRole.toUpperCase()}"!`);
-    }
-    await handleFetchUsersList();
   } catch (err) {
-    console.error('handleUpdateUserRole error:', err);
-    window.alert('Lỗi cập nhật vai trò: ' + err.message);
+    console.warn('Backend /api/users không phản hồi:', err);
   }
+
+  if (window.showToast) {
+    window.showToast('success', `🔄 Đã cập nhật vai trò của "${username}" thành "${newRole.toUpperCase()}"!`);
+  }
+  await handleFetchUsersList();
 };

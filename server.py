@@ -957,6 +957,12 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 json.dump(requests, f, ensure_ascii=False, indent=2)
             os.replace(tmp_reqs, requests_file)
 
+            try:
+                from github_sync_helper import auto_push_data_to_github
+                threading.Thread(target=auto_push_data_to_github, kwargs={'commit_msg': f"Cập nhật yêu cầu cấp quyền người dùng [{action}]"}, daemon=True).start()
+            except Exception as e:
+                print(f"[auto_push_data_to_github error]: {e}")
+
             pending_count = sum(1 for r in requests if r.get('status') == 'PENDING')
             res = {
                 'success': True,
@@ -1288,6 +1294,12 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
 
             with open(users_file, 'w', encoding='utf-8') as f:
                 json.dump(current_users, f, ensure_ascii=False, indent=2)
+
+            try:
+                from github_sync_helper import auto_push_data_to_github
+                threading.Thread(target=auto_push_data_to_github, kwargs={'commit_msg': f"Cập nhật danh sách người dùng [{action}]"}, daemon=True).start()
+            except Exception as e:
+                print(f"[auto_push_data_to_github error]: {e}")
 
             res = {
                 'success': True,
