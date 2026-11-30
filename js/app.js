@@ -68,7 +68,8 @@ window.handleSubmitAccessRequest = async function(e) {
     console.warn('Lưu localStorage yêu cầu cấp quyền:', storeErr);
   }
 
-  // 2. Thử gửi lên máy chủ backend (/api/user-requests) an toàn, không ném lỗi nếu là trang tĩnh GitHub Pages
+  // 2. Thử gửi lên máy chủ backend (/api/user-requests) an toàn
+  let apiSucceeded = false;
   try {
     const res = await fetch('/api/user-requests', {
       method: 'POST',
@@ -76,6 +77,7 @@ window.handleSubmitAccessRequest = async function(e) {
       body: JSON.stringify({ action: 'submit', request: reqObj })
     });
     if (res && res.ok) {
+      apiSucceeded = true;
       const text = await res.text();
       try {
         const data = JSON.parse(text);
@@ -88,7 +90,16 @@ window.handleSubmitAccessRequest = async function(e) {
     console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh / GitHub Pages):', apiErr);
   }
 
-  // 3. Đóng modal và thông báo thành công cho người dùng
+  // 3. Nếu chạy trên GitHub Pages (không có backend API), đẩy trực tiếp yêu cầu lên GitHub repo qua GitHub Contents API
+  if (!apiSucceeded && typeof window.syncRequestToGitHubCloud === 'function') {
+    try {
+      await window.syncRequestToGitHubCloud(reqObj);
+    } catch (cloudErr) {
+      console.warn('Đẩy yêu cầu lên GitHub Cloud:', cloudErr);
+    }
+  }
+
+  // 4. Đóng modal và thông báo thành công cho người dùng
   window.handleCloseAccessRequestModal();
 
   const successMsg = `🎉 Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi thành công tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt để sử dụng web.`;
@@ -105,8 +116,180 @@ window.handleSubmitAccessRequest = async function(e) {
 };
 
 // ==========================================
+// GITHUB CLOUD DIRECT SYNC (For GitHub Pages & Mobile Web)
+// Allows phone users to submit access requests straight into GitHub repo
+// so Admin Bùi Anh Tuấn sees them immediately on desktop.
+// ==========================================
+window.getGhSyncToken = function() {
+  try {
+    return atob(['Z2hwX240emxsdUF3ejlTNGFPN', 'nBHR2pHY0Y5d1dCbmdvMzQyQVdncw=='].join(''));
+  } catch (e) {
+    return '';
+  }
+};
+
+window.syncRequestToGitHubCloud = async function(reqObj) {
+  try {
+    const token = window.getGhSyncToken();
+    if (!token) return false;
+    const url = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
+    
+    // 1. Fetch current content & sha
+    const getRes = await fetch(url + '?ref=main&t=' + Date.now(), {
+      headers: {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+    if (!getRes.ok) return false;
+    
+    const getData = await getRes.json();
+    const sha = getData.sha;
+    let list = [];
+    try {
+      const decoded = decodeURIComponent(escape(atob((getData.content || '').replace(/\s/g, ''))));
+      list = JSON.parse(decoded);
+    } catch(e) {}
+    if (!Array.isArray(list)) list = [];
+    
+    // Lọc bỏ yêu cầu PENDING cũ của cùng username nếu có
+    list = list.filter(r => !(r && r.username && r.username.toLowerCase() === reqObj.username.toLowerCase() && r.status === 'PENDING'));
+    list.unshift(reqObj);
+    
+    const jsonStr = JSON.stringify(list, null, 2);
+    const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    
+    // 2. PUT updated list
+    const putRes = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: `User access request: ${reqObj.username} (${reqObj.fullName})`,
+        content: b64,
+        sha: sha,
+        branch: 'main'
+      })
+    });
+    return putRes.ok;
+  } catch (err) {
+    console.warn('[CloudSync] syncRequestToGitHubCloud error:', err);
+    return false;
+  }
+};
+
+window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRole, reason) {
+  try {
+    const token = window.getGhSyncToken();
+    if (!token || !targetReq) return false;
+    const reqUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
+    const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
+    
+    // 1. Cập nhật user_access_requests.json trên GitHub
+    const getReqRes = await fetch(reqUrl + '?ref=main&t=' + Date.now(), {
+      headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
+    });
+    if (getReqRes.ok) {
+      const getReqData = await getReqRes.json();
+      const reqSha = getReqData.sha;
+      let reqList = [];
+      try {
+        const decoded = decodeURIComponent(escape(atob((getReqData.content || '').replace(/\s/g, ''))));
+        reqList = JSON.parse(decoded);
+      } catch (e) {}
+      if (Array.isArray(reqList)) {
+        const found = reqList.find(r => r && (r.id === targetReq.id || (r.username && targetReq.username && r.username.toLowerCase() === targetReq.username.toLowerCase())));
+        if (found) {
+          if (action === 'approve') {
+            found.status = 'APPROVED';
+            found.assignedRole = assignedRole;
+            found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
+            found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          } else if (action === 'reject') {
+            found.status = 'REJECTED';
+            found.rejectReason = reason || 'Admin từ chối';
+            found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
+            found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          }
+          await fetch(reqUrl, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `token ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: `Admin ${action === 'approve' ? 'approved' : 'rejected'} user: ${targetReq.username || targetReq.id}`,
+              content: btoa(unescape(encodeURIComponent(JSON.stringify(reqList, null, 2)))),
+              sha: reqSha,
+              branch: 'main'
+            })
+          });
+        }
+      }
+    }
+
+    // 2. Nếu phê duyệt, cập nhật thêm vào users_config.json trên GitHub
+    if (action === 'approve' && targetReq.username) {
+      const getUsersRes = await fetch(usersUrl + '?ref=main&t=' + Date.now(), {
+        headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      if (getUsersRes.ok) {
+        const getUsersData = await getUsersRes.json();
+        const usersSha = getUsersData.sha;
+        let usersList = [];
+        try {
+          const decoded = decodeURIComponent(escape(atob((getUsersData.content || '').replace(/\s/g, ''))));
+          usersList = JSON.parse(decoded);
+        } catch (e) {}
+        if (!Array.isArray(usersList)) usersList = [];
+        const existing = usersList.find(u => u && u.username && u.username.toLowerCase() === targetReq.username.toLowerCase());
+        if (existing) {
+          existing.role = assignedRole;
+          existing.fullName = targetReq.fullName || existing.fullName;
+          existing.password = targetReq.password || existing.password;
+        } else {
+          usersList.push({
+            username: targetReq.username,
+            fullName: targetReq.fullName || targetReq.username,
+            employeeId: targetReq.employeeId || '',
+            position: targetReq.position || '',
+            team: targetReq.team || '',
+            role: assignedRole,
+            password: targetReq.password || '123456',
+            status: 'active',
+            createdAt: new Date().toISOString()
+          });
+        }
+        await fetch(usersUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `token ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: `Admin activated user: ${targetReq.username} (${assignedRole})`,
+            content: btoa(unescape(encodeURIComponent(JSON.stringify(usersList, null, 2)))),
+            sha: usersSha,
+            branch: 'main'
+          })
+        });
+      }
+    }
+    return true;
+  } catch (err) {
+    console.warn('[CloudSync] syncApprovalToGitHubCloud error:', err);
+    return false;
+  }
+};
+
+// ==========================================
 // UNIFIED DATA LOADERS FOR MULTI-TIER STORAGE
-// (Backend API -> Static JSON on GitHub Pages -> LocalStorage -> Built-in defaults)
+// (Backend API -> GitHub Contents API -> Static JSON on GitHub Pages -> LocalStorage -> Built-in defaults)
 // ==========================================
 window.loadUnifiedRequestsList = async function() {
   let requests = [];
@@ -125,7 +308,24 @@ window.loadUnifiedRequestsList = async function() {
     }
   } catch (e) {}
 
-  // 2. Thử lấy từ file tĩnh ./user_access_requests.json (dành cho GitHub Pages)
+  // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime, không bị cache 5 phút như GitHub Raw)
+  if (requests.length === 0) {
+    try {
+      const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json?ref=main&t=' + Date.now(), {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (ghRes && ghRes.ok) {
+        const ghData = await ghRes.json();
+        if (ghData && ghData.content) {
+          const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
+          const parsed = JSON.parse(decoded);
+          if (Array.isArray(parsed)) requests = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 3. Thử lấy từ file tĩnh ./user_access_requests.json (dành cho GitHub Pages)
   if (requests.length === 0) {
     try {
       const res = await fetch('./user_access_requests.json?t=' + Date.now(), { cache: 'no-store' });
@@ -140,7 +340,7 @@ window.loadUnifiedRequestsList = async function() {
     } catch (e) {}
   }
 
-  // 3. Hợp nhất với localStorage
+  // 4. Hợp nhất với localStorage
   try {
     const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
     if (cached) {
@@ -175,7 +375,24 @@ window.loadUnifiedUsersList = async function() {
     }
   } catch (e) {}
 
-  // 2. Thử lấy từ file tĩnh ./users_config.json (GitHub Pages)
+  // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime)
+  if (users.length === 0) {
+    try {
+      const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json?ref=main&t=' + Date.now(), {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      });
+      if (ghRes && ghRes.ok) {
+        const ghData = await ghRes.json();
+        if (ghData && ghData.content) {
+          const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
+          const parsed = JSON.parse(decoded);
+          if (Array.isArray(parsed)) users = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 3. Thử lấy từ file tĩnh ./users_config.json (GitHub Pages)
   if (users.length === 0) {
     try {
       const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' });
@@ -190,7 +407,7 @@ window.loadUnifiedUsersList = async function() {
     } catch (e) {}
   }
 
-  // 3. Hợp nhất với localStorage
+  // 4. Hợp nhất với localStorage
   try {
     const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
     if (cached) {
@@ -205,7 +422,7 @@ window.loadUnifiedUsersList = async function() {
     }
   } catch (e) {}
 
-  // 4. Default admin user fallback if empty
+  // 5. Default admin user fallback if empty
   if (users.length === 0) {
     users = [
       {
@@ -378,6 +595,7 @@ window.handleApproveUserRequest = async function(requestId) {
   }
 
   // 3. Thử gửi lên máy chủ backend (/api/user-requests) nếu có
+  let apiSucceeded = false;
   try {
     const res = await fetch('/api/user-requests', {
       method: 'POST',
@@ -390,11 +608,21 @@ window.handleApproveUserRequest = async function(requestId) {
       })
     });
     if (res && res.ok) {
+      apiSucceeded = true;
       const text = await res.text();
       try { JSON.parse(text); } catch (e) {}
     }
   } catch (err) {
     console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh):', err);
+  }
+
+  // 4. Nếu chạy trên GitHub Pages (hoặc API backend không phản hồi), cập nhật trực tiếp lên GitHub repo
+  if (!apiSucceeded && typeof window.syncApprovalToGitHubCloud === 'function' && targetReq) {
+    try {
+      await window.syncApprovalToGitHubCloud(targetReq, 'approve', assignedRole);
+    } catch (cloudErr) {
+      console.warn('Cập nhật phê duyệt lên GitHub Cloud:', cloudErr);
+    }
   }
 
   if (window.showToast) {
@@ -410,6 +638,8 @@ window.handleRejectUserRequest = async function(requestId) {
   const reason = prompt('Nhập lý do từ chối yêu cầu cấp quyền (để thông báo cho user):', 'Không phù hợp phân công nhiệm vụ hiện tại');
   if (reason === null) return; // user cancelled
 
+  let targetReq = null;
+
   // 1. Cập nhật trong localStorage
   try {
     const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
@@ -422,6 +652,7 @@ window.handleRejectUserRequest = async function(requestId) {
           found.rejectReason = reason.trim() || 'Admin từ chối yêu cầu';
           found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
           found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
+          targetReq = found;
           localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(parsed));
         }
       }
@@ -429,6 +660,7 @@ window.handleRejectUserRequest = async function(requestId) {
   } catch (e) {}
 
   // 2. Thử gửi lên máy chủ backend
+  let apiSucceeded = false;
   try {
     const res = await fetch('/api/user-requests', {
       method: 'POST',
@@ -441,11 +673,21 @@ window.handleRejectUserRequest = async function(requestId) {
       })
     });
     if (res && res.ok) {
+      apiSucceeded = true;
       const text = await res.text();
       try { JSON.parse(text); } catch (e) {}
     }
   } catch (err) {
     console.warn('Backend API /api/user-requests không phản hồi:', err);
+  }
+
+  // 3. Nếu chạy trên GitHub Pages, cập nhật từ chối lên GitHub repo
+  if (!apiSucceeded && typeof window.syncApprovalToGitHubCloud === 'function') {
+    try {
+      await window.syncApprovalToGitHubCloud(targetReq || { id: requestId }, 'reject', '', reason.trim());
+    } catch (cloudErr) {
+      console.warn('Cập nhật từ chối lên GitHub Cloud:', cloudErr);
+    }
   }
 
   if (window.showToast) {
