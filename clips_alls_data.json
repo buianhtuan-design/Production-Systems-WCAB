@@ -286,7 +286,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
       "plan": 14284.0,
-      "sheetFact": 13125.0,
+      "sheetFact": 13152.0,
       "done": 1,
       "isDone": true
     },
@@ -337,6 +337,16 @@
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
       "plan": 1127.0,
       "sheetFact": 1112.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9AU) BR black датчик диму та температури",
+      "plan": 0.0,
+      "sheetFact": 2.0,
       "done": 1,
       "isDone": true
     },
@@ -406,7 +416,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) UL (9NA) white датчик диму та температури",
       "plan": 276.0,
-      "sheetFact": 591.0,
+      "sheetFact": 599.0,
       "done": 1,
       "isDone": true
     },
@@ -486,7 +496,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу",
       "plan": 229.0,
-      "sheetFact": 222.0,
+      "sheetFact": 226.0,
       "done": 1,
       "isDone": true
     },
@@ -566,7 +576,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
       "plan": 536.0,
-      "sheetFact": 543.0,
+      "sheetFact": 549.0,
       "done": 1,
       "isDone": true
     },
@@ -656,7 +666,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 16298.0,
-      "sheetFact": 16092.0,
+      "sheetFact": 16254.0,
       "done": 1,
       "isDone": true
     },
@@ -1096,7 +1106,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8IN/ECG) black охоронна централь",
       "plan": 0.0,
-      "sheetFact": 2.0,
+      "sheetFact": 3.0,
       "done": 1,
       "isDone": true
     },
@@ -1246,7 +1256,7 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
       "plan": 140.0,
-      "sheetFact": 135.0,
+      "sheetFact": 136.0,
       "done": 1,
       "isDone": true
     },
@@ -1366,7 +1376,7 @@
       "agg": "",
       "device": "Ajax Hub 4G (9NA/ULA) white охоронна централь",
       "plan": 384.0,
-      "sheetFact": 386.0,
+      "sheetFact": 387.0,
       "done": 1,
       "isDone": true
     },
@@ -1496,7 +1506,7 @@
       "agg": "",
       "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
       "plan": 1627.0,
-      "sheetFact": 1626.0,
+      "sheetFact": 1627.0,
       "done": 1,
       "isDone": true
     },
@@ -2126,7 +2136,7 @@
       "agg": "",
       "device": "Ajax DoorProtect (8IN) white датчик відкриття",
       "plan": 1577.0,
-      "sheetFact": 1577.0,
+      "sheetFact": 1579.0,
       "done": 1,
       "isDone": true
     },
@@ -2316,7 +2326,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (9AU) white датчик відкриття",
       "plan": 4581.0,
-      "sheetFact": 4625.0,
+      "sheetFact": 4627.0,
       "done": 1,
       "isDone": true
     },
@@ -3098,7 +3108,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
       "plan": 14284.0,
-      "sheetFact": 13125.0,
+      "sheetFact": 13152.0,
       "done": 1,
       "isDone": true
     },
@@ -3149,6 +3159,16 @@
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
       "plan": 1127.0,
       "sheetFact": 1112.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax FireProtect 2 RB (Heat/Smoke) (9AU) BR black датчик диму та температури": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9AU) BR black датчик диму та температури",
+      "plan": 0.0,
+      "sheetFact": 2.0,
       "done": 1,
       "isDone": true
     },
@@ -3218,7 +3238,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) UL (9NA) white датчик диму та температури",
       "plan": 276.0,
-      "sheetFact": 591.0,
+      "sheetFact": 599.0,
       "done": 1,
       "isDone": true
     },
@@ -3298,7 +3318,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу",
       "plan": 229.0,
-      "sheetFact": 222.0,
+      "sheetFact": 226.0,
       "done": 1,
       "isDone": true
     },
@@ -3378,7 +3398,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
       "plan": 536.0,
-      "sheetFact": 543.0,
+      "sheetFact": 549.0,
       "done": 1,
       "isDone": true
     },
@@ -3468,7 +3488,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 16298.0,
-      "sheetFact": 16092.0,
+      "sheetFact": 16254.0,
       "done": 1,
       "isDone": true
     },
@@ -3908,7 +3928,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8IN/ECG) black охоронна централь",
       "plan": 0.0,
-      "sheetFact": 2.0,
+      "sheetFact": 3.0,
       "done": 1,
       "isDone": true
     },
@@ -4058,7 +4078,7 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
       "plan": 140.0,
-      "sheetFact": 135.0,
+      "sheetFact": 136.0,
       "done": 1,
       "isDone": true
     },
@@ -4178,7 +4198,7 @@
       "agg": "",
       "device": "Ajax Hub 4G (9NA/ULA) white охоронна централь",
       "plan": 384.0,
-      "sheetFact": 386.0,
+      "sheetFact": 387.0,
       "done": 1,
       "isDone": true
     },
@@ -4308,7 +4328,7 @@
       "agg": "",
       "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
       "plan": 1627.0,
-      "sheetFact": 1626.0,
+      "sheetFact": 1627.0,
       "done": 1,
       "isDone": true
     },
@@ -4938,7 +4958,7 @@
       "agg": "",
       "device": "Ajax DoorProtect (8IN) white датчик відкриття",
       "plan": 1577.0,
-      "sheetFact": 1577.0,
+      "sheetFact": 1579.0,
       "done": 1,
       "isDone": true
     },
@@ -5128,7 +5148,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (9AU) white датчик відкриття",
       "plan": 4581.0,
-      "sheetFact": 4625.0,
+      "sheetFact": 4627.0,
       "done": 1,
       "isDone": true
     },
@@ -5623,16 +5643,16 @@
       "isDone": true
     }
   },
-  "totalItems": 281,
-  "qtyAllDevice": 281,
-  "qtyDoneDevice": 252,
+  "totalItems": 282,
+  "qtyAllDevice": 282,
+  "qtyDoneDevice": 253,
   "qtyNotDoneDevice": 29,
   "clipAllPlant": "89.7%",
   "clipAllPlantPct": 89.7,
   "totalPlan": 485822.0,
-  "totalSheetFact": 494833.0,
+  "totalSheetFact": 495050.0,
   "hasPlanCount": 219,
-  "gt90Count": 252,
+  "gt90Count": 253,
   "lt90Count": 29,
   "history": {
     "months": [
@@ -5643,12 +5663,12 @@
       "2026-11": {
         "month": "2026-11",
         "monthLabel": "Tháng 11/2026",
-        "archivedAt": "2026-11-30 19:42:26",
-        "totalItems": 281,
+        "archivedAt": "2026-11-30 20:38:08",
+        "totalItems": 282,
         "totalPlan": 485822.0,
-        "totalSheetFact": 494833.0,
-        "qtyAllDevice": 281,
-        "qtyDoneDevice": 252,
+        "totalSheetFact": 495050.0,
+        "qtyAllDevice": 282,
+        "qtyDoneDevice": 253,
         "qtyNotDoneDevice": 29,
         "clipAllPlant": "89.7%",
         "items": [
@@ -5938,7 +5958,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
             "plan": 14284.0,
-            "sheetFact": 13125.0,
+            "sheetFact": 13152.0,
             "done": 1,
             "isDone": true
           },
@@ -5989,6 +6009,16 @@
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
             "plan": 1127.0,
             "sheetFact": 1112.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9AU) BR black датчик диму та температури",
+            "plan": 0.0,
+            "sheetFact": 2.0,
             "done": 1,
             "isDone": true
           },
@@ -6058,7 +6088,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) UL (9NA) white датчик диму та температури",
             "plan": 276.0,
-            "sheetFact": 591.0,
+            "sheetFact": 599.0,
             "done": 1,
             "isDone": true
           },
@@ -6138,7 +6168,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу",
             "plan": 229.0,
-            "sheetFact": 222.0,
+            "sheetFact": 226.0,
             "done": 1,
             "isDone": true
           },
@@ -6218,7 +6248,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
             "plan": 536.0,
-            "sheetFact": 543.0,
+            "sheetFact": 549.0,
             "done": 1,
             "isDone": true
           },
@@ -6308,7 +6338,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 16298.0,
-            "sheetFact": 16092.0,
+            "sheetFact": 16254.0,
             "done": 1,
             "isDone": true
           },
@@ -6748,7 +6778,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8IN/ECG) black охоронна централь",
             "plan": 0.0,
-            "sheetFact": 2.0,
+            "sheetFact": 3.0,
             "done": 1,
             "isDone": true
           },
@@ -6898,7 +6928,7 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
             "plan": 140.0,
-            "sheetFact": 135.0,
+            "sheetFact": 136.0,
             "done": 1,
             "isDone": true
           },
@@ -7018,7 +7048,7 @@
             "agg": "",
             "device": "Ajax Hub 4G (9NA/ULA) white охоронна централь",
             "plan": 384.0,
-            "sheetFact": 386.0,
+            "sheetFact": 387.0,
             "done": 1,
             "isDone": true
           },
@@ -7148,7 +7178,7 @@
             "agg": "",
             "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
             "plan": 1627.0,
-            "sheetFact": 1626.0,
+            "sheetFact": 1627.0,
             "done": 1,
             "isDone": true
           },
@@ -7778,7 +7808,7 @@
             "agg": "",
             "device": "Ajax DoorProtect (8IN) white датчик відкриття",
             "plan": 1577.0,
-            "sheetFact": 1577.0,
+            "sheetFact": 1579.0,
             "done": 1,
             "isDone": true
           },
@@ -7968,7 +7998,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (9AU) white датчик відкриття",
             "plan": 4581.0,
-            "sheetFact": 4625.0,
+            "sheetFact": 4627.0,
             "done": 1,
             "isDone": true
           },
@@ -8750,7 +8780,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
             "plan": 14284.0,
-            "sheetFact": 13125.0,
+            "sheetFact": 13152.0,
             "done": 1,
             "isDone": true
           },
@@ -8801,6 +8831,16 @@
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
             "plan": 1127.0,
             "sheetFact": 1112.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax FireProtect 2 RB (Heat/Smoke) (9AU) BR black датчик диму та температури": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9AU) BR black датчик диму та температури",
+            "plan": 0.0,
+            "sheetFact": 2.0,
             "done": 1,
             "isDone": true
           },
@@ -8870,7 +8910,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) UL (9NA) white датчик диму та температури",
             "plan": 276.0,
-            "sheetFact": 591.0,
+            "sheetFact": 599.0,
             "done": 1,
             "isDone": true
           },
@@ -8950,7 +8990,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу",
             "plan": 229.0,
-            "sheetFact": 222.0,
+            "sheetFact": 226.0,
             "done": 1,
             "isDone": true
           },
@@ -9030,7 +9070,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
             "plan": 536.0,
-            "sheetFact": 543.0,
+            "sheetFact": 549.0,
             "done": 1,
             "isDone": true
           },
@@ -9120,7 +9160,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 16298.0,
-            "sheetFact": 16092.0,
+            "sheetFact": 16254.0,
             "done": 1,
             "isDone": true
           },
@@ -9560,7 +9600,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8IN/ECG) black охоронна централь",
             "plan": 0.0,
-            "sheetFact": 2.0,
+            "sheetFact": 3.0,
             "done": 1,
             "isDone": true
           },
@@ -9710,7 +9750,7 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
             "plan": 140.0,
-            "sheetFact": 135.0,
+            "sheetFact": 136.0,
             "done": 1,
             "isDone": true
           },
@@ -9830,7 +9870,7 @@
             "agg": "",
             "device": "Ajax Hub 4G (9NA/ULA) white охоронна централь",
             "plan": 384.0,
-            "sheetFact": 386.0,
+            "sheetFact": 387.0,
             "done": 1,
             "isDone": true
           },
@@ -9960,7 +10000,7 @@
             "agg": "",
             "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
             "plan": 1627.0,
-            "sheetFact": 1626.0,
+            "sheetFact": 1627.0,
             "done": 1,
             "isDone": true
           },
@@ -10590,7 +10630,7 @@
             "agg": "",
             "device": "Ajax DoorProtect (8IN) white датчик відкриття",
             "plan": 1577.0,
-            "sheetFact": 1577.0,
+            "sheetFact": 1579.0,
             "done": 1,
             "isDone": true
           },
@@ -10780,7 +10820,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (9AU) white датчик відкриття",
             "plan": 4581.0,
-            "sheetFact": 4625.0,
+            "sheetFact": 4627.0,
             "done": 1,
             "isDone": true
           },
