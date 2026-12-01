@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796131684028",
+    "fullName": "Phạm Quốc Hoàng",
+    "employeeId": "15444",
+    "position": "Finisher",
+    "team": "Team Assembly 2A . WC B",
+    "username": "phamquochoang",
+    "password": "030194",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 13:28:04"
+  },
+  {
     "id": "REQ_1796131567028",
     "fullName": "Nguyễn Hải Hòa",
     "employeeId": "15425",
