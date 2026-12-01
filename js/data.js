@@ -3550,16 +3550,17 @@ class Store {
       }
       if (!matchPlan) return;
 
+      const itemWorkcell = this.getItemWorkcell(it);
       const shortageReasons = this.getShortageReasons({
         stage: it.stage,
         model: it.model,
         productName1C: p1c,
         specCode: it.specCode || '',
         dates: Array.from(selectedDateSet),
-        shift: shiftFilter
+        shift: shiftFilter,
+        workcell: itemWorkcell
       });
 
-      const itemWorkcell = this.getItemWorkcell(it);
       items.push({
         stage: it.stage,
         workcell: itemWorkcell,
@@ -4792,10 +4793,11 @@ class Store {
   }
 
   /**
-   * Tra cứu nguyên nhân âm / thiếu hụt sản lượng từ Sheet Mass-History.
+   * Tra cứu nguyên nhân âm / thiếu hụt sản lượng từ Sheet Mass-History & WC A-History.
    * Hỗ trợ lọc theo:
    * - 1 ngày cụ thể (date) & ca (shiftFilter: DAY, NIGHT, ALL, SPLIT)
    * - Khoảng thời gian / tuần (dates / fromDate - toDate): tự động tổng hợp tất cả nguyên nhân trong kỳ.
+   * - Xưởng (workcell: WCA / WCB / WCAB): tách riêng WCA lấy từ WC A-History và WCB từ Mass-History (từ 27/11/2026).
    */
   getShortageReasons({
     stage,
@@ -4804,7 +4806,8 @@ class Store {
     specCode,
     date,
     dates = [],
-    shift = 'ALL'
+    shift = 'ALL',
+    workcell = ''
   } = {}) {
     const historyList = window.MASS_HISTORY_DATA || (this.dataMass && this.dataMass.massHistory) || [];
     if (!historyList || historyList.length === 0) {
@@ -4846,11 +4849,12 @@ class Store {
       dates.forEach(d => addDateVariants(d));
     }
 
-    // 2. Chuẩn hóa tên sản phẩm, công đoạn, mã thông số kỹ thuật
+    // 2. Chuẩn hóa tên sản phẩm, công đoạn, mã thông số kỹ thuật, xưởng
     const cleanPname = (productName1C || '').toLowerCase().trim();
     const cleanModel = (model || '').toLowerCase().trim();
     const cleanSpec = (specCode || '').trim();
     const cleanStage = (stage || '').toLowerCase().trim();
+    const cleanWc = (workcell || '').toUpperCase().trim();
 
     const isStageMatch = (recProcess) => {
       if (!cleanStage || cleanStage === 'all' || cleanStage === 'major_composite') return true;
@@ -4868,6 +4872,21 @@ class Store {
       return true;
     };
 
+    const isWorkcellMatch = (rec) => {
+      if (!cleanWc || cleanWc === 'ALL' || cleanWc === 'WCAB') return true;
+      const recWcRaw = (rec.workcell || '').toUpperCase().trim();
+      const isRecWca = (rec.factory === 'WCA' || rec.historySource === 'WC A-History' || recWcRaw === 'WCA' || recWcRaw === 'A');
+      const recDate = rec.date || '';
+      if (recDate >= '2026-11-27') {
+        if (cleanWc === 'WCA') return isRecWca;
+        if (cleanWc === 'WCB') return !isRecWca;
+      } else {
+        // Trước ngày tách xưởng 27/11/2026: WCB & dữ liệu lịch sử nằm chung trong Mass-History
+        if (cleanWc === 'WCB' && isRecWca) return false;
+      }
+      return true;
+    };
+
     // 3. Lọc danh sách bản ghi
     const matched = [];
     const reasonSet = new Set();
@@ -4882,6 +4901,9 @@ class Store {
         continue;
       }
       if (!isStageMatch(rec.process)) {
+        continue;
+      }
+      if (!isWorkcellMatch(rec)) {
         continue;
       }
 

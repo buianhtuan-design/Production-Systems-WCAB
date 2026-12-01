@@ -13,6 +13,7 @@ import os
 import ssl
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 SHEET_ID = '1wtuLHVwH4U4OfJ3bKQjTgC13g8EZfZePOyLnqnWzfl4'
@@ -335,39 +336,17 @@ def fetch_and_parse_inventory_1c(ctx):
         'lastUpdated': time.strftime('%Y-%m-%d %H:%M:%S')
     }
 
-def fetch_and_parse_mass_history(ctx):
-    """
-    Tải và bóc tách dữ liệu lịch sử sản xuất & nguyên nhân thiếu hụt sản lượng từ sheet Mass-History (gid: 568706266).
-    - Cột 1: Date (M/D/YYYY)
-    - Cột 2: Shift (day / night)
-    - Cột 3: Workcell
-    - Cột 4: Line
-    - Cột 5: Process (Công đoạn: ASSEMBLY, HARD TEST, Selective, PKG, SMD, etc.)
-    - Cột 6: Model (Tên model / mã 1C)
-    - Cột 7: Specification_Code
-    - Cột 8: Plan_Qty
-    - Cột 9: Fact_Qty
-    - Cột 10: Gap_Qty
-    - Cột 14: Shortage_Reason (Nguyên nhân âm)
-    - Cột 15: Quality_Issue
-    - Cột 17: Corrective_Action
-    - Cột 20: Status
-    """
-    url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&gid={MASS_HISTORY_GID}'
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
-    try:
-        with urllib.request.urlopen(req, context=ctx, timeout=40) as resp:
-            content = resp.read().decode('utf-8', errors='ignore')
-    except Exception as e:
-        print(f"Lưu ý: Không tải được Mass-History qua GID ({e}), thử sheet=Mass-History...")
-        url_fb = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=' + urllib.parse.quote('Mass-History')
-        req_fb = urllib.request.Request(url_fb, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req_fb, context=ctx, timeout=40) as resp_fb:
-            content = resp_fb.read().decode('utf-8', errors='ignore')
-
+def _parse_history_csv_rows(content, default_factory, history_source):
+    """Bóc tách danh sách bản ghi nguyên nhân âm từ CSV của Sheet Mass-History hoặc WC A-History."""
     reader = list(csv.reader(content.splitlines()))
     if len(reader) < 2:
         return []
+
+    def parse_float(val):
+        try:
+            return float(str(val).replace(',', '').strip())
+        except Exception:
+            return 0.0
 
     records = []
     for r in reader[1:]:
@@ -383,23 +362,18 @@ def fetch_and_parse_mass_history(ctx):
             try:
                 m, d, y = int(d_parts[0]), int(d_parts[1]), int(d_parts[2])
                 iso_date = f'{y:04d}-{m:02d}-{d:02d}'
-            except:
+            except Exception:
                 iso_date = date_raw
         else:
             iso_date = date_raw
 
         shift = r[2].strip().lower() # 'day' or 'night'
-        workcell = r[3].strip() if len(r) > 3 else ''
+        raw_wc = r[3].strip() if len(r) > 3 else ''
+        workcell = 'WCA' if (default_factory == 'WCA' or raw_wc.upper() in ('A', 'WCA')) else raw_wc
         line = r[4].strip() if len(r) > 4 else ''
         process = r[5].strip() if len(r) > 5 else ''
         model = r[6].strip() if len(r) > 6 else ''
         spec_code = r[7].strip() if len(r) > 7 else ''
-
-        def parse_float(val):
-            try:
-                return float(str(val).replace(',', '').strip())
-            except:
-                return 0.0
 
         plan = parse_float(r[8]) if len(r) > 8 else 0.0
         fact = parse_float(r[9]) if len(r) > 9 else 0.0
@@ -416,6 +390,8 @@ def fetch_and_parse_mass_history(ctx):
                 'rawDate': date_raw,
                 'shift': shift,
                 'workcell': workcell,
+                'factory': default_factory,
+                'historySource': history_source,
                 'line': line,
                 'process': process,
                 'model': model,
@@ -430,6 +406,46 @@ def fetch_and_parse_mass_history(ctx):
             })
 
     return records
+
+
+def fetch_and_parse_mass_history(ctx):
+    """
+    Tải và bóc tách dữ liệu lịch sử sản xuất & nguyên nhân thiếu hụt sản lượng từ:
+    1) Sheet Mass-History (gid: 568706266) -> WCB & dữ liệu lịch sử tổng hợp trước tách xưởng
+    2) Sheet WC A-History (tên sheet: 'WC A-History') -> Dữ liệu nguyên nhân âm riêng của Xưởng WCA
+    """
+    all_records = []
+
+    # 1. Tải Sheet Mass-History
+    mh_content = ''
+    url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&gid={MASS_HISTORY_GID}'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
+    try:
+        with urllib.request.urlopen(req, context=ctx, timeout=40) as resp:
+            mh_content = resp.read().decode('utf-8', errors='ignore')
+    except Exception as e:
+        print(f"Lưu ý: Không tải được Mass-History qua GID ({e}), thử sheet=Mass-History...")
+        url_fb = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=' + urllib.parse.quote('Mass-History')
+        req_fb = urllib.request.Request(url_fb, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req_fb, context=ctx, timeout=40) as resp_fb:
+            mh_content = resp_fb.read().decode('utf-8', errors='ignore')
+
+    if mh_content:
+        all_records.extend(_parse_history_csv_rows(mh_content, 'WCB', 'Mass-History'))
+
+    # 2. Tải thêm Sheet WC A-History cho xưởng WCA
+    try:
+        wca_url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=' + urllib.parse.quote('WC A-History')
+        req_wca = urllib.request.Request(wca_url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
+        with urllib.request.urlopen(req_wca, context=ctx, timeout=40) as resp_wca:
+            wca_content = resp_wca.read().decode('utf-8', errors='ignore')
+        wca_records = _parse_history_csv_rows(wca_content, 'WCA', 'WC A-History')
+        all_records.extend(wca_records)
+        print(f"✅ Đã tải thêm Sheet WC A-History: {len(wca_records)} bản ghi nguyên nhân âm WCA")
+    except Exception as wca_err:
+        print(f"⚠️ Lưu ý: Không tải được Sheet WC A-History ({wca_err})")
+
+    return all_records
 
 def fetch_and_parse_assembly_capacity(ctx):
     """

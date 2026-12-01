@@ -3707,9 +3707,19 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
   text-align: center;
 }
 
-.sticky-t2-stage {
+.sticky-t2-wc {
   position: sticky !important;
   left: 42px !important;
+  z-index: 20 !important;
+  background: var(--bg-card-solid) !important;
+  min-width: 68px;
+  max-width: 68px;
+  text-align: center;
+}
+
+.sticky-t2-stage {
+  position: sticky !important;
+  left: 110px !important;
   z-index: 20 !important;
   background: var(--bg-card-solid) !important;
   min-width: 105px;
@@ -3719,7 +3729,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 
 .sticky-t2-group {
   position: sticky !important;
-  left: 147px !important;
+  left: 215px !important;
   z-index: 20 !important;
   background: var(--bg-card-solid) !important;
   min-width: 115px;
@@ -3728,7 +3738,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 
 .sticky-t2-model {
   position: sticky !important;
-  left: 262px !important;
+  left: 330px !important;
   z-index: 20 !important;
   background: var(--bg-card-solid) !important;
   min-width: 220px;
@@ -3737,7 +3747,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 
 .sticky-t2-type {
   position: sticky !important;
-  left: 482px !important;
+  left: 550px !important;
   z-index: 20 !important;
   background: var(--bg-card-solid) !important;
   min-width: 55px;
@@ -3753,6 +3763,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 }
 
 [data-theme="light"] .sticky-t2-stt,
+[data-theme="light"] .sticky-t2-wc,
 [data-theme="light"] .sticky-t2-stage,
 [data-theme="light"] .sticky-t2-group,
 [data-theme="light"] .sticky-t2-model,
@@ -3768,6 +3779,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 
 /* Table 2 Header Sticky Intersections */
 .table-container thead tr:first-child th.sticky-t2-stt,
+.table-container thead tr:first-child th.sticky-t2-wc,
 .table-container thead tr:first-child th.sticky-t2-stage,
 .table-container thead tr:first-child th.sticky-t2-group,
 .table-container thead tr:first-child th.sticky-t2-model,
@@ -3778,6 +3790,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 }
 
 [data-theme="light"] .table-container thead tr:first-child th.sticky-t2-stt,
+[data-theme="light"] .table-container thead tr:first-child th.sticky-t2-wc,
 [data-theme="light"] .table-container thead tr:first-child th.sticky-t2-stage,
 [data-theme="light"] .table-container thead tr:first-child th.sticky-t2-group,
 [data-theme="light"] .table-container thead tr:first-child th.sticky-t2-model,
@@ -3787,6 +3800,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 }
 
 .table-container thead tr.split-shift-row th.sticky-t2-stt,
+.table-container thead tr.split-shift-row th.sticky-t2-wc,
 .table-container thead tr.split-shift-row th.sticky-t2-stage,
 .table-container thead tr.split-shift-row th.sticky-t2-group,
 .table-container thead tr.split-shift-row th.sticky-t2-model,
@@ -3797,6 +3811,7 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 }
 
 [data-theme="light"] .table-container thead tr.split-shift-row th.sticky-t2-stt,
+[data-theme="light"] .table-container thead tr.split-shift-row th.sticky-t2-wc,
 [data-theme="light"] .table-container thead tr.split-shift-row th.sticky-t2-stage,
 [data-theme="light"] .table-container thead tr.split-shift-row th.sticky-t2-group,
 [data-theme="light"] .table-container thead tr.split-shift-row th.sticky-t2-model,

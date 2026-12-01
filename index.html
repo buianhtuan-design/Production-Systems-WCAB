@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet (Dark Theme Gốc 100% - Bảo Toàn Chuẩn Web Render) -->
-  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261123_dark_orig">
+  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261201_wc_v1">
   <script>
     (function() {
       try {
@@ -914,7 +914,7 @@
                     </button>
                   </div>
                   <span id="datamassTable2Subtitle" class="section-subtitle">
-                    Theo dõi số lượng Kế hoạch (Plan), Thực tế (Fact), Chênh lệch (Gap) cùng <strong style="color: #fca5a5;">Nguyên Nhân Âm (Sheet Mass-History)</strong> và <strong style="color: #7dd3fc;">Đánh Giá Tiến Độ</strong>
+                    Theo dõi số lượng Kế hoạch (Plan), Thực tế (Fact), Chênh lệch (Gap) theo WC cùng <strong style="color: #fca5a5;">Nguyên Nhân Âm (Sheet Mass-History &amp; WC A-History)</strong> và <strong style="color: #7dd3fc;">Đánh Giá Tiến Độ</strong>
                   </span>
                 </div>
               </div>
@@ -1079,7 +1079,7 @@
                     </button>
                   </div>
                   <span id="datamassReportIssueSubtitle" class="section-subtitle">
-                    Tổng hợp đa chiều: <strong>Tổng Deviation (mã bị âm luỹ kế tuần)</strong> • <strong>Tổng Issue Record (sheet Issue Record)</strong> • <strong>Issue KPI (chỉ số không đạt)</strong>
+                    Tổng hợp đa chiều tách theo <strong>WC (WCA / WCB)</strong>: <strong>Tổng Deviation &amp; Lý do âm Top 3 mã nặng nhất</strong> • <strong>Tổng Issue Record</strong> • <strong>Issue KPI</strong>
                   </span>
                 </div>
               </div>
@@ -1121,9 +1121,9 @@
                       📅 Ngày:
                     </span>
                     <span style="font-size: 0.725rem; color: var(--text-muted);">Từ</span>
-                    <input type="date" id="reportIssueFromDate" class="select-filter font-mono" value="2026-11-19" onchange="handleReportIssueDateChange('FROM', this.value)" style="padding: 0.25rem 0.5rem; font-size: 0.775rem;">
+                    <input type="date" id="reportIssueFromDate" class="select-filter font-mono" value="" onchange="handleReportIssueDateChange('FROM', this.value)" style="padding: 0.25rem 0.5rem; font-size: 0.775rem;">
                     <span style="font-size: 0.725rem; color: var(--text-muted);">Đến</span>
-                    <input type="date" id="reportIssueToDate" class="select-filter font-mono" value="2026-11-23" onchange="handleReportIssueDateChange('TO', this.value)" style="padding: 0.25rem 0.5rem; font-size: 0.775rem;">
+                    <input type="date" id="reportIssueToDate" class="select-filter font-mono" value="" onchange="handleReportIssueDateChange('TO', this.value)" style="padding: 0.25rem 0.5rem; font-size: 0.775rem;">
 
                     <!-- Lọc Ca: Cả 2 Ca, Ca Ngày, Ca Đêm, Phân Tách 2 Ca -->
                     <div style="display: flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem;">
@@ -1993,7 +1993,7 @@
       <!-- Modal Footer -->
       <div class="modal-footer" style="padding: 0.75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-glass);">
         <div style="font-size: 0.75rem; color: #94a3b8;">
-          💡 Dữ liệu trích xuất tự động từ Sheet <b>Mass-History</b> (Kế hoạch vs Thực tế &amp; Nguyên nhân)
+          💡 Dữ liệu trích xuất tự động từ Sheet <b>Mass-History &amp; WC A-History</b> (Kế hoạch vs Thực tế &amp; Nguyên nhân)
         </div>
         <button type="button" class="btn btn-secondary" onclick="closeModelShortageHistoryModal()">
           Đóng cửa sổ
@@ -2679,7 +2679,7 @@
 
   <!-- Modal Tra Cứu Chi Tiết Report Issue (Mã Âm / Sự Cố Issue Record / Chỉ Số KPI) -->
   <div id="modalReportIssueDetail" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
-    <div class="modal-card" style="background: var(--bg-card, #1e293b); border: 1px solid var(--border-glass, rgba(255,255,255,0.15)); border-radius: 12px; width: 92%; max-width: 950px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+    <div class="modal-card" style="background: var(--bg-card, #1e293b); border: 1px solid var(--border-glass, rgba(255,255,255,0.15)); border-radius: 12px; width: 94%; max-width: 1160px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
       <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);">
         <h3 id="reportIssueDetailModalTitle" style="font-size: 1.05rem; font-weight: 800; color: var(--text-primary); margin: 0;">Chi Tiết</h3>
         <button type="button" class="btn-close-modal" onclick="handleCloseReportDetailModal()" style="background: none; border: none; font-size: 1.3rem; color: var(--text-muted); cursor: pointer; padding: 0.2rem 0.5rem;">✕</button>
@@ -2703,11 +2703,11 @@
   <script src="js/hardtest-capacity-data.js?v=20261112_ht_v11"></script>
   <script src="js/inventory-1c-data.js?v=20261104_final_bal_v3"></script>
   <script src="js/bom-data.js?v=20261116_bom_v6"></script>
-  <script src="js/mass-history-data.js?v=20261102_wip_v4"></script>
+  <script src="js/mass-history-data.js?v=20261201_wc_v1"></script>
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261118_mansfpd_otfix_v1"></script>
-  <script src="js/data.js?v=20261118_mansfpd_otfix_v1"></script>
-  <script src="js/app.js?v=20261201_syncfix_v1"></script>
+  <script src="js/data.js?v=20261201_wc_v1"></script>
+  <script src="js/app.js?v=20261201_wc_v1"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261118_group_sort_v1"></script>
@@ -2716,7 +2716,7 @@
   <script src="js/kpi-data.js?v=20261116_kpi_v7"></script>
   <script src="js/kpi-result.js?v=20261116_prod_adj_v1"></script>
   <script src="js/issue-record-data.js?v=20261123_v1"></script>
-  <script src="js/report-issue.js?v=20261123_v1"></script>
+  <script src="js/report-issue.js?v=20261201_wc_v2"></script>
   <script src="js/prod-history.js?v=20261107_prod_hist_v1"></script>
   <script src="js/plan-fact-check.js?v=20261115_adj_v3"></script>
   <script src="js/assembly-adjustment.js?v=20261201_syncfix_v1"></script>

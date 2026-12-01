@@ -4539,10 +4539,11 @@ function renderDataMassView() {
     }
   }
 
-  // Subheader row for SPLIT shift mode (5 columns before dates: STT, Công Đoạn, Group Model, Model 1C, Loại; 1 column after dates: Tổng Lũy Kế)
+  // Subheader row for SPLIT shift mode (6 columns before dates: STT, WC, Công Đoạn, Group Model, Model 1C, Loại; 1 column after dates: Tổng Lũy Kế)
   const splitSubHeaderRow = isSplit ? `
     <tr class="split-shift-row">
       <th class="sticky-t2-stt" style="border-top: 1px solid var(--border-glass);"></th>
+      <th class="sticky-t2-wc" style="border-top: 1px solid var(--border-glass);"></th>
       <th class="sticky-t2-stage" style="border-top: 1px solid var(--border-glass);"></th>
       <th class="sticky-t2-group" style="border-top: 1px solid var(--border-glass);"></th>
       <th class="sticky-t2-model" style="border-top: 1px solid var(--border-glass);"></th>
@@ -4689,7 +4690,19 @@ function renderDataMassView() {
       return 'sr_list_' + Math.abs(hash).toString(36);
     };
 
-    // Helper: Render chi tiết nguyên nhân thiếu hụt sản lượng từ Mass-History
+    // Helper: Render badge WC (WCA / WCB / WCAB)
+    const renderWorkcellBadge = (wc) => {
+      const clean = String(wc || 'WCB').toUpperCase().trim();
+      if (clean === 'WCA') {
+        return `<span class="badge" style="background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 0.7rem; font-weight: 800; padding: 0.18rem 0.42rem;">WCA</span>`;
+      }
+      if (clean === 'WCAB') {
+        return `<span class="badge" style="background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45); font-size: 0.7rem; font-weight: 800; padding: 0.18rem 0.42rem;">WCAB</span>`;
+      }
+      return `<span class="badge" style="background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 0.7rem; font-weight: 800; padding: 0.18rem 0.42rem;">WCB</span>`;
+    };
+
+    // Helper: Render chi tiết nguyên nhân thiếu hụt sản lượng từ Mass-History & WC A-History
     const renderShortageReasonsCell = (it) => {
       const sr = it.shortageReasons || { items: [], uniqueReasons: [], totalGap: 0, hasReasons: false };
       const isDeficit = (it.cumGapQty < 0);
@@ -4732,12 +4745,13 @@ function renderDataMassView() {
         const gapVal = r.gap !== undefined ? r.gap : (r.gapQty || 0);
         const gapStr = (gapVal < 0) ? ` (${gapVal.toLocaleString('vi-VN')})` : (gapVal > 0 ? ` (+${gapVal.toLocaleString('vi-VN')})` : '');
         const lineStr = r.line ? ` [${r.line}]` : '';
+        const srcBadge = (r.historySource === 'WC A-History' || r.factory === 'WCA') ? ' <span style="color:#38bdf8;font-weight:800;">[WCA]</span>' : '';
 
         return `
           <div class="shortage-reason-item" style="font-size: 0.735rem; line-height: 1.35; padding: 0.25rem 0.5rem; background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444; border-radius: 4px; color: #fca5a5; margin-bottom: 0.2rem;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; margin-bottom: 0.1rem;">
               <span style="font-weight: 700; color: #f87171; font-size: 0.7rem;">
-                📅 ${dateLabel} · ${shiftLabel}${lineStr}
+                📅 ${dateLabel} · ${shiftLabel}${lineStr}${srcBadge}
               </span>
               <span style="font-family: monospace; font-weight: 800; color: #ef4444; font-size: 0.72rem;">
                 ${gapStr}
@@ -4752,7 +4766,7 @@ function renderDataMassView() {
 
       const topItemsHtml = displayItems.slice(0, visibleCount).map(renderReasonCard).join('');
       const hiddenItemsHtml = hiddenCount > 0 ? displayItems.slice(visibleCount).map(renderReasonCard).join('') : '';
-      const listId = getShortageListId((it.productName1C || '') + '_' + (it.stage || ''));
+      const listId = getShortageListId((it.productName1C || '') + '_' + (it.stage || '') + '_' + (it.workcell || ''));
 
       return `
         <div class="shortage-reasons-wrap" style="display: flex; flex-direction: column; gap: 0.2rem; min-width: 270px; max-width: 380px;">
@@ -4760,7 +4774,7 @@ function renderDataMassView() {
             <div style="font-size: 0.675rem; color: #94a3b8; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; margin-bottom: 0.05rem;">
               <span>📋 Tổng hợp ${displayItems.length} ca có ghi nhận lý do:</span>
               <button type="button" 
-                      onclick="openModelShortageHistoryModal('${encodeURIComponent(it.productName1C)}', '${encodeURIComponent(it.stage)}', '${encodeURIComponent(it.specCode || '')}')" 
+                      onclick="openModelShortageHistoryModal('${encodeURIComponent(it.productName1C)}', '${encodeURIComponent(it.stage)}', '${encodeURIComponent(it.specCode || '')}', '${encodeURIComponent(it.workcell || '')}')" 
                       title="Mở toàn bộ danh sách ở dạng bảng chi tiết (Popup Modal)"
                       style="background: transparent; border: none; color: #38bdf8; font-size: 0.675rem; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline;">
                 Bảng chi tiết ↗
@@ -4781,7 +4795,7 @@ function renderDataMassView() {
                 🔍 Xem thêm +${hiddenCount} lý do khác trong kỳ...
               </button>
               <button type="button" 
-                      onclick="openModelShortageHistoryModal('${encodeURIComponent(it.productName1C)}', '${encodeURIComponent(it.stage)}', '${encodeURIComponent(it.specCode || '')}')" 
+                      onclick="openModelShortageHistoryModal('${encodeURIComponent(it.productName1C)}', '${encodeURIComponent(it.stage)}', '${encodeURIComponent(it.specCode || '')}', '${encodeURIComponent(it.workcell || '')}')" 
                       title="Mở toàn bộ danh sách ở dạng bảng chi tiết (Popup Modal)"
                       style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; font-size: 0.675rem; font-weight: 700; padding: 0.2rem 0.45rem; border-radius: 4px; cursor: pointer; white-space: nowrap;">
                 📋 Popup ↗
@@ -4839,10 +4853,11 @@ function renderDataMassView() {
       }
     };
 
-    window.openModelShortageHistoryModal = function(encodedModel, encodedStage, encodedSpecCode) {
+    window.openModelShortageHistoryModal = function(encodedModel, encodedStage, encodedSpecCode, encodedWorkcell) {
       const model = decodeURIComponent(encodedModel || '');
       const stage = decodeURIComponent(encodedStage || '');
       const specCode = encodedSpecCode ? decodeURIComponent(encodedSpecCode) : '';
+      const workcell = encodedWorkcell ? decodeURIComponent(encodedWorkcell) : '';
       const modal = document.getElementById('shortageHistoryModal');
       if (!modal) return;
 
@@ -4851,7 +4866,7 @@ function renderDataMassView() {
       const content = document.getElementById('shortageModalContent');
 
       if (titleSub) {
-        titleSub.textContent = `Model: ${model}${stage ? ' (' + stage + ')' : ''}${specCode ? ' - ' + specCode : ''}`;
+        titleSub.textContent = `Model: ${model}${workcell ? ' [' + workcell + ']' : ''}${stage ? ' (' + stage + ')' : ''}${specCode ? ' - ' + specCode : ''}`;
       }
 
       let historyList = [];
@@ -4863,7 +4878,8 @@ function renderDataMassView() {
           productName1C: model,
           specCode,
           dates: selectedDates,
-          shift: (window.AppStore && window.AppStore.shiftFilter) || 'ALL'
+          shift: (window.AppStore && window.AppStore.shiftFilter) || 'ALL',
+          workcell
         });
         if (srObj && srObj.items && srObj.items.length > 0) {
           historyList = srObj.items.slice();
@@ -4875,10 +4891,12 @@ function renderDataMassView() {
         const allHist = window.MASS_HISTORY_DATA || (window.AppStore && window.AppStore.massHistory) || [];
         historyList = allHist.filter(h => {
           const hp = (h.productName1C || '').toLowerCase().trim();
-          const hm = (h.modelName || '').toLowerCase().trim();
+          const hm = (h.model || h.modelName || '').toLowerCase().trim();
           const matchModel = (hp && (hp === cleanModel || cleanModel.includes(hp) || hp.includes(cleanModel))) ||
                              (hm && (hm === cleanModel || cleanModel.includes(hm) || hm.includes(cleanModel)));
-          return matchModel && (h.gapQty < 0 || (h.shortageReason && h.shortageReason.trim() !== ''));
+          const gapVal = h.gap !== undefined ? h.gap : (h.gapQty || 0);
+          const reasonVal = (h.reason || h.shortageReason || '').trim();
+          return matchModel && (gapVal < 0 || reasonVal !== '');
         });
       }
 
@@ -4890,7 +4908,7 @@ function renderDataMassView() {
         content.innerHTML = `
           <div style="text-align: center; padding: 2.5rem 1rem; color: #94a3b8;">
             <div style="font-size: 2rem; margin-bottom: 0.5rem;">ℹ️</div>
-            <div>Không có bản ghi thiếu hụt cụ thể nào trong Sheet Mass-History cho Model này.</div>
+            <div>Không có bản ghi thiếu hụt cụ thể nào trong Sheet Mass-History & WC A-History cho Model này.</div>
           </div>
         `;
       } else {
@@ -4902,32 +4920,42 @@ function renderDataMassView() {
             <thead>
               <tr>
                 <th style="width: 95px; text-align: center;">Ngày Làm</th>
+                <th style="width: 75px; text-align: center;">WC</th>
                 <th style="width: 75px; text-align: center;">Ca</th>
                 <th style="width: 80px; text-align: center;">Line</th>
                 <th style="width: 80px; text-align: right;">KH (Plan)</th>
                 <th style="width: 80px; text-align: right;">TT (Fact)</th>
                 <th style="width: 80px; text-align: right;">Thiếu Hụt</th>
-                <th style="text-align: left;">Nguyên Nhân Cụ Thể (Mass-History)</th>
+                <th style="text-align: left;">Nguyên Nhân Cụ Thể (Mass-History / WC A-History)</th>
               </tr>
             </thead>
             <tbody>
         `;
 
         historyList.forEach(item => {
-          const shiftName = (item.shift === 'Day' || item.shift === 'DAY') ? '☀️ Ngày' : '🌙 Đêm';
-          const gapColor = (item.gapQty || 0) < 0 ? '#f87171' : '#34d399';
+          const shLow = (item.shift || '').toLowerCase();
+          const isDay = shLow === 'day';
+          const shiftName = isDay ? '☀️ Ngày' : '🌙 Đêm';
+          const planVal = item.plan !== undefined ? item.plan : (item.planQty || 0);
+          const factVal = item.fact !== undefined ? item.fact : (item.factQty || 0);
+          const gapVal = item.gap !== undefined ? item.gap : (item.gapQty || 0);
+          const reasonVal = (item.reason || item.shortageReason || '').trim();
+          const gapColor = gapVal < 0 ? '#f87171' : '#34d399';
+          const recWc = (item.factory === 'WCA' || item.historySource === 'WC A-History' || (item.workcell || '').toUpperCase() === 'WCA' || (item.workcell || '').toUpperCase() === 'A') ? 'WCA' : 'WCB';
+
           html += `
             <tr>
               <td style="text-align: center; font-weight: 600;">${item.date || '-'}</td>
-              <td style="text-align: center;"><span class="badge ${item.shift === 'Day' || item.shift === 'DAY' ? 'badge-amber' : 'badge-purple'}">${shiftName}</span></td>
+              <td style="text-align: center;">${renderWorkcellBadge(recWc)}</td>
+              <td style="text-align: center;"><span class="badge ${isDay ? 'badge-amber' : 'badge-purple'}">${shiftName}</span></td>
               <td style="text-align: center; font-weight: 600; color: #38bdf8;">${item.line || '-'}</td>
-              <td style="text-align: right; font-family: monospace;">${(item.planQty || 0).toLocaleString('vi-VN')}</td>
-              <td style="text-align: right; font-family: monospace;">${(item.factQty || 0).toLocaleString('vi-VN')}</td>
+              <td style="text-align: right; font-family: monospace;">${planVal.toLocaleString('vi-VN')}</td>
+              <td style="text-align: right; font-family: monospace;">${factVal.toLocaleString('vi-VN')}</td>
               <td style="text-align: right; font-family: monospace; font-weight: 800; color: ${gapColor};">
-                ${(item.gapQty || 0) < 0 ? (item.gapQty || 0).toLocaleString('vi-VN') : '+' + (item.gapQty || 0).toLocaleString('vi-VN')}
+                ${gapVal < 0 ? gapVal.toLocaleString('vi-VN') : '+' + gapVal.toLocaleString('vi-VN')}
               </td>
               <td style="text-align: left; color: #fecdd3; line-height: 1.4;">
-                ${item.shortageReason ? `⚠️ <b>${item.shortageReason}</b>` : '<span style="color: #64748b; font-style: italic;">Chưa ghi nhận nguyên nhân</span>'}
+                ${reasonVal ? `⚠️ <b>${reasonVal}</b>` : '<span style="color: #64748b; font-style: italic;">Chưa ghi nhận nguyên nhân</span>'}
               </td>
             </tr>
           `;
@@ -4982,6 +5010,7 @@ function renderDataMassView() {
         return `
           <tr class="hover-row">
             <td class="sticky-t2-stt" style="color: var(--text-muted); font-size: 0.75rem; text-align: center;">${idx + 1}</td>
+            <td class="sticky-t2-wc" style="text-align: center; white-space: nowrap;">${renderWorkcellBadge(it.workcell)}</td>
             <td class="sticky-t2-stage" style="text-align: center; white-space: nowrap;">
               <span class="badge ${stageBadgeClass}" style="font-size: 0.72rem; padding: 0.25rem 0.6rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.3rem;">
                 <span>${stageIcon}</span><span>${it.stage}</span>
@@ -5021,6 +5050,7 @@ function renderDataMassView() {
           <thead>
             <tr>
               <th class="sticky-t2-stt" style="width: 45px; text-align: center;">STT</th>
+              <th class="sticky-t2-wc" style="width: 68px; text-align: center;">WC</th>
               <th class="sticky-t2-stage" style="text-align: center; min-width: 110px;">Công Đoạn</th>
               <th class="sticky-t2-group" style="min-width: 130px;">Group Model</th>
               <th class="sticky-t2-model sticky-t2-model-end" style="min-width: 260px;">Model (Mã 1C)</th>
@@ -5038,7 +5068,7 @@ function renderDataMassView() {
               </th>
               <th style="text-align: left; min-width: 280px; max-width: 380px; background: rgba(239, 68, 68, 0.12); border-left: 2px solid #ef4444;">
                 NGUYÊN NHÂN ÂM (THEO CA & NGÀY)<br>
-                <span style="font-size: 0.75rem; font-weight: 600; color: #fca5a5;">(Cập nhật từ Sheet Mass-History)</span>
+                <span style="font-size: 0.75rem; font-weight: 600; color: #fca5a5;">(Mass-History & WC A-History)</span>
               </th>
               <th style="text-align: center; min-width: 145px; background: rgba(56, 189, 248, 0.12); border-left: 1px solid rgba(56, 189, 248, 0.3);">
                 ĐÁNH GIÁ<br>
@@ -5047,7 +5077,7 @@ function renderDataMassView() {
             </tr>
             <!-- HÀNG TỔNG CỘNG CHUYỂN LÊN TRÊN & ĐÓNG BĂNG CÙNG TIÊU ĐỀ -->
             <tr class="sticky-grand-total-row">
-              <th colspan="4" class="sticky-grand-total-label" style="text-align: right; padding: 0.65rem 1rem;">
+              <th colspan="5" class="sticky-grand-total-label" style="text-align: right; padding: 0.65rem 1rem;">
                 TỔNG CỘNG (${schedule.items.length} MODEL):
               </th>
               <th class="font-mono" style="text-align: right; color: #60a5fa; font-size: 0.95rem; font-weight: 800;">
@@ -5217,6 +5247,11 @@ function renderDataMassView() {
           <tr class="row-plan">
             <td rowspan="3" class="sticky-t2-stt" style="color: var(--text-muted); font-size: 0.75rem; vertical-align: top; padding-top: 0.85rem; border-bottom: 2px solid var(--border-glass);">${idx + 1}</td>
             
+            <!-- Cột WC -->
+            <td rowspan="3" class="sticky-t2-wc" style="text-align: center; vertical-align: top; padding-top: 0.85rem; border-bottom: 2px solid var(--border-glass); white-space: nowrap;">
+              ${renderWorkcellBadge(it.workcell)}
+            </td>
+
             <!-- Cột 1: Công Đoạn -->
             <td rowspan="3" class="sticky-t2-stage" style="text-align: center; vertical-align: top; padding-top: 0.85rem; border-bottom: 2px solid var(--border-glass); white-space: nowrap;">
               <span class="badge ${stageBadgeClass}" style="font-size: 0.72rem; padding: 0.25rem 0.6rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.3rem;">
@@ -5317,6 +5352,7 @@ function renderDataMassView() {
           <thead>
             <tr>
               <th class="sticky-t2-stt">STT</th>
+              <th class="sticky-t2-wc" style="width: 68px; text-align: center;">WC</th>
               <th class="sticky-t2-stage" style="text-align: center; min-width: 110px;">Công Đoạn</th>
               <th class="sticky-t2-group" style="min-width: 130px;">Group Model</th>
               <th class="sticky-t2-model" style="min-width: 260px;">Model (Mã 1C)</th>
@@ -5328,7 +5364,7 @@ function renderDataMassView() {
               </th>
               <th style="text-align: left; min-width: 280px; max-width: 380px; background: rgba(239, 68, 68, 0.12); border-left: 2px solid #ef4444;">
                 NGUYÊN NHÂN ÂM (THEO CA & NGÀY)<br>
-                <span style="font-size: 0.72rem; font-weight: 600; color: #fca5a5;">(Sheet Mass-History)</span>
+                <span style="font-size: 0.72rem; font-weight: 600; color: #fca5a5;">(Mass-History & WC A-History)</span>
               </th>
               <th style="text-align: center; min-width: 145px; background: rgba(56, 189, 248, 0.12); border-left: 1px solid rgba(56, 189, 248, 0.3);">
                 ĐÁNH GIÁ<br>
@@ -5338,7 +5374,7 @@ function renderDataMassView() {
             ${splitSubHeaderRow}
             <!-- HÀNG TỔNG CỘNG CHUYỂN LÊN TRÊN & ĐÓNG BĂNG CHO DAILY VIEW -->
             <tr class="sticky-grand-total-row">
-              <th colspan="5" class="sticky-grand-total-label" style="text-align: right; padding: 0.65rem 1rem;">
+              <th colspan="6" class="sticky-grand-total-label" style="text-align: right; padding: 0.65rem 1rem;">
                 TỔNG CỘNG (${schedule.items.length} MODEL):
               </th>
               ${dailyGrandCells}
@@ -7953,19 +7989,21 @@ function buildTable2MatrixFromData(items, scheduleDates = [], isSplit = false, v
 
     matrix.push([
       'STT',
+      'WC',
       'Công Đoạn',
       'Group Model',
       'Model (Mã 1C)',
       planHeader,
       factHeader,
       gapHeader,
-      'Nguyên Nhân Âm (Sheet Mass-History)',
+      'Nguyên Nhân Âm (Mass-History & WC A-History)',
       'Đánh Giá Tiến Độ'
     ]);
 
     items.forEach((it, idx) => {
       matrix.push([
         idx + 1,
+        it.workcell || 'WCB',
         stripEmojis(it.stage || ''),
         it.model || '',
         it.productName1C || '',
@@ -7978,7 +8016,7 @@ function buildTable2MatrixFromData(items, scheduleDates = [], isSplit = false, v
     });
   } else {
     // DAILY VIEW
-    const headerRow = ['STT', 'Công Đoạn', 'Group Model', 'Model (Mã 1C)', 'Hạng Mục (pcs)'];
+    const headerRow = ['STT', 'WC', 'Công Đoạn', 'Group Model', 'Model (Mã 1C)', 'Hạng Mục (pcs)'];
 
     scheduleDates.forEach(d => {
       const stdDate = formatStandardDate(d);
@@ -7991,16 +8029,17 @@ function buildTable2MatrixFromData(items, scheduleDates = [], isSplit = false, v
       }
     });
 
-    headerRow.push('Tổng Lũy Kế (pcs)', 'Nguyên Nhân Âm (Sheet Mass-History)', 'Đánh Giá Tiến Độ');
+    headerRow.push('Tổng Lũy Kế (pcs)', 'Nguyên Nhân Âm (Mass-History & WC A-History)', 'Đánh Giá Tiến Độ');
     matrix.push(headerRow);
 
     items.forEach((it, idx) => {
       const stageClean = stripEmojis(it.stage || '');
+      const wcClean = it.workcell || 'WCB';
       const shortageReason = formatShortageReasonsClean(it);
       const evalText = formatEvaluationClean(it);
 
       // Row 1: Plan
-      const planRow = [idx + 1, stageClean, it.model || '', it.productName1C || '', 'Plan'];
+      const planRow = [idx + 1, wcClean, stageClean, it.model || '', it.productName1C || '', 'Plan'];
       it.daily.forEach(d => {
         if (isSplit) {
           planRow.push(d.planDay || 0, d.planNight || 0);
@@ -8012,7 +8051,7 @@ function buildTable2MatrixFromData(items, scheduleDates = [], isSplit = false, v
       matrix.push(planRow);
 
       // Row 2: Fact
-      const factRow = [idx + 1, stageClean, it.model || '', it.productName1C || '', 'Fact'];
+      const factRow = [idx + 1, wcClean, stageClean, it.model || '', it.productName1C || '', 'Fact'];
       it.daily.forEach(d => {
         if (isSplit) {
           factRow.push(d.factDay || 0, d.factNight || 0);
@@ -8024,7 +8063,7 @@ function buildTable2MatrixFromData(items, scheduleDates = [], isSplit = false, v
       matrix.push(factRow);
 
       // Row 3: Gap
-      const gapRow = [idx + 1, stageClean, it.model || '', it.productName1C || '', 'Gap'];
+      const gapRow = [idx + 1, wcClean, stageClean, it.model || '', it.productName1C || '', 'Gap'];
       it.daily.forEach(d => {
         if (isSplit) {
           const gDay = (d.factDay || 0) - (d.planDay || 0);

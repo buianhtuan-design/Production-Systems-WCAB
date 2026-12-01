@@ -10,14 +10,53 @@
 (function() {
   'use strict';
 
+  function getInitialTopDateRange() {
+    const inpFrom = typeof document !== 'undefined' ? document.getElementById('datamassFromDate') : null;
+    const inpTo = typeof document !== 'undefined' ? document.getElementById('datamassToDate') : null;
+    const defW = (window.AppStore && typeof window.AppStore.getFactoryWeekRange === 'function')
+      ? window.AppStore.getFactoryWeekRange()
+      : null;
+    const fromDate = (inpFrom && inpFrom.value) || (window.AppStore && window.AppStore.fromDate) || (defW && defW.fromDate) || '2026-11-19';
+    const toDate = (inpTo && inpTo.value) || (window.AppStore && window.AppStore.toDate) || (defW && defW.toDate) || '2026-11-23';
+    return { fromDate, toDate };
+  }
+
+  const _initRange = getInitialTopDateRange();
+  const _lastSyncedTopRange = { fromDate: null, toDate: null };
+
   // Trạng thái cấu hình của Báo Cáo Report Issue
   window.ReportIssueState = {
-    fromDate: '2026-11-19',
-    toDate: '2026-11-23',
+    fromDate: _initRange.fromDate,
+    toDate: _initRange.toDate,
     selectedShift: 'ALL',      // 'ALL' | 'DAY' | 'NIGHT' | 'SPLIT'
     selectedStage: 'HARDTEST_AND_ASSEMBLY', // Mặc định hiển thị Tổng SFPD (ASSEMBLY, HARD TEST, OPTICS ASM, FOCUS...) theo ảnh số 1
     searchKeyword: '',
     isCollapsed: false
+  };
+
+  /**
+   * Đồng bộ tự động khoảng ngày chọn từ Bộ lọc Kế hoạch & Công đoạn (trên cùng) xuống phần Report Issue
+   */
+  window.syncReportIssueDatesFromTopFilter = function(force = false) {
+    const inpTopFrom = document.getElementById('datamassFromDate');
+    const inpTopTo = document.getElementById('datamassToDate');
+    const topFrom = (inpTopFrom && inpTopFrom.value) || (window.AppStore ? window.AppStore.fromDate : '') || '';
+    const topTo = (inpTopTo && inpTopTo.value) || (window.AppStore ? window.AppStore.toDate : '') || '';
+    if (!topFrom || !topTo) return false;
+
+    const changed = force || _lastSyncedTopRange.fromDate !== topFrom || _lastSyncedTopRange.toDate !== topTo;
+    if (!changed) return false;
+
+    _lastSyncedTopRange.fromDate = topFrom;
+    _lastSyncedTopRange.toDate = topTo;
+    window.ReportIssueState.fromDate = topFrom;
+    window.ReportIssueState.toDate = topTo;
+
+    const inpReportFrom = document.getElementById('reportIssueFromDate');
+    const inpReportTo = document.getElementById('reportIssueToDate');
+    if (inpReportFrom) inpReportFrom.value = topFrom;
+    if (inpReportTo) inpReportTo.value = topTo;
+    return true;
   };
 
   // Cấu hình định nghĩa các công đoạn và nhóm
@@ -86,9 +125,70 @@
   }
 
   /**
-   * Tính toán dữ liệu Deviation cho 1 danh sách công đoạn
+   * Xác định WC (WCA / WCB) của một item sản xuất
    */
-  function computeStageDeviation(matchStagesList, datesList, shiftFilter) {
+  function resolveItemWc(it) {
+    if (!it) return 'WCB';
+    if (it.workcell === 'WCA' || it.factory === 'WCA') return 'WCA';
+    if (it.workcell === 'WCB' || it.factory === 'WCB') return 'WCB';
+    if (window.AppStore && typeof window.AppStore.getItemWorkcell === 'function') {
+      const wc = window.AppStore.getItemWorkcell(it);
+      return wc === 'WCA' ? 'WCA' : 'WCB';
+    }
+    return 'WCB';
+  }
+
+  /**
+   * Render badge WC gọn đẹp
+   */
+  function renderWcBadge(wc) {
+    const clean = String(wc || 'WCB').toUpperCase().trim();
+    if (clean === 'WCA') {
+      return '<span class="badge" style="background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 0.7rem; font-weight: 800; padding: 0.16rem 0.42rem;">WCA</span>';
+    }
+    if (clean === 'ALL' || clean === 'WCAB') {
+      return '<span class="badge" style="background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45); font-size: 0.7rem; font-weight: 800; padding: 0.16rem 0.42rem;">ALL</span>';
+    }
+    return '<span class="badge" style="background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); font-size: 0.7rem; font-weight: 800; padding: 0.16rem 0.42rem;">WCB</span>';
+  }
+
+  /**
+   * Tra cứu nguyên nhân âm từ Mass-History & WC A-History cho từng mã âm theo đúng WC
+   */
+  function lookupModelShortageReasons(item, datesList, shiftFilter, wc) {
+    if (window.AppStore && typeof window.AppStore.getShortageReasons === 'function') {
+      return window.AppStore.getShortageReasons({
+        stage: item.stage || '',
+        model: item.model || '',
+        productName1C: item.productName1C || item.model || '',
+        specCode: item.specCode || '',
+        dates: datesList,
+        shift: shiftFilter,
+        workcell: wc || item.workcell || ''
+      });
+    }
+    return { items: [], uniqueReasons: [], totalGap: 0, hasReasons: false };
+  }
+
+  /**
+   * Format ngắn gọn chuỗi lý do âm cho 1 mã (dùng cho bảng & xuất CSV/Copy)
+   */
+  function formatReasonSummaryText(sr) {
+    if (!sr || (!sr.hasReasons && (!sr.items || sr.items.length === 0))) {
+      return 'Chưa cập nhật lý do';
+    }
+    if (sr.uniqueReasons && sr.uniqueReasons.length > 0) {
+      return sr.uniqueReasons.join('; ');
+    }
+    const reasons = (sr.items || []).map(r => (r.reason || r.shortageReason || '').trim()).filter(Boolean);
+    if (reasons.length > 0) return Array.from(new Set(reasons)).join('; ');
+    return 'Chưa cập nhật lý do';
+  }
+
+  /**
+   * Tính toán dữ liệu Deviation cho 1 danh sách công đoạn (tùy chọn lọc theo WC: ALL | WCA | WCB)
+   */
+  function computeStageDeviation(matchStagesList, datesList, shiftFilter, wcFilter = 'ALL') {
     const rawItems = (window.AppStore && window.AppStore.dataMass && window.AppStore.dataMass.items) 
       || (window.DEFAULT_DATAMASS_DATA && window.DEFAULT_DATAMASS_DATA.items) || [];
     
@@ -104,6 +204,9 @@
     rawItems.forEach(it => {
       const st = (it.stage || '').toUpperCase();
       if (!stageSet.has(st)) return;
+
+      const itemWc = resolveItemWc(it);
+      if (wcFilter && wcFilter !== 'ALL' && itemWc !== wcFilter) return;
 
       let pSum = 0;
       let fSum = 0;
@@ -151,7 +254,9 @@
         negModels.push({
           model: it.model || '',
           productName1C: it.productName1C || it.productName || it.model || '',
+          specCode: it.specCode || '',
           stage: it.stage || '',
+          workcell: itemWc,
           plan: Math.round(pSum),
           fact: Math.round(fSum),
           gap: Math.round(gap),
@@ -161,13 +266,23 @@
           planNight: Math.round(pNightSum),
           factNight: Math.round(fNightSum),
           gapNight: Math.round(fNightSum - pNightSum),
-          shortageReasons: it.shortageReasons || null
+          shortageReasons: null,
+          reasonSummary: ''
         });
       }
     });
 
     negModels.sort((a, b) => a.gap - b.gap);
+
+    // Tra cứu lý do âm từ Mass-History & WC A-History cho các mã bị âm (ưu tiên đầy đủ để hiển thị Top 3 + Modal)
+    negModels.forEach(m => {
+      const sr = lookupModelShortageReasons(m, datesList, shiftFilter, m.workcell);
+      m.shortageReasons = sr;
+      m.reasonSummary = formatReasonSummaryText(sr);
+    });
+
     const totalShortage = negModels.reduce((acc, m) => acc + m.gap, 0);
+    const top3NegModels = negModels.slice(0, 3);
 
     return {
       plan: Math.round(totalPlan),
@@ -176,6 +291,7 @@
       negCount: negModels.length,
       totalShortage,
       negModels,
+      top3NegModels,
       dayPlan: Math.round(totalDayPlan),
       dayFact: Math.round(totalDayFact),
       dayGap: Math.round(totalDayFact - totalDayPlan),
@@ -186,9 +302,9 @@
   }
 
   /**
-   * Tính toán dữ liệu Issue Record cho 1 danh sách công đoạn
+   * Tính toán dữ liệu Issue Record cho 1 danh sách công đoạn (lọc thêm theo WC nếu có)
    */
-  function computeStageIssues(matchStagesList, fromDateStr, toDateStr, shiftFilter) {
+  function computeStageIssues(matchStagesList, fromDateStr, toDateStr, shiftFilter, wcFilter = 'ALL') {
     const issuePayload = window.ISSUE_RECORD_DATA;
     const allIssues = (issuePayload && Array.isArray(issuePayload.items)) ? issuePayload.items : [];
 
@@ -208,6 +324,14 @@
       // Kiểm tra công đoạn khớp
       const isMatchStage = stageSet.has(loc) || stageSet.has(sg) || matchStagesList.some(s => loc.includes(s.toUpperCase()));
       if (!isMatchStage) return;
+
+      // Kiểm tra WC nếu đang tách WCA / WCB
+      if (wcFilter && wcFilter !== 'ALL') {
+        const itWc = (it.workcell || '').toLowerCase();
+        const isIssueWca = itWc.includes('workcell a') || itWc === 'wca' || itWc === 'a';
+        if (wcFilter === 'WCA' && !isIssueWca) return;
+        if (wcFilter === 'WCB' && isIssueWca) return;
+      }
 
       allTimeCount++;
 
@@ -344,37 +468,122 @@
   }
 
   /**
+   * Lọc danh sách công đoạn hiển thị theo bộ lọc Stage hiện tại
+   */
+  function getVisibleStageDefs(selectedStage) {
+    if (selectedStage === 'HARDTEST_TOTAL') {
+      return STAGE_DEFINITIONS.filter(s => s.groupKey === 'HARDTEST');
+    }
+    if (selectedStage === 'ASSEMBLY') {
+      return STAGE_DEFINITIONS.filter(s => s.id === 'ASSEMBLY');
+    }
+    if (selectedStage === 'HARDTEST_AND_ASSEMBLY') {
+      return STAGE_DEFINITIONS.filter(s => s.dept === 'SFPD');
+    }
+    if (selectedStage === 'FPD_TOTAL') {
+      return STAGE_DEFINITIONS.filter(s => s.dept === 'FPD');
+    }
+    if (selectedStage === 'MASTERBOX_TOTAL') {
+      return STAGE_DEFINITIONS.filter(s => s.groupKey === 'MASTERBOX');
+    }
+    return STAGE_DEFINITIONS;
+  }
+
+  /**
+   * Tổng hợp dữ liệu các dòng báo cáo đã tách theo WC (WCA / WCB)
+   */
+  function buildReportIssueRowsData(stageDefs, datesList, st) {
+    const activeFactory = (window.AppStore && window.AppStore.appVersion === 'V01' && window.AppStore.factoryFilter)
+      ? window.AppStore.factoryFilter
+      : 'ALL';
+
+    const rowsData = [];
+    stageDefs.forEach(sDef => {
+      const kpi = computeStageKpi(sDef);
+
+      if (activeFactory === 'WCA' || activeFactory === 'WCB') {
+        const dev = computeStageDeviation(sDef.matchStages, datesList, st.selectedShift, activeFactory);
+        const iss = computeStageIssues(sDef.matchStages, st.fromDate, st.toDate, st.selectedShift, activeFactory);
+        rowsData.push({ sDef, wc: activeFactory, dev, iss, kpi });
+        return;
+      }
+
+      const devWca = computeStageDeviation(sDef.matchStages, datesList, st.selectedShift, 'WCA');
+      const devWcb = computeStageDeviation(sDef.matchStages, datesList, st.selectedShift, 'WCB');
+      const issWca = computeStageIssues(sDef.matchStages, st.fromDate, st.toDate, st.selectedShift, 'WCA');
+      const issWcb = computeStageIssues(sDef.matchStages, st.fromDate, st.toDate, st.selectedShift, 'WCB');
+
+      const hasWca = (devWca.plan > 0 || devWca.fact > 0 || devWca.negCount > 0 || issWca.inRangeCount > 0);
+      const hasWcb = (devWcb.plan > 0 || devWcb.fact > 0 || devWcb.negCount > 0 || issWcb.inRangeCount > 0);
+
+      if (hasWca) {
+        rowsData.push({ sDef, wc: 'WCA', dev: devWca, iss: issWca, kpi });
+      }
+      if (hasWcb || !hasWca) {
+        rowsData.push({ sDef, wc: 'WCB', dev: devWcb, iss: issWcb, kpi });
+      }
+    });
+
+    return rowsData;
+  }
+
+  /**
+   * Format HTML ô Top 3 mã âm nhiều nhất & lý do cho bảng Report Issue
+   */
+  function renderTop3ReasonsCellHtml(top3List) {
+    if (!top3List || top3List.length === 0) {
+      return '<span style="color: #34d399; font-size: 0.76rem; font-weight: 600;">🟢 Không có mã âm</span>';
+    }
+
+    return top3List.map((m, idx) => {
+      const rankTag = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : '🥉');
+      const reasonText = (m.reasonSummary && m.reasonSummary !== 'Chưa cập nhật lý do')
+        ? `<span style="color: #fecdd3;">${m.reasonSummary}</span>`
+        : '<span style="color: #fbbf24; font-style: italic;">⚠️ Chưa cập nhật lý do</span>';
+
+      return `
+        <div style="font-size: 0.725rem; line-height: 1.35; padding: 0.22rem 0.45rem; background: rgba(239, 68, 68, 0.08); border-left: 2.5px solid #ef4444; border-radius: 4px; margin-bottom: ${idx < top3List.length - 1 ? '0.25rem' : '0'};">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.35rem;">
+            <span style="font-weight: 700; color: #e2e8f0; word-break: break-word;">${rankTag} ${m.productName1C}</span>
+            <span class="font-mono" style="color: #f87171; font-weight: 800; white-space: nowrap;">${m.gap.toLocaleString('vi-VN')}</span>
+          </div>
+          <div style="margin-top: 0.08rem; word-break: break-word;">↳ ${reasonText}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /**
+   * Format text Top 3 mã âm & lý do cho Copy / Xuất CSV
+   */
+  function formatTop3ReasonsPlain(top3List) {
+    if (!top3List || top3List.length === 0) return 'Không có mã âm';
+    return top3List.map((m, idx) => {
+      const r = m.reasonSummary || 'Chưa cập nhật lý do';
+      return `#${idx + 1} ${m.productName1C} (${m.gap} pcs): ${r}`;
+    }).join(' | ');
+  }
+
+  /**
    * Render chính cho Tab / Bảng Report Issue
    */
   window.renderReportIssueSection = function() {
     const container = document.getElementById('datamassReportIssueTableContainer');
     if (!container) return;
 
+    if (typeof window.syncReportIssueDatesFromTopFilter === 'function') {
+      window.syncReportIssueDatesFromTopFilter(false);
+    }
+
     const st = window.ReportIssueState;
     const datesList = getActiveDatesList(st.fromDate, st.toDate);
-
-    // Lọc danh sách công đoạn hiển thị theo bộ lọc Stage
-    let visibleStageDefs = STAGE_DEFINITIONS;
-    if (st.selectedStage === 'HARDTEST_TOTAL') {
-      visibleStageDefs = STAGE_DEFINITIONS.filter(s => s.groupKey === 'HARDTEST');
-    } else if (st.selectedStage === 'ASSEMBLY') {
-      visibleStageDefs = STAGE_DEFINITIONS.filter(s => s.id === 'ASSEMBLY');
-    } else if (st.selectedStage === 'HARDTEST_AND_ASSEMBLY') {
-      visibleStageDefs = STAGE_DEFINITIONS.filter(s => s.dept === 'SFPD');
-    } else if (st.selectedStage === 'FPD_TOTAL') {
-      visibleStageDefs = STAGE_DEFINITIONS.filter(s => s.dept === 'FPD');
-    } else if (st.selectedStage === 'MASTERBOX_TOTAL') {
-      visibleStageDefs = STAGE_DEFINITIONS.filter(s => s.groupKey === 'MASTERBOX');
-    }
+    const visibleStageDefs = getVisibleStageDefs(st.selectedStage);
+    const rowsData = buildReportIssueRowsData(visibleStageDefs, datesList, st);
 
     let rowsHtml = '';
     let sttCounter = 1;
 
-    visibleStageDefs.forEach(sDef => {
-      const dev = computeStageDeviation(sDef.matchStages, datesList, st.selectedShift);
-      const iss = computeStageIssues(sDef.matchStages, st.fromDate, st.toDate, st.selectedShift);
-      const kpi = computeStageKpi(sDef);
-
+    rowsData.forEach(({ sDef, wc, dev, iss, kpi }) => {
       let rowBg = 'transparent';
       let borderStyle = 'border-bottom: 1px solid rgba(255, 255, 255, 0.08);';
       let fontWeight = 'normal';
@@ -409,6 +618,9 @@
           <td style="text-align: center; vertical-align: middle; color: var(--text-muted); font-size: 0.85rem;">
             ${sttDisplay}
           </td>
+          <td style="text-align: center; vertical-align: middle;">
+            ${renderWcBadge(wc)}
+          </td>
           <td style="vertical-align: middle;">
             <span class="badge" style="${deptBadgeColor} font-size: 0.72rem; padding: 0.18rem 0.5rem; border-radius: 4px; font-weight: 800;">
               ${sDef.dept}
@@ -421,7 +633,7 @@
               </span>
             </div>
           </td>
-          <td style="vertical-align: middle; cursor: pointer;" onclick="handleOpenReportDetailModal('DEVIATION', '${sDef.name}', '${sDef.matchStages.join(',')}')" title="Bấm để xem danh sách chi tiết các mã bị âm">
+          <td style="vertical-align: middle; cursor: pointer;" onclick="handleOpenReportDetailModal('DEVIATION', '${sDef.name}', '${sDef.matchStages.join(',')}', '${wc}')" title="Bấm để xem danh sách chi tiết các mã bị âm (${wc})">
             <div class="report-cell-metric">
               <span class="report-badge-neg" style="background: ${dev.negCount > 0 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.12)'}; color: ${dev.negCount > 0 ? '#f87171' : '#34d399'}; border: 1px solid ${dev.negCount > 0 ? 'rgba(239, 68, 68, 0.35)' : 'rgba(16, 185, 129, 0.3)'}; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 800; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 0.3rem;">
                 <span>${dev.negCount > 0 ? `📉 ${dev.negCount} Mã Âm` : '🟢 Không có mã âm'}</span>
@@ -435,7 +647,10 @@
               </span>
             </div>
           </td>
-          <td style="vertical-align: middle; cursor: pointer;" onclick="handleOpenReportDetailModal('ISSUE_RECORD', '${sDef.name}', '${sDef.matchStages.join(',')}')" title="Bấm để xem danh sách các sự cố ghi nhận">
+          <td style="vertical-align: middle; min-width: 280px; max-width: 390px; cursor: pointer;" onclick="handleOpenReportDetailModal('DEVIATION', '${sDef.name}', '${sDef.matchStages.join(',')}', '${wc}')" title="Bấm để xem chi tiết lý do âm của từng mã (${wc})">
+            ${renderTop3ReasonsCellHtml(dev.top3NegModels)}
+          </td>
+          <td style="vertical-align: middle; cursor: pointer;" onclick="handleOpenReportDetailModal('ISSUE_RECORD', '${sDef.name}', '${sDef.matchStages.join(',')}', '${wc}')" title="Bấm để xem danh sách các sự cố ghi nhận (${wc})">
             <div class="report-cell-metric">
               <span class="report-badge-issue" style="background: ${iss.inRangeCount > 0 ? 'rgba(245, 158, 11, 0.15)' : 'rgba(148, 163, 184, 0.12)'}; color: ${iss.inRangeCount > 0 ? '#fbbf24' : '#94a3b8'}; border: 1px solid ${iss.inRangeCount > 0 ? 'rgba(245, 158, 11, 0.35)' : 'rgba(148, 163, 184, 0.25)'}; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 800; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 0.3rem;">
                 <span>⚠️ ${iss.inRangeCount} Sự Cố</span>
@@ -445,7 +660,7 @@
               </span>
             </div>
           </td>
-          <td style="vertical-align: middle; cursor: pointer;" onclick="handleOpenReportDetailModal('KPI', '${sDef.name}', '${sDef.matchStages.join(',')}')" title="Bấm để xem chi tiết tình trạng KPI">
+          <td style="vertical-align: middle; cursor: pointer;" onclick="handleOpenReportDetailModal('KPI', '${sDef.name}', '${sDef.matchStages.join(',')}', '${wc}')" title="Bấm để xem chi tiết tình trạng KPI">
             <div class="report-cell-metric">
               ${kpi.failingCount > 0 ? `
                 <span class="report-badge-kpi-ng" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 800; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 0.3rem;">
@@ -469,16 +684,20 @@
         <table class="data-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.825rem;">
           <thead>
             <tr style="background: rgba(255, 255, 255, 0.06); border-bottom: 2px solid rgba(255, 255, 255, 0.15);">
-              <th style="width: 45px; text-align: center; font-weight: 800; padding: 0.65rem 0.4rem;">STT</th>
-              <th style="width: 100px; font-weight: 800; padding: 0.65rem 0.6rem;">Bộ Phận</th>
-              <th style="width: 220px; font-weight: 800; padding: 0.65rem 0.6rem;">Công Đoạn</th>
-              <th style="font-weight: 800; padding: 0.65rem 0.6rem; color: #f87171;">
+              <th style="width: 42px; text-align: center; font-weight: 800; padding: 0.65rem 0.4rem;">STT</th>
+              <th style="width: 68px; text-align: center; font-weight: 800; padding: 0.65rem 0.4rem;">WC</th>
+              <th style="width: 90px; font-weight: 800; padding: 0.65rem 0.5rem;">Bộ Phận</th>
+              <th style="width: 195px; font-weight: 800; padding: 0.65rem 0.5rem;">Công Đoạn</th>
+              <th style="min-width: 210px; font-weight: 800; padding: 0.65rem 0.6rem; color: #f87171;">
                 📉 Tổng Deviation (Mã Âm Luỹ Kế Giai Đoạn)
               </th>
-              <th style="font-weight: 800; padding: 0.65rem 0.6rem; color: #fbbf24;">
+              <th style="min-width: 300px; font-weight: 800; padding: 0.65rem 0.6rem; color: #fca5a5;">
+                📋 Lý Do Âm (Top 3 Mã Âm Nhiều Nhất)
+              </th>
+              <th style="min-width: 170px; font-weight: 800; padding: 0.65rem 0.6rem; color: #fbbf24;">
                 ⚠️ Tổng Issue Record (Sheet Issue Record)
               </th>
-              <th style="font-weight: 800; padding: 0.65rem 0.6rem; color: #38bdf8;">
+              <th style="min-width: 175px; font-weight: 800; padding: 0.65rem 0.6rem; color: #38bdf8;">
                 🎯 Issue KPI (Chỉ Số Không Đạt)
               </th>
             </tr>
@@ -550,18 +769,7 @@
    * Đồng bộ nhanh giai đoạn & ca từ Bảng 2
    */
   window.handleReportIssueSyncWithTable2 = function() {
-    const inputFrom = document.getElementById('datamassFromDate');
-    const inputTo = document.getElementById('datamassToDate');
-    if (inputFrom && inputFrom.value) {
-      window.ReportIssueState.fromDate = inputFrom.value;
-      const inpF = document.getElementById('reportIssueFromDate');
-      if (inpF) inpF.value = inputFrom.value;
-    }
-    if (inputTo && inputTo.value) {
-      window.ReportIssueState.toDate = inputTo.value;
-      const inpT = document.getElementById('reportIssueToDate');
-      if (inpT) inpT.value = inputTo.value;
-    }
+    window.syncReportIssueDatesFromTopFilter(true);
     if (window.AppStore && window.AppStore.currentShiftFilter) {
       window.handleReportIssueShiftChange(window.AppStore.currentShiftFilter);
     } else {
@@ -629,7 +837,7 @@
   /**
    * Mở Modal hiển thị chi tiết khi click vào các ô số liệu
    */
-  window.handleOpenReportDetailModal = function(type, stageLabel, matchStagesStr) {
+  window.handleOpenReportDetailModal = function(type, stageLabel, matchStagesStr, wcFilter = 'ALL') {
     const modal = document.getElementById('modalReportIssueDetail');
     const titleEl = document.getElementById('reportIssueDetailModalTitle');
     const bodyEl = document.getElementById('reportIssueDetailModalBody');
@@ -638,46 +846,111 @@
     const st = window.ReportIssueState;
     const datesList = getActiveDatesList(st.fromDate, st.toDate);
     const matchStagesList = matchStagesStr.split(',').map(s => s.trim()).filter(Boolean);
+    const wcTag = (wcFilter && wcFilter !== 'ALL') ? ` [${wcFilter}]` : '';
 
     if (type === 'DEVIATION') {
-      titleEl.innerHTML = `📉 Chi Tiết Danh Sách Mã Bị Âm: ${stageLabel}`;
-      const dev = computeStageDeviation(matchStagesList, datesList, st.selectedShift);
-      
+      titleEl.innerHTML = `📉 Chi Tiết Danh Sách Mã Bị Âm: ${stageLabel}${wcTag}`;
+      const dev = computeStageDeviation(matchStagesList, datesList, st.selectedShift, wcFilter);
+
+      // Tạo khối tóm tắt Top 3 mã âm nhiều nhất & lý do từ Mass-History / WC A-History
+      let top3BoxHtml = '';
+      if (dev.top3NegModels && dev.top3NegModels.length > 0) {
+        const top3Cards = dev.top3NegModels.map((m, idx) => {
+          const rankLabel = idx === 0 ? '🥇 TOP 1' : (idx === 1 ? '🥈 TOP 2' : '🥉 TOP 3');
+          const reasonVal = (m.reasonSummary && m.reasonSummary !== 'Chưa cập nhật lý do')
+            ? `<span style="color: #fecdd3; font-weight: 600;">${m.reasonSummary}</span>`
+            : '<span style="color: #fbbf24; font-style: italic;">⚠️ Chưa cập nhật lý do trên Sheet</span>';
+          return `
+            <div style="padding: 0.45rem 0.65rem; background: rgba(239, 68, 68, 0.09); border-left: 3px solid #ef4444; border-radius: 6px; margin-bottom: ${idx < dev.top3NegModels.length - 1 ? '0.4rem' : '0'};">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                  <span style="font-size: 0.72rem; font-weight: 800; color: #fbbf24;">${rankLabel}</span>
+                  ${renderWcBadge(m.workcell)}
+                  <span class="badge badge-purple" style="font-size: 0.68rem;">${m.stage}</span>
+                  <strong style="color: #f8fafc; font-size: 0.8rem;">${m.productName1C}</strong>
+                </div>
+                <span class="font-mono" style="color: #f87171; font-weight: 800; font-size: 0.825rem;">${m.gap.toLocaleString('vi-VN')} pcs</span>
+              </div>
+              <div style="font-size: 0.76rem; margin-top: 0.2rem; color: #e2e8f0;">
+                <strong style="color: #fca5a5;">Lý do âm:</strong> ${reasonVal}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        top3BoxHtml = `
+          <div style="margin-bottom: 0.85rem; padding: 0.75rem 0.9rem; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 8px;">
+            <div style="font-size: 0.825rem; font-weight: 800; color: #fca5a5; margin-bottom: 0.5rem;">
+              🔥 TOP ${dev.top3NegModels.length} MÃ ÂM NHIỀU NHẤT &amp; LÝ DO (Mass-History / WC A-History)
+            </div>
+            ${top3Cards}
+          </div>
+        `;
+      }
+
       let rows = '';
       if (dev.negModels.length === 0) {
-        rows = `<tr><td colspan="6" style="text-align: center; padding: 2rem; color: #34d399;">🟢 Tuyệt vời! Không có mã nào bị âm sản lượng trong giai đoạn này.</td></tr>`;
+        rows = `<tr><td colspan="8" style="text-align: center; padding: 2rem; color: #34d399;">🟢 Tuyệt vời! Không có mã nào bị âm sản lượng trong giai đoạn này.</td></tr>`;
       } else {
         dev.negModels.forEach((m, idx) => {
+          const isTop3 = idx < 3;
+          const rankBadge = isTop3
+            ? `<span style="display: inline-block; margin-left: 0.25rem; padding: 0.08rem 0.35rem; font-size: 0.66rem; font-weight: 800; border-radius: 4px; background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45);">Top ${idx + 1}</span>`
+            : '';
+
+          let reasonCellHtml = '';
+          if (m.shortageReasons && Array.isArray(m.shortageReasons.items) && m.shortageReasons.items.length > 0) {
+            const itemsWithReason = m.shortageReasons.items.filter(r => (r.reason || r.shortageReason || '').trim());
+            const showItems = itemsWithReason.length > 0 ? itemsWithReason : m.shortageReasons.items;
+            reasonCellHtml = showItems.slice(0, 3).map(r => {
+              const dt = r.rawDate || r.date || '';
+              const sh = (r.shift || '').toLowerCase() === 'day' ? 'Ngày' : ((r.shift || '').toLowerCase() === 'night' ? 'Đêm' : (r.shift || ''));
+              const txt = (r.reason || r.shortageReason || 'Chưa ghi chú').trim();
+              const gVal = r.gap !== undefined ? r.gap : (r.gapQty || 0);
+              return `<div style="font-size: 0.735rem; line-height: 1.35; margin-bottom: 0.15rem;"><span style="color:#94a3b8;">${dt} ${sh}:</span> <span style="color:#fecdd3;">${txt}</span> <span style="color:#f87171;font-family:monospace;">(${gVal})</span></div>`;
+            }).join('');
+            if (showItems.length > 3) {
+              reasonCellHtml += `<div style="font-size: 0.68rem; color: #38bdf8;">+ ${showItems.length - 3} ca khác...</div>`;
+            }
+          } else {
+            reasonCellHtml = '<span style="color: #fbbf24; font-size: 0.74rem; font-style: italic;">⚠️ Chưa cập nhật lý do</span>';
+          }
+
           rows += `
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06); ${isTop3 ? 'background: rgba(239, 68, 68, 0.05);' : ''}">
               <td style="text-align: center; color: var(--text-muted);">${idx + 1}</td>
+              <td style="text-align: center;">${renderWcBadge(m.workcell)}</td>
               <td><span class="badge badge-purple" style="font-size: 0.72rem;">${m.stage}</span></td>
-              <td><strong style="color: var(--text-primary);">${m.productName1C}</strong></td>
+              <td><strong style="color: var(--text-primary);">${m.productName1C}</strong>${rankBadge}</td>
               <td style="text-align: right; color: #93c5fd;">${m.plan.toLocaleString('vi-VN')}</td>
               <td style="text-align: right; color: #34d399;">${m.fact.toLocaleString('vi-VN')}</td>
               <td style="text-align: right; color: #f87171; font-weight: 800;">${m.gap.toLocaleString('vi-VN')}</td>
+              <td style="min-width: 240px;">${reasonCellHtml}</td>
             </tr>
           `;
         });
       }
 
       bodyEl.innerHTML = `
-        <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
           <span style="font-size: 0.85rem; color: var(--text-secondary);">
-            Giai đoạn: <strong>${st.fromDate} ➔ ${st.toDate}</strong> (${st.selectedShift === 'ALL' ? 'Cả 2 Ca' : st.selectedShift}) • Tổng cộng: <strong style="color: #f87171;">${dev.negCount} mã âm</strong> • Tổng thiếu hụt: <strong style="color: #f87171;">${dev.totalShortage.toLocaleString('vi-VN')} pcs</strong>
+            Giai đoạn: <strong>${st.fromDate} ➔ ${st.toDate}</strong> (${st.selectedShift === 'ALL' ? 'Cả 2 Ca' : st.selectedShift})${wcFilter && wcFilter !== 'ALL' ? ` • Xưởng: <strong>${wcFilter}</strong>` : ''} • Tổng cộng: <strong style="color: #f87171;">${dev.negCount} mã âm</strong> • Tổng thiếu hụt: <strong style="color: #f87171;">${dev.totalShortage.toLocaleString('vi-VN')} pcs</strong>
           </span>
           <button type="button" class="btn btn-sm btn-outline" onclick="handleCopyReportDeviationModal()" style="font-size: 0.75rem;">📋 Copy Bảng</button>
         </div>
-        <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">
+        ${top3BoxHtml}
+        <div class="table-responsive" style="max-height: 430px; overflow-y: auto;">
           <table class="data-table" style="width: 100%; font-size: 0.8rem;">
             <thead>
               <tr style="background: rgba(255, 255, 255, 0.08);">
                 <th style="width: 40px; text-align: center;">STT</th>
+                <th style="width: 65px; text-align: center;">WC</th>
                 <th style="width: 110px;">Công Đoạn</th>
                 <th>Tên Model (Mã 1C)</th>
                 <th style="width: 80px; text-align: right;">Kế Hoạch</th>
                 <th style="width: 80px; text-align: right;">Thực Tế</th>
                 <th style="width: 90px; text-align: right; color: #f87171;">Chênh Lệch</th>
+                <th style="min-width: 240px; color: #fca5a5;">Lý Do Âm (Mass-History / WC A-History)</th>
               </tr>
             </thead>
             <tbody>
@@ -687,8 +960,8 @@
         </div>
       `;
     } else if (type === 'ISSUE_RECORD') {
-      titleEl.innerHTML = `⚠️ Chi Tiết Sự Cố Từ Sheet Issue Record: ${stageLabel}`;
-      const iss = computeStageIssues(matchStagesList, st.fromDate, st.toDate, st.selectedShift);
+      titleEl.innerHTML = `⚠️ Chi Tiết Sự Cố Từ Sheet Issue Record: ${stageLabel}${wcTag}`;
+      const iss = computeStageIssues(matchStagesList, st.fromDate, st.toDate, st.selectedShift, wcFilter);
 
       // Thống kê chi tiết trạng thái trong giai đoạn tra cứu
       let countChuaHoanThanh = 0;
@@ -908,22 +1181,22 @@
   window.handleCopyReportIssueTable = function() {
     const st = window.ReportIssueState;
     const datesList = getActiveDatesList(st.fromDate, st.toDate);
+    const visibleStageDefs = getVisibleStageDefs(st.selectedStage);
+    const rowsData = buildReportIssueRowsData(visibleStageDefs, datesList, st);
 
     const rows = [
-      ['STT', 'Bộ Phận', 'Công Đoạn', 'Tổng Deviation', 'Tổng Issue Record', 'Issue KPI']
+      ['STT', 'WC', 'Bộ Phận', 'Công Đoạn', 'Tổng Deviation', 'Lý Do Âm (Top 3 Mã Âm Nhiều Nhất)', 'Tổng Issue Record', 'Issue KPI']
     ];
 
     let idx = 1;
-    STAGE_DEFINITIONS.forEach(sDef => {
-      const dev = computeStageDeviation(sDef.matchStages, datesList, st.selectedShift);
-      const iss = computeStageIssues(sDef.matchStages, st.fromDate, st.toDate, st.selectedShift);
-      const kpi = computeStageKpi(sDef);
-
+    rowsData.forEach(({ sDef, wc, dev, iss, kpi }) => {
       rows.push([
         sDef.isGrandTotal ? '★' : (sDef.isGroupTotal ? '∑' : String(idx++)),
+        wc,
         sDef.dept,
         sDef.name,
         `${dev.negCount} mã âm (${dev.totalShortage} pcs) - Plan: ${dev.plan}, Fact: ${dev.fact}, Gap: ${dev.gap}`,
+        formatTop3ReasonsPlain(dev.top3NegModels),
         `${iss.inRangeCount} sự cố (${iss.openCount} chưa đóng) - ${iss.allTimeCount} tổng`,
         kpi.failingCount > 0 ? `${kpi.failingCount} chỉ số không đạt (${kpi.note})` : kpi.statusText
       ]);
@@ -943,19 +1216,18 @@
   window.handleExportReportIssueCSV = function() {
     const st = window.ReportIssueState;
     const datesList = getActiveDatesList(st.fromDate, st.toDate);
+    const visibleStageDefs = getVisibleStageDefs(st.selectedStage);
+    const rowsData = buildReportIssueRowsData(visibleStageDefs, datesList, st);
 
     const csvRows = [
-      '\uFEFFSTT,Bộ Phận,Công Đoạn,Tổng Deviation,Tổng Issue Record,Issue KPI'
+      '\uFEFFSTT,WC,Bộ Phận,Công Đoạn,Tổng Deviation,Lý Do Âm Top 3 Mã Nặng Nhất,Tổng Issue Record,Issue KPI'
     ];
 
     let idx = 1;
-    STAGE_DEFINITIONS.forEach(sDef => {
-      const dev = computeStageDeviation(sDef.matchStages, datesList, st.selectedShift);
-      const iss = computeStageIssues(sDef.matchStages, st.fromDate, st.toDate, st.selectedShift);
-      const kpi = computeStageKpi(sDef);
-
+    rowsData.forEach(({ sDef, wc, dev, iss, kpi }) => {
       const stt = sDef.isGrandTotal ? '★' : (sDef.isGroupTotal ? '∑' : String(idx++));
-      csvRows.push(`"${stt}","${sDef.dept}","${sDef.name}","${dev.negCount} mã âm (${dev.totalShortage} pcs)","${iss.inRangeCount} sự cố","${kpi.statusText}"`);
+      const top3Clean = formatTop3ReasonsPlain(dev.top3NegModels).replace(/"/g, '""');
+      csvRows.push(`"${stt}","${wc}","${sDef.dept}","${sDef.name}","${dev.negCount} mã âm (${dev.totalShortage} pcs)","${top3Clean}","${iss.inRangeCount} sự cố","${kpi.statusText}"`);
     });
 
     const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -979,7 +1251,13 @@
 
   // Tự động khởi tạo khi DOM sẵn sàng
   document.addEventListener('DOMContentLoaded', function() {
+    if (typeof window.syncReportIssueDatesFromTopFilter === 'function') {
+      window.syncReportIssueDatesFromTopFilter(false);
+    }
     setTimeout(function() {
+      if (typeof window.syncReportIssueDatesFromTopFilter === 'function') {
+        window.syncReportIssueDatesFromTopFilter(false);
+      }
       if (typeof window.renderReportIssueSection === 'function') {
         window.renderReportIssueSection();
       }
