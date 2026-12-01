@@ -116,5 +116,17 @@
     "status": "active",
     "description": "KTV sửa chữa - Team assembly",
     "createdAt": "2026-12-01T06:55:21.173Z"
+  },
+  {
+    "username": "Anhhaiprodo1122",
+    "fullName": "Đỗ Vũ Hải",
+    "employeeId": "16328",
+    "position": "Finisher",
+    "team": "Wc b",
+    "role": "ktv",
+    "password": "Anhhaiprodo.3344",
+    "status": "active",
+    "description": "Finisher - Wc b",
+    "createdAt": "2026-12-01T13:49:08.280Z"
   }
 ]
