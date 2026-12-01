@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-01 12:53:02",
-  "version": 20261201125302,
+  "timestamp": "2026-12-01 12:54:08",
+  "version": 20261201125408,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6389,6 +6389,19 @@
       "qty": "1451",
       "detectedQty": "1",
       "defectPct": "0.07%"
+    },
+    {
+      "date": "01.12.2026",
+      "unblockDate": "01.12.2026",
+      "device": "MCO.002.MBR.001v1(8xx)",
+      "area": "QC SMT/DIP",
+      "cl": "Y9",
+      "generator": "SMT",
+      "responsible": "",
+      "nonConformance": "",
+      "qty": "2925",
+      "detectedQty": "31",
+      "defectPct": "1.06%"
     }
   ],
   "summary": {
