@@ -5664,10 +5664,10 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-01 21:52:49",
+      "archivedAt": "2026-12-01 21:34:18",
       "totalItems": 282,
       "totalPlan": 0.0,
-      "totalSheetFact": 509009.0,
+      "totalSheetFact": 509008.0,
       "qtyAllDevice": 282,
       "qtyDoneDevice": 282,
       "qtyNotDoneDevice": 0,
@@ -6149,7 +6149,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8MA) white датчик диму, температури та чадного газу",
           "plan": 0.0,
-          "sheetFact": 31.0,
+          "sheetFact": 30.0,
           "done": 1,
           "isDone": true
         },
@@ -8971,7 +8971,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8MA) white датчик диму, температури та чадного газу",
           "plan": 0.0,
-          "sheetFact": 31.0,
+          "sheetFact": 30.0,
           "done": 1,
           "isDone": true
         },
