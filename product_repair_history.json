@@ -33,12 +33,12 @@
     "qrCode": "31bfbf9e141",
     "scanTime": "2026-12-01 23:24:36",
     "scannedAt": "2026-12-01T16:24:36.926Z",
-    "statusUpdatedAt": "2026-12-01 23:31:12",
+    "statusUpdatedAt": "2026-12-01 23:31:50",
     "completedTime": "",
     "completedAt": "",
     "statusTransition": "Đang sửa ➔ Đang sửa",
     "model": "Ajax DoorProtect white EU (напівфабрикат)",
-    "stage": "HARD TEST",
+    "stage": "ASSEMBLY",
     "workcell": "WCA",
     "line": "Line 1A",
     "date": "2026-12-01",
@@ -53,7 +53,7 @@
     "result": "Đang sửa",
     "status": "Đang sửa",
     "note": "",
-    "timestamp": "2026-12-01 23:31:12",
+    "timestamp": "2026-12-01 23:31:50",
     "createdAt": "2026-12-01T16:25:59.500Z"
   },
   {
