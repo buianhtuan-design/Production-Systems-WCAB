@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796131567028",
+    "fullName": "Nguyễn Hải Hòa",
+    "employeeId": "15425",
+    "position": "Leader",
+    "team": "Team Assembly 2A . WC B",
+    "username": "nguyenhaihoa",
+    "password": "Hoa12345",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 13:26:07"
+  },
+  {
     "id": "REQ_1796131513207",
     "fullName": "Chu Thị Thanh Thanh",
     "employeeId": "000016091",
