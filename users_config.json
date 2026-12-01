@@ -212,5 +212,17 @@
     "status": "active",
     "description": "Gld - Wc A",
     "createdAt": "2026-12-01T13:49:44.698Z"
+  },
+  {
+    "username": "Lich Nguyen",
+    "fullName": "Nguyen Tuan Lich",
+    "employeeId": "15424",
+    "position": "Group Ledader",
+    "team": "Assy",
+    "role": "planner",
+    "password": "12345678",
+    "status": "active",
+    "description": "Group Ledader - Assy",
+    "createdAt": "2026-12-01T13:49:49.662Z"
   }
 ]
