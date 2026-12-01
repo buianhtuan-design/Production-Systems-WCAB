@@ -188,5 +188,17 @@
     "status": "active",
     "description": "Finisher - Team Assembly 2A . WC B",
     "createdAt": "2026-12-01T13:49:39.920Z"
+  },
+  {
+    "username": "Sang12345",
+    "fullName": "Nguyen nam sang",
+    "employeeId": "15902",
+    "position": "Finisher",
+    "team": "Wc B",
+    "role": "planner",
+    "password": "sang12345",
+    "status": "active",
+    "description": "Finisher - Wc B",
+    "createdAt": "2026-12-01T13:49:41.807Z"
   }
 ]
