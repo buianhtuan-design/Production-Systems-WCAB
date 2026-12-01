@@ -62,11 +62,12 @@
     "employeeId": "18079",
     "position": "GR Leader",
     "team": "Workcell B",
-    "role": "viewer",
+    "role": "planner",
     "password": "Giahuy2026#",
     "status": "active",
     "createdAt": "2026-11-30T17:24:20.000Z",
-    "description": "GR Leader - Workcell B"
+    "description": "GR Leader - Workcell B",
+    "updatedAt": "2026-12-01T04:54:48.062Z"
   },
   {
     "username": "Que",
