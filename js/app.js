@@ -2,6 +2,11 @@
 // ========================================================
 // HỆ THỐNG XIN CẤP QUYỀN TRUY CẬP & PHÊ DUYỆT (ACCESS REQUESTS)
 // ========================================================
+window._sessionRequestOverrides = window._sessionRequestOverrides || {};
+window._sessionUserOverrides = window._sessionUserOverrides || {};
+window._deletedUsersSet = window._deletedUsersSet || new Set();
+window._latestAccessRequests = window._latestAccessRequests || [];
+
 window.handleOpenAccessRequestModal = function() {
   const modal = document.getElementById('userAccessRequestModal');
   if (!modal) return;
@@ -53,6 +58,10 @@ window.handleSubmitAccessRequest = async function(e) {
     createdAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
   };
 
+  // 0. Lưu in-memory override ngay lập tức
+  window._sessionRequestOverrides = window._sessionRequestOverrides || {};
+  window._sessionRequestOverrides[username.toLowerCase()] = reqObj;
+
   // 1. Luôn lưu vào localStorage dự phòng (chạy mượt trên mọi môi trường kể cả GitHub Pages / offline)
   try {
     let localReqs = [];
@@ -91,22 +100,26 @@ window.handleSubmitAccessRequest = async function(e) {
   }
 
   // 3. Luôn đồng bộ yêu cầu lên GitHub Cloud qua GitHub Contents API để lưu trữ tập trung
+  let cloudSucceeded = false;
   if (typeof window.syncRequestToGitHubCloud === 'function') {
     try {
-      await window.syncRequestToGitHubCloud(reqObj);
+      cloudSucceeded = await window.syncRequestToGitHubCloud(reqObj);
     } catch (cloudErr) {
       console.warn('Đẩy yêu cầu lên GitHub Cloud:', cloudErr);
     }
   }
 
-  // 4. Đóng modal và thông báo thành công cho người dùng
+  // 4. Đóng modal và thông báo kết quả cho người dùng
   window.handleCloseAccessRequestModal();
 
-  const successMsg = `🎉 Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi thành công tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt để sử dụng web.`;
-  if (window.showToast) {
-    window.showToast('success', successMsg);
+  if (!apiSucceeded && !cloudSucceeded) {
+    const warnMsg = `⚠️ Yêu cầu của "${fullName}" đã lưu tạm trên máy nhưng chưa thể đồng bộ lên máy chủ/GitHub Cloud. Vui lòng kiểm tra kết nối mạng và thử gửi lại!`;
+    if (window.showToast) window.showToast('warning', warnMsg);
+    else alert(warnMsg);
   } else {
-    alert(successMsg);
+    const successMsg = `🎉 Yêu cầu cấp quyền của "${fullName}" (${username}) đã được gửi thành công tới Admin Bùi Anh Tuấn! Vui lòng chờ Admin phê duyệt để sử dụng web.`;
+    if (window.showToast) window.showToast('success', successMsg);
+    else alert(successMsg);
   }
 
   // Cập nhật lại danh sách nếu đang ở view admin
@@ -128,132 +141,154 @@ window.getGhSyncToken = function() {
   }
 };
 
-window.syncRequestToGitHubCloud = async function(reqObj) {
-  try {
-    const token = window.getGhSyncToken();
-    if (!token) return false;
-    const url = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
-    
-    // 1. Fetch current content & sha
-    const getRes = await fetch(url + '?ref=main&t=' + Date.now(), {
-      headers: {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github+json'
-      }
-    });
-    if (!getRes.ok) return false;
-    
-    const getData = await getRes.json();
-    const sha = getData.sha;
-    let list = [];
+// Helper: Đọc và ghi file JSON trên GitHub Contents API kèm cơ chế Retry khi đụng độ SHA (409/422)
+window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutatorFn, maxRetries = 4) {
+  const token = window.getGhSyncToken();
+  if (!token) return { ok: false, error: 'Missing GitHub token' };
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      const decoded = decodeURIComponent(escape(atob((getData.content || '').replace(/\s/g, ''))));
-      list = JSON.parse(decoded);
-    } catch(e) {}
-    if (!Array.isArray(list)) list = [];
-    
-    // Lọc bỏ yêu cầu PENDING cũ của cùng username nếu có
-    list = list.filter(r => !(r && r.username && r.username.toLowerCase() === reqObj.username.toLowerCase() && r.status === 'PENDING'));
-    list.unshift(reqObj);
-    
-    const jsonStr = JSON.stringify(list, null, 2);
-    const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-    
-    // 2. PUT updated list
-    const putRes = await fetch(url, {
-      method: 'PUT',
-      headers: {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        message: `User access request: ${reqObj.username} (${reqObj.fullName})`,
-        content: b64,
-        sha: sha,
-        branch: 'main'
-      })
-    });
-    return putRes.ok;
-  } catch (err) {
-    console.warn('[CloudSync] syncRequestToGitHubCloud error:', err);
-    return false;
+      const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const getRes = await fetch(`${apiUrl}?ref=main&t=${bust}`, {
+        cache: 'no-store',
+        headers: {
+          'Authorization': `token ${token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!getRes.ok) {
+        console.warn(`[CloudSync] GET ${apiUrl} failed with status ${getRes.status}`);
+        if (getRes.status === 401 || getRes.status === 403) {
+          return { ok: false, status: getRes.status };
+        }
+        await new Promise(r => setTimeout(r, 350 * attempt));
+        continue;
+      }
+
+      const getData = await getRes.json();
+      const sha = getData.sha;
+      let list = [];
+      try {
+        const decoded = decodeURIComponent(escape(atob((getData.content || '').replace(/\s/g, ''))));
+        list = JSON.parse(decoded);
+      } catch (e) {}
+      if (!Array.isArray(list)) list = [];
+
+      const updatedList = mutatorFn(list);
+      if (updatedList === null) {
+        return { ok: true, skipped: true, data: list };
+      }
+
+      const jsonStr = JSON.stringify(updatedList, null, 2);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        cache: 'no-store',
+        headers: {
+          'Authorization': `token ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: b64,
+          sha: sha,
+          branch: 'main'
+        })
+      });
+
+      if (putRes.ok) {
+        return { ok: true, data: updatedList };
+      }
+
+      if (putRes.status === 409 || putRes.status === 422) {
+        console.warn(`[CloudSync] SHA conflict (${putRes.status}) on ${apiUrl}, retrying attempt ${attempt + 1}/${maxRetries}...`);
+        await new Promise(r => setTimeout(r, 400 * attempt));
+        continue;
+      }
+
+      const errText = await putRes.text().catch(() => '');
+      console.warn(`[CloudSync] PUT ${apiUrl} failed (${putRes.status}):`, errText);
+      return { ok: false, status: putRes.status, error: errText };
+    } catch (err) {
+      console.warn(`[CloudSync] Attempt ${attempt} error on ${apiUrl}:`, err);
+      await new Promise(r => setTimeout(r, 350 * attempt));
+    }
   }
+  return { ok: false, error: 'Max retries exceeded' };
+};
+
+window.syncRequestToGitHubCloud = async function(reqObj) {
+  if (!reqObj || !reqObj.username) return false;
+  const url = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
+  const res = await window.githubUpdateJsonFileWithRetry(
+    url,
+    `User access request: ${reqObj.username} (${reqObj.fullName})`,
+    (list) => {
+      const nextList = list.filter(r => !(r && r.username && r.username.toLowerCase() === reqObj.username.toLowerCase() && r.status === 'PENDING'));
+      nextList.unshift(reqObj);
+      return nextList;
+    }
+  );
+  return !!res.ok;
 };
 
 window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRole, reason) {
-  try {
-    const token = window.getGhSyncToken();
-    if (!token || !targetReq) return false;
-    const reqUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
-    const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
-    
-    // 1. Cập nhật user_access_requests.json trên GitHub
-    const getReqRes = await fetch(reqUrl + '?ref=main&t=' + Date.now(), {
-      headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
-    });
-    if (getReqRes.ok) {
-      const getReqData = await getReqRes.json();
-      const reqSha = getReqData.sha;
-      let reqList = [];
-      try {
-        const decoded = decodeURIComponent(escape(atob((getReqData.content || '').replace(/\s/g, ''))));
-        reqList = JSON.parse(decoded);
-      } catch (e) {}
-      if (Array.isArray(reqList)) {
-        const found = reqList.find(r => r && (r.id === targetReq.id || (r.username && targetReq.username && r.username.toLowerCase() === targetReq.username.toLowerCase())));
-        if (found) {
-          if (action === 'approve') {
-            found.status = 'APPROVED';
-            found.assignedRole = assignedRole;
-            found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
-            found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
-          } else if (action === 'reject') {
-            found.status = 'REJECTED';
-            found.rejectReason = reason || 'Admin từ chối';
-            found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
-            found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
-          }
-          await fetch(reqUrl, {
-            method: 'PUT',
-            headers: {
-              'Authorization': `token ${token}`,
-              'Accept': 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              message: `Admin ${action === 'approve' ? 'approved' : 'rejected'} user: ${targetReq.username || targetReq.id}`,
-              content: btoa(unescape(encodeURIComponent(JSON.stringify(reqList, null, 2)))),
-              sha: reqSha,
-              branch: 'main'
-            })
-          });
-        }
-      }
-    }
+  if (!targetReq) return false;
+  const reqUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
+  const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
+  const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
 
-    // 2. Nếu phê duyệt, cập nhật thêm vào users_config.json trên GitHub
-    if (action === 'approve' && targetReq.username) {
-      const getUsersRes = await fetch(usersUrl + '?ref=main&t=' + Date.now(), {
-        headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
-      });
-      if (getUsersRes.ok) {
-        const getUsersData = await getUsersRes.json();
-        const usersSha = getUsersData.sha;
-        let usersList = [];
-        try {
-          const decoded = decodeURIComponent(escape(atob((getUsersData.content || '').replace(/\s/g, ''))));
-          usersList = JSON.parse(decoded);
-        } catch (e) {}
-        if (!Array.isArray(usersList)) usersList = [];
-        const existing = usersList.find(u => u && u.username && u.username.toLowerCase() === targetReq.username.toLowerCase());
+  // 1. Cập nhật user_access_requests.json trên GitHub (kèm retry nếu xung đột SHA)
+  const reqRes = await window.githubUpdateJsonFileWithRetry(
+    reqUrl,
+    `Admin ${action === 'approve' ? 'approved' : 'rejected'} user: ${targetReq.username || targetReq.id}`,
+    (reqList) => {
+      let found = reqList.find(r => r && (
+        (targetReq.id && r.id === targetReq.id) ||
+        (r.username && targetReq.username && r.username.trim().toLowerCase() === targetReq.username.trim().toLowerCase())
+      ));
+      if (!found) {
+        found = { ...targetReq };
+        reqList.unshift(found);
+      }
+      if (action === 'approve') {
+        found.status = 'APPROVED';
+        found.assignedRole = assignedRole;
+        found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
+        found.reviewedAt = nowStr;
+      } else if (action === 'reject') {
+        found.status = 'REJECTED';
+        found.rejectReason = reason || 'Admin từ chối';
+        found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
+        found.reviewedAt = nowStr;
+      }
+      return reqList;
+    }
+  );
+
+  // 2. Nếu phê duyệt, cập nhật thêm vào users_config.json trên GitHub (kèm retry nếu xung đột SHA)
+  let usersRes = { ok: true };
+  if (action === 'approve' && targetReq.username) {
+    usersRes = await window.githubUpdateJsonFileWithRetry(
+      usersUrl,
+      `Admin activated user: ${targetReq.username} (${assignedRole})`,
+      (usersList) => {
+        const unameLower = targetReq.username.trim().toLowerCase();
+        const existing = usersList.find(u => u && u.username && u.username.trim().toLowerCase() === unameLower);
         if (existing) {
           existing.role = assignedRole;
           existing.fullName = targetReq.fullName || existing.fullName;
           existing.password = targetReq.password || existing.password;
+          existing.employeeId = targetReq.employeeId || existing.employeeId || '';
+          existing.position = targetReq.position || existing.position || '';
+          existing.team = targetReq.team || existing.team || '';
+          existing.status = 'active';
+          existing.updatedAt = new Date().toISOString();
         } else {
           usersList.push({
-            username: targetReq.username,
+            username: targetReq.username.trim(),
             fullName: targetReq.fullName || targetReq.username,
             employeeId: targetReq.employeeId || '',
             position: targetReq.position || '',
@@ -261,58 +296,30 @@ window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRol
             role: assignedRole,
             password: targetReq.password || '123456',
             status: 'active',
+            description: `${targetReq.position || ''} - ${targetReq.team || ''}`.replace(/^\s*-\s*|\s*-\s*$/g, ''),
             createdAt: new Date().toISOString()
           });
         }
-        await fetch(usersUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `token ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: `Admin activated user: ${targetReq.username} (${assignedRole})`,
-            content: btoa(unescape(encodeURIComponent(JSON.stringify(usersList, null, 2)))),
-            sha: usersSha,
-            branch: 'main'
-          })
-        });
+        return usersList;
       }
-    }
-    return true;
-  } catch (err) {
-    console.warn('[CloudSync] syncApprovalToGitHubCloud error:', err);
-    return false;
+    );
   }
+
+  return !!(reqRes.ok && usersRes.ok);
 };
 
 window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or_update') {
-  try {
-    const token = window.getGhSyncToken();
-    if (!token || !userObj || !userObj.username) return false;
-    const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
+  if (!userObj || !userObj.username) return false;
+  const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
+  const targetUname = userObj.username.trim().toLowerCase();
 
-    const getUsersRes = await fetch(usersUrl + '?ref=main&t=' + Date.now(), {
-      headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github+json' }
-    });
-    if (!getUsersRes.ok) return false;
-
-    const getUsersData = await getUsersRes.json();
-    const usersSha = getUsersData.sha;
-    let usersList = [];
-    try {
-      const decoded = decodeURIComponent(escape(atob((getUsersData.content || '').replace(/\s/g, ''))));
-      usersList = JSON.parse(decoded);
-    } catch (e) {}
-    if (!Array.isArray(usersList)) usersList = [];
-
-    const targetUname = userObj.username.trim().toLowerCase();
-
-    if (action === 'delete') {
-      usersList = usersList.filter(u => !(u && u.username && u.username.trim().toLowerCase() === targetUname));
-    } else {
-      // create_or_update
+  const res = await window.githubUpdateJsonFileWithRetry(
+    usersUrl,
+    `Admin ${action} user: ${userObj.username} (${userObj.role || ''})`,
+    (usersList) => {
+      if (action === 'delete') {
+        return usersList.filter(u => !(u && u.username && u.username.trim().toLowerCase() === targetUname));
+      }
       const existing = usersList.find(u => u && u.username && u.username.trim().toLowerCase() === targetUname);
       if (existing) {
         if (userObj.role) existing.role = userObj.role;
@@ -322,6 +329,7 @@ window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or
         if (userObj.position !== undefined) existing.position = userObj.position;
         if (userObj.team !== undefined) existing.team = userObj.team;
         if (userObj.description !== undefined) existing.description = userObj.description;
+        existing.status = 'active';
         existing.updatedAt = new Date().toISOString();
       } else {
         usersList.push({
@@ -337,36 +345,20 @@ window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or
           createdAt: userObj.createdAt || new Date().toISOString()
         });
       }
+      return usersList;
     }
-
-    const putRes = await fetch(usersUrl, {
-      method: 'PUT',
-      headers: {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        message: `Admin ${action} user: ${userObj.username} (${userObj.role || ''})`,
-        content: btoa(unescape(encodeURIComponent(JSON.stringify(usersList, null, 2)))),
-        sha: usersSha,
-        branch: 'main'
-      })
-    });
-    return putRes.ok;
-  } catch (err) {
-    console.warn('[CloudSync] syncDirectUserToGitHubCloud error:', err);
-    return false;
-  }
+  );
+  return !!res.ok;
 };
 
 // ==========================================
 // UNIFIED DATA LOADERS FOR MULTI-TIER STORAGE
-// (Backend API + GitHub Contents API + Static JSON on GitHub Pages + LocalStorage)
-// Luôn tải và hợp nhất (merge) dữ liệu từ mọi nguồn để đảm bảo không sót bất kỳ request/user nào.
+// (Backend API + GitHub Contents API + Static JSON on GitHub Pages + LocalStorage + Session Overrides)
+// Luôn ưu tiên nguồn trực tiếp từ Backend / GitHub API (có Token 5000 req/h) và bảo lưu thay đổi trong phiên.
 // ==========================================
 window.loadUnifiedRequestsList = async function() {
   const mergedMap = new Map();
+  let hasAuthoritativeSource = false;
 
   function addOrMergeRequest(r) {
     if (!r) return;
@@ -383,7 +375,6 @@ window.loadUnifiedRequestsList = async function() {
       } else if ((existing.status === 'APPROVED' || existing.status === 'REJECTED') && r.status === 'PENDING') {
         // Giữ trạng thái đã duyệt/từ chối
       } else {
-        // Nếu cùng status, ưu tiên bản ghi có thời gian mới hơn
         const existingTime = new Date(existing.reviewedAt || existing.createdAt || 0).getTime();
         const rTime = new Date(r.reviewedAt || r.createdAt || 0).getTime();
         if (rTime >= existingTime) {
@@ -393,7 +384,7 @@ window.loadUnifiedRequestsList = async function() {
     }
   }
 
-  // 1. Thử lấy từ Backend API nếu có
+  // 1. Thử lấy từ Backend API nếu có (Local / Render Python server)
   try {
     const res = await fetch('/api/user-requests?t=' + Date.now(), { cache: 'no-store' });
     if (res && res.ok) {
@@ -402,38 +393,50 @@ window.loadUnifiedRequestsList = async function() {
         const data = JSON.parse(text);
         if (data && Array.isArray(data.requests)) {
           data.requests.forEach(addOrMergeRequest);
+          hasAuthoritativeSource = true;
         }
       } catch (e) {}
     }
   } catch (e) {}
 
-  // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime trên cloud repo)
+  // 2. Thử lấy trực tiếp từ GitHub Contents API (dùng Token để có 5000 req/h & dữ liệu real-time)
   try {
-    const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json?ref=main&t=' + Date.now(), {
-      headers: { 'Accept': 'application/vnd.github+json' }
+    const ghHeaders = { 'Accept': 'application/vnd.github+json' };
+    const ghTok = (typeof window.getGhSyncToken === 'function') ? window.getGhSyncToken() : '';
+    if (ghTok) ghHeaders['Authorization'] = `token ${ghTok}`;
+
+    const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const ghRes = await fetch(`https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json?ref=main&t=${bust}`, {
+      cache: 'no-store',
+      headers: ghHeaders
     });
     if (ghRes && ghRes.ok) {
       const ghData = await ghRes.json();
       if (ghData && ghData.content) {
         const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
         const parsed = JSON.parse(decoded);
-        if (Array.isArray(parsed)) parsed.forEach(addOrMergeRequest);
+        if (Array.isArray(parsed)) {
+          parsed.forEach(addOrMergeRequest);
+          hasAuthoritativeSource = true;
+        }
       }
     }
   } catch (e) {}
 
-  // 3. Thử lấy từ file tĩnh ./user_access_requests.json (dành cho GitHub Pages)
-  try {
-    const res = await fetch('./user_access_requests.json?t=' + Date.now(), { cache: 'no-store' });
-    if (res && res.ok) {
-      const text = await res.text();
-      try {
-        const data = JSON.parse(text);
-        if (Array.isArray(data)) data.forEach(addOrMergeRequest);
-        else if (data && Array.isArray(data.requests)) data.requests.forEach(addOrMergeRequest);
-      } catch (e) {}
-    }
-  } catch (e) {}
+  // 3. Chỉ đọc file tĩnh ./user_access_requests.json khi cả Backend API lẫn GitHub API đều không khả dụng
+  if (!hasAuthoritativeSource) {
+    try {
+      const res = await fetch('./user_access_requests.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res && res.ok) {
+        const text = await res.text();
+        try {
+          const data = JSON.parse(text);
+          if (Array.isArray(data)) data.forEach(addOrMergeRequest);
+          else if (data && Array.isArray(data.requests)) data.requests.forEach(addOrMergeRequest);
+        } catch (e) {}
+      }
+    } catch (e) {}
+  }
 
   // 4. Hợp nhất với localStorage
   try {
@@ -446,6 +449,13 @@ window.loadUnifiedRequestsList = async function() {
     }
   } catch (e) {}
 
+  // 5. Áp dụng session overrides (đảm bảo thao tác duyệt/từ chối/gửi mới trong phiên luôn được ưu tiên tức thì)
+  if (window._sessionRequestOverrides) {
+    Object.values(window._sessionRequestOverrides).forEach(r => {
+      if (r) addOrMergeRequest(r);
+    });
+  }
+
   const mergedList = Array.from(mergedMap.values());
   // Sắp xếp: Yêu cầu PENDING lên đầu, sau đó sắp theo thời gian giảm dần
   mergedList.sort((a, b) => {
@@ -453,6 +463,8 @@ window.loadUnifiedRequestsList = async function() {
     if (a.status !== 'PENDING' && b.status === 'PENDING') return 1;
     return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
   });
+
+  window._latestAccessRequests = mergedList;
 
   // Đồng bộ lại vào localStorage để cache
   try {
@@ -464,11 +476,13 @@ window.loadUnifiedRequestsList = async function() {
 
 window.loadUnifiedUsersList = async function() {
   const userMap = new Map();
+  let hasAuthoritativeSource = false;
 
   function addOrMergeUser(u) {
     if (!u || !u.username) return;
     const key = u.username.trim().toLowerCase();
     if (!key) return;
+    if (window._deletedUsersSet && window._deletedUsersSet.has(key)) return;
 
     if (!userMap.has(key)) {
       userMap.set(key, u);
@@ -504,49 +518,68 @@ window.loadUnifiedUsersList = async function() {
         const data = JSON.parse(text);
         if (data && Array.isArray(data.users)) {
           data.users.forEach(addOrMergeUser);
+          hasAuthoritativeSource = true;
         }
       } catch (e) {}
     }
   } catch (e) {}
 
-  // 2. Thử lấy trực tiếp từ GitHub Contents API (realtime)
+  // 2. Thử lấy trực tiếp từ GitHub Contents API (dùng Token để không bị giới hạn 60 req/h)
   try {
-    const ghRes = await fetch('https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json?ref=main&t=' + Date.now(), {
-      headers: { 'Accept': 'application/vnd.github+json' }
+    const ghHeaders = { 'Accept': 'application/vnd.github+json' };
+    const ghTok = (typeof window.getGhSyncToken === 'function') ? window.getGhSyncToken() : '';
+    if (ghTok) ghHeaders['Authorization'] = `token ${ghTok}`;
+
+    const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const ghRes = await fetch(`https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json?ref=main&t=${bust}`, {
+      cache: 'no-store',
+      headers: ghHeaders
     });
     if (ghRes && ghRes.ok) {
       const ghData = await ghRes.json();
       if (ghData && ghData.content) {
         const decoded = decodeURIComponent(escape(atob((ghData.content || '').replace(/\s/g, ''))));
         const parsed = JSON.parse(decoded);
-        if (Array.isArray(parsed)) parsed.forEach(addOrMergeUser);
+        if (Array.isArray(parsed)) {
+          parsed.forEach(addOrMergeUser);
+          hasAuthoritativeSource = true;
+        }
       }
     }
   } catch (e) {}
 
-  // 3. Thử lấy từ file tĩnh ./users_config.json (GitHub Pages)
-  try {
-    const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' });
-    if (res && res.ok) {
-      const text = await res.text();
-      try {
-        const data = JSON.parse(text);
-        if (Array.isArray(data)) data.forEach(addOrMergeUser);
-        else if (data && Array.isArray(data.users)) data.users.forEach(addOrMergeUser);
-      } catch (e) {}
-    }
-  } catch (e) {}
-
-  // 4. Hợp nhất với localStorage
-  try {
-    const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed)) {
-        parsed.forEach(addOrMergeUser);
+  // 3. Chỉ fallback sang file tĩnh ./users_config.json nếu chưa có nguồn trực tiếp
+  if (!hasAuthoritativeSource) {
+    try {
+      const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res && res.ok) {
+        const text = await res.text();
+        try {
+          const data = JSON.parse(text);
+          if (Array.isArray(data)) data.forEach(addOrMergeUser);
+          else if (data && Array.isArray(data.users)) data.users.forEach(addOrMergeUser);
+        } catch (e) {}
       }
-    }
-  } catch (e) {}
+    } catch (e) {}
+
+    // Hợp nhất với localStorage khi offline/fallback
+    try {
+      const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed)) {
+          parsed.forEach(addOrMergeUser);
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 4. Áp dụng session overrides (user vừa duyệt / tạo / sửa trong phiên hiện tại)
+  if (window._sessionUserOverrides) {
+    Object.values(window._sessionUserOverrides).forEach(u => {
+      if (u) addOrMergeUser(u);
+    });
+  }
 
   const mergedUsers = Array.from(userMap.values());
   // Đưa admin lên đầu
@@ -595,6 +628,7 @@ window.handleFetchAccessRequests = async function() {
     const reqRoleStr = (r.requestedRole || '').toLowerCase();
     const isKtv = reqRoleStr.includes('ktv') || reqRoleStr.includes('kỹ thuật') || reqRoleStr.includes('sửa');
     const isPlan = reqRoleStr.includes('kế hoạch') || reqRoleStr.includes('plan') || reqRoleStr.includes('lập');
+    const safeId = String(r.id || '').replace(/'/g, "\\'");
 
     html += `
       <tr data-request-id="${r.id}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
@@ -634,18 +668,20 @@ window.handleFetchAccessRequests = async function() {
         <td style="text-align: center;">
           <div style="display: inline-flex; gap: 0.35rem; align-items: center;">
             <button
+              id="btnApproveReq_${r.id}"
               type="button"
               class="btn btn-xs"
-              onclick="window.handleApproveUserRequest('${r.id}')"
+              onclick="window.handleApproveUserRequest('${safeId}')"
               style="padding: 0.3rem 0.65rem; background: #059669; color: #fff; font-weight: 800; border: none; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem; box-shadow: 0 2px 6px rgba(5,150,105,0.4);"
               title="Phê duyệt kích hoạt tài khoản"
             >
               <span>✅</span> Duyệt
             </button>
             <button
+              id="btnRejectReq_${r.id}"
               type="button"
               class="btn btn-xs"
-              onclick="window.handleRejectUserRequest('${r.id}')"
+              onclick="window.handleRejectUserRequest('${safeId}')"
               style="padding: 0.3rem 0.65rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); font-weight: 700; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.2rem;"
               title="Từ chối yêu cầu"
             >
@@ -662,102 +698,159 @@ window.handleFetchAccessRequests = async function() {
 
 window.handleApproveUserRequest = async function(requestId) {
   const roleSelect = document.getElementById(`assignRole_${requestId}`);
-  const assignedRole = roleSelect ? roleSelect.value : 'editor';
+  const assignedRole = roleSelect ? roleSelect.value : 'viewer';
 
   if (!confirm(`Xác nhận PHÊ DUYỆT yêu cầu cấp quyền này với vai trò: ${assignedRole.toUpperCase()}?`)) {
     return;
   }
 
-  let targetReq = null;
+  const approveBtn = document.getElementById(`btnApproveReq_${requestId}`);
+  if (approveBtn) {
+    approveBtn.disabled = true;
+    approveBtn.innerHTML = '<span>⏳</span> Đang duyệt...';
+  }
 
-  // 1. Cập nhật trong localStorage
   try {
-    const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed)) {
-        const found = parsed.find(r => r && r.id === requestId);
-        if (found) {
-          found.status = 'APPROVED';
-          found.assignedRole = assignedRole;
-          found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
-          found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
-          targetReq = found;
-          localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(parsed));
+    // 0. Tìm thông tin request từ bộ nhớ phiên, localStorage hoặc tải lại danh sách
+    let targetReq = null;
+    if (Array.isArray(window._latestAccessRequests)) {
+      targetReq = window._latestAccessRequests.find(r => r && r.id === requestId) || null;
+    }
+    if (!targetReq) {
+      try {
+        const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed)) {
+            targetReq = parsed.find(r => r && r.id === requestId) || null;
+          }
         }
-      }
+      } catch (e) {}
     }
-  } catch (e) {}
+    if (!targetReq) {
+      const freshList = await window.loadUnifiedRequestsList();
+      targetReq = freshList.find(r => r && r.id === requestId) || null;
+    }
 
-  // 2. Thêm vào danh sách active users trong localStorage
-  if (targetReq) {
+    if (!targetReq) {
+      if (window.showToast) window.showToast('danger', '⚠️ Không tìm thấy dữ liệu yêu cầu để phê duyệt. Vui lòng bấm "Làm Mới Yêu Cầu"!');
+      return;
+    }
+
+    const nowReviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    const updatedReq = {
+      ...targetReq,
+      status: 'APPROVED',
+      assignedRole: assignedRole,
+      reviewedBy: 'Bùi Anh Tuấn (Admin)',
+      reviewedAt: nowReviewedAt
+    };
+
+    // Lưu in-memory override ngay lập tức (miễn nhiễm QuotaExceededError & GitHub CDN lag)
+    window._sessionRequestOverrides = window._sessionRequestOverrides || {};
+    const reqKey = (updatedReq.username || updatedReq.id || '').trim().toLowerCase();
+    if (reqKey) window._sessionRequestOverrides[reqKey] = updatedReq;
+
+    const activatedUserObj = {
+      username: (updatedReq.username || '').trim(),
+      fullName: updatedReq.fullName || updatedReq.username,
+      employeeId: updatedReq.employeeId || '',
+      position: updatedReq.position || '',
+      team: updatedReq.team || '',
+      role: assignedRole,
+      password: updatedReq.password || '123456',
+      status: 'active',
+      description: `${updatedReq.position || ''} - ${updatedReq.team || ''}`.replace(/^\s*-\s*|\s*-\s*$/g, ''),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    if (activatedUserObj.username) {
+      const uKey = activatedUserObj.username.toLowerCase();
+      if (window._deletedUsersSet) window._deletedUsersSet.delete(uKey);
+      window._sessionUserOverrides = window._sessionUserOverrides || {};
+      window._sessionUserOverrides[uKey] = activatedUserObj;
+    }
+
+    // 1. Cập nhật trong localStorage AJAX_USER_ACCESS_REQUESTS
     try {
-      let localUsers = [];
-      const cachedUsers = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
-      if (cachedUsers) localUsers = JSON.parse(cachedUsers);
-      if (!Array.isArray(localUsers)) localUsers = [];
-
-      const existing = localUsers.find(u => u && u.username && u.username.toLowerCase() === targetReq.username.toLowerCase());
-      if (existing) {
-        existing.role = assignedRole;
-        existing.fullName = targetReq.fullName || existing.fullName;
-        existing.password = targetReq.password || existing.password;
-        existing.updatedAt = new Date().toISOString();
-      } else {
-        localUsers.push({
-          username: targetReq.username,
-          fullName: targetReq.fullName || targetReq.username,
-          employeeId: targetReq.employeeId || '',
-          position: targetReq.position || '',
-          team: targetReq.team || '',
-          role: assignedRole,
-          password: targetReq.password || '123456',
-          status: 'active',
-          createdAt: new Date().toISOString()
-        });
-      }
-      localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
+      let reqList = [];
+      const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+      if (cached) reqList = JSON.parse(cached);
+      if (!Array.isArray(reqList)) reqList = [];
+      const idx = reqList.findIndex(r => r && r.id === requestId);
+      if (idx >= 0) reqList[idx] = updatedReq;
+      else reqList.unshift(updatedReq);
+      localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(reqList));
     } catch (e) {}
-  }
 
-  // 3. Thử gửi lên máy chủ backend (/api/user-requests) nếu có
-  let apiSucceeded = false;
-  try {
-    const res = await fetch('/api/user-requests', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'approve',
-        requestId,
-        assignedRole,
-        reviewedBy: 'Bùi Anh Tuấn (Admin)'
-      })
-    });
-    if (res && res.ok) {
-      apiSucceeded = true;
-      const text = await res.text();
-      try { JSON.parse(text); } catch (e) {}
+    // 2. Thêm vào danh sách active users trong localStorage AJAX_LOCAL_USERS_LIST
+    if (activatedUserObj.username) {
+      try {
+        let localUsers = [];
+        const cachedUsers = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
+        if (cachedUsers) localUsers = JSON.parse(cachedUsers);
+        if (!Array.isArray(localUsers)) localUsers = [];
+
+        const existing = localUsers.find(u => u && u.username && u.username.toLowerCase() === activatedUserObj.username.toLowerCase());
+        if (existing) {
+          Object.assign(existing, activatedUserObj);
+        } else {
+          localUsers.push(activatedUserObj);
+        }
+        localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
+      } catch (e) {}
     }
-  } catch (err) {
-    console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh):', err);
-  }
 
-  // 4. Luôn đồng bộ phê duyệt lên GitHub Cloud (để cập nhật tức thì cho người dùng trên GitHub Pages / Mobile)
-  if (typeof window.syncApprovalToGitHubCloud === 'function' && targetReq) {
+    // 3. Thử gửi lên máy chủ backend (/api/user-requests) nếu có
+    let apiSucceeded = false;
     try {
-      await window.syncApprovalToGitHubCloud(targetReq, 'approve', assignedRole);
-    } catch (cloudErr) {
-      console.warn('Cập nhật phê duyệt lên GitHub Cloud:', cloudErr);
+      const res = await fetch('/api/user-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'approve',
+          requestId,
+          assignedRole,
+          reviewedBy: 'Bùi Anh Tuấn (Admin)'
+        })
+      });
+      if (res && res.ok) {
+        apiSucceeded = true;
+        const text = await res.text();
+        try { JSON.parse(text); } catch (e) {}
+      }
+    } catch (err) {
+      console.warn('Backend API /api/user-requests không phản hồi (chạy chế độ tĩnh / GitHub Web):', err);
+    }
+
+    // 4. Luôn đồng bộ phê duyệt lên GitHub Cloud (kèm retry nếu xung đột SHA)
+    let cloudSucceeded = false;
+    if (typeof window.syncApprovalToGitHubCloud === 'function') {
+      try {
+        cloudSucceeded = await window.syncApprovalToGitHubCloud(updatedReq, 'approve', assignedRole);
+      } catch (cloudErr) {
+        console.warn('Cập nhật phê duyệt lên GitHub Cloud:', cloudErr);
+      }
+    }
+
+    if (!apiSucceeded && !cloudSucceeded) {
+      if (window.showToast) {
+        window.showToast('warning', `⚠️ Đã duyệt tạm trên giao diện nhưng đồng bộ lên GitHub Cloud chưa thành công. Vui lòng kiểm tra mạng!`);
+      }
+    } else if (window.showToast) {
+      window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG "${updatedReq.fullName}" với vai trò ${assignedRole.toUpperCase()}! Tài khoản đã chuyển xuống danh sách hoạt động.`);
+    }
+
+    // Refresh both tables ngay lập tức
+    await window.handleFetchAccessRequests();
+    await window.handleFetchUsersList();
+  } finally {
+    if (approveBtn && document.body.contains(approveBtn)) {
+      approveBtn.disabled = false;
+      approveBtn.innerHTML = '<span>✅</span> Duyệt';
     }
   }
-
-  if (window.showToast) {
-    window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG! Tài khoản đã được kích hoạt vai trò ${assignedRole.toUpperCase()}. User có thể đăng nhập ngay.`);
-  }
-
-  // Refresh both tables
-  await window.handleFetchAccessRequests();
-  await window.handleFetchUsersList();
 };
 
 window.handleRejectUserRequest = async function(requestId) {
@@ -765,24 +858,41 @@ window.handleRejectUserRequest = async function(requestId) {
   if (reason === null) return; // user cancelled
 
   let targetReq = null;
+  if (Array.isArray(window._latestAccessRequests)) {
+    targetReq = window._latestAccessRequests.find(r => r && r.id === requestId) || null;
+  }
+  if (!targetReq) {
+    try {
+      const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed)) targetReq = parsed.find(r => r && r.id === requestId) || null;
+      }
+    } catch (e) {}
+  }
+
+  const updatedReq = {
+    ...(targetReq || { id: requestId }),
+    status: 'REJECTED',
+    rejectReason: reason.trim() || 'Admin từ chối yêu cầu',
+    reviewedBy: 'Bùi Anh Tuấn (Admin)',
+    reviewedAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
+  };
+
+  window._sessionRequestOverrides = window._sessionRequestOverrides || {};
+  const reqKey = (updatedReq.username || updatedReq.id || '').trim().toLowerCase();
+  if (reqKey) window._sessionRequestOverrides[reqKey] = updatedReq;
 
   // 1. Cập nhật trong localStorage
   try {
+    let parsed = [];
     const cached = localStorage.getItem('AJAX_USER_ACCESS_REQUESTS');
-    if (cached) {
-      const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed)) {
-        const found = parsed.find(r => r && r.id === requestId);
-        if (found) {
-          found.status = 'REJECTED';
-          found.rejectReason = reason.trim() || 'Admin từ chối yêu cầu';
-          found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
-          found.reviewedAt = new Date().toISOString().replace('T', ' ').slice(0, 19);
-          targetReq = found;
-          localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(parsed));
-        }
-      }
-    }
+    if (cached) parsed = JSON.parse(cached);
+    if (!Array.isArray(parsed)) parsed = [];
+    const idx = parsed.findIndex(r => r && r.id === requestId);
+    if (idx >= 0) parsed[idx] = updatedReq;
+    else parsed.unshift(updatedReq);
+    localStorage.setItem('AJAX_USER_ACCESS_REQUESTS', JSON.stringify(parsed));
   } catch (e) {}
 
   // 2. Thử gửi lên máy chủ backend
@@ -810,7 +920,7 @@ window.handleRejectUserRequest = async function(requestId) {
   // 3. Luôn cập nhật từ chối lên GitHub Cloud
   if (typeof window.syncApprovalToGitHubCloud === 'function') {
     try {
-      await window.syncApprovalToGitHubCloud(targetReq || { id: requestId }, 'reject', '', reason.trim());
+      await window.syncApprovalToGitHubCloud(updatedReq, 'reject', '', reason.trim());
     } catch (cloudErr) {
       console.warn('Cập nhật từ chối lên GitHub Cloud:', cloudErr);
     }
@@ -9832,8 +9942,15 @@ window.handleCreateNewUserSubmit = async function(e) {
     role,
     description,
     status: 'active',
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
   };
+
+  // 0. Lưu in-memory override ngay lập tức
+  const uKey = username.toLowerCase();
+  if (window._deletedUsersSet) window._deletedUsersSet.delete(uKey);
+  window._sessionUserOverrides = window._sessionUserOverrides || {};
+  window._sessionUserOverrides[uKey] = newUserObj;
 
   // 1. Lưu vào localStorage AJAX_LOCAL_USERS_LIST
   try {
@@ -9841,7 +9958,7 @@ window.handleCreateNewUserSubmit = async function(e) {
     const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
     if (cached) localUsers = JSON.parse(cached);
     if (!Array.isArray(localUsers)) localUsers = [];
-    localUsers = localUsers.filter(u => !(u && u.username && u.username.toLowerCase() === username.toLowerCase()));
+    localUsers = localUsers.filter(u => !(u && u.username && u.username.toLowerCase() === uKey));
     localUsers.push(newUserObj);
     localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
   } catch (e) {}
@@ -9864,15 +9981,18 @@ window.handleCreateNewUserSubmit = async function(e) {
   }
 
   // 3. Luôn đồng bộ trực tiếp lên GitHub Cloud qua GitHub Contents API
+  let cloudOk = false;
   if (typeof window.syncDirectUserToGitHubCloud === 'function') {
     try {
-      await window.syncDirectUserToGitHubCloud(newUserObj, 'create_or_update');
+      cloudOk = await window.syncDirectUserToGitHubCloud(newUserObj, 'create_or_update');
     } catch (cloudErr) {
       console.warn('Đồng bộ người dùng lên GitHub Cloud:', cloudErr);
     }
   }
 
-  if (window.showToast) {
+  if (!backendOk && !cloudOk) {
+    if (window.showToast) window.showToast('warning', `⚠️ Đã lưu tạm người dùng "${fullName}" nhưng đồng bộ GitHub Cloud chưa thành công.`);
+  } else if (window.showToast) {
     window.showToast('success', `🎉 Đã lưu thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()} và đồng bộ dữ liệu!`);
   }
 
@@ -9896,13 +10016,18 @@ window.handleDeleteUser = async function(username) {
     return;
   }
 
+  const uKey = username.trim().toLowerCase();
+  window._deletedUsersSet = window._deletedUsersSet || new Set();
+  window._deletedUsersSet.add(uKey);
+  if (window._sessionUserOverrides) delete window._sessionUserOverrides[uKey];
+
   // 1. Xóa trong localStorage
   try {
     const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
     if (cached) {
       let localUsers = JSON.parse(cached);
       if (Array.isArray(localUsers)) {
-        localUsers = localUsers.filter(u => !(u && u.username && u.username.toLowerCase() === username.toLowerCase()));
+        localUsers = localUsers.filter(u => !(u && u.username && u.username.toLowerCase() === uKey));
         localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
       }
     }
@@ -9941,15 +10066,26 @@ window.handleDeleteUser = async function(username) {
 window.handleUpdateUserRole = async function(username, newRole) {
   if (!username) return;
 
+  const uKey = username.trim().toLowerCase();
+  const existingMem = (Array.isArray(window._serverUsersList) ? window._serverUsersList.find(u => u && u.username && u.username.trim().toLowerCase() === uKey) : null) || {};
+  window._sessionUserOverrides = window._sessionUserOverrides || {};
+  window._sessionUserOverrides[uKey] = {
+    ...existingMem,
+    username: existingMem.username || username,
+    role: newRole,
+    updatedAt: new Date().toISOString()
+  };
+
   // 1. Cập nhật trong localStorage
   try {
     const cached = localStorage.getItem('AJAX_LOCAL_USERS_LIST');
     if (cached) {
       let localUsers = JSON.parse(cached);
       if (Array.isArray(localUsers)) {
-        const found = localUsers.find(u => u && u.username && u.username.toLowerCase() === username.toLowerCase());
+        const found = localUsers.find(u => u && u.username && u.username.toLowerCase() === uKey);
         if (found) {
           found.role = newRole;
+          found.updatedAt = new Date().toISOString();
           localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
         }
       }

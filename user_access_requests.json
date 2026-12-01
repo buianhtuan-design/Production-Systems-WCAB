@@ -12,7 +12,7 @@
     "status": "APPROVED",
     "assignedRole": "viewer",
     "reviewedBy": "Bùi Anh Tuấn (Admin)",
-    "reviewedAt": "2026-11-30 13:38:03",
+    "reviewedAt": "2026-11-30 17:24:20",
     "rejectReason": "",
     "createdAt": "2026-11-30 06:20:48"
   },
@@ -29,7 +29,7 @@
     "status": "APPROVED",
     "assignedRole": "viewer",
     "reviewedBy": "Bùi Anh Tuấn (Admin)",
-    "reviewedAt": "2026-11-30 10:24:29",
+    "reviewedAt": "2026-11-30 17:24:28",
     "rejectReason": "",
     "createdAt": "2026-11-30 06:01:46"
   },
@@ -43,10 +43,10 @@
     "password": "hieu1234ok",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-11-30 17:24:18",
     "rejectReason": "",
     "createdAt": "2026-11-30 05:59:02"
   },
@@ -63,7 +63,7 @@
     "status": "APPROVED",
     "assignedRole": "viewer",
     "reviewedBy": "Bùi Anh Tuấn (Admin)",
-    "reviewedAt": "2026-11-30 10:24:15",
+    "reviewedAt": "2026-11-30 17:24:14",
     "rejectReason": "",
     "createdAt": "2026-11-30 05:56:01"
   },
