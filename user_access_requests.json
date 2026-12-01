@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796128667821",
+    "fullName": "Lê Ngọc Duy",
+    "employeeId": "000016074",
+    "position": "Gld",
+    "team": "Wc A",
+    "username": "leduy",
+    "password": "duythuy060313",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 12:37:47"
+  },
+  {
     "id": "REQ_1796120914797",
     "fullName": "Nguyen Tuan Lich",
     "employeeId": "15424",
