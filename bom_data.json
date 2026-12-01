@@ -272788,9 +272788,9 @@
         "stage": "SMD"
       },
       {
-        "materialCode": "000092578",
-        "nomenclature": "KI3415P PMOSFET SOT-23 Kexin RoHS",
-        "spec": "KI3415P PMOSFET SOT-23 Kexin RoHS",
+        "materialCode": "000129732",
+        "nomenclature": "Transistor KI3415 Pd 1,5 W",
+        "spec": "Transistor KI3415 Pd 1,5 W",
         "quantity": 4.0,
         "category": "Material",
         "process": "SMD",
@@ -273589,9 +273589,9 @@
         "stage": "SMD"
       },
       {
-        "materialCode": "000092578",
-        "nomenclature": "KI3415P PMOSFET SOT-23 Kexin RoHS",
-        "spec": "KI3415P PMOSFET SOT-23 Kexin RoHS",
+        "materialCode": "000129732",
+        "nomenclature": "Transistor KI3415 Pd 1,5 W",
+        "spec": "Transistor KI3415 Pd 1,5 W",
         "quantity": 4.0,
         "category": "Material",
         "process": "SMD",
