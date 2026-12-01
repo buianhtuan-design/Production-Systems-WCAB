@@ -152,5 +152,17 @@
     "status": "active",
     "description": "LLD - Wc B",
     "createdAt": "2026-12-01T13:49:19.211Z"
+  },
+  {
+    "username": "Thanh thanh",
+    "fullName": "Chu Thị Thanh Thanh",
+    "employeeId": "000016091",
+    "position": "Line leader",
+    "team": "Workcell B",
+    "role": "planner",
+    "password": "290692",
+    "status": "active",
+    "description": "Line leader - Workcell B",
+    "createdAt": "2026-12-01T13:49:31.361Z"
   }
 ]
