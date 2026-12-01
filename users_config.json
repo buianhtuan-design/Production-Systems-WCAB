@@ -164,5 +164,17 @@
     "status": "active",
     "description": "Line leader - Workcell B",
     "createdAt": "2026-12-01T13:49:31.361Z"
+  },
+  {
+    "username": "nguyenhaihoa",
+    "fullName": "Nguyễn Hải Hòa",
+    "employeeId": "15425",
+    "position": "Leader",
+    "team": "Team Assembly 2A . WC B",
+    "role": "ktv",
+    "password": "Hoa12345",
+    "status": "active",
+    "description": "Leader - Team Assembly 2A . WC B",
+    "createdAt": "2026-12-01T13:49:35.408Z"
   }
 ]
