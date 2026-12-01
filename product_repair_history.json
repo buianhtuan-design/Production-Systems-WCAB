@@ -1,5 +1,31 @@
 [
   {
+    "id": "PRH_1796108089841",
+    "qrCode": "device test_qr_999",
+    "scanTime": "2026-12-01 13:54:27",
+    "scannedAt": "2026-12-01T06:54:27.393Z",
+    "statusUpdatedAt": "2026-12-01 13:54:49",
+    "completedTime": "",
+    "completedAt": "",
+    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
+    "model": "Ajax StreetSiren white EU (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "workcell": "WCA",
+    "line": "Line 1C",
+    "date": "2026-12-01",
+    "shift": "DAY",
+    "shiftName": "Ca Ngày",
+    "repairer": "Nguyễn Xuân Duy",
+    "defectDesc": "Không lên nguồn test",
+    "rootCause": "",
+    "action": "",
+    "result": "Đang sửa",
+    "status": "Đang sửa",
+    "note": "",
+    "timestamp": "2026-12-01 13:54:49",
+    "createdAt": "2026-12-01T06:54:49.841Z"
+  },
+  {
     "id": "PRH_1795962119813",
     "qrCode": "device 98a1204d553",
     "model": "Ajax DoorProtect (8EU) WL Standard white (напівфабрикат)",
@@ -18,25 +44,5 @@
     "note": "",
     "timestamp": "2026-11-29 21:28:11",
     "createdAt": "2026-11-29T14:28:11.410Z"
-  },
-  {
-    "id": "PRH_ASM_98a1204d551",
-    "qrCode": "device 98a1204d551",
-    "model": "Ajax StreetSiren white EU (напівфабрикат)",
-    "stage": "ASSEMBLY",
-    "workcell": "WCA",
-    "line": "Line 1C",
-    "date": "2026-11-29",
-    "shift": "DAY",
-    "shiftName": "Ca Ngày",
-    "repairer": "Bùi Anh Tuấn (Admin)",
-    "defectDesc": "Mất tín hiệu RF 868MHz khi test liên kết",
-    "rootCause": "Hở chân tiếp xúc anten AT1",
-    "action": "Hàn lại chân anten & gia cố keo UV",
-    "result": "OK",
-    "status": "Input Line",
-    "note": "Sản phẩm lỗi công đoạn Assembly chuyển KTV phân tích mạch RF",
-    "timestamp": "2026-11-29 21:17:13",
-    "createdAt": "2026-11-29T14:17:13.788Z"
   }
 ]
