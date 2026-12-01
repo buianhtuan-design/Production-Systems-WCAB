@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-01 13:12:13",
-  "version": 20261201131213,
+  "timestamp": "2026-12-01 13:24:24",
+  "version": 20261201132424,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6398,7 +6398,7 @@
       "cl": "Y9",
       "generator": "SMT",
       "responsible": "",
-      "nonConformance": "",
+      "nonConformance": "Insufficient Solder VT2/ Thiếu hàn VT2",
       "qty": "2925",
       "detectedQty": "31",
       "defectPct": "1.06%"
