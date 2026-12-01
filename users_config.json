@@ -92,5 +92,17 @@
     "status": "active",
     "description": "Finisher - WC B",
     "createdAt": "2026-12-01T05:37:08.641Z"
+  },
+  {
+    "username": "trương.hoang.anh@ajax.systems",
+    "fullName": "Trương Hoàng Anh",
+    "employeeId": "11627",
+    "position": "Line leader",
+    "team": "Team Assembly",
+    "role": "viewer",
+    "password": "Anh270498",
+    "status": "active",
+    "description": "Line leader - Team Assembly",
+    "createdAt": "2026-12-01T06:55:15.634Z"
   }
 ]
