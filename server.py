@@ -590,10 +590,13 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
         headers = [
             'STT', 'Model', 'QR Code', 'Nội Dung Lỗi', 'Nguyên Nhân',
             'Cách Xử Lý', 'Kết Quả', 'Hiện trạng', 'Công Đoạn',
-            'Workcell', 'Line', 'Ngày', 'Ca', 'Người Sửa Chữa', 'Ghi Chú', 'Thời Gian Ghi Nhận'
+            'Workcell', 'Line', 'Ngày', 'Ca', 'Người Sửa Chữa', 'Ghi Chú',
+            'TG Scan QR', 'TG Sửa OK / Chuyển Trạng Thái', 'Thời Gian Ghi Nhận'
         ]
         csv_rows = [','.join([f'"{h}"' for h in headers])]
         for idx, r in enumerate(records):
+            scan_time = str(r.get('scanTime') or r.get('timestamp') or '')
+            ok_or_status_time = str(r.get('completedTime') or r.get('statusUpdatedAt') or '')
             row = [
                 str(idx + 1),
                 str(r.get('model', '')).replace('"', '""'),
@@ -610,6 +613,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 str(r.get('shiftName', r.get('shift', ''))).replace('"', '""'),
                 str(r.get('repairer', '')).replace('"', '""'),
                 str(r.get('note', '')).replace('"', '""'),
+                scan_time.replace('"', '""'),
+                ok_or_status_time.replace('"', '""'),
                 str(r.get('timestamp', '')).replace('"', '""')
             ]
             csv_rows.append(','.join([f'"{v}"' for v in row]))

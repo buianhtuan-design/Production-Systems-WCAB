@@ -17,36 +17,73 @@
 (function() {
   'use strict';
 
-  // Seed data mặc định (Ví dụ mẫu công đoạn Assembly)
-  const DEFAULT_SEED_RECORDS = [
-    {
-      id: 'PRH_ASM_98a1204d551',
-      qrCode: 'device 98a1204d551',
-      model: 'Ajax StreetSiren white EU (напівфабрикат)',
-      stage: 'ASSEMBLY',
-      workcell: 'WCA',
-      line: 'Line 1C',
-      date: getTodayDateString(),
-      shift: 'DAY',
-      shiftName: 'Ca Ngày',
-      repairer: 'Bùi Anh Tuấn (Admin)',
-      defectDesc: 'Mất tín hiệu RF 868MHz khi test liên kết',
-      rootCause: '',
-      action: '',
-      result: 'Đang sửa',
-      status: 'Đang sửa',
-      note: 'Sản phẩm lỗi công đoạn Assembly chuyển KTV phân tích mạch RF',
-      timestamp: `${getTodayDateString()} 10:30:00`,
-      createdAt: new Date().toISOString()
-    }
-  ];
+  // Không dùng dữ liệu mẫu ảo — dữ liệu chỉ lấy từ thao tác input thực tế của các tài khoản KTV / Admin
+  const DEFAULT_SEED_RECORDS = [];
+  const LEGACY_SEED_ID = 'PRH_ASM_98a1204d551';
+  const GH_REPAIR_HISTORY_API_URL = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/product_repair_history.json';
+  const GH_REPAIR_DELETE_API_URL = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/repair_delete_requests.json';
+  const CLOUD_IMPORT_MIN_ISO = '2026-12-01T06:50:00Z';
 
-  let initialRecords = DEFAULT_SEED_RECORDS;
+  window._sessionDeletedRepairIds = window._sessionDeletedRepairIds || new Set();
+  window._sessionSavedRepairMap = window._sessionSavedRepairMap || new Map();
+
+  function isGitHubPagesOrigin() {
+    return typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+  }
+
+  // Định dạng YYYY-MM-DD HH:mm:ss theo giờ địa phương
+  function formatLocalDateTime(dt = new Date()) {
+    const d = dt instanceof Date ? dt : new Date(dt);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function parseDateTimeLoose(str) {
+    if (!str) return null;
+    const s = String(str).trim();
+    if (!s) return null;
+    const iso = s.includes('T') ? s : s.replace(' ', 'T');
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function formatRepairDuration(startStr, endStr) {
+    const d1 = parseDateTimeLoose(startStr);
+    const d2 = parseDateTimeLoose(endStr);
+    if (!d1 || !d2) return '';
+    const diffSec = Math.max(0, Math.round((d2.getTime() - d1.getTime()) / 1000));
+    if (diffSec < 60) return `${diffSec} giây`;
+    const mins = Math.floor(diffSec / 60);
+    const secs = diffSec % 60;
+    if (mins < 60) return secs > 0 ? `${mins}p ${secs}s` : `${mins} phút`;
+    const hours = Math.floor(mins / 60);
+    const remMins = mins % 60;
+    return `${hours}g ${remMins}p`;
+  }
+
+  function splitDateTimeDisplay(str) {
+    if (!str) return { datePart: '--', timePart: '--' };
+    const s = String(str).trim();
+    const parts = s.split(' ');
+    if (parts.length >= 2) {
+      return { datePart: parts[0], timePart: parts[1] };
+    }
+    return { datePart: s, timePart: '' };
+  }
+
+  function isLegacySeedRecord(r) {
+    if (!r) return false;
+    return r.id === LEGACY_SEED_ID && r.note === 'Sản phẩm lỗi công đoạn Assembly chuyển KTV phân tích mạch RF';
+  }
+
+  let initialRecords = [];
   try {
     const cached = localStorage.getItem('AJAX_PRODUCT_REPAIR_HISTORY');
     if (cached) {
       const parsed = JSON.parse(cached);
-      if (Array.isArray(parsed) && parsed.length > 0) initialRecords = parsed;
+      if (Array.isArray(parsed)) {
+        initialRecords = parsed.filter(r => !isLegacySeedRecord(r));
+      }
     }
   } catch (e) {}
 
@@ -89,6 +126,8 @@
     mobileDraft: {
       recordId: '',
       qrCode: '',
+      scanTime: '',
+      scannedAt: '',
       model: '',
       stage: 'ASSEMBLY',
       workcell: 'WCA',
@@ -121,6 +160,7 @@
     isCameraScanning: false,
     mediaStream: null,
     editingRecordId: null,
+    lastSyncInfo: '',
 
     // Quản lý yêu cầu xin phê duyệt xóa dữ liệu sản phẩm lỗi từ KTV
     deleteRequests: initialDeleteRequests,
@@ -244,12 +284,29 @@
     }
   }
 
-  // Hiệu ứng âm thanh Beep & Rung trên Mobile
+  // Hiệu ứng âm thanh Beep & Rung trên Mobile (tương thích iOS Safari)
+  let _sharedAudioCtx = null;
+  function unlockAudioContextForIOS() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!_sharedAudioCtx) {
+        _sharedAudioCtx = new AudioCtx();
+      }
+      if (_sharedAudioCtx.state === 'suspended') {
+        _sharedAudioCtx.resume().catch(() => {});
+      }
+    } catch (e) {}
+  }
+
   function playBeepSound() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
+      const ctx = _sharedAudioCtx || new AudioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
@@ -312,83 +369,356 @@
   }
 
   // ==========================================
-  // API TẢI / LƯU / XÓA DỮ LIỆU
+  // API TẢI / LƯU / XÓA DỮ LIỆU (ĐỒNG BỘ 2 CHIỀU LOCAL <-> GITHUB CLOUD)
   // ==========================================
-  async function loadProductRepairHistory() {
-    // Tải đồng thời cả lịch sử sửa chữa và các yêu cầu xin xóa từ KTV
-    await loadRepairDeleteRequests();
+  async function readGitHubJsonArray(apiUrl) {
     try {
-      const res = await fetch('/api/product-repair-history?t=' + Date.now(), { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.records)) {
-          window.ProductHistoryState.records = data.records;
-          localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(data.records));
-          if (document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
-            window.renderProductHistoryView();
+      const ghHeaders = { 'Accept': 'application/vnd.github+json' };
+      const ghTok = (typeof window.getGhSyncToken === 'function') ? window.getGhSyncToken() : '';
+      if (ghTok) ghHeaders['Authorization'] = `token ${ghTok}`;
+
+      const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const res = await fetch(`${apiUrl}?ref=main&t=${bust}`, {
+        cache: 'no-store',
+        headers: ghHeaders
+      });
+      if (!res || !res.ok) return null;
+      const meta = await res.json();
+      if (!meta || !meta.content) return null;
+
+      const b64 = String(meta.content).replace(/\s+/g, '');
+      const binStr = atob(b64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        bytes[i] = binStr.charCodeAt(i);
+      }
+      const utf8Text = (typeof TextDecoder !== 'undefined')
+        ? new TextDecoder('utf-8').decode(bytes)
+        : decodeURIComponent(escape(binStr));
+      const parsed = JSON.parse(utf8Text);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getRecordUpdateScore(r) {
+    if (!r) return 0;
+    const candidates = [r.completedAt, r.statusUpdatedAt, r.completedTime, r.timestamp, r.createdAt];
+    for (let i = 0; i < candidates.length; i++) {
+      const dt = parseDateTimeLoose(candidates[i]);
+      if (dt) return dt.getTime();
+    }
+    return 0;
+  }
+
+  async function syncProductRepairRecordToGitHubCloud(recordOrId, action = 'save') {
+    if (typeof window.githubUpdateJsonFileWithRetry !== 'function') return false;
+    const isDelete = action === 'delete';
+    const targetId = isDelete ? String(recordOrId || '') : String((recordOrId && recordOrId.id) || '');
+    if (!targetId) return false;
+
+    const qrHint = isDelete ? targetId : (recordOrId.qrCode || targetId);
+    const statusHint = isDelete ? 'delete' : (recordOrId.result || recordOrId.status || 'save');
+    const commitMsg = `KTV Product Repair [${statusHint}]: ${qrHint}`;
+
+    const res = await window.githubUpdateJsonFileWithRetry(
+      GH_REPAIR_HISTORY_API_URL,
+      commitMsg,
+      (list) => {
+        const cleanList = (Array.isArray(list) ? list : []).filter(r => r && !isLegacySeedRecord(r));
+        if (isDelete) {
+          return cleanList.filter(r => r.id !== targetId);
+        }
+        const idx = cleanList.findIndex(r => r.id === targetId);
+        if (idx >= 0) {
+          const prev = cleanList[idx];
+          const merged = {
+            ...prev,
+            ...recordOrId,
+            scanTime: recordOrId.scanTime || prev.scanTime || prev.timestamp || recordOrId.timestamp || '',
+            scannedAt: recordOrId.scannedAt || prev.scannedAt || prev.createdAt || recordOrId.createdAt || ''
+          };
+          cleanList[idx] = merged;
+        } else {
+          cleanList.unshift(recordOrId);
+        }
+        return cleanList;
+      }
+    );
+    return !!(res && res.ok);
+  }
+
+  async function syncRepairDeleteRequestToGitHubCloud(reqObjOrId, action = 'submit', extraMeta = {}) {
+    if (typeof window.githubUpdateJsonFileWithRetry !== 'function') return false;
+    const reqId = typeof reqObjOrId === 'string' ? reqObjOrId : (reqObjOrId && reqObjOrId.id);
+    if (!reqId) return false;
+
+    const commitMsg = `Repair delete request [${action}]: ${reqId}`;
+    let approvedRecordId = null;
+
+    const reqRes = await window.githubUpdateJsonFileWithRetry(
+      GH_REPAIR_DELETE_API_URL,
+      commitMsg,
+      (list) => {
+        const arr = Array.isArray(list) ? list : [];
+        if (action === 'submit' && typeof reqObjOrId === 'object') {
+          const filtered = arr.filter(r => r && r.id !== reqId);
+          filtered.unshift(reqObjOrId);
+          return filtered;
+        }
+        const target = arr.find(r => r && r.id === reqId);
+        if (!target) return null;
+        if (action === 'approve') {
+          target.status = 'APPROVED';
+          target.reviewedBy = extraMeta.adminName || 'Admin';
+          target.reviewedAt = extraMeta.reviewedAt || formatLocalDateTime(new Date());
+          approvedRecordId = target.recordId;
+        } else if (action === 'reject') {
+          target.status = 'REJECTED';
+          target.reviewedBy = extraMeta.adminName || 'Admin';
+          target.reviewedAt = extraMeta.reviewedAt || formatLocalDateTime(new Date());
+          target.rejectReason = extraMeta.rejectReason || '';
+        }
+        return arr;
+      }
+    );
+
+    if (action === 'approve' && approvedRecordId) {
+      await syncProductRepairRecordToGitHubCloud(approvedRecordId, 'delete');
+    }
+    return !!(reqRes && reqRes.ok);
+  }
+
+  function mergeRepairRecordsAuthoritative(localApiRecords, ghApiRecords, deletedSet) {
+    const map = new Map();
+    const minCloudImportMs = Date.parse(CLOUD_IMPORT_MIN_ISO);
+
+    function upsert(r) {
+      if (!r || !r.id) return;
+      if (isLegacySeedRecord(r)) return;
+      if (deletedSet && deletedSet.has(r.id)) return;
+      const existing = map.get(r.id);
+      if (!existing) {
+        map.set(r.id, r);
+      } else if (getRecordUpdateScore(r) >= getRecordUpdateScore(existing)) {
+        map.set(r.id, {
+          ...existing,
+          ...r,
+          scanTime: r.scanTime || existing.scanTime || existing.timestamp || '',
+          scannedAt: r.scannedAt || existing.scannedAt || existing.createdAt || ''
+        });
+      }
+    }
+
+    if (Array.isArray(localApiRecords)) {
+      localApiRecords.forEach(upsert);
+    }
+    if (Array.isArray(ghApiRecords)) {
+      ghApiRecords.forEach(r => {
+        if (!r || !r.id) return;
+        // Trên Local trước khi push sạch origin/main, chỉ kéo bản ghi mới từ Cloud tránh hồi sinh dữ liệu cũ trước cutover
+        if (!isGitHubPagesOrigin() && Array.isArray(localApiRecords)) {
+          const recScore = getRecordUpdateScore(r);
+          if (recScore > 0 && recScore < minCloudImportMs && !map.has(r.id)) {
+            return;
           }
-          return data.records;
         }
-      }
-    } catch (e) {}
+        upsert(r);
+      });
+    }
 
-    try {
-      const stored = localStorage.getItem('AJAX_PRODUCT_REPAIR_HISTORY');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          window.ProductHistoryState.records = parsed;
-          return parsed;
-        }
-      }
-    } catch (e) {}
+    if (window._sessionSavedRepairMap instanceof Map) {
+      window._sessionSavedRepairMap.forEach((rec) => upsert(rec));
+    }
 
+    return Array.from(map.values()).sort((a, b) => getRecordUpdateScore(b) - getRecordUpdateScore(a));
+  }
+
+  let _lastProductRepairPullAt = 0;
+  let _productRepairPollingStarted = false;
+
+  async function loadProductRepairHistory(silent = false) {
+    _lastProductRepairPullAt = Date.now();
     await loadRepairDeleteRequests();
+
+    const isGh = isGitHubPagesOrigin();
+    const apiPromise = !isGh
+      ? fetch('/api/product-repair-history?t=' + Date.now(), { cache: 'no-store' })
+          .then(res => (res && res.ok ? res.json() : null))
+          .then(data => (data && Array.isArray(data.records) ? data.records : null))
+          .catch(() => null)
+      : Promise.resolve(null);
+
+    const ghPromise = readGitHubJsonArray(GH_REPAIR_HISTORY_API_URL);
+
+    const [localApiRecords, ghApiRecords] = await Promise.all([apiPromise, ghPromise]);
+
+    let fallbackStatic = null;
+    if (localApiRecords === null && ghApiRecords === null) {
+      try {
+        const res = await fetch('./product_repair_history.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res && res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed)) fallbackStatic = parsed;
+        }
+      } catch (e) {}
+    }
+
+    const hasAuthoritative = (localApiRecords !== null || ghApiRecords !== null || fallbackStatic !== null);
+    if (hasAuthoritative) {
+      const deletedSet = new Set(window._sessionDeletedRepairIds || []);
+      (window.ProductHistoryState.deleteRequests || []).forEach(req => {
+        if (req && req.status === 'APPROVED' && req.recordId) {
+          deletedSet.add(req.recordId);
+        }
+      });
+
+      const merged = isGh
+        ? mergeRepairRecordsAuthoritative(null, ghApiRecords !== null ? ghApiRecords : fallbackStatic, deletedSet)
+        : mergeRepairRecordsAuthoritative(localApiRecords !== null ? localApiRecords : fallbackStatic, ghApiRecords, deletedSet);
+
+      // Nếu chạy Local và có bản ghi mới từ KTV điện thoại trên GitHub chưa có trong file Local, đồng bộ xuống file Local
+      if (!isGh && Array.isArray(localApiRecords) && Array.isArray(ghApiRecords)) {
+        const localIds = new Map(localApiRecords.map(r => [r.id, r]));
+        const newerFromCloud = merged.filter(r => {
+          const loc = localIds.get(r.id);
+          return !loc || getRecordUpdateScore(r) > getRecordUpdateScore(loc);
+        });
+        for (let i = 0; i < newerFromCloud.length; i++) {
+          try {
+            await fetch('/api/product-repair-history', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'save', record: newerFromCloud[i] })
+            });
+          } catch (e) {}
+        }
+      }
+
+      const prevJson = JSON.stringify(window.ProductHistoryState.records || []);
+      const nextJson = JSON.stringify(merged);
+      window.ProductHistoryState.records = merged;
+      window.ProductHistoryState.lastSyncInfo = formatLocalDateTime(new Date());
+
+      try {
+        localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', nextJson);
+      } catch (e) {}
+
+      if (prevJson !== nextJson || !silent) {
+        const tabEl = document.getElementById('tab-product-qr-history');
+        const activeEl = document.activeElement;
+        const isTyping = silent && activeEl && tabEl && tabEl.contains(activeEl) &&
+          (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT');
+        if (tabEl && tabEl.classList.contains('active') && !window.ProductHistoryState.isCameraScanning && !isTyping) {
+          window.renderProductHistoryView();
+        }
+      }
+      return merged;
+    }
+
     return window.ProductHistoryState.records;
   }
 
   async function loadRepairDeleteRequests() {
-    try {
-      const res = await fetch('/api/repair-delete-requests?t=' + Date.now(), { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.requests)) {
-          window.ProductHistoryState.deleteRequests = data.requests;
-          try {
-            localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(data.requests));
-          } catch (e) {}
-          return data.requests;
-        }
-      }
-    } catch (e) {}
+    const isGh = isGitHubPagesOrigin();
+    const apiPromise = !isGh
+      ? fetch('/api/repair-delete-requests?t=' + Date.now(), { cache: 'no-store' })
+          .then(res => (res && res.ok ? res.json() : null))
+          .then(data => (data && Array.isArray(data.requests) ? data.requests : null))
+          .catch(() => null)
+      : Promise.resolve(null);
 
-    try {
-      const stored = localStorage.getItem('AJAX_REPAIR_DELETE_REQUESTS');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
-          window.ProductHistoryState.deleteRequests = parsed;
-          return parsed;
+    const ghPromise = readGitHubJsonArray(GH_REPAIR_DELETE_API_URL);
+
+    const [apiList, ghList] = await Promise.all([apiPromise, ghPromise]);
+    let staticList = null;
+    if (apiList === null && ghList === null) {
+      try {
+        const res = await fetch('./repair_delete_requests.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res && res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed)) staticList = parsed;
         }
+      } catch (e) {}
+    }
+
+    const reqMap = new Map();
+    const addReq = r => {
+      if (!r || !r.id) return;
+      const prev = reqMap.get(r.id);
+      if (!prev) {
+        reqMap.set(r.id, r);
+      } else if (prev.status === 'PENDING' && r.status !== 'PENDING') {
+        reqMap.set(r.id, r);
       }
-    } catch (e) {}
+    };
+
+    if (Array.isArray(apiList)) apiList.forEach(addReq);
+    if (Array.isArray(ghList)) ghList.forEach(addReq);
+    if (Array.isArray(staticList)) staticList.forEach(addReq);
+
+    if (apiList !== null || ghList !== null || staticList !== null) {
+      const mergedReqs = Array.from(reqMap.values());
+      window.ProductHistoryState.deleteRequests = mergedReqs;
+      try {
+        localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(mergedReqs));
+      } catch (e) {}
+      return mergedReqs;
+    }
     return window.ProductHistoryState.deleteRequests || [];
   }
 
+  function startProductRepairAutoSync() {
+    if (_productRepairPollingStarted) return;
+    _productRepairPollingStarted = true;
+
+    setInterval(() => {
+      const tabEl = document.getElementById('tab-product-qr-history');
+      if (!tabEl || !tabEl.classList.contains('active')) return;
+      if (window.ProductHistoryState && window.ProductHistoryState.isCameraScanning) return;
+      loadProductRepairHistory(true);
+    }, 6000);
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          const tabEl = document.getElementById('tab-product-qr-history');
+          if (tabEl && tabEl.classList.contains('active')) {
+            loadProductRepairHistory(true);
+          }
+        }
+      });
+    }
+  }
+
   async function saveProductRepairRecord(record) {
+    const now = new Date();
+    const nowStr = formatLocalDateTime(now);
     if (!record.id) {
       record.id = 'PRH_' + Date.now();
     }
     if (!record.createdAt) {
-      record.createdAt = new Date().toISOString();
+      record.createdAt = now.toISOString();
+    }
+    if (!record.scanTime) {
+      record.scanTime = record.timestamp || nowStr;
+    }
+    if (!record.scannedAt) {
+      record.scannedAt = record.createdAt || now.toISOString();
     }
     if (!record.timestamp) {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      record.timestamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      record.timestamp = nowStr;
     }
 
     const state = window.ProductHistoryState;
+    if (window._sessionDeletedRepairIds instanceof Set) {
+      window._sessionDeletedRepairIds.delete(record.id);
+    }
+    if (window._sessionSavedRepairMap instanceof Map) {
+      window._sessionSavedRepairMap.set(record.id, record);
+    }
+
     const existingIdx = state.records.findIndex(r => r.id === record.id);
     if (existingIdx >= 0) {
       state.records[existingIdx] = record;
@@ -400,13 +730,29 @@
       localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(state.records));
     } catch (e) {}
 
+    let apiOk = false;
+    if (!isGitHubPagesOrigin()) {
+      try {
+        const res = await fetch('/api/product-repair-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save', record })
+        });
+        apiOk = !!(res && res.ok);
+      } catch (e) {}
+    }
+
+    let ghOk = false;
     try {
-      await fetch('/api/product-repair-history', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'save', record })
-      });
+      ghOk = await syncProductRepairRecordToGitHubCloud(record, 'save');
     } catch (e) {}
+
+    record._synced = apiOk || ghOk;
+    window.ProductHistoryState.lastSyncInfo = formatLocalDateTime(new Date());
+
+    if (!apiOk && !ghOk && window.showToast) {
+      window.showToast('warning', '⚠️ Đã lưu tạm trên máy nhưng chưa thể đồng bộ lên máy chủ / GitHub Cloud. Hãy kiểm tra kết nối mạng!');
+    }
 
     if (document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
       window.renderProductHistoryView();
@@ -423,21 +769,33 @@
     if (!confirm('Bạn có chắc chắn muốn xóa bản ghi lịch sử sửa chữa này không?')) return;
 
     const state = window.ProductHistoryState;
+    if (window._sessionDeletedRepairIds instanceof Set) {
+      window._sessionDeletedRepairIds.add(recordId);
+    }
+    if (window._sessionSavedRepairMap instanceof Map) {
+      window._sessionSavedRepairMap.delete(recordId);
+    }
     state.records = state.records.filter(r => r.id !== recordId);
 
     try {
       localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(state.records));
     } catch (e) {}
 
+    if (!isGitHubPagesOrigin()) {
+      try {
+        await fetch('/api/product-repair-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id: recordId })
+        });
+      } catch (e) {}
+    }
+
     try {
-      await fetch('/api/product-repair-history', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: recordId })
-      });
+      await syncProductRepairRecordToGitHubCloud(recordId, 'delete');
     } catch (e) {}
 
-    if (window.showToast) window.showToast('success', '🗑️ Đã xóa bản ghi sửa chữa');
+    if (window.showToast) window.showToast('success', '🗑️ Đã xóa bản ghi sửa chữa & đồng bộ');
     window.renderProductHistoryView();
   }
 
@@ -541,6 +899,10 @@
     const container = document.getElementById(containerId);
     if (!container) return;
 
+    if (Date.now() - _lastProductRepairPullAt > 5000 && !(window.ProductHistoryState && window.ProductHistoryState.isCameraScanning)) {
+      loadProductRepairHistory(true);
+    }
+
     const s = window.ProductHistoryState;
     const activeSubView = s.activeSubView || 'summary';
     const isAuthorized = canUserInputData();
@@ -548,9 +910,15 @@
     const currentUserName = getCurrentUserName();
     const activeVer = (window.AppStore && window.AppStore.appVersion) || 'V01';
 
-    // Đảm bảo tên người sửa chữa mặc định được cập nhật
-    if (!s.mobileDraft.repairer) {
+    // Đảm bảo tên người sửa chữa mặc định được cập nhật khi chuyển từ Viewer sang KTV/Admin
+    if (!s.mobileDraft.repairer || (isAuthorized && s.mobileDraft.repairer === 'Khách (Chỉ xem)')) {
       s.mobileDraft.repairer = currentUserName;
+    }
+
+    // Đảm bảo không trùng modal timeline khi render lại container
+    const staleLifecycleModal = document.getElementById('qrLifecycleModal');
+    if (staleLifecycleModal && staleLifecycleModal.parentNode === document.body) {
+      staleLifecycleModal.remove();
     }
 
     container.innerHTML = `
@@ -781,13 +1149,13 @@
               </div>
 
               <div style="position: relative; width: 100%; max-width: 420px; height: 260px; margin: 0 auto; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid #38bdf8;">
-                <video id="mobileCameraVideo" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+                <video id="mobileCameraVideo" autoplay playsinline webkit-playsinline muted style="width: 100%; height: 100%; object-fit: cover;"></video>
                 
                 <!-- Laser scan animation -->
                 <div style="position: absolute; inset: 15px; border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 10px; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center;">
                   <div style="width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #34d399, transparent); box-shadow: 0 0 12px #34d399; animation: scanLaserAnim 1.8s infinite ease-in-out;"></div>
                   <div style="margin-top: auto; margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; color: #34d399; background: rgba(0,0,0,0.65); padding: 0.15rem 0.5rem; border-radius: 4px;">
-                    Hướng camera về mã QR trên sản phẩm
+                    Hướng camera iPhone / Android về mã QR trên sản phẩm
                   </div>
                 </div>
               </div>
@@ -814,8 +1182,13 @@
 
               <!-- Ô NHẬP MÃ QR CODE TRỰC TIẾP -->
               <div>
-                <div style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem;">
-                  MÃ QR CODE SẢN PHẨM (BẮT BUỘC):
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
+                  <span style="font-size: 0.75rem; font-weight: 700; color: #38bdf8;">
+                    MÃ QR CODE SẢN PHẨM (BẮT BUỘC):
+                  </span>
+                  <span id="mobileScanTimeBadge" style="display: ${draft.scanTime ? 'inline-block' : 'none'}; font-family: monospace; font-size: 0.72rem; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.12rem 0.45rem; border-radius: 4px;">
+                    📷 Scan QR: ${draft.scanTime || ''}
+                  </span>
                 </div>
                 <div style="display: flex; gap: 0.4rem;">
                   <input
@@ -903,6 +1276,11 @@
                   <div style="color: #f87171; font-weight: 700; font-size: 0.825rem; margin-top: 0.35rem;">
                     ⚠️ Lỗi đã tiếp nhận: <strong>${draft.defectDesc}</strong>
                   </div>
+                  ${draft.scanTime ? `
+                    <div style="color: #38bdf8; font-size: 0.75rem; font-weight: 700; margin-top: 0.25rem; font-family: monospace;">
+                      📷 Thời gian Scan QR tiếp nhận: ${draft.scanTime}
+                    </div>
+                  ` : ''}
                   <div style="color: #cbd5e1; font-size: 0.775rem; margin-top: 0.25rem;">
                     👉 Hãy nhập <strong>Nguyên nhân</strong> &amp; <strong>Cách xử lý</strong> bên dưới, sau đó bấm <strong>"✅ ĐÃ SỬA XONG OK"</strong> hoặc <strong>"🗑️ BÁO HỦY"</strong>!
                   </div>
@@ -1629,11 +2007,16 @@
         <!-- BẢNG LỊCH SỬ SỬA CHỮA CHI TIẾT (TỔNG HỢP) -->
         <div style="background: var(--bg-surface, #1e293b); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden;">
           <div style="padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <div style="font-weight: 800; font-size: 0.9rem; color: #f8fafc; display: flex; align-items: center; gap: 0.45rem;">
+            <div style="font-weight: 800; font-size: 0.9rem; color: #f8fafc; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
               <span>📋 BẢNG LỊCH SỬ SỬA CHỮA CHI TIẾT</span>
               <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 4px;">
                 Hiển thị ${filtered.length} bản ghi
               </span>
+              ${s.lastSyncInfo ? `
+                <span style="font-size: 0.7rem; color: #34d399; font-weight: 600; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.12rem 0.45rem; border-radius: 4px;">
+                  🔄 Đồng bộ: ${s.lastSyncInfo}
+                </span>
+              ` : ''}
             </div>
             <div>
               <input
@@ -1662,6 +2045,8 @@
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 75px; color: #fbbf24;">Workcell</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 80px; color: #cbd5e1;">Line</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 110px; color: #cbd5e1;">Ngày / Ca</th>
+                  <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 135px; color: #38bdf8;">TG Scan QR</th>
+                  <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 155px; color: #34d399;">TG Sửa OK / Chuyển TT</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 120px; color: #f8fafc;">Người Sửa Chữa</th>
                   <th style="padding: 0.6rem 0.45rem; text-align: center; min-width: 90px; color: #94a3b8;">Hành Động</th>
                 </tr>
@@ -1669,7 +2054,7 @@
               <tbody>
                 ${filtered.length === 0 ? `
                   <tr>
-                    <td colspan="14" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                    <td colspan="16" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
                       <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</div>
                       <div>Không tìm thấy bản ghi sửa chữa nào phù hợp</div>
                       <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Thử điều chỉnh lại bộ lọc hoặc chuyển sang tab "Người Nhập Data" để ghi nhận mới</div>
@@ -1690,6 +2075,13 @@
                   const isStatusScrap = r.status === 'Hủy (Scrap)' || r.status === 'Phế phẩm';
                   const statusBg = isStatusOk ? 'rgba(56, 189, 248, 0.1)' : (isStatusPending ? 'rgba(245, 158, 11, 0.15)' : 'rgba(239, 68, 68, 0.15)');
                   const statusColor = isStatusOk ? '#38bdf8' : (isStatusPending ? '#fbbf24' : '#f87171');
+
+                  const scanRaw = r.scanTime || r.timestamp || '';
+                  const scanParts = splitDateTimeDisplay(scanRaw);
+                  const okRaw = r.completedTime || (isOk ? (r.statusUpdatedAt || r.timestamp || '') : (r.statusUpdatedAt && r.statusUpdatedAt !== scanRaw ? r.statusUpdatedAt : ''));
+                  const okParts = splitDateTimeDisplay(okRaw);
+                  const durLabel = (scanRaw && okRaw) ? formatRepairDuration(scanRaw, okRaw) : '';
+                  const transitionText = r.statusTransition || (isOk ? 'Đang sửa ➔ Input Line' : (r.status || ''));
 
                   return `
                     <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
@@ -1754,6 +2146,27 @@
                       <td style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem;">
                         <div>${r.date || '--'}</div>
                         <div style="color: #fbbf24; font-weight: 600;">${r.shiftName || (r.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm')}</div>
+                      </td>
+
+                      <td style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem; font-family: monospace;">
+                        ${scanRaw ? `
+                          <div style="color: #38bdf8; font-weight: 800;">📷 ${scanParts.timePart || scanParts.datePart}</div>
+                          ${scanParts.timePart ? `<div style="color: #94a3b8; font-size: 0.68rem;">${scanParts.datePart}</div>` : ''}
+                        ` : '<span style="color: #64748b;">--</span>'}
+                      </td>
+
+                      <td style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem;">
+                        ${okRaw && (!isPending || r.result === 'Chờ linh kiện' || r.status === 'Chờ test lại') ? `
+                          <div style="font-family: monospace; color: ${isOk ? '#34d399' : (isScrap ? '#f87171' : '#fbbf24')}; font-weight: 800;">
+                            ${isOk ? '✅' : (isScrap ? '🗑️' : '🔄')} ${okParts.timePart || okParts.datePart}
+                          </div>
+                          ${okParts.timePart ? `<div style="font-family: monospace; color: #94a3b8; font-size: 0.68rem;">${okParts.datePart}</div>` : ''}
+                          ${durLabel ? `<div style="color: #38bdf8; font-size: 0.66rem; font-weight: 700; margin-top: 0.1rem;">⏱️ ${durLabel}</div>` : ''}
+                          ${transitionText ? `<div style="color: #94a3b8; font-size: 0.64rem; opacity: 0.9;">${transitionText}</div>` : ''}
+                        ` : `
+                          <div style="color: #fbbf24; font-size: 0.7rem; font-style: italic; font-weight: 700;">⏳ Chưa hoàn tất (Đang sửa)</div>
+                          ${r.statusUpdatedAt ? `<div style="font-family: monospace; color: #94a3b8; font-size: 0.66rem; margin-top: 0.1rem;">Tiếp nhận: ${splitDateTimeDisplay(r.statusUpdatedAt).timePart || r.statusUpdatedAt}</div>` : ''}
+                        `}
                       </td>
 
                       <td style="padding: 0.55rem 0.55rem; text-align: center; font-weight: 600; color: #f8fafc;">
@@ -1836,10 +2249,20 @@
 
   window.handleMobileDraftChange = function(field, value, shouldRerender = false) {
     window.ProductHistoryState.mobileDraft[field] = value;
-    // Nếu thay đổi mã QR, kiểm tra sản phẩm đang sửa hoặc model tương ứng từ lịch sử
+    // Nếu thay đổi mã QR, ghi nhận thời gian scan/nhập QR nếu chưa có & kiểm tra sản phẩm đang sửa hoặc model tương ứng
     if (field === 'qrCode') {
       const qrTrim = (value || '').trim().toLowerCase();
       if (qrTrim) {
+        if (!window.ProductHistoryState.mobileDraft.scanTime) {
+          const now = new Date();
+          window.ProductHistoryState.mobileDraft.scanTime = formatLocalDateTime(now);
+          window.ProductHistoryState.mobileDraft.scannedAt = now.toISOString();
+        }
+        const scanBadgeEl = document.getElementById('mobileScanTimeBadge');
+        if (scanBadgeEl) {
+          scanBadgeEl.textContent = `📷 Scan QR: ${window.ProductHistoryState.mobileDraft.scanTime}`;
+          scanBadgeEl.style.display = 'inline-block';
+        }
         // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
         const inProgress = window.ProductHistoryState.records.find(r => 
           (r.qrCode || '').trim().toLowerCase() === qrTrim &&
@@ -1857,6 +2280,14 @@
           if (modelInp) modelInp.value = found.model;
           const modelSel = document.getElementById('mobileInputModelSelect');
           if (modelSel) modelSel.value = found.model;
+        }
+      } else {
+        window.ProductHistoryState.mobileDraft.scanTime = '';
+        window.ProductHistoryState.mobileDraft.scannedAt = '';
+        const scanBadgeEl = document.getElementById('mobileScanTimeBadge');
+        if (scanBadgeEl) {
+          scanBadgeEl.textContent = '';
+          scanBadgeEl.style.display = 'none';
         }
       }
     }
@@ -1976,6 +2407,8 @@
 
   window.handleClearMobileQr = function() {
     window.ProductHistoryState.mobileDraft.qrCode = '';
+    window.ProductHistoryState.mobileDraft.scanTime = '';
+    window.ProductHistoryState.mobileDraft.scannedAt = '';
     const inp = document.getElementById('mobileInputQrCode');
     if (inp) inp.value = '';
     window.renderProductHistoryView();
@@ -2009,6 +2442,8 @@
     window.ProductHistoryState.mobileDraft = {
       recordId: '',
       qrCode: '',
+      scanTime: '',
+      scannedAt: '',
       model: '',
       stage: 'ASSEMBLY',
       workcell: 'WCA',
@@ -2038,6 +2473,8 @@
     window.ProductHistoryState.mobileDraft = {
       recordId: r.id,
       qrCode: r.qrCode || '',
+      scanTime: r.scanTime || r.timestamp || '',
+      scannedAt: r.scannedAt || r.createdAt || '',
       model: r.model || '',
       stage: r.stage || 'ASSEMBLY',
       workcell: (r.workcell || 'WCA').toUpperCase(),
@@ -2095,12 +2532,21 @@
 
     const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
     const now = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    const timestamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    const timestamp = formatLocalDateTime(now);
+    const existingRec = d.recordId ? window.ProductHistoryState.records.find(r => r.id === d.recordId) : null;
+    const scanTime = d.scanTime || (existingRec && (existingRec.scanTime || existingRec.timestamp)) || timestamp;
+    const scannedAt = d.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || now.toISOString();
+    const resolvedRepairer = (d.repairer && d.repairer !== 'Khách (Chỉ xem)') ? d.repairer : getCurrentUserName();
 
     const record = {
       id: d.recordId || ('PRH_' + Date.now()),
       qrCode,
+      scanTime,
+      scannedAt,
+      statusUpdatedAt: timestamp,
+      completedTime: '',
+      completedAt: '',
+      statusTransition: existingRec ? `${existingRec.status || 'Đang sửa'} ➔ Đang sửa` : 'Tiếp nhận lỗi ➔ Đang sửa',
       model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
       stage: d.stage || 'ASSEMBLY',
       workcell: d.workcell || 'WCA',
@@ -2108,7 +2554,7 @@
       date: d.date || getTodayDateString(),
       shift: d.shift || 'DAY',
       shiftName,
-      repairer: d.repairer || getCurrentUserName(),
+      repairer: resolvedRepairer,
       defectDesc,
       rootCause: d.rootCause || '',
       action: d.action || '',
@@ -2116,13 +2562,13 @@
       status: 'Đang sửa',
       note: d.note || '',
       timestamp,
-      createdAt: new Date().toISOString()
+      createdAt: (existingRec && existingRec.createdAt) || now.toISOString()
     };
 
-    await saveProductRepairRecord(record);
+    const saved = await saveProductRepairRecord(record);
 
-    if (window.showToast) {
-      window.showToast('warning', `🔧 ĐÃ LƯU TIẾP NHẬN: QR [${qrCode}] -> Trạng thái: ĐANG SỬA`);
+    if (window.showToast && saved && saved._synced) {
+      window.showToast('warning', `🔧 ĐÃ LƯU & ĐỒNG BỘ TIẾP NHẬN: QR [${qrCode}] ➔ ĐANG SỬA (Scan lúc ${scanTime})`);
     }
 
     // Làm mới lại draft để sẵn sàng cho sản phẩm tiếp theo
@@ -2130,11 +2576,13 @@
     const keepWc = d.workcell;
     const keepLine = d.line;
     const keepShift = d.shift;
-    const keepRep = d.repairer;
+    const keepRep = resolvedRepairer;
 
     window.ProductHistoryState.mobileDraft = {
       recordId: '',
       qrCode: '',
+      scanTime: '',
+      scannedAt: '',
       model: '',
       stage: keepStage,
       workcell: keepWc,
@@ -2207,22 +2655,42 @@
 
     const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
     const now = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    const timestamp = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    const timestamp = formatLocalDateTime(now);
+    const existingRec = d.recordId ? window.ProductHistoryState.records.find(r => r.id === d.recordId) : null;
+    const scanTime = d.scanTime || (existingRec && (existingRec.scanTime || existingRec.timestamp)) || timestamp;
+    const scannedAt = d.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || now.toISOString();
+    const resolvedRepairer = (d.repairer && d.repairer !== 'Khách (Chỉ xem)') ? d.repairer : getCurrentUserName();
 
     let resultVal = 'OK';
     let statusVal = 'Input Line';
+    let completedTime = timestamp;
+    let completedAt = now.toISOString();
+    let statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Input Line (OK)`;
+
     if (statusType === 'SCRAP') {
       resultVal = 'Hủy (Scrap)';
       statusVal = 'Hủy (Scrap)';
+      completedTime = '';
+      completedAt = '';
+      statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Hủy (Scrap)`;
     } else if (statusType === 'WAITING_PARTS') {
       resultVal = 'Chờ linh kiện';
       statusVal = 'Đang sửa';
+      completedTime = '';
+      completedAt = '';
+      statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Chờ linh kiện`;
     }
 
     const record = {
       id: d.recordId || ('PRH_' + Date.now()),
       qrCode,
+      scanTime,
+      scannedAt,
+      statusUpdatedAt: timestamp,
+      completedTime,
+      completedAt,
+      statusTransition,
+      repairDuration: completedTime ? formatRepairDuration(scanTime, completedTime) : '',
       model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
       stage: d.stage || 'ASSEMBLY',
       workcell: d.workcell || 'WCA',
@@ -2230,7 +2698,7 @@
       date: d.date || getTodayDateString(),
       shift: d.shift || 'DAY',
       shiftName,
-      repairer: d.repairer || getCurrentUserName(),
+      repairer: resolvedRepairer,
       defectDesc,
       rootCause: d.rootCause || (statusType === 'SCRAP' ? 'Hư hỏng không thể phục hồi' : 'PCB NG'),
       action: d.action || (statusType === 'SCRAP' ? 'Báo hủy phế phẩm (Scrap)' : 'Đã sửa chữa và kiểm tra lại'),
@@ -2238,18 +2706,18 @@
       status: statusVal,
       note: d.note || '',
       timestamp,
-      createdAt: new Date().toISOString()
+      createdAt: (existingRec && existingRec.createdAt) || now.toISOString()
     };
 
-    await saveProductRepairRecord(record);
+    const saved = await saveProductRepairRecord(record);
 
-    if (window.showToast) {
+    if (window.showToast && saved && saved._synced) {
       if (statusType === 'OK') {
-        window.showToast('success', `✅ ĐÃ HOÀN TẤT: QR [${qrCode}] -> Đã sửa OK (Input Line)`);
+        window.showToast('success', `✅ ĐÃ HOÀN TẤT & ĐỒNG BỘ: QR [${qrCode}] ➔ OK (Input Line) lúc ${completedTime}`);
       } else if (statusType === 'SCRAP') {
-        window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): QR [${qrCode}]`);
+        window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): QR [${qrCode}] lúc ${timestamp}`);
       } else {
-        window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: QR [${qrCode}]`);
+        window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: QR [${qrCode}] lúc ${timestamp}`);
       }
     }
 
@@ -2258,11 +2726,13 @@
     const keepWc = d.workcell;
     const keepLine = d.line;
     const keepShift = d.shift;
-    const keepRep = d.repairer;
+    const keepRep = resolvedRepairer;
 
     window.ProductHistoryState.mobileDraft = {
       recordId: '',
       qrCode: '',
+      scanTime: '',
+      scannedAt: '',
       model: '',
       stage: keepStage,
       workcell: keepWc,
@@ -2294,45 +2764,170 @@
   };
 
   // ==========================================
-  // CAMERA SCANNER FOR MOBILE INPUT
+  // CAMERA SCANNER FOR MOBILE INPUT (iOS SAFARI + ANDROID CHROME)
   // ==========================================
+  function handleQrDecodedSuccess(rawValue, sourceLabel = 'QR') {
+    const s = window.ProductHistoryState;
+    const cleaned = String(rawValue || '').trim();
+    if (!cleaned) return false;
+
+    const now = new Date();
+    const scanTimeStr = formatLocalDateTime(now);
+    const scannedAtIso = now.toISOString();
+
+    playBeepSound();
+    triggerVibrate();
+    window.handleStopCameraScanner();
+    if (window.showToast) {
+      window.showToast('success', `📱 ĐÃ NHẬN DIỆN ${sourceLabel}: ${cleaned} (${scanTimeStr})`);
+    }
+
+    // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
+    const inProgress = s.records.find(r =>
+      (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase() &&
+      (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+    );
+    if (inProgress) {
+      window.handleEditInMobileDraft(inProgress.id);
+      return true;
+    }
+
+    // Gán mã QR và thời gian Scan QR thực tế vào draft
+    s.mobileDraft.qrCode = cleaned;
+    s.mobileDraft.scanTime = scanTimeStr;
+    s.mobileDraft.scannedAt = scannedAtIso;
+
+    // Tự động tìm model nếu mã này đã từng sửa
+    const existing = s.records.find(r => (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase());
+    if (existing) {
+      if (existing.model) s.mobileDraft.model = existing.model;
+      if (existing.workcell) s.mobileDraft.workcell = existing.workcell;
+      if (existing.line) s.mobileDraft.line = existing.line;
+    }
+
+    window.renderProductHistoryView();
+    return true;
+  }
+
+  async function waitForVideoReadyAndPlay(video) {
+    if (!video) return false;
+    video.muted = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.setAttribute('playsinline', 'true');
+    video.setAttribute('webkit-playsinline', 'true');
+    video.setAttribute('muted', 'true');
+
+    if (video.readyState < 1) {
+      await new Promise(resolve => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          resolve();
+        };
+        video.addEventListener('loadedmetadata', finish, { once: true });
+        setTimeout(finish, 1200);
+      });
+    }
+
+    try {
+      await video.play();
+    } catch (e) {
+      console.warn('Video play retry on iOS:', e);
+    }
+    return true;
+  }
+
   window.handleStartCameraForMobileInput = async function() {
     const s = window.ProductHistoryState;
     if (s.isCameraScanning) return;
 
+    // Kích hoạt AudioContext ngay trong thao tác chạm của người dùng trên iPhone iOS
+    unlockAudioContextForIOS();
+
+    // Giải phóng luồng camera cũ nếu còn tồn tại
+    if (s.mediaStream) {
+      try {
+        s.mediaStream.getTracks().forEach(track => track.stop());
+      } catch (e) {}
+      s.mediaStream = null;
+    }
+
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Trình duyệt không hỗ trợ truy cập Camera trực tiếp. Vui lòng sử dụng nút "Chọn Ảnh QR" hoặc nhập trực tiếp mã.');
+        const httpsNote = (typeof window !== 'undefined' && !window.isSecureContext)
+          ? '\n\nLưu ý cho iPhone/Safari: Vui lòng mở web qua HTTPS (link GitHub/Render) hoặc localhost để Safari cấp quyền Camera.'
+          : '';
+        alert('Trình duyệt không hỗ trợ truy cập Camera trực tiếp. Vui lòng nhập trực tiếp mã QR.' + httpsNote);
         return;
       }
 
+      const constraintsCandidates = [
+        {
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            focusMode: { ideal: 'continuous' }
+          },
+          audio: false
+        },
+        {
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        },
+        {
+          video: true,
+          audio: false
+        }
+      ];
+
+      let stream = null;
+      let lastErr = null;
+      for (let i = 0; i < constraintsCandidates.length; i++) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(constraintsCandidates[i]);
+          if (stream) break;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      if (!stream) {
+        throw lastErr || new Error('Không mở được Camera');
+      }
+
+      // Cố gắng bật chế độ lấy nét liên tục cho iPhone / Android khi hỗ trợ
+      try {
+        const videoTrack = stream.getVideoTracks()[0];
+        if (videoTrack && typeof videoTrack.getCapabilities === 'function' && typeof videoTrack.applyConstraints === 'function') {
+          const caps = videoTrack.getCapabilities();
+          if (caps && Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+            await videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+          }
+        }
+      } catch (e) {}
+
+      s.mediaStream = stream;
       s.isCameraScanning = true;
       window.renderProductHistoryView();
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' } },
-        audio: false
-      });
-      s.mediaStream = stream;
-
-      setTimeout(() => {
+      setTimeout(async () => {
         const video = document.getElementById('mobileCameraVideo');
-        if (video) {
+        if (video && s.isCameraScanning) {
           video.srcObject = stream;
-          video.setAttribute('playsinline', 'true');
-          video.play().then(() => {
+          await waitForVideoReadyAndPlay(video);
+          if (s.isCameraScanning) {
             startScanningLoop(video);
-          }).catch(err => {
-            console.warn('Video play error:', err);
-          });
+          }
         }
-      }, 100);
+      }, 60);
 
     } catch (err) {
       console.error('Lỗi mở camera:', err);
       s.isCameraScanning = false;
       window.renderProductHistoryView();
-      alert('Không thể mở Camera: ' + err.message + '. Hãy cấp quyền Camera cho trình duyệt hoặc dùng nút "Chọn Ảnh QR".');
+      alert('Không thể mở Camera: ' + (err && err.message ? err.message : err) + '. Hãy vào Cài đặt Safari/Trình duyệt -> Cấp quyền Camera cho trang web.');
     }
   };
 
@@ -2353,54 +2948,80 @@
     let detector = null;
     if (window.BarcodeDetector) {
       try {
-        detector = new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13'] });
-      } catch (e) {}
+        detector = new window.BarcodeDetector({ formats: ['qr_code', 'data_matrix', 'code_128', 'ean_13'] });
+      } catch (e) {
+        try {
+          detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        } catch (e2) {}
+      }
+    }
+
+    const hasJsQR = typeof window.jsQR === 'function';
+    const scanCanvas = document.createElement('canvas');
+    const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
+    let tickCount = 0;
+
+    function decodeFrameWithJsQR() {
+      if (!hasJsQR || !scanCtx || !video || video.videoWidth <= 0 || video.videoHeight <= 0) return null;
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+
+      // Luân phiên quét toàn khung (scale <= 720px) và quét vùng trung tâm 60% ở độ phân giải gốc (hữu ích với tem QR nhỏ trên bo mạch iPhone)
+      tickCount++;
+      if (tickCount % 2 === 1) {
+        const scale = Math.min(1, 720 / Math.max(vw, vh));
+        const cw = Math.max(1, Math.round(vw * scale));
+        const ch = Math.max(1, Math.round(vh * scale));
+        scanCanvas.width = cw;
+        scanCanvas.height = ch;
+        scanCtx.drawImage(video, 0, 0, vw, vh, 0, 0, cw, ch);
+        const imgData = scanCtx.getImageData(0, 0, cw, ch);
+        const qrRes = window.jsQR(imgData.data, cw, ch, { inversionAttempts: 'attemptBoth' });
+        if (qrRes && qrRes.data) return qrRes.data;
+      } else {
+        const cropW = Math.max(1, Math.round(vw * 0.62));
+        const cropH = Math.max(1, Math.round(vh * 0.62));
+        const sx = Math.round((vw - cropW) / 2);
+        const sy = Math.round((vh - cropH) / 2);
+        const targetW = Math.min(cropW, 640);
+        const targetH = Math.round((targetW / cropW) * cropH);
+        scanCanvas.width = targetW;
+        scanCanvas.height = targetH;
+        scanCtx.drawImage(video, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+        const imgData = scanCtx.getImageData(0, 0, targetW, targetH);
+        const qrRes = window.jsQR(imgData.data, targetW, targetH, { inversionAttempts: 'attemptBoth' });
+        if (qrRes && qrRes.data) return qrRes.data;
+      }
+      return null;
     }
 
     async function scanLoop() {
-      if (!s.isCameraScanning || !video || video.paused || video.ended) return;
+      if (!s.isCameraScanning || !video || video.ended) return;
 
       try {
-        if (detector && video.readyState === video.HAVE_ENOUGH_DATA) {
-          const codes = await detector.detect(video);
-          if (codes && codes.length > 0) {
-            const rawValue = codes[0].rawValue;
-            if (rawValue) {
-              playBeepSound();
-              triggerVibrate();
-              window.handleStopCameraScanner();
-              if (window.showToast) window.showToast('success', `📱 ĐÃ NHẬN DIỆN QR: ${rawValue}`);
-              
-              // Gán vào draft
-              s.mobileDraft.qrCode = rawValue;
-              
-              // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
-              const inProgress = s.records.find(r => 
-                (r.qrCode || '').trim().toLowerCase() === rawValue.trim().toLowerCase() &&
-                (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
-              );
-              if (inProgress) {
-                window.handleEditInMobileDraft(inProgress.id);
-                return;
-              }
-
-              // Tự động tìm model nếu mã này đã từng sửa
-              const existing = s.records.find(r => (r.qrCode || '').trim().toLowerCase() === rawValue.trim().toLowerCase());
-              if (existing) {
-                if (existing.model) s.mobileDraft.model = existing.model;
-                if (existing.workcell) s.mobileDraft.workcell = existing.workcell;
-                if (existing.line) s.mobileDraft.line = existing.line;
-              }
-              
-              window.renderProductHistoryView();
-              return;
+        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+          // Engine 1: Native BarcodeDetector (Android / Chromium)
+          if (detector) {
+            const codes = await detector.detect(video);
+            if (codes && codes.length > 0 && codes[0].rawValue) {
+              if (handleQrDecodedSuccess(codes[0].rawValue, 'QR')) return;
             }
+          }
+
+          // Engine 2: jsQR Canvas Decoder (iPhone iOS Safari & Cross-browser fallback)
+          const jsQrVal = decodeFrameWithJsQR();
+          if (jsQrVal) {
+            if (handleQrDecodedSuccess(jsQrVal, 'QR')) return;
           }
         }
       } catch (err) {}
 
       if (s.isCameraScanning) {
-        requestAnimationFrame(scanLoop);
+        setTimeout(() => {
+          if (s.isCameraScanning) {
+            requestAnimationFrame(scanLoop);
+          }
+        }, 90);
       }
     }
 
@@ -2412,47 +3033,42 @@
     if (!file) return;
 
     try {
-      if (!window.BarcodeDetector) {
-        const manualCode = prompt('Trình duyệt chưa hỗ trợ quét ảnh QR trực tiếp. Vui lòng nhập mã thiết bị từ ảnh vừa chụp:', file.name.replace(/\.[^/.]+$/, ''));
-        if (manualCode) {
-          window.ProductHistoryState.mobileDraft.qrCode = manualCode.trim();
-          window.renderProductHistoryView();
-        }
-        return;
-      }
-
       const img = new Image();
-      img.src = URL.createObjectURL(file);
+      const objUrl = URL.createObjectURL(file);
+      img.src = objUrl;
       img.onload = async () => {
         try {
-          const detector = new window.BarcodeDetector({ formats: ['qr_code', 'code_128', 'ean_13'] });
-          const codes = await detector.detect(img);
-          if (codes && codes.length > 0) {
-            const rawVal = codes[0].rawValue;
-            playBeepSound();
-            triggerVibrate();
-            if (window.showToast) window.showToast('success', `📱 Đã nhận diện ảnh QR: ${rawVal}`);
-            window.ProductHistoryState.mobileDraft.qrCode = rawVal;
+          if (window.BarcodeDetector) {
+            try {
+              const detector = new window.BarcodeDetector({ formats: ['qr_code', 'data_matrix', 'code_128', 'ean_13'] });
+              const codes = await detector.detect(img);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                handleQrDecodedSuccess(codes[0].rawValue, 'ảnh QR');
+                return;
+              }
+            } catch (eDet) {}
+          }
 
-            const inProgress = window.ProductHistoryState.records.find(r => 
-              (r.qrCode || '').trim().toLowerCase() === rawVal.trim().toLowerCase() &&
-              (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
-            );
-            if (inProgress) {
-              window.handleEditInMobileDraft(inProgress.id);
+          if (typeof window.jsQR === 'function') {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const res = window.jsQR(imgData.data, canvas.width, canvas.height, { inversionAttempts: 'attemptBoth' });
+            if (res && res.data) {
+              handleQrDecodedSuccess(res.data, 'ảnh QR');
               return;
             }
-
-            const existing = window.ProductHistoryState.records.find(r => (r.qrCode || '').trim().toLowerCase() === rawVal.trim().toLowerCase());
-            if (existing && existing.model) {
-              window.ProductHistoryState.mobileDraft.model = existing.model;
-            }
-            window.renderProductHistoryView();
-          } else {
-            alert('Không tìm thấy mã QR trong ảnh vừa chọn. Vui lòng thử chụp lại góc thẳng và rõ nét hơn.');
           }
-        } catch (e) {
-          alert('Lỗi phân tích ảnh QR: ' + e.message);
+
+          alert('Không tìm thấy mã QR trong ảnh vừa chọn. Vui lòng thử chụp lại góc thẳng và rõ nét hơn.');
+        } catch (err2) {
+          alert('Lỗi phân tích ảnh QR: ' + err2.message);
+        } finally {
+          try { URL.revokeObjectURL(objUrl); } catch (er) {}
         }
       };
     } catch (err) {
@@ -2596,12 +3212,18 @@
       localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(window.ProductHistoryState.deleteRequests));
     } catch (e) {}
 
+    if (!isGitHubPagesOrigin()) {
+      try {
+        await fetch('/api/repair-delete-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'submit', request: req })
+        });
+      } catch (e) {}
+    }
+
     try {
-      await fetch('/api/repair-delete-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'submit', request: req })
-      });
+      await syncRepairDeleteRequestToGitHubCloud(req, 'submit');
     } catch (e) {}
 
     window.handleCloseDeleteRequestModal();
@@ -2740,6 +3362,12 @@
 
     // 2. Xóa bản ghi trong records
     const recId = req.recordId;
+    if (window._sessionDeletedRepairIds instanceof Set && recId) {
+      window._sessionDeletedRepairIds.add(recId);
+    }
+    if (window._sessionSavedRepairMap instanceof Map && recId) {
+      window._sessionSavedRepairMap.delete(recId);
+    }
     s.records = s.records.filter(r => r.id !== recId);
 
     try {
@@ -2747,21 +3375,27 @@
       localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(s.deleteRequests));
     } catch (e) {}
 
-    // 3. Gửi API lưu kết quả
-    try {
-      await fetch('/api/repair-delete-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'approve', requestId, adminName })
-      });
-    } catch (e) {}
+    // 3. Gửi API lưu kết quả & đồng bộ GitHub Cloud
+    if (!isGitHubPagesOrigin()) {
+      try {
+        await fetch('/api/repair-delete-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'approve', requestId, adminName })
+        });
+      } catch (e) {}
+
+      try {
+        await fetch('/api/product-repair-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete', id: recId })
+        });
+      } catch (e) {}
+    }
 
     try {
-      await fetch('/api/product-repair-history', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'delete', id: recId })
-      });
+      await syncRepairDeleteRequestToGitHubCloud(requestId, 'approve', { adminName, reviewedAt: req.reviewedAt });
     } catch (e) {}
 
     window.handleCloseAdminDeleteApprovalModal();
@@ -2790,11 +3424,21 @@
       localStorage.setItem('AJAX_REPAIR_DELETE_REQUESTS', JSON.stringify(s.deleteRequests));
     } catch (e) {}
 
+    if (!isGitHubPagesOrigin()) {
+      try {
+        await fetch('/api/repair-delete-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'reject', requestId, adminName, rejectReason: req.rejectReason })
+        });
+      } catch (e) {}
+    }
+
     try {
-      await fetch('/api/repair-delete-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'reject', requestId, adminName, rejectReason: req.rejectReason })
+      await syncRepairDeleteRequestToGitHubCloud(requestId, 'reject', {
+        adminName,
+        reviewedAt: req.reviewedAt,
+        rejectReason: req.rejectReason
       });
     } catch (e) {}
 
@@ -2978,6 +3622,10 @@
     const content = document.getElementById('lifecycleContent');
     if (!modal || !content) return;
 
+    if (modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+
     qrText.textContent = qrCode;
     const matches = window.ProductHistoryState.records
       .filter(r => (r.qrCode || '').trim().toLowerCase() === qrCode.trim().toLowerCase())
@@ -3002,7 +3650,11 @@
         <div class="timeline-container" style="position: relative; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
           <div style="position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: rgba(56, 189, 248, 0.3);"></div>
           
-          ${matches.map((m, idx) => `
+          ${matches.map((m, idx) => {
+            const mScan = m.scanTime || m.timestamp || '';
+            const mOkOrUpd = m.completedTime || ((m.result === 'OK' || m.status === 'Input Line') ? (m.statusUpdatedAt || m.timestamp || '') : (m.statusUpdatedAt && m.statusUpdatedAt !== mScan ? m.statusUpdatedAt : ''));
+            const mDur = (mScan && mOkOrUpd) ? formatRepairDuration(mScan, mOkOrUpd) : '';
+            return `
             <div style="position: relative;">
               <div style="position: absolute; left: -1.5rem; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #38bdf8; border: 3px solid #0f172a; box-shadow: 0 0 8px #38bdf8;"></div>
               
@@ -3012,6 +3664,12 @@
                     Lần ${matches.length - idx}: ${m.stage || 'STAGE'} • ${m.line || 'Line'} (${m.workcell || 'WCA'})
                   </span>
                   <span style="font-size: 0.725rem; color: #94a3b8;">${m.timestamp || m.date} • ${m.shiftName || m.shift}</span>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; font-size: 0.72rem; font-family: monospace; margin-bottom: 0.45rem; background: rgba(15, 23, 42, 0.75); padding: 0.35rem 0.6rem; border-radius: 5px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                  <span style="color: #38bdf8;">📷 Scan QR: <strong>${mScan || '--'}</strong></span>
+                  <span style="color: ${m.completedTime || m.result === 'OK' ? '#34d399' : '#fbbf24'};">🔄 Sửa OK / Chuyển TT: <strong>${mOkOrUpd || 'Chưa hoàn tất'}</strong></span>
+                  ${mDur ? `<span style="color: #a78bfa;">⏱️ ${mDur}</span>` : ''}
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.4rem; font-size: 0.775rem; margin-bottom: 0.45rem;">
@@ -3028,7 +3686,8 @@
                 ${m.note ? `<div style="margin-top: 0.4rem; font-size: 0.725rem; color: #94a3b8; font-style: italic; background: rgba(0,0,0,0.3); padding: 0.3rem 0.5rem; border-radius: 4px;">Ghi chú: ${m.note}</div>` : ''}
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `;
     }
@@ -3044,13 +3703,59 @@
   // ==========================================
   // XUẤT RA SHEET "Repair history" GOOGLE SHEETS
   // ==========================================
+  const REPAIR_EXPORT_HEADERS = [
+    'STT', 'Model', 'QR Code', 'Nội Dung Lỗi', 'Nguyên Nhân',
+    'Cách Xử Lý', 'Kết Quả', 'Hiện trạng', 'Công Đoạn',
+    'Workcell', 'Line', 'Ngày', 'Ca', 'Người Sửa Chữa', 'Ghi Chú',
+    'TG Scan QR', 'TG Sửa OK / Chuyển Trạng Thái', 'Thời Gian Ghi Nhận'
+  ];
+
+  function buildRepairExportMatrix(rows) {
+    return (rows || []).map((r, idx) => [
+      String(idx + 1),
+      r.model || '',
+      r.qrCode || '',
+      r.defectDesc || '',
+      r.rootCause || '',
+      r.action || '',
+      r.result || '',
+      r.status || '',
+      r.stage || '',
+      r.workcell || 'WCA',
+      r.line || '',
+      r.date || '',
+      r.shiftName || (r.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm'),
+      r.repairer || '',
+      r.note || '',
+      r.scanTime || r.timestamp || '',
+      r.completedTime || r.statusUpdatedAt || '',
+      r.timestamp || ''
+    ]);
+  }
+
   window.handleExportRepairCsv = function() {
-    const link = document.createElement('a');
-    link.href = '/api/export-repair-history-sheet';
-    link.download = 'Repair_history_export_' + new Date().toISOString().slice(0,10) + '.csv';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    if (!isGitHubPagesOrigin()) {
+      const link = document.createElement('a');
+      link.href = '/api/export-repair-history-sheet';
+      link.download = 'Repair_history_export_' + new Date().toISOString().slice(0,10) + '.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else {
+      const rows = getFilteredRecords();
+      const matrix = buildRepairExportMatrix(rows);
+      const csvLines = [
+        REPAIR_EXPORT_HEADERS.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','),
+        ...matrix.map(cols => cols.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      ];
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Repair_history_export_' + new Date().toISOString().slice(0,10) + '.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
 
     if (window.showToast) {
       window.showToast('success', '📥 Đã xuất file CSV chuẩn định dạng sheet "Repair history" trong Google Sheets!');
@@ -3059,33 +3764,11 @@
 
   window.handleCopyRepairClipboard = function() {
     const rows = getFilteredRecords();
-    const headers = [
-      'STT', 'Model', 'QR Code', 'Nội Dung Lỗi', 'Nguyên Nhân',
-      'Cách Xử Lý', 'Kết Quả', 'Hiện trạng', 'Công Đoạn',
-      'Workcell', 'Line', 'Ngày', 'Ca', 'Người Sửa Chữa', 'Ghi Chú', 'Thời Gian Ghi Nhận'
+    const matrix = buildRepairExportMatrix(rows);
+    const tsvRows = [
+      REPAIR_EXPORT_HEADERS.join('\t'),
+      ...matrix.map(cols => cols.join('\t'))
     ];
-
-    const tsvRows = [headers.join('\t')];
-    rows.forEach((r, idx) => {
-      tsvRows.push([
-        idx + 1,
-        r.model || '',
-        r.qrCode || '',
-        r.defectDesc || '',
-        r.rootCause || '',
-        r.action || '',
-        r.result || '',
-        r.status || '',
-        r.stage || '',
-        r.workcell || 'WCA',
-        r.line || '',
-        r.date || '',
-        r.shiftName || (r.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm'),
-        r.repairer || '',
-        r.note || '',
-        r.timestamp || ''
-      ].join('\t'));
-    });
 
     navigator.clipboard.writeText(tsvRows.join('\r\n')).then(() => {
       if (window.showToast) {
@@ -3102,9 +3785,10 @@
     if (window.showToast) window.showToast('success', '🔄 Đã làm mới dữ liệu lịch sử sản phẩm');
   };
 
-  // Tự động tải dữ liệu khi trang khởi động
+  // Tự động tải dữ liệu & bật đồng bộ real-time khi trang khởi động
   document.addEventListener('DOMContentLoaded', () => {
     loadProductRepairHistory();
+    startProductRepairAutoSync();
   });
 
 })();
