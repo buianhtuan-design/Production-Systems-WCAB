@@ -128,5 +128,17 @@
     "status": "active",
     "description": "Finisher - Wc b",
     "createdAt": "2026-12-01T13:49:08.280Z"
+  },
+  {
+    "username": "Nguyensang",
+    "fullName": "Nguyennamsang",
+    "employeeId": "15902",
+    "position": "Finisher",
+    "team": "Wc b",
+    "role": "ktv",
+    "password": "sang12345",
+    "status": "active",
+    "description": "Finisher - Wc b",
+    "createdAt": "2026-12-01T13:49:13.788Z"
   }
 ]
