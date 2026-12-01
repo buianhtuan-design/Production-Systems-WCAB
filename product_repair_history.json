@@ -102,31 +102,5 @@
     "note": "",
     "timestamp": "2026-12-01 14:55:26",
     "createdAt": "2026-12-01T07:55:26.257Z"
-  },
-  {
-    "id": "PRH_1796110153589",
-    "qrCode": "31be70fc141",
-    "scanTime": "2026-12-01 14:28:31",
-    "scannedAt": "2026-12-01T07:28:31.338Z",
-    "statusUpdatedAt": "2026-12-01 14:29:13",
-    "completedTime": "",
-    "completedAt": "",
-    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
-    "model": "Ajax StreetSiren (8IN) white (напівфабрикат)",
-    "stage": "ASSEMBLY",
-    "workcell": "WCB",
-    "line": "Line Support",
-    "date": "2026-12-01",
-    "shift": "DAY",
-    "shiftName": "Ca Ngày",
-    "repairer": "Nguyễn Xuân Duy",
-    "defectDesc": "TEST",
-    "rootCause": "",
-    "action": "",
-    "result": "Đang sửa",
-    "status": "Đang sửa",
-    "note": "",
-    "timestamp": "2026-12-01 14:29:13",
-    "createdAt": "2026-12-01T07:29:13.589Z"
   }
 ]
