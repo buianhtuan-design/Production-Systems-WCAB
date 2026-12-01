@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796104037361",
+    "fullName": "Trương Hoàng Anh",
+    "employeeId": "11627",
+    "position": "Line leader",
+    "team": "Team Assembly",
+    "username": "trương.hoang.anh@ajax.systems",
+    "password": "Anh270498",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "2B",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 05:47:17"
+  },
+  {
     "id": "REQ_1796103570669",
     "fullName": "Lê Văn Tráng",
     "employeeId": "AJAX-15348",
