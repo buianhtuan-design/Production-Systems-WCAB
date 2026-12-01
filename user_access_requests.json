@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796131693948",
+    "fullName": "Nguyennamsang",
+    "employeeId": "15902",
+    "position": "Finisher",
+    "team": "Wc b",
+    "username": "Nguyensang",
+    "password": "sang12345",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 13:28:13"
+  },
+  {
     "id": "REQ_1796131684028",
     "fullName": "Phạm Quốc Hoàng",
     "employeeId": "15444",
