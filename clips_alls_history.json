@@ -5664,10 +5664,10 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-01 13:46:05",
+      "archivedAt": "2026-12-01 13:47:05",
       "totalItems": 282,
       "totalPlan": 485822.0,
-      "totalSheetFact": 502149.0,
+      "totalSheetFact": 502332.0,
       "qtyAllDevice": 282,
       "qtyDoneDevice": 256,
       "qtyNotDoneDevice": 26,
@@ -6819,7 +6819,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) black охоронна централь",
           "plan": 74.0,
-          "sheetFact": 78.0,
+          "sheetFact": 79.0,
           "done": 1,
           "isDone": true
         },
@@ -6839,7 +6839,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) white охоронна централь",
           "plan": 606.0,
-          "sheetFact": 600.0,
+          "sheetFact": 604.0,
           "done": 1,
           "isDone": true
         },
@@ -7009,7 +7009,7 @@
           "agg": "Hub 4G",
           "device": "Ajax Hub 4G (8EU/UEU) ASP white охоронна централь",
           "plan": 1834.0,
-          "sheetFact": 1825.0,
+          "sheetFact": 1827.0,
           "done": 1,
           "isDone": true
         },
@@ -7179,7 +7179,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1627.0,
-          "sheetFact": 1627.0,
+          "sheetFact": 1628.0,
           "done": 1,
           "isDone": true
         },
@@ -8149,7 +8149,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 29553.0,
-          "sheetFact": 28407.0,
+          "sheetFact": 28582.0,
           "done": 1,
           "isDone": true
         },
@@ -9641,7 +9641,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) black охоронна централь",
           "plan": 74.0,
-          "sheetFact": 78.0,
+          "sheetFact": 79.0,
           "done": 1,
           "isDone": true
         },
@@ -9661,7 +9661,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (9AU/AUX) white охоронна централь",
           "plan": 606.0,
-          "sheetFact": 600.0,
+          "sheetFact": 604.0,
           "done": 1,
           "isDone": true
         },
@@ -9831,7 +9831,7 @@
           "agg": "Hub 4G",
           "device": "Ajax Hub 4G (8EU/UEU) ASP white охоронна централь",
           "plan": 1834.0,
-          "sheetFact": 1825.0,
+          "sheetFact": 1827.0,
           "done": 1,
           "isDone": true
         },
@@ -10001,7 +10001,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1627.0,
-          "sheetFact": 1627.0,
+          "sheetFact": 1628.0,
           "done": 1,
           "isDone": true
         },
@@ -10971,7 +10971,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 29553.0,
-          "sheetFact": 28407.0,
+          "sheetFact": 28582.0,
           "done": 1,
           "isDone": true
         },
