@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796120914797",
+    "fullName": "Nguyen Tuan Lich",
+    "employeeId": "15424",
+    "position": "Group Ledader",
+    "team": "Assy",
+    "username": "Lich Nguyen",
+    "password": "12345678",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 10:28:34"
+  },
+  {
     "id": "REQ_1796104037361",
     "fullName": "Trương Hoàng Anh",
     "employeeId": "11627",
