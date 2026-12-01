@@ -159,6 +159,9 @@
     // Camera scanner
     isCameraScanning: false,
     mediaStream: null,
+    cameraZoom: 1,
+    cameraDeviceId: '',
+    availableCameras: [],
     editingRecordId: null,
     lastSyncInfo: '',
 
@@ -899,11 +902,15 @@
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    if (Date.now() - _lastProductRepairPullAt > 5000 && !(window.ProductHistoryState && window.ProductHistoryState.isCameraScanning)) {
-      loadProductRepairHistory(true);
+    const s = window.ProductHistoryState;
+    const activeVideo = document.getElementById('mobileCameraVideo');
+    if (s && s.isCameraScanning && s.mediaStream && activeVideo && activeVideo.srcObject === s.mediaStream) {
+      return;
     }
 
-    const s = window.ProductHistoryState;
+    if (Date.now() - _lastProductRepairPullAt > 5000 && !(s && s.isCameraScanning)) {
+      loadProductRepairHistory(true);
+    }
     const activeSubView = s.activeSubView || 'summary';
     const isAuthorized = canUserInputData();
     const currentUserRole = getCurrentUserRole();
@@ -1143,25 +1150,45 @@
           ${s.isCameraScanning ? `
             <!-- KHUNG CAMERA HOẠT ĐỘNG TRỰC TIẾP TRÊN MOBILE -->
             <div style="text-align: center;">
-              <div style="font-size: 0.85rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+              <div style="font-size: 0.85rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
                 <span class="pulse-dot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ef4444;"></span>
                 <span>ĐANG BẬT CAMERA QUÉT MÃ QR...</span>
               </div>
+              <div id="mobileCameraStatusText" style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.5rem;">
+                📷 Đang khởi động camera...
+              </div>
 
-              <div style="position: relative; width: 100%; max-width: 420px; height: 260px; margin: 0 auto; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid #38bdf8;">
-                <video id="mobileCameraVideo" autoplay playsinline webkit-playsinline muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+              <div style="position: relative; width: 100%; max-width: 420px; height: 280px; margin: 0 auto; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid #38bdf8;">
+                <video id="mobileCameraVideo" autoplay playsinline webkit-playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(${s.cameraZoom === 2 ? 1.85 : 1}); transition: transform 0.2s ease;"></video>
+
+                <!-- Nút chạm phát thủ công nếu iOS Safari chặn autoplay -->
+                <button
+                  type="button"
+                  id="mobileCameraTapPlayBtn"
+                  onclick="window.handleRetryCameraPlay()"
+                  style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.72); color: #fff; border: none; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; z-index: 5;"
+                >
+                  <span style="font-size: 2rem;">▶️</span>
+                  <span style="font-weight: 800; font-size: 0.9rem; color: #38bdf8;">Chạm để hiển thị Camera trên iPhone</span>
+                </button>
                 
                 <!-- Laser scan animation -->
-                <div style="position: absolute; inset: 15px; border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 10px; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div style="position: absolute; inset: 15px; border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 10px; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 3;">
                   <div style="width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #34d399, transparent); box-shadow: 0 0 12px #34d399; animation: scanLaserAnim 1.8s infinite ease-in-out;"></div>
                   <div style="margin-top: auto; margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; color: #34d399; background: rgba(0,0,0,0.65); padding: 0.15rem 0.5rem; border-radius: 4px;">
-                    Hướng camera iPhone / Android về mã QR trên sản phẩm
+                    Hướng camera iPhone / Android về mã QR / DataMatrix trên sản phẩm
                   </div>
                 </div>
               </div>
 
-              <div style="margin-top: 0.75rem; display: flex; justify-content: center; gap: 0.5rem;">
-                <button type="button" class="btn" onclick="window.handleStopCameraScanner()" style="padding: 0.45rem 1.15rem; background: rgba(239, 68, 68, 0.25); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 6px; font-weight: 700; cursor: pointer;">
+              <div style="margin-top: 0.75rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="btn" onclick="window.handleToggleCameraZoom()" style="padding: 0.45rem 0.85rem; background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.8rem;">
+                  🔍 Zoom ${s.cameraZoom === 2 ? '1x' : '2x'}
+                </button>
+                <button type="button" class="btn" onclick="window.handleSwitchCameraDevice()" style="padding: 0.45rem 0.85rem; background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.8rem;">
+                  🔄 Đổi Camera
+                </button>
+                <button type="button" class="btn" onclick="window.handleStopCameraScanner()" style="padding: 0.45rem 1.05rem; background: rgba(239, 68, 68, 0.25); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.8rem;">
                   ✕ Đóng Camera
                 </button>
               </div>
@@ -2809,44 +2836,158 @@
     return true;
   }
 
-  async function waitForVideoReadyAndPlay(video) {
-    if (!video) return false;
+  function prepareVideoElementForIOS(video) {
+    if (!video) return;
     video.muted = true;
+    video.defaultMuted = true;
     video.playsInline = true;
     video.autoplay = true;
     video.setAttribute('playsinline', 'true');
     video.setAttribute('webkit-playsinline', 'true');
     video.setAttribute('muted', 'true');
-
-    if (video.readyState < 1) {
-      await new Promise(resolve => {
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          resolve();
-        };
-        video.addEventListener('loadedmetadata', finish, { once: true });
-        setTimeout(finish, 1200);
-      });
-    }
-
-    try {
-      await video.play();
-    } catch (e) {
-      console.warn('Video play retry on iOS:', e);
-    }
-    return true;
+    video.setAttribute('autoplay', 'true');
   }
 
-  window.handleStartCameraForMobileInput = async function() {
-    const s = window.ProductHistoryState;
-    if (s.isCameraScanning) return;
+  function updateCameraStatusUI(statusText, showTapBtn = false) {
+    const statusEl = document.getElementById('mobileCameraStatusText');
+    if (statusEl && statusText) statusEl.textContent = statusText;
+    const tapBtn = document.getElementById('mobileCameraTapPlayBtn');
+    if (tapBtn) tapBtn.style.display = showTapBtn ? 'flex' : 'none';
+  }
 
-    // Kích hoạt AudioContext ngay trong thao tác chạm của người dùng trên iPhone iOS
+  function buildZXingReader() {
+    if (!window.ZXing || typeof window.ZXing.MultiFormatReader !== 'function') return null;
+    try {
+      const reader = new window.ZXing.MultiFormatReader();
+      if (window.ZXing.DecodeHintType && window.ZXing.BarcodeFormat) {
+        const hints = new Map();
+        hints.set(window.ZXing.DecodeHintType.TRY_HARDER, true);
+        hints.set(window.ZXing.DecodeHintType.POSSIBLE_FORMATS, [
+          window.ZXing.BarcodeFormat.QR_CODE,
+          window.ZXing.BarcodeFormat.DATA_MATRIX,
+          window.ZXing.BarcodeFormat.CODE_128,
+          window.ZXing.BarcodeFormat.CODE_39,
+          window.ZXing.BarcodeFormat.EAN_13,
+          window.ZXing.BarcodeFormat.AZTEC
+        ]);
+        reader.setHints(hints);
+      }
+      return reader;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function decodeCanvasWithEngines(canvas, ctx, zxingReader) {
+    if (!canvas || !ctx || canvas.width <= 0 || canvas.height <= 0) return null;
+
+    if (typeof window.jsQR === 'function') {
+      try {
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const qrRes = window.jsQR(imgData.data, canvas.width, canvas.height, { inversionAttempts: 'attemptBoth' });
+        if (qrRes && qrRes.data) return { data: qrRes.data, format: 'QR' };
+      } catch (e) {}
+    }
+
+    if (zxingReader && window.ZXing && window.ZXing.HTMLCanvasElementLuminanceSource && window.ZXing.BinaryBitmap && window.ZXing.HybridBinarizer) {
+      try {
+        const source = new window.ZXing.HTMLCanvasElementLuminanceSource(canvas);
+        const bitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(source));
+        const res = zxingReader.decode(bitmap);
+        if (res && typeof res.getText === 'function' && res.getText()) {
+          return { data: res.getText(), format: 'QR/2D' };
+        }
+      } catch (e) {
+        if (typeof window.ZXing.InvertedLuminanceSource === 'function') {
+          try {
+            const source = new window.ZXing.HTMLCanvasElementLuminanceSource(canvas);
+            const invSource = new window.ZXing.InvertedLuminanceSource(source);
+            const invBitmap = new window.ZXing.BinaryBitmap(new window.ZXing.HybridBinarizer(invSource));
+            const resInv = zxingReader.decode(invBitmap);
+            if (resInv && typeof resInv.getText === 'function' && resInv.getText()) {
+              return { data: resInv.getText(), format: 'QR/2D' };
+            }
+          } catch (e2) {}
+        }
+      } finally {
+        try { if (typeof zxingReader.reset === 'function') zxingReader.reset(); } catch (e3) {}
+      }
+    }
+    return null;
+  }
+
+  window.handleRetryCameraPlay = async function() {
+    const s = window.ProductHistoryState;
+    const video = document.getElementById('mobileCameraVideo');
+    if (!video) return;
+    prepareVideoElementForIOS(video);
+    if (s.mediaStream && video.srcObject !== s.mediaStream) {
+      video.srcObject = s.mediaStream;
+    }
+    try {
+      await video.play();
+      updateCameraStatusUI(`🎥 Camera đã bật (${video.videoWidth || '?'}×${video.videoHeight || '?'}) — Đưa mã QR vào khung`, false);
+    } catch (err) {
+      updateCameraStatusUI('⚠️ Safari chặn tự phát — hãy kiểm tra quyền Camera', true);
+    }
+  };
+
+  window.handleToggleCameraZoom = function() {
+    const s = window.ProductHistoryState;
+    s.cameraZoom = s.cameraZoom === 2 ? 1 : 2;
+    const video = document.getElementById('mobileCameraVideo');
+    if (video) {
+      video.style.transform = `scale(${s.cameraZoom === 2 ? 1.85 : 1})`;
+    }
+    try {
+      if (s.mediaStream) {
+        const track = s.mediaStream.getVideoTracks()[0];
+        if (track && typeof track.getCapabilities === 'function' && typeof track.applyConstraints === 'function') {
+          const caps = track.getCapabilities();
+          if (caps && caps.zoom) {
+            const targetZoom = s.cameraZoom === 2 ? Math.min(caps.zoom.max || 2, 2) : (caps.zoom.min || 1);
+            track.applyConstraints({ advanced: [{ zoom: targetZoom }] }).catch(() => {});
+          }
+        }
+      }
+    } catch (e) {}
+    const zoomBtns = document.querySelectorAll('button[onclick="window.handleToggleCameraZoom()"]');
+    zoomBtns.forEach(btn => { btn.textContent = `🔍 Zoom ${s.cameraZoom === 2 ? '1x' : '2x'}`; });
+    if (window.showToast) {
+      window.showToast('info', s.cameraZoom === 2 ? '🔍 Đã bật Zoom 2x để quét tem QR nhỏ' : '🔍 Đã chuyển về Zoom 1x');
+    }
+  };
+
+  window.handleSwitchCameraDevice = async function() {
+    const s = window.ProductHistoryState;
+    try {
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.enumerateDevices === 'function') {
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        const cams = devs.filter(d => d.kind === 'videoinput');
+        if (cams.length > 0) s.availableCameras = cams;
+      }
+    } catch (e) {}
+
+    const cams = s.availableCameras || [];
+    if (cams.length <= 1) {
+      if (window.showToast) window.showToast('info', 'Thiết bị hiện chỉ báo 1 ống kính khả dụng');
+      return;
+    }
+
+    const curIdx = cams.findIndex(c => c.deviceId === s.cameraDeviceId);
+    const nextCam = cams[(curIdx + 1) % cams.length];
+    s.cameraDeviceId = nextCam.deviceId;
+    s.isCameraScanning = false;
+    await window.handleStartCameraForMobileInput(nextCam.deviceId);
+  };
+
+  window.handleStartCameraForMobileInput = async function(overrideDeviceId = null) {
+    const s = window.ProductHistoryState;
+    if (s.isCameraScanning && !overrideDeviceId) return;
+
+    // Kích hoạt AudioContext & render trước khung <video> đồng bộ ngay trong cú chạm để giữ quyền phát của iPhone Safari
     unlockAudioContextForIOS();
 
-    // Giải phóng luồng camera cũ nếu còn tồn tại
     if (s.mediaStream) {
       try {
         s.mediaStream.getTracks().forEach(track => track.stop());
@@ -2854,34 +2995,46 @@
       s.mediaStream = null;
     }
 
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      const httpsNote = (typeof window !== 'undefined' && !window.isSecureContext)
+        ? '\n\nLưu ý cho iPhone/Safari: Vui lòng mở web qua HTTPS (link GitHub/Render) hoặc localhost để Safari cấp quyền Camera.'
+        : '';
+      alert('Trình duyệt không hỗ trợ truy cập Camera trực tiếp. Vui lòng nhập trực tiếp mã QR.' + httpsNote);
+      return;
+    }
+
+    // Dựng trước DOM <video> và kích hoạt gesture đồng bộ cho iOS WebKit trước khi await getUserMedia
+    s.isCameraScanning = true;
+    const existingVid = document.getElementById('mobileCameraVideo');
+    if (existingVid) existingVid.srcObject = null;
+    window.renderProductHistoryView();
+
+    const syncVideo = document.getElementById('mobileCameraVideo');
+    if (syncVideo) {
+      prepareVideoElementForIOS(syncVideo);
+      try { syncVideo.play().catch(() => {}); } catch (e) {}
+    }
+
     try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        const httpsNote = (typeof window !== 'undefined' && !window.isSecureContext)
-          ? '\n\nLưu ý cho iPhone/Safari: Vui lòng mở web qua HTTPS (link GitHub/Render) hoặc localhost để Safari cấp quyền Camera.'
-          : '';
-        alert('Trình duyệt không hỗ trợ truy cập Camera trực tiếp. Vui lòng nhập trực tiếp mã QR.' + httpsNote);
-        return;
+      const targetDeviceId = typeof overrideDeviceId === 'string' && overrideDeviceId ? overrideDeviceId : (s.cameraDeviceId || '');
+      const constraintsCandidates = [];
+
+      if (targetDeviceId) {
+        constraintsCandidates.push({
+          video: { deviceId: { exact: targetDeviceId }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        constraintsCandidates.push({
+          video: { deviceId: { exact: targetDeviceId } },
+          audio: false
+        });
       }
 
-      const constraintsCandidates = [
-        {
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-            focusMode: { ideal: 'continuous' }
-          },
-          audio: false
-        },
-        {
-          video: { facingMode: { ideal: 'environment' } },
-          audio: false
-        },
-        {
-          video: true,
-          audio: false
-        }
-      ];
+      constraintsCandidates.push(
+        { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+        { video: { facingMode: 'environment' }, audio: false },
+        { video: true, audio: false }
+      );
 
       let stream = null;
       let lastErr = null;
@@ -2897,31 +3050,51 @@
         throw lastErr || new Error('Không mở được Camera');
       }
 
-      // Cố gắng bật chế độ lấy nét liên tục cho iPhone / Android khi hỗ trợ
+      if (!s.isCameraScanning) {
+        try { stream.getTracks().forEach(track => track.stop()); } catch (e) {}
+        return;
+      }
+
+      // Lưu deviceId thực tế & bật lấy nét liên tục (trên thiết bị hỗ trợ)
       try {
         const videoTrack = stream.getVideoTracks()[0];
-        if (videoTrack && typeof videoTrack.getCapabilities === 'function' && typeof videoTrack.applyConstraints === 'function') {
-          const caps = videoTrack.getCapabilities();
-          if (caps && Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
-            await videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+        if (videoTrack) {
+          const settings = typeof videoTrack.getSettings === 'function' ? videoTrack.getSettings() : null;
+          if (settings && settings.deviceId) s.cameraDeviceId = settings.deviceId;
+          if (typeof videoTrack.getCapabilities === 'function' && typeof videoTrack.applyConstraints === 'function') {
+            const caps = videoTrack.getCapabilities();
+            if (caps && Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+              videoTrack.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+            }
           }
+        }
+        if (navigator.mediaDevices && typeof navigator.mediaDevices.enumerateDevices === 'function') {
+          navigator.mediaDevices.enumerateDevices().then(devs => {
+            s.availableCameras = devs.filter(d => d.kind === 'videoinput');
+          }).catch(() => {});
         }
       } catch (e) {}
 
       s.mediaStream = stream;
-      s.isCameraScanning = true;
-      window.renderProductHistoryView();
 
-      setTimeout(async () => {
-        const video = document.getElementById('mobileCameraVideo');
-        if (video && s.isCameraScanning) {
-          video.srcObject = stream;
-          await waitForVideoReadyAndPlay(video);
-          if (s.isCameraScanning) {
-            startScanningLoop(video);
-          }
+      let video = document.getElementById('mobileCameraVideo');
+      if (!video) {
+        window.renderProductHistoryView();
+        video = document.getElementById('mobileCameraVideo');
+      }
+
+      if (video && s.isCameraScanning) {
+        prepareVideoElementForIOS(video);
+        video.srcObject = stream;
+        try {
+          await video.play();
+          updateCameraStatusUI('🎥 Đang quét mã QR / DataMatrix...', false);
+        } catch (playErr) {
+          console.warn('Video play error on iOS:', playErr);
+          updateCameraStatusUI('⚠️ Chạm vào khung video bên dưới để bật hình ảnh Camera', true);
         }
-      }, 60);
+        startScanningLoop(video);
+      }
 
     } catch (err) {
       console.error('Lỗi mở camera:', err);
@@ -2956,51 +3129,57 @@
       }
     }
 
-    const hasJsQR = typeof window.jsQR === 'function';
+    const zxingReader = buildZXingReader();
     const scanCanvas = document.createElement('canvas');
     const scanCtx = scanCanvas.getContext('2d', { willReadFrequently: true });
     let tickCount = 0;
 
-    function decodeFrameWithJsQR() {
-      if (!hasJsQR || !scanCtx || !video || video.videoWidth <= 0 || video.videoHeight <= 0) return null;
+    function scanVideoCanvasFrame() {
+      if (!scanCtx || !video || video.videoWidth <= 0 || video.videoHeight <= 0) return null;
       const vw = video.videoWidth;
       const vh = video.videoHeight;
-
-      // Luân phiên quét toàn khung (scale <= 720px) và quét vùng trung tâm 60% ở độ phân giải gốc (hữu ích với tem QR nhỏ trên bo mạch iPhone)
       tickCount++;
-      if (tickCount % 2 === 1) {
-        const scale = Math.min(1, 720 / Math.max(vw, vh));
+
+      // Nếu bật Zoom 2x hoặc tick chẵn: quét vùng trung tâm phóng đại để bắt tem QR nhỏ / bo mạch
+      if (s.cameraZoom === 2 || tickCount % 2 === 0) {
+        const cropRatio = s.cameraZoom === 2 ? 0.5 : 0.65;
+        const cropW = Math.max(1, Math.round(vw * cropRatio));
+        const cropH = Math.max(1, Math.round(vh * cropRatio));
+        const sx = Math.round((vw - cropW) / 2);
+        const sy = Math.round((vh - cropH) / 2);
+        const targetW = Math.min(cropW, 720);
+        const targetH = Math.round((targetW / cropW) * cropH);
+        scanCanvas.width = targetW;
+        scanCanvas.height = targetH;
+        scanCtx.drawImage(video, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
+      } else {
+        const scale = Math.min(1, 800 / Math.max(vw, vh));
         const cw = Math.max(1, Math.round(vw * scale));
         const ch = Math.max(1, Math.round(vh * scale));
         scanCanvas.width = cw;
         scanCanvas.height = ch;
         scanCtx.drawImage(video, 0, 0, vw, vh, 0, 0, cw, ch);
-        const imgData = scanCtx.getImageData(0, 0, cw, ch);
-        const qrRes = window.jsQR(imgData.data, cw, ch, { inversionAttempts: 'attemptBoth' });
-        if (qrRes && qrRes.data) return qrRes.data;
-      } else {
-        const cropW = Math.max(1, Math.round(vw * 0.62));
-        const cropH = Math.max(1, Math.round(vh * 0.62));
-        const sx = Math.round((vw - cropW) / 2);
-        const sy = Math.round((vh - cropH) / 2);
-        const targetW = Math.min(cropW, 640);
-        const targetH = Math.round((targetW / cropW) * cropH);
-        scanCanvas.width = targetW;
-        scanCanvas.height = targetH;
-        scanCtx.drawImage(video, sx, sy, cropW, cropH, 0, 0, targetW, targetH);
-        const imgData = scanCtx.getImageData(0, 0, targetW, targetH);
-        const qrRes = window.jsQR(imgData.data, targetW, targetH, { inversionAttempts: 'attemptBoth' });
-        if (qrRes && qrRes.data) return qrRes.data;
       }
-      return null;
+
+      // Chạy ZXing ở mỗi 2 tick để giải mã cả DataMatrix & Code128 mà vẫn giữ khung hình mượt trên iPhone
+      return decodeCanvasWithEngines(scanCanvas, scanCtx, tickCount % 2 === 1 ? zxingReader : null);
     }
 
     async function scanLoop() {
       if (!s.isCameraScanning || !video || video.ended) return;
 
       try {
-        if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
-          // Engine 1: Native BarcodeDetector (Android / Chromium)
+        if (video.paused && video.srcObject) {
+          updateCameraStatusUI('⚠️ Chạm vào khung bên dưới để tiếp tục Camera', true);
+        } else if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
+          const engines = [
+            detector ? 'Native' : '',
+            typeof window.jsQR === 'function' ? 'jsQR' : '',
+            zxingReader ? 'ZXing' : ''
+          ].filter(Boolean).join('+');
+          updateCameraStatusUI(`🎥 ${video.videoWidth}×${video.videoHeight} • Đang quét (${engines || 'Canvas'})`, false);
+
+          // Engine 1: Native BarcodeDetector (Android Chrome / Desktop Chromium)
           if (detector) {
             const codes = await detector.detect(video);
             if (codes && codes.length > 0 && codes[0].rawValue) {
@@ -3008,10 +3187,10 @@
             }
           }
 
-          // Engine 2: jsQR Canvas Decoder (iPhone iOS Safari & Cross-browser fallback)
-          const jsQrVal = decodeFrameWithJsQR();
-          if (jsQrVal) {
-            if (handleQrDecodedSuccess(jsQrVal, 'QR')) return;
+          // Engine 2 & 3: jsQR + ZXing MultiFormatReader (iPhone iOS Safari & Cross-browser)
+          const decoded = scanVideoCanvasFrame();
+          if (decoded && decoded.data) {
+            if (handleQrDecodedSuccess(decoded.data, decoded.format || 'QR')) return;
           }
         }
       } catch (err) {}
@@ -3049,19 +3228,17 @@
             } catch (eDet) {}
           }
 
-          if (typeof window.jsQR === 'function') {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
-            const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const res = window.jsQR(imgData.data, canvas.width, canvas.height, { inversionAttempts: 'attemptBoth' });
-            if (res && res.data) {
-              handleQrDecodedSuccess(res.data, 'ảnh QR');
-              return;
-            }
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const decoded = decodeCanvasWithEngines(canvas, ctx, buildZXingReader());
+          if (decoded && decoded.data) {
+            handleQrDecodedSuccess(decoded.data, 'ảnh QR');
+            return;
           }
 
           alert('Không tìm thấy mã QR trong ảnh vừa chọn. Vui lòng thử chụp lại góc thẳng và rõ nét hơn.');
