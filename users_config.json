@@ -80,5 +80,17 @@
     "status": "active",
     "createdAt": "2026-11-30T17:24:28.000Z",
     "description": "WC - Fire"
+  },
+  {
+    "username": "pham.trong",
+    "fullName": "Pham Trong",
+    "employeeId": "18034",
+    "position": "Finisher",
+    "team": "WC B",
+    "role": "ktv",
+    "password": "12345678",
+    "status": "active",
+    "description": "Finisher - WC B",
+    "createdAt": "2026-12-01T05:37:08.641Z"
   }
 ]
