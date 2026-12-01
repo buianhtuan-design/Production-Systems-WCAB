@@ -8,11 +8,12 @@ const DEFAULT_CONFIG = {
   asGid: '826027730',   // As Form (Assembly Planning)
   htGid: '136756709',   // HT Form (Hoan Thien & Packaging)
   fttGid: '954480354',  // FTT & Quality Testing
-  dataMassGid: '1404131818', // Data_Mass Master Production Schedule
+  dataMassGid: '1404131818', // Data_Mass WCB Master Production Schedule
+  dataMassWcaGid: '251923726', // Data_Mass WCA Master Production Schedule
   manpowerGid: '1491986705', // Man-SFPD Live Manpower
   autoSyncMinutes: 2,   // 2 mins continuous auto-sync
   autoSyncEnabled: true,
-  configVersion: 2
+  configVersion: 3
 };
 
 window.SyncService = {
@@ -48,10 +49,11 @@ window.SyncService = {
       try {
         const parsed = JSON.parse(saved);
         const merged = { ...DEFAULT_CONFIG, ...parsed };
-        // Nâng cấp từ cấu hình cũ (mặc định 5 phút) sang chu kỳ đồng bộ liên tục 2 phút
-        if (!parsed.configVersion || parsed.configVersion < 2) {
+        // Nâng cấp từ cấu hình cũ sang phiên bản mới (đồng bộ 2 phút & giữ GID Data_Mass WCA)
+        if (!parsed.configVersion || parsed.configVersion < DEFAULT_CONFIG.configVersion) {
           merged.autoSyncMinutes = DEFAULT_CONFIG.autoSyncMinutes;
           merged.autoSyncEnabled = true;
+          merged.dataMassWcaGid = parsed.dataMassWcaGid || DEFAULT_CONFIG.dataMassWcaGid;
           merged.configVersion = DEFAULT_CONFIG.configVersion;
           try {
             localStorage.setItem('AJAX_PROPLAN_CONFIG', JSON.stringify(merged));
@@ -135,7 +137,8 @@ window.SyncService = {
     const directUrl = `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`;
     const gvizUrl = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}&t=${Date.now()}`;
     const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`;
-    const isDataMass = String(gid) === String(this.config.dataMassGid);
+    const wcaGid = this.config.dataMassWcaGid || DEFAULT_CONFIG.dataMassWcaGid;
+    const isDataMass = String(gid) === String(this.config.dataMassGid) || String(gid) === String(wcaGid);
 
     const tryFetchCsv = async (url, fetchOpts, rejectShortGviz) => {
       try {
@@ -416,12 +419,26 @@ window.SyncService = {
         parsedFttData = this.parseFttData(this.parseCSV(fttCSV));
       } catch (e) {}
 
-      // Fetch Data_Mass (Master Production Schedule - Stages, Daily Fact/Plan, Weekly Cycle)
+      // Fetch Data_Mass WCB + WCA (Master Production Schedule - Stages, Daily Fact/Plan, Weekly Cycle)
+      let parsedDataMassV01 = null;
       try {
         if (this.config.dataMassGid) {
           const dataMassCSV = await this.fetchSheetCSV(this.config.dataMassGid);
           const dataMassRows = this.parseCSV(dataMassCSV);
           parsedDataMass = this.parseDataMass(dataMassRows);
+          if (parsedDataMass) {
+            parsedDataMass.version = 'V00';
+            const wcaGid = this.config.dataMassWcaGid || DEFAULT_CONFIG.dataMassWcaGid;
+            if (wcaGid) {
+              try {
+                const wcaCsv = await this.fetchSheetCSV(wcaGid);
+                const wcaRows = this.parseCSV(wcaCsv);
+                parsedDataMassV01 = this.buildDatamassV01FromWca(parsedDataMass, wcaRows);
+              } catch (wcaErr) {
+                console.warn('Data_Mass WCA sync error:', wcaErr);
+              }
+            }
+          }
         }
       } catch (dmErr) {
         console.warn('Data_Mass sync error:', dmErr);
@@ -450,12 +467,31 @@ window.SyncService = {
       this.lastSyncTime = new Date();
       localStorage.setItem('AJAX_PROPLAN_LAST_SYNC', this.lastSyncTime.toISOString());
 
+      // Đồng bộ dataset V00 & V01 (WCA + WCB độc lập) trước khi cập nhật AppStore
+      let dataMassForStore = parsedDataMass;
+      if (parsedDataMass && parsedDataMass.weeks && parsedDataMass.weeks.length > 0) {
+        const staticBase = window.DATAMASS_DATA_V01 || window.DEFAULT_DATAMASS_DATA || {};
+        ['manpowerSheet', 'assemblyCapacity', 'hardtestCapacity', 'massHistory', 'clipsAlls'].forEach(extKey => {
+          if (!parsedDataMass[extKey] && staticBase[extKey]) parsedDataMass[extKey] = staticBase[extKey];
+          if (parsedDataMassV01 && !parsedDataMassV01[extKey] && staticBase[extKey]) {
+            parsedDataMassV01[extKey] = staticBase[extKey];
+          }
+        });
+        window.DATAMASS_DATA_V00 = parsedDataMass;
+        window.DEFAULT_DATAMASS_DATA = parsedDataMass;
+        if (parsedDataMassV01 && Array.isArray(parsedDataMassV01.items) && parsedDataMassV01.items.length > 0) {
+          window.DATAMASS_DATA_V01 = parsedDataMassV01;
+        }
+        const activeVer = (window.AppStore && window.AppStore.appVersion) || 'V01';
+        dataMassForStore = (activeVer === 'V01' && parsedDataMassV01) ? parsedDataMassV01 : parsedDataMass;
+      }
+
       // Save to store (bảo toàn stock1C, manpowerSheet, capacity...)
       window.AppStore.updateLiveCloudData({
         asPlan: parsedAsData,
         htPlan: parsedHtData,
         fttStats: parsedFttData,
-        dataMass: parsedDataMass
+        dataMass: dataMassForStore
       });
       if (parsedManpower && window.AppStore && typeof window.AppStore.notify === 'function') {
         window.AppStore.notify();
@@ -678,16 +714,15 @@ window.SyncService = {
         tw.days.forEach(d => {
           const raw = r[d.col] ? r[d.col].trim().replace(/,/g, '') : '';
           const num = parseFloat(raw) || 0;
-          if (num !== 0) {
-            const rounded = Math.round(num * 10) / 10;
-            if (d.shift === 'Day' || d.shift === 'Night') {
-              mpItem.daily[`${d.date}_${d.shift}`] = rounded;
-              mpItem.daily[d.date] = Math.round(((mpItem.daily[d.date] || 0) + rounded) * 10) / 10;
-            } else {
-              mpItem.daily[d.date] = rounded;
-              mpItem.daily[`${d.date}_Day`] = Math.round(rounded * 0.6 * 10) / 10;
-              mpItem.daily[`${d.date}_Night`] = Math.round((rounded - Math.round(rounded * 0.6 * 10) / 10) * 10) / 10;
-            }
+          const rounded = Math.round(num * 10) / 10;
+          if (d.shift === 'Day' || d.shift === 'Night') {
+            mpItem.daily[`${d.date}_${d.shift}`] = rounded;
+            mpItem.daily[d.date] = Math.round(((mpItem.daily[d.date] || 0) + rounded) * 10) / 10;
+          } else if (rounded !== 0) {
+            mpItem.daily[d.date] = rounded;
+            const dVal = Math.round(rounded * 0.6 * 10) / 10;
+            mpItem.daily[`${d.date}_Day`] = dVal;
+            mpItem.daily[`${d.date}_Night`] = Math.round((rounded - dVal) * 10) / 10;
           }
         });
       });
@@ -698,53 +733,23 @@ window.SyncService = {
     const itemsDict = {};
     for (let r_idx = 40; r_idx < rows.length; r_idx++) {
       const r = rows[r_idx];
-      if (r.length < 8) continue;
-      let stage, pname, pnameEng, specCode, fpArticule, lastStep, model, pkey, normKey, normName, norm;
-      const col8Key = (r[8] || '').trim().toLowerCase();
-      if (r.length > 8 && (col8Key === 'plan' || col8Key === 'fact')) {
-        stage = (r[0] || '').trim();
-        pname = (r[1] || '').trim();
-        pnameEng = (r[2] || '').trim();
-        specCode = (r[3] || '').trim();
-        fpArticule = (r[5] || '').trim();
-        lastStep = (r[6] || '').trim();
-        model = (r[7] || '').trim();
-        pkey = col8Key;
-        normKey = (r[9] || '').trim();
-        normName = (r[10] || '').trim();
-        norm = parseFloat((r[11] || '').trim().replace(/,/g, '')) || 0;
-      } else {
-        stage = (r[0] || '').trim();
-        pname = (r[1] || '').trim();
-        pnameEng = (r[2] || '').trim();
-        specCode = (r[3] || '').trim();
-        fpArticule = (r[4] || '').trim();
-        lastStep = (r[5] || '').trim();
-        model = (r[6] || '').trim();
-        pkey = (r[7] || '').trim().toLowerCase();
-        normKey = (r[8] || '').trim();
-        normName = (r[9] || '').trim();
-        norm = parseFloat((r[10] || '').trim().replace(/,/g, '')) || 0;
-      }
+      const meta = this._parseDataMassItemMeta(r);
+      if (!meta) continue;
 
-      if (!stage || !pname || (pkey !== 'plan' && pkey !== 'fact')) continue;
-      if (pname.toLowerCase() === 'people' || pname.toLowerCase() === 'hours') continue;
-
-      const normKeyShort = normKey.includes(' - ') ? normKey.split(' - ').pop().trim() : normKey;
-      const key = `${stage}|||${model}|||${pname}`;
+      const key = `${meta.stage}|||${meta.model}|||${meta.productName1C}`;
       if (!itemsDict[key]) {
         itemsDict[key] = {
-          stage,
-          model,
-          productName1C: pname,
-          productNameEnglish: pnameEng,
-          specCode,
-          fpArticule,
-          normKey,
-          normKeyShort,
-          lastStep,
-          norm,
-          normName,
+          stage: meta.stage,
+          model: meta.model,
+          productName1C: meta.productName1C,
+          productNameEnglish: meta.productNameEnglish,
+          specCode: meta.specCode,
+          fpArticule: meta.fpArticule,
+          normKey: meta.normKey,
+          normKeyShort: meta.normKeyShort,
+          lastStep: meta.lastStep,
+          norm: meta.norm,
+          normName: meta.normName,
           plan: {},
           fact: {},
           planDay: {},
@@ -753,32 +758,16 @@ window.SyncService = {
           factNight: {}
         };
       } else {
-        if (lastStep && !itemsDict[key].lastStep) itemsDict[key].lastStep = lastStep;
-        if (normKey && !itemsDict[key].normKey) {
-          itemsDict[key].normKey = normKey;
-          itemsDict[key].normKeyShort = normKeyShort;
+        if (meta.lastStep && !itemsDict[key].lastStep) itemsDict[key].lastStep = meta.lastStep;
+        if (meta.normKey && !itemsDict[key].normKey) {
+          itemsDict[key].normKey = meta.normKey;
+          itemsDict[key].normKeyShort = meta.normKeyShort;
         }
       }
 
       targetWeeks.forEach(tw => {
         tw.days.forEach(d => {
-          const raw = r[d.col] ? r[d.col].trim().replace(/,/g, '') : '';
-          const num = parseFloat(raw) || 0;
-          if (num > 0) {
-            const rounded = Math.round(num);
-            if (d.shift === 'Day') {
-              itemsDict[key][`${pkey}Day`][d.date] = (itemsDict[key][`${pkey}Day`][d.date] || 0) + rounded;
-              itemsDict[key][pkey][d.date] = (itemsDict[key][pkey][d.date] || 0) + rounded;
-            } else if (d.shift === 'Night') {
-              itemsDict[key][`${pkey}Night`][d.date] = (itemsDict[key][`${pkey}Night`][d.date] || 0) + rounded;
-              itemsDict[key][pkey][d.date] = (itemsDict[key][pkey][d.date] || 0) + rounded;
-            } else {
-              itemsDict[key][pkey][d.date] = (itemsDict[key][pkey][d.date] || 0) + rounded;
-              const dVal = Math.round(rounded * 0.6);
-              itemsDict[key][`${pkey}Day`][d.date] = (itemsDict[key][`${pkey}Day`][d.date] || 0) + dVal;
-              itemsDict[key][`${pkey}Night`][d.date] = (itemsDict[key][`${pkey}Night`][d.date] || 0) + (rounded - dVal);
-            }
-          }
+          this._accumulateShiftItemValue(itemsDict[key], meta.pkey, d.date, d.shift, r[d.col]);
         });
       });
     }
@@ -791,12 +780,413 @@ window.SyncService = {
     const pad2 = n => String(n).padStart(2, '0');
     const vStamp = Number(`${dtNow.getFullYear()}${pad2(dtNow.getMonth() + 1)}${pad2(dtNow.getDate())}${pad2(dtNow.getHours())}${pad2(dtNow.getMinutes())}`);
     return {
+      version: 'V00',
       dates: Array.from(validDates),
       weeks: targetWeeks,
       manpower,
       items,
       _v: vStamp,
       _fromBrowserCsv: true
+    };
+  },
+
+  // Bóc tách metadata chung 1 dòng Model item trong cả Data_Mass WCB & WCA
+  _parseDataMassItemMeta(r) {
+    if (!r || r.length < 8) return null;
+    let stage, pname, pnameEng, specCode, fpArticule, lastStep, model, pkey, normKey, normName, norm;
+    const col8Key = (r[8] || '').trim().toLowerCase();
+    if (r.length > 8 && (col8Key === 'plan' || col8Key === 'fact')) {
+      stage = (r[0] || '').trim();
+      pname = (r[1] || '').trim();
+      pnameEng = (r[2] || '').trim();
+      specCode = (r[3] || '').trim();
+      fpArticule = (r[5] || '').trim();
+      lastStep = (r[6] || '').trim();
+      model = (r[7] || '').trim();
+      pkey = col8Key;
+      normKey = (r[9] || '').trim();
+      normName = (r[10] || '').trim();
+      norm = parseFloat((r[11] || '').trim().replace(/,/g, '')) || 0;
+    } else {
+      stage = (r[0] || '').trim();
+      pname = (r[1] || '').trim();
+      pnameEng = (r[2] || '').trim();
+      specCode = (r[3] || '').trim();
+      fpArticule = (r[4] || '').trim();
+      lastStep = (r[5] || '').trim();
+      model = (r[6] || '').trim();
+      pkey = (r[7] || '').trim().toLowerCase();
+      normKey = (r[8] || '').trim();
+      normName = (r[9] || '').trim();
+      norm = parseFloat((r[10] || '').trim().replace(/,/g, '')) || 0;
+    }
+
+    if (!stage || !pname || (pkey !== 'plan' && pkey !== 'fact')) return null;
+    if (pname.toLowerCase() === 'people' || pname.toLowerCase() === 'hours') return null;
+
+    const normKeyShort = normKey.includes(' - ') ? normKey.split(' - ').pop().trim() : normKey;
+    return {
+      stage,
+      model,
+      productName1C: pname,
+      productNameEnglish: pnameEng,
+      specCode,
+      fpArticule,
+      lastStep,
+      pkey,
+      normKey,
+      normKeyShort,
+      normName,
+      norm
+    };
+  },
+
+  // Cộng dồn giá trị sản lượng theo ca Day / Night vào item
+  _accumulateShiftItemValue(targetObj, pkey, dateStr, shift, rawCell) {
+    const raw = rawCell ? String(rawCell).trim().replace(/,/g, '') : '';
+    const num = parseFloat(raw) || 0;
+    if (num <= 0) return;
+    const rounded = Math.round(num);
+    if (shift === 'Day') {
+      targetObj[`${pkey}Day`][dateStr] = (targetObj[`${pkey}Day`][dateStr] || 0) + rounded;
+      targetObj[pkey][dateStr] = (targetObj[pkey][dateStr] || 0) + rounded;
+    } else if (shift === 'Night') {
+      targetObj[`${pkey}Night`][dateStr] = (targetObj[`${pkey}Night`][dateStr] || 0) + rounded;
+      targetObj[pkey][dateStr] = (targetObj[pkey][dateStr] || 0) + rounded;
+    } else {
+      targetObj[pkey][dateStr] = (targetObj[pkey][dateStr] || 0) + rounded;
+      const dVal = Math.round(rounded * 0.6);
+      targetObj[`${pkey}Day`][dateStr] = (targetObj[`${pkey}Day`][dateStr] || 0) + dVal;
+      targetObj[`${pkey}Night`][dateStr] = (targetObj[`${pkey}Night`][dateStr] || 0) + (rounded - dVal);
+    }
+  },
+
+  // Tạo Dataset V01 chuẩn xác trên trình duyệt: WCB (Data_Mass WCB) & WCA (Data_Mass WCA) độc lập từ 27/11/2026
+  buildDatamassV01FromWca(dataV00, wcaRows) {
+    if (!dataV00) return null;
+    const emptyBranch = () => ({ plan: {}, fact: {}, planDay: {}, planNight: {}, factDay: {}, factNight: {} });
+    const toStdDate = (dStr) => {
+      const p = String(dStr || '').split('/');
+      if (p.length !== 3) return String(dStr || '');
+      return `${String(Number(p[2])).padStart(4, '0')}-${String(Number(p[0])).padStart(2, '0')}-${String(Number(p[1])).padStart(2, '0')}`;
+    };
+    const normalizeWcaDate = (valStr) => {
+      const s = String(valStr || '').trim();
+      if (!s || s.toLowerCase().includes('deviation')) return '';
+      if (s.includes('.')) {
+        const p = s.split('.');
+        if (p.length === 3 && /^\d+$/.test(p[0])) return `${Number(p[1])}/${Number(p[0])}/${Number(p[2])}`;
+      } else if (s.includes('/')) {
+        const p = s.split('/');
+        if (p.length === 3 && /^\d+$/.test(p[0])) return `${Number(p[0])}/${Number(p[1])}/${Number(p[2])}`;
+      }
+      return '';
+    };
+    const normMpStage = (s) => {
+      const clean = String(s || '').trim();
+      return clean.toUpperCase() === 'UF PRINT' ? 'UF Print' : clean;
+    };
+
+    if (!wcaRows || wcaRows.length < 5) {
+      return { ...dataV00, version: 'V01' };
+    }
+
+    const r2A = wcaRows[1] || [];
+    const r3A = wcaRows[2] || [];
+    const wcaDateCols = [];
+    const wcaSeenDates = new Set();
+    const wcaOrderedDates = [];
+    for (let c = 13; c < r2A.length; c++) {
+      const dtFmt = normalizeWcaDate(r2A[c]);
+      if (!dtFmt) continue;
+      const shift = (r3A[c] || '').trim();
+      wcaDateCols.push({ date: dtFmt, shift, col: c });
+      if (!wcaSeenDates.has(dtFmt)) {
+        wcaSeenDates.add(dtFmt);
+        wcaOrderedDates.push(dtFmt);
+      }
+    }
+
+    const validDatesV01 = [...(dataV00.dates || [])];
+    const seenV01 = new Set(validDatesV01);
+    const extraWcaDays = [];
+    wcaOrderedDates.forEach(dtFmt => {
+      if (!seenV01.has(dtFmt)) {
+        seenV01.add(dtFmt);
+        validDatesV01.push(dtFmt);
+        extraWcaDays.push({ date: dtFmt, col: -1, shift: '' });
+      }
+    });
+    validDatesV01.sort((a, b) => toStdDate(a).localeCompare(toStdDate(b)));
+
+    const weeksV01 = (dataV00.weeks || []).map(w => ({ ...w, days: (w.days || []).map(d => ({ ...d })) }));
+    if (extraWcaDays.length > 0) {
+      const pad2 = n => String(n).padStart(2, '0');
+      for (let i = 0; i < extraWcaDays.length; i += 7) {
+        const chunk = extraWcaDays.slice(i, i + 7);
+        const dFirst = chunk[0].date.split('/');
+        const dLast = chunk[chunk.length - 1].date.split('/');
+        const lbl = `${pad2(dFirst[1])}/${pad2(dFirst[0])}-${pad2(dLast[1])}/${pad2(dLast[0])}`;
+        weeksV01.push({ label: lbl, summaryCol: -1, days: chunk });
+      }
+    }
+
+    const SPLIT_CUTOFF_STD = '2026-11-27';
+
+    // Tự động nhận diện hàng Model đầu tiên trong Data_Mass WCA (hiện từ hàng 24)
+    let firstWcaItemIdx = wcaRows.length;
+    for (let idxScan = 3; idxScan < wcaRows.length; idxScan++) {
+      if (this._parseDataMassItemMeta(wcaRows[idxScan])) {
+        firstWcaItemIdx = idxScan;
+        break;
+      }
+    }
+
+    // 1. Nhân lực WCA (từ hàng 4 đến ngay trước dòng Model đầu tiên)
+    const wcaMpMap = {};
+    const wcaSplitDates = [];
+    for (let rIdx = 3; rIdx < firstWcaItemIdx; rIdx++) {
+      const r = wcaRows[rIdx];
+      const stage = normMpStage(r[0]);
+      const metric = (r[1] || '').trim() || 'People';
+      if (!stage) continue;
+      const k = `${stage}|||${metric}`;
+      if (!wcaMpMap[k]) wcaMpMap[k] = { stage, metric, daily: {} };
+      const daily = wcaMpMap[k].daily;
+
+      wcaDateCols.forEach(({ date: dtFmt, shift, col: colA }) => {
+        if (toStdDate(dtFmt) < SPLIT_CUTOFF_STD || colA >= r.length) return;
+        const raw = (r[colA] || '').trim().replace(/,/g, '');
+        if (!raw) return;
+        const num = parseFloat(raw);
+        if (!isFinite(num) || num <= 0) return;
+        const rounded = Math.round(num * 10) / 10;
+        if (shift === 'Day' || shift === 'Night') {
+          daily[`${dtFmt}_${shift}`] = rounded;
+          daily[dtFmt] = Math.round(((daily[dtFmt] || 0) + rounded) * 10) / 10;
+          wcaSplitDates.push({ daily, dtFmt });
+        } else {
+          daily[dtFmt] = rounded;
+          const dVal = Math.round(rounded * 0.6 * 10) / 10;
+          daily[`${dtFmt}_Day`] = dVal;
+          daily[`${dtFmt}_Night`] = Math.round((rounded - dVal) * 10) / 10;
+        }
+      });
+    }
+
+    // Ghi rõ 0 cho ca còn lại của ngày chỉ chạy 1 ca ở WCA
+    wcaSplitDates.forEach(({ daily, dtFmt }) => {
+      if (daily[`${dtFmt}_Day`] !== undefined && daily[`${dtFmt}_Night`] === undefined) {
+        daily[`${dtFmt}_Night`] = 0;
+      }
+      if (daily[`${dtFmt}_Night`] !== undefined && daily[`${dtFmt}_Day`] === undefined) {
+        daily[`${dtFmt}_Day`] = 0;
+      }
+    });
+
+    // 2. Toàn bộ Model Items WCA (từ firstWcaItemIdx trở đi)
+    const staticV01Ref = window.DATAMASS_DATA_V01 || dataV00;
+    const stockLookup = new Map();
+    (staticV01Ref.items || []).forEach(sIt => {
+      const sPn = sIt.productName1C || '';
+      stockLookup.set(`${sIt.stage}|||${sIt.model || ''}|||${sPn}`, sIt);
+      stockLookup.set(`${sIt.stage}|||${sPn}`, sIt);
+    });
+
+    const wcaItemsDict = {};
+    for (let rIdx = firstWcaItemIdx; rIdx < wcaRows.length; rIdx++) {
+      const r = wcaRows[rIdx];
+      const meta = this._parseDataMassItemMeta(r);
+      if (!meta) continue;
+      const kFull = `${meta.stage}|||${meta.model}|||${meta.productName1C}`;
+      if (!wcaItemsDict[kFull]) {
+        const refMatch = stockLookup.get(kFull) || stockLookup.get(`${meta.stage}|||${meta.productName1C}`);
+        wcaItemsDict[kFull] = {
+          stage: meta.stage,
+          model: meta.model,
+          productName1C: meta.productName1C,
+          productNameEnglish: meta.productNameEnglish,
+          specCode: meta.specCode,
+          fpArticule: meta.fpArticule,
+          normKey: meta.normKey,
+          normKeyShort: meta.normKeyShort,
+          lastStep: meta.lastStep,
+          norm: meta.norm,
+          normName: meta.normName,
+          stock1C: refMatch ? (refMatch.stock1C || 0) : 0,
+          stock1CWarehouses: refMatch && refMatch.stock1CWarehouses ? refMatch.stock1CWarehouses : {},
+          ...emptyBranch()
+        };
+      } else {
+        if (meta.lastStep && !wcaItemsDict[kFull].lastStep) wcaItemsDict[kFull].lastStep = meta.lastStep;
+        if (meta.normKey && !wcaItemsDict[kFull].normKey) {
+          wcaItemsDict[kFull].normKey = meta.normKey;
+          wcaItemsDict[kFull].normKeyShort = meta.normKeyShort;
+        }
+        if (!wcaItemsDict[kFull].norm && meta.norm > 0) wcaItemsDict[kFull].norm = meta.norm;
+      }
+
+      wcaDateCols.forEach(({ date: dtFmt, shift, col: colA }) => {
+        if (toStdDate(dtFmt) < SPLIT_CUTOFF_STD || colA >= r.length) return;
+        this._accumulateShiftItemValue(wcaItemsDict[kFull], meta.pkey, dtFmt, shift, r[colA]);
+      });
+    }
+
+    const wcaByFull = {};
+    const wcaByPname = {};
+    Object.entries(wcaItemsDict).forEach(([kWca, objWca]) => {
+      if (Object.keys(objWca.plan).length === 0 && Object.keys(objWca.fact).length === 0) return;
+      wcaByFull[kWca] = objWca;
+      const kp = `${objWca.stage}|||${objWca.productName1C}`;
+      if (!wcaByPname[kp]) wcaByPname[kp] = [kWca, objWca];
+    });
+
+    // 3. Kết hợp WCB + WCA độc lập cho V01 + giữ toàn bộ Model riêng của WCA
+    const itemsV01 = [];
+    const matchedWcaKeys = new Set();
+    (dataV00.items || []).forEach(it => {
+      const kExact = `${it.stage}|||${it.model}|||${it.productName1C}`;
+      let wcaMatch = wcaByFull[kExact] || null;
+      if (wcaMatch) {
+        matchedWcaKeys.add(kExact);
+      } else {
+        const kpInfo = wcaByPname[`${it.stage}|||${it.productName1C}`];
+        if (kpInfo) {
+          matchedWcaKeys.add(kpInfo[0]);
+          wcaMatch = kpInfo[1];
+        }
+      }
+
+      const wcaBranch = emptyBranch();
+      const wcbBranch = emptyBranch();
+      const allBranch = emptyBranch();
+      const allDates = new Set([
+        ...Object.keys(it.plan || {}),
+        ...Object.keys(it.fact || {}),
+        ...(wcaMatch ? Object.keys(wcaMatch.plan || {}) : []),
+        ...(wcaMatch ? Object.keys(wcaMatch.fact || {}) : [])
+      ]);
+
+      allDates.forEach(d => {
+        const bPd = (it.planDay && it.planDay[d]) || 0;
+        const bPn = (it.planNight && it.planNight[d]) || 0;
+        const bP = (it.plan && it.plan[d]) || 0;
+        const bFd = (it.factDay && it.factDay[d]) || 0;
+        const bFn = (it.factNight && it.factNight[d]) || 0;
+        const bF = (it.fact && it.fact[d]) || 0;
+
+        if (toStdDate(d) < SPLIT_CUTOFF_STD) {
+          if (bPd) { wcbBranch.planDay[d] = bPd; allBranch.planDay[d] = bPd; }
+          if (bPn) { wcbBranch.planNight[d] = bPn; allBranch.planNight[d] = bPn; }
+          if (bP)  { wcbBranch.plan[d] = bP; allBranch.plan[d] = bP; }
+          if (bFd) { wcbBranch.factDay[d] = bFd; allBranch.factDay[d] = bFd; }
+          if (bFn) { wcbBranch.factNight[d] = bFn; allBranch.factNight[d] = bFn; }
+          if (bF)  { wcbBranch.fact[d] = bF; allBranch.fact[d] = bF; }
+        } else {
+          const aPd = wcaMatch && wcaMatch.planDay ? (wcaMatch.planDay[d] || 0) : 0;
+          const aPn = wcaMatch && wcaMatch.planNight ? (wcaMatch.planNight[d] || 0) : 0;
+          const aP  = wcaMatch && wcaMatch.plan ? (wcaMatch.plan[d] || 0) : 0;
+          const aFd = wcaMatch && wcaMatch.factDay ? (wcaMatch.factDay[d] || 0) : 0;
+          const aFn = wcaMatch && wcaMatch.factNight ? (wcaMatch.factNight[d] || 0) : 0;
+          const aF  = wcaMatch && wcaMatch.fact ? (wcaMatch.fact[d] || 0) : 0;
+
+          if (aPd > 0) wcaBranch.planDay[d] = aPd;
+          if (aPn > 0) wcaBranch.planNight[d] = aPn;
+          if (aP > 0)  wcaBranch.plan[d] = aP;
+          if (aFd > 0) wcaBranch.factDay[d] = aFd;
+          if (aFn > 0) wcaBranch.factNight[d] = aFn;
+          if (aF > 0)  wcaBranch.fact[d] = aF;
+
+          if (bPd > 0) wcbBranch.planDay[d] = bPd;
+          if (bPn > 0) wcbBranch.planNight[d] = bPn;
+          if (bP > 0)  wcbBranch.plan[d] = bP;
+          if (bFd > 0) wcbBranch.factDay[d] = bFd;
+          if (bFn > 0) wcbBranch.factNight[d] = bFn;
+          if (bF > 0)  wcbBranch.fact[d] = bF;
+
+          if (bPd + aPd > 0) allBranch.planDay[d] = bPd + aPd;
+          if (bPn + aPn > 0) allBranch.planNight[d] = bPn + aPn;
+          if (bP + aP > 0)   allBranch.plan[d] = bP + aP;
+          if (bFd + aFd > 0) allBranch.factDay[d] = bFd + aFd;
+          if (bFn + aFn > 0) allBranch.factNight[d] = bFn + aFn;
+          if (bF + aF > 0)   allBranch.fact[d] = bF + aF;
+        }
+      });
+
+      const refStock = stockLookup.get(kExact) || stockLookup.get(`${it.stage}|||${it.productName1C}`);
+      itemsV01.push({
+        ...it,
+        stock1C: it.stock1C || (refStock ? (refStock.stock1C || 0) : 0),
+        stock1CWarehouses: it.stock1CWarehouses || (refStock && refStock.stock1CWarehouses ? refStock.stock1CWarehouses : {}),
+        ...allBranch,
+        wca: wcaBranch,
+        wcb: wcbBranch
+      });
+    });
+
+    Object.entries(wcaByFull).forEach(([kWca, wcaObj]) => {
+      if (matchedWcaKeys.has(kWca)) return;
+      itemsV01.push({
+        ...wcaObj,
+        wca: {
+          plan: { ...wcaObj.plan },
+          fact: { ...wcaObj.fact },
+          planDay: { ...wcaObj.planDay },
+          planNight: { ...wcaObj.planNight },
+          factDay: { ...wcaObj.factDay },
+          factNight: { ...wcaObj.factNight }
+        },
+        wcb: emptyBranch()
+      });
+    });
+
+    // 4. Kết hợp Manpower WCB + WCA cho V01
+    const wcbMpMap = {};
+    const orderedKeys = [];
+    (dataV00.manpower || []).forEach(m => {
+      const k = `${normMpStage(m.stage)}|||${m.metric}`;
+      wcbMpMap[k] = m;
+      if (!orderedKeys.includes(k)) orderedKeys.push(k);
+    });
+    Object.keys(wcaMpMap).forEach(k => {
+      if (!orderedKeys.includes(k)) orderedKeys.push(k);
+    });
+
+    const manpowerV01 = orderedKeys.map(k => {
+      const [stg, met] = k.split('|||');
+      const wcbRaw = (wcbMpMap[k] && wcbMpMap[k].daily) || {};
+      const wcaRaw = (wcaMpMap[k] && wcaMpMap[k].daily) || {};
+      const mV01 = { stage: stg, metric: met, daily: {}, daily_wca: {}, daily_wcb: {} };
+      const allDKeys = new Set([...Object.keys(wcbRaw), ...Object.keys(wcaRaw)]);
+      allDKeys.forEach(dKey => {
+        const baseD = dKey.split('_')[0];
+        const wcbV = wcbRaw[dKey];
+        if (toStdDate(baseD) < SPLIT_CUTOFF_STD) {
+          if (wcbV !== undefined && wcbV !== null) {
+            mV01.daily_wcb[dKey] = wcbV;
+            mV01.daily[dKey] = wcbV;
+          }
+        } else {
+          const wcaV = wcaRaw[dKey];
+          if (wcbV !== undefined && wcbV !== null) mV01.daily_wcb[dKey] = Math.round(Number(wcbV) * 10) / 10;
+          if (wcaV !== undefined && wcaV !== null) mV01.daily_wca[dKey] = Math.round(Number(wcaV) * 10) / 10;
+          if ((wcbV !== undefined && wcbV !== null) || (wcaV !== undefined && wcaV !== null)) {
+            const bNum = wcbV !== undefined && wcbV !== null ? Number(wcbV) : 0;
+            const aNum = wcaV !== undefined && wcaV !== null ? Number(wcaV) : 0;
+            mV01.daily[dKey] = Math.round((bNum + aNum) * 10) / 10;
+          }
+        }
+      });
+      return mV01;
+    });
+
+    return {
+      ...dataV00,
+      version: 'V01',
+      dates: validDatesV01,
+      weeks: weeksV01,
+      items: itemsV01,
+      manpower: manpowerV01
     };
   },
 

@@ -1242,7 +1242,84 @@ def fetch_and_parse_bom(ctx):
             jf.write('window.BOM_MASTER_DATA = ' + json.dumps(bom_by_product, ensure_ascii=False) + ';\n')
     return bom_by_product
 
-def sync_datamass():
+def _lookup_inventory_1c_for_item(inventory_1c_data, stage, pname, pnameEng, normKeyShort):
+    matched_stock = 0.0
+    matched_whs = {}
+    if not inventory_1c_data or 'items' not in inventory_1c_data:
+        return matched_stock, matched_whs
+
+    inv_map = inventory_1c_data['items']
+    all_nomens_set = set(inventory_1c_data.get('allNomens', []))
+    matched_inv = None
+
+    if pname in inv_map:
+        matched_inv = inv_map[pname]
+    elif pnameEng and pnameEng in inv_map:
+        matched_inv = inv_map[pnameEng]
+    elif pname in all_nomens_set or (pnameEng and pnameEng in all_nomens_set):
+        matched_inv = None
+    else:
+        pname_clean = pname.replace('(BOT)', '').replace('(TOP)', '').strip()
+        if pname_clean in inv_map:
+            matched_inv = inv_map[pname_clean]
+        elif pname_clean in all_nomens_set:
+            matched_inv = None
+        elif normKeyShort and normKeyShort != '-':
+            st = stage.upper()
+            if 'SMD' in st or 'LAQ' in st or 'DIP' in st:
+                for n, data_obj in inv_map.items():
+                    if normKeyShort in n:
+                        if ('SMD' in st or 'LAQ' in st) and ('board with components' in n or 'плата з комп' in n):
+                            matched_inv = data_obj
+                            break
+                        elif 'DIP' in st and ('_DIP' in n):
+                            matched_inv = data_obj
+                            break
+    if matched_inv:
+        matched_stock = matched_inv.get('total', 0.0)
+        matched_whs = matched_inv.get('warehouses', {})
+    return matched_stock, matched_whs
+
+
+def _parse_datamass_item_metadata(r):
+    if len(r) > 8 and r[8].strip().lower() in ['plan', 'fact']:
+        stage = r[0].strip()
+        pname = r[1].strip()
+        pnameEng = r[2].strip() if len(r) > 2 else ''
+        specCode = r[3].strip() if len(r) > 3 else ''
+        fpArticule = r[5].strip() if len(r) > 5 else ''
+        lastStep = r[6].strip() if len(r) > 6 else ''
+        model = r[7].strip() if len(r) > 7 else ''
+        pkey = r[8].strip().lower()
+        normKey = r[9].strip() if len(r) > 9 else ''
+        normName = r[10].strip() if len(r) > 10 else ''
+        try:
+            norm = float(r[11].replace(',', '').strip()) if len(r) > 11 else 0.0
+        except Exception:
+            norm = 0.0
+    else:
+        stage = r[0].strip() if len(r) > 0 else ''
+        pname = r[1].strip() if len(r) > 1 else ''
+        pnameEng = r[2].strip() if len(r) > 2 else ''
+        specCode = r[3].strip() if len(r) > 3 else ''
+        fpArticule = r[4].strip() if len(r) > 4 else ''
+        lastStep = r[5].strip() if len(r) > 5 else ''
+        model = r[6].strip() if len(r) > 6 else ''
+        pkey = r[7].strip().lower() if len(r) > 7 else ''
+        normKey = r[8].strip() if len(r) > 8 else ''
+        normName = r[9].strip() if len(r) > 9 else ''
+        try:
+            norm = float(r[10].replace(',', '').strip()) if len(r) > 10 else 0.0
+        except Exception:
+            norm = 0.0
+    return stage, pname, pnameEng, specCode, fpArticule, lastStep, model, pkey, normKey, normName, norm
+
+
+def _empty_item_branches():
+    return {'plan': {}, 'fact': {}, 'planDay': {}, 'planNight': {}, 'factDay': {}, 'factNight': {}}
+
+
+def sync_datamass(push_github=True):
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
@@ -1533,37 +1610,7 @@ def sync_datamass():
         if row_num < 41:
             continue
         r = all_rows[r_idx]
-        # Tự động thích ứng với cấu trúc cột của sheet Data_Mass (hỗ trợ cả cột 8 lẫn cột 7 cho plan/fact)
-        if len(r) > 8 and r[8].strip().lower() in ['plan', 'fact']:
-            stage = r[0].strip()
-            pname = r[1].strip()
-            pnameEng = r[2].strip() if len(r) > 2 else ''
-            specCode = r[3].strip() if len(r) > 3 else ''
-            fpArticule = r[5].strip() if len(r) > 5 else ''
-            lastStep = r[6].strip() if len(r) > 6 else ''
-            model = r[7].strip() if len(r) > 7 else ''
-            pkey = r[8].strip().lower()
-            normKey = r[9].strip() if len(r) > 9 else ''
-            normName = r[10].strip() if len(r) > 10 else ''
-            try:
-                norm = float(r[11].replace(',', '').strip()) if len(r) > 11 else 0.0
-            except:
-                norm = 0.0
-        else:
-            stage = r[0].strip()
-            pname = r[1].strip()
-            pnameEng = r[2].strip() if len(r) > 2 else ''
-            specCode = r[3].strip() if len(r) > 3 else ''
-            fpArticule = r[4].strip() if len(r) > 4 else ''
-            lastStep = r[5].strip() if len(r) > 5 else ''
-            model = r[6].strip() if len(r) > 6 else ''
-            pkey = r[7].strip().lower() if len(r) > 7 else ''
-            normKey = r[8].strip() if len(r) > 8 else ''
-            normName = r[9].strip() if len(r) > 9 else ''
-            try:
-                norm = float(r[10].replace(',', '').strip()) if len(r) > 10 else 0.0
-            except:
-                norm = 0.0
+        stage, pname, pnameEng, specCode, fpArticule, lastStep, model, pkey, normKey, normName, norm = _parse_datamass_item_metadata(r)
 
         if not stage or not pname or pkey not in ['plan', 'fact']:
             continue
@@ -1573,45 +1620,7 @@ def sync_datamass():
 
         # Tách Norm Key: ví dụ "DoorProtect - DP.011.MBR.001v3" -> lấy sau dấu - thành "DP.011.MBR.001v3"
         normKeyShort = normKey.split(' - ')[-1].strip() if ' - ' in normKey else normKey.strip()
-
-        # Tra cứu tồn kho WIP từ Inventory 1C
-        matched_stock = 0.0
-        matched_whs = {}
-        if inventory_1c_data and 'items' in inventory_1c_data:
-            inv_map = inventory_1c_data['items']
-            all_nomens_set = set(inventory_1c_data.get('allNomens', []))
-            matched_inv = None
-
-            # 1. Khớp chính xác tên tiếng Ukraine hoặc tên tiếng Anh
-            if pname in inv_map:
-                matched_inv = inv_map[pname]
-            elif pnameEng and pnameEng in inv_map:
-                matched_inv = inv_map[pnameEng]
-            elif pname in all_nomens_set or (pnameEng and pnameEng in all_nomens_set):
-                # Mã này có trong danh mục 1C nhưng số tồn bằng 0 -> giữ nguyên 0, không mượn tồn của mã khác
-                matched_inv = None
-            else:
-                # 2. Khớp sau khi bỏ hậu tố phụ (BOT)/(TOP)
-                pname_clean = pname.replace('(BOT)', '').replace('(TOP)', '').strip()
-                if pname_clean in inv_map:
-                    matched_inv = inv_map[pname_clean]
-                elif pname_clean in all_nomens_set:
-                    matched_inv = None
-                elif normKeyShort and normKeyShort != '-':
-                    # Chỉ fallback cho công đoạn phôi mạch dùng chung (SMD, LAQ, DIP thô)
-                    st = stage.upper()
-                    if 'SMD' in st or 'LAQ' in st or 'DIP' in st:
-                        for n, data_obj in inv_map.items():
-                            if normKeyShort in n:
-                                if ('SMD' in st or 'LAQ' in st) and ('board with components' in n or 'плата з комп' in n):
-                                    matched_inv = data_obj
-                                    break
-                                elif 'DIP' in st and ('_DIP' in n):
-                                    matched_inv = data_obj
-                                    break
-            if matched_inv:
-                matched_stock = matched_inv.get('total', 0.0)
-                matched_whs = matched_inv.get('warehouses', {})
+        matched_stock, matched_whs = _lookup_inventory_1c_for_item(inventory_1c_data, stage, pname, pnameEng, normKeyShort)
 
         key = f'{stage}|||{model}|||{pname}'
         if key not in itemsDict:
@@ -1629,12 +1638,7 @@ def sync_datamass():
                 'normName': normName,
                 'stock1C': matched_stock,
                 'stock1CWarehouses': matched_whs,
-                'plan': {},
-                'fact': {},
-                'planDay': {},
-                'planNight': {},
-                'factDay': {},
-                'factNight': {}
+                **_empty_item_branches()
             }
         else:
             if lastStep and not itemsDict[key].get('lastStep'):
@@ -1687,7 +1691,9 @@ def sync_datamass():
     }
 
     # =========================================================================
-    # XÂY DỰNG DATASET VERSION 01 (V01) - TÁCH DỮ LIỆU WCA & WCB TỪ 27/11/2026
+    # XÂY DỰNG DATASET VERSION 01 (V01) - KẾT HỢP ĐỘC LẬP DATA_MASS WCB + DATA_MASS WCA
+    # Từ 27/11/2026 trở đi: Data_Mass WCB là kế hoạch riêng WCB, Data_Mass WCA là kế hoạch riêng WCA
+    # Không trừ ngược WCA khỏi WCB; bản Tổng (ALL) = WCB + WCA!
     # =========================================================================
     data_v01 = dict(data_v00)
     data_v01['version'] = 'V01'
@@ -1698,16 +1704,21 @@ def sync_datamass():
             r2_a = reader_wca[1] if len(reader_wca) > 1 else []
             r3_a = reader_wca[2] if len(reader_wca) > 2 else []
 
-            # Map date columns của WCA thành định dạng M/D/YYYY
-            wca_date_cols = {}
-            for c in range(13, len(r2_a)):
-                val = r2_a[c].strip()
-                shift = r3_a[c].strip() if c < len(r3_a) else ''
-                if '.' in val and not 'deviation' in val:
-                    parts = val.split('.')
-                    if len(parts) == 3:
+            def _normalize_wca_date(val_str):
+                s = (val_str or '').strip()
+                if not s or 'deviation' in s.lower():
+                    return ''
+                if '.' in s:
+                    parts = s.split('.')
+                    if len(parts) == 3 and parts[0].isdigit():
                         d, m, y = int(parts[0]), int(parts[1]), int(parts[2])
-                        wca_date_cols[(f'{m}/{d}/{y}', shift)] = c
+                        return f'{m}/{d}/{y}'
+                elif '/' in s:
+                    parts = s.split('/')
+                    if len(parts) == 3 and parts[0].isdigit():
+                        m, d, y = int(parts[0]), int(parts[1]), int(parts[2])
+                        return f'{m}/{d}/{y}'
+                return ''
 
             def _to_std_d(d_str):
                 parts = d_str.split('/')
@@ -1715,23 +1726,72 @@ def sync_datamass():
                     return f'{int(parts[2]):04d}-{int(parts[0]):02d}-{int(parts[1]):02d}'
                 return d_str
 
+            def _norm_mp_stage(stg_name):
+                s_clean = (stg_name or '').strip()
+                if s_clean.upper() == 'UF PRINT':
+                    return 'UF Print'
+                return s_clean
+
+            # Map date columns của WCA thành định dạng M/D/YYYY (hỗ trợ cả DD.MM.YYYY và M/D/YYYY)
+            wca_date_cols = {}
+            wca_all_dates_ordered = []
+            wca_seen_dates = set()
+            for c in range(13, len(r2_a)):
+                dt_fmt = _normalize_wca_date(r2_a[c])
+                if not dt_fmt:
+                    continue
+                shift = r3_a[c].strip() if c < len(r3_a) else ''
+                wca_date_cols[(dt_fmt, shift)] = c
+                if dt_fmt not in wca_seen_dates:
+                    wca_seen_dates.add(dt_fmt)
+                    wca_all_dates_ordered.append(dt_fmt)
+
+            # Bổ sung các ngày mới có ở WCA (nếu vượt ra sau ngày cuối của WCB) vào validDates / weeks cho V01
+            validDates_v01 = list(validDates)
+            seen_v01 = set(validDates_v01)
+            extra_wca_days = []
+            for dt_fmt in wca_all_dates_ordered:
+                if dt_fmt not in seen_v01:
+                    seen_v01.add(dt_fmt)
+                    validDates_v01.append(dt_fmt)
+                    extra_wca_days.append({'date': dt_fmt, 'col': -1, 'shift': ''})
+            validDates_v01.sort(key=_to_std_d)
+
+            weeks_v01 = [dict(w, days=[dict(d) for d in w.get('days', [])]) for w in weeks]
+            if extra_wca_days:
+                for i in range(0, len(extra_wca_days), 7):
+                    chunk = extra_wca_days[i:i + 7]
+                    d_first = chunk[0]['date'].split('/')
+                    d_last = chunk[-1]['date'].split('/')
+                    lbl = f'{int(d_first[1]):02d}/{int(d_first[0]):02d}-{int(d_last[1]):02d}/{int(d_last[0]):02d}'
+                    weeks_v01.append({'label': lbl, 'summaryCol': -1, 'days': chunk})
+
             SPLIT_CUTOFF_STD = '2026-11-27'
 
-            # 1. Bóc tách Nhân lực WCA từ hàng 4 đến 40
+            # Tự động nhận diện ranh giới giữa khối Nhân lực và khối Model Items trong Data_Mass WCA (hiện bắt đầu Model từ hàng 24!)
+            first_wca_item_idx = len(reader_wca)
+            for idx_scan in range(3, len(reader_wca)):
+                r_scan = reader_wca[idx_scan]
+                st_s, pnm_s, _, _, _, _, _, pk_s, _, _, _ = _parse_datamass_item_metadata(r_scan)
+                if st_s and pnm_s and pk_s in ['plan', 'fact'] and pnm_s.lower() not in ['people', 'hours']:
+                    first_wca_item_idx = idx_scan
+                    break
+
+            # 1. Bóc tách Nhân lực WCA (từ hàng 4 đến ngay trước dòng Model đầu tiên)
             wca_mp = {}
-            for r_idx in range(len(reader_wca)):
-                row_num = r_idx + 1
-                if row_num < 4 or row_num > 40:
-                    continue
+            wca_split_dates_with_shift = set()
+            for r_idx in range(3, first_wca_item_idx):
                 r = reader_wca[r_idx]
-                stage = r[0].strip() if len(r) > 0 else ''
-                metric = r[1].strip() if len(r) > 1 else ''
+                stage = _norm_mp_stage(r[0] if len(r) > 0 else '')
+                metric = (r[1].strip() if len(r) > 1 else '') or 'People'
                 if not stage:
                     continue
-                k = (stage, metric or 'People')
+                k = (stage, metric)
                 if k not in wca_mp:
                     wca_mp[k] = {}
                 for (dt_fmt, shift), col_a in wca_date_cols.items():
+                    if _to_std_d(dt_fmt) < SPLIT_CUTOFF_STD:
+                        continue
                     if col_a < len(r):
                         raw = r[col_a].replace(',', '').strip()
                         if raw:
@@ -1742,128 +1802,165 @@ def sync_datamass():
                                     if shift in ['Day', 'Night']:
                                         wca_mp[k][f'{dt_fmt}_{shift}'] = rounded
                                         wca_mp[k][dt_fmt] = round(wca_mp[k].get(dt_fmt, 0.0) + rounded, 1)
+                                        wca_split_dates_with_shift.add((k, dt_fmt))
                                     else:
                                         wca_mp[k][dt_fmt] = rounded
                                         d_val = round(rounded * 0.6, 1)
                                         wca_mp[k][f'{dt_fmt}_Day'] = d_val
                                         wca_mp[k][f'{dt_fmt}_Night'] = round(rounded - d_val, 1)
-                            except:
+                            except Exception:
                                 pass
 
-            # 2. Bóc tách Model Items từ hàng 41 trở đi trong WCA
-            wca_items_dict = {}
-            for r_idx in range(40, len(reader_wca)):
-                r = reader_wca[r_idx]
-                if len(r) > 8 and r[8].strip().lower() in ['plan', 'fact']:
-                    stage, pname, model, pkey = r[0].strip(), r[1].strip(), r[7].strip(), r[8].strip().lower()
-                else:
-                    stage, pname, model, pkey = r[0].strip(), r[1].strip(), r[6].strip() if len(r)>6 else '', r[7].strip().lower() if len(r)>7 else ''
-                if not (stage and pname and pkey in ['plan', 'fact']):
-                    continue
-                k_full = f'{stage}|||{model}|||{pname}'
-                k_pname = f'{stage}|||{pname}'
-                for k in [k_full, k_pname]:
-                    if k not in wca_items_dict:
-                        wca_items_dict[k] = {'planDay': {}, 'planNight': {}, 'plan': {}, 'factDay': {}, 'factNight': {}, 'fact': {}}
-                    for (dt_fmt, shift), col_a in wca_date_cols.items():
-                        std_d = _to_std_d(dt_fmt)
-                        if std_d < SPLIT_CUTOFF_STD:
-                            continue
-                        if col_a < len(r):
-                            raw = r[col_a].replace(',', '').strip()
-                            if raw:
-                                try:
-                                    num = float(raw)
-                                    if num > 0:
-                                        rnd = round(num)
-                                        if shift == 'Day':
-                                            wca_items_dict[k][f'{pkey}Day'][dt_fmt] = wca_items_dict[k][f'{pkey}Day'].get(dt_fmt, 0) + rnd
-                                            wca_items_dict[k][pkey][dt_fmt] = wca_items_dict[k][pkey].get(dt_fmt, 0) + rnd
-                                        elif shift == 'Night':
-                                            wca_items_dict[k][f'{pkey}Night'][dt_fmt] = wca_items_dict[k][f'{pkey}Night'].get(dt_fmt, 0) + rnd
-                                            wca_items_dict[k][pkey][dt_fmt] = wca_items_dict[k][pkey].get(dt_fmt, 0) + rnd
-                                        else:
-                                            wca_items_dict[k][pkey][dt_fmt] = wca_items_dict[k][pkey].get(dt_fmt, 0) + rnd
-                                            d_val = round(rnd * 0.6)
-                                            wca_items_dict[k][f'{pkey}Day'][dt_fmt] = wca_items_dict[k][f'{pkey}Day'].get(dt_fmt, 0) + d_val
-                                            wca_items_dict[k][f'{pkey}Night'][dt_fmt] = wca_items_dict[k][f'{pkey}Night'].get(dt_fmt, 0) + (rnd - d_val)
-                                except:
-                                    pass
+            # Đảm bảo ca còn lại của ngày chỉ chạy 1 ca trong WCA được ghi nhận 0.0 (tránh bị fallback 0.4 * Day)
+            for (k_mp, dt_fmt) in wca_split_dates_with_shift:
+                entry = wca_mp.get(k_mp, {})
+                if f'{dt_fmt}_Day' in entry and f'{dt_fmt}_Night' not in entry:
+                    entry[f'{dt_fmt}_Night'] = 0.0
+                if f'{dt_fmt}_Night' in entry and f'{dt_fmt}_Day' not in entry:
+                    entry[f'{dt_fmt}_Day'] = 0.0
 
-            # 3. Tạo items V01: Tách WCA và WCB (loại trừ WCA từ 27/11/2026)
+            # 2. Bóc tách TOÀN BỘ Model Items trong WCA (từ first_wca_item_idx = hàng 24 trở đi!)
+            wca_items_dict = {}
+            for r_idx in range(first_wca_item_idx, len(reader_wca)):
+                r = reader_wca[r_idx]
+                stage, pname, pnameEng, specCode, fpArticule, lastStep, model, pkey, normKey, normName, norm = _parse_datamass_item_metadata(r)
+                if not stage or not pname or pkey not in ['plan', 'fact']:
+                    continue
+                if pname.lower() in ['people', 'hours']:
+                    continue
+
+                normKeyShort = normKey.split(' - ')[-1].strip() if ' - ' in normKey else normKey.strip()
+                k_full = f'{stage}|||{model}|||{pname}'
+                if k_full not in wca_items_dict:
+                    matched_stock, matched_whs = _lookup_inventory_1c_for_item(inventory_1c_data, stage, pname, pnameEng, normKeyShort)
+                    wca_items_dict[k_full] = {
+                        'stage': stage,
+                        'model': model,
+                        'productName1C': pname,
+                        'productNameEnglish': pnameEng,
+                        'specCode': specCode,
+                        'fpArticule': fpArticule,
+                        'normKey': normKey,
+                        'normKeyShort': normKeyShort,
+                        'lastStep': lastStep,
+                        'norm': norm,
+                        'normName': normName,
+                        'stock1C': matched_stock,
+                        'stock1CWarehouses': matched_whs,
+                        **_empty_item_branches()
+                    }
+                else:
+                    if lastStep and not wca_items_dict[k_full].get('lastStep'):
+                        wca_items_dict[k_full]['lastStep'] = lastStep
+                    if normKey and not wca_items_dict[k_full].get('normKey'):
+                        wca_items_dict[k_full]['normKey'] = normKey
+                        wca_items_dict[k_full]['normKeyShort'] = normKeyShort
+                    if (not wca_items_dict[k_full].get('norm')) and norm > 0:
+                        wca_items_dict[k_full]['norm'] = norm
+
+                for (dt_fmt, shift), col_a in wca_date_cols.items():
+                    if _to_std_d(dt_fmt) < SPLIT_CUTOFF_STD:
+                        continue
+                    if col_a < len(r):
+                        raw = r[col_a].replace(',', '').strip()
+                        if raw:
+                            try:
+                                num = float(raw)
+                                if num > 0:
+                                    rnd = round(num)
+                                    if shift == 'Day':
+                                        wca_items_dict[k_full][f'{pkey}Day'][dt_fmt] = wca_items_dict[k_full][f'{pkey}Day'].get(dt_fmt, 0) + rnd
+                                        wca_items_dict[k_full][pkey][dt_fmt] = wca_items_dict[k_full][pkey].get(dt_fmt, 0) + rnd
+                                    elif shift == 'Night':
+                                        wca_items_dict[k_full][f'{pkey}Night'][dt_fmt] = wca_items_dict[k_full][f'{pkey}Night'].get(dt_fmt, 0) + rnd
+                                        wca_items_dict[k_full][pkey][dt_fmt] = wca_items_dict[k_full][pkey].get(dt_fmt, 0) + rnd
+                                    else:
+                                        wca_items_dict[k_full][pkey][dt_fmt] = wca_items_dict[k_full][pkey].get(dt_fmt, 0) + rnd
+                                        d_val = round(rnd * 0.6)
+                                        wca_items_dict[k_full][f'{pkey}Day'][dt_fmt] = wca_items_dict[k_full][f'{pkey}Day'].get(dt_fmt, 0) + d_val
+                                        wca_items_dict[k_full][f'{pkey}Night'][dt_fmt] = wca_items_dict[k_full][f'{pkey}Night'].get(dt_fmt, 0) + (rnd - d_val)
+                            except Exception:
+                                pass
+
+            # Chỉ mục phụ theo (stage, productName1C) phòng trường hợp tên Model nhóm khác nhẹ giữa WCA & WCB
+            wca_by_full = {k: v for k, v in wca_items_dict.items() if len(v['plan']) > 0 or len(v['fact']) > 0}
+            wca_by_pname = {}
+            for k_wca, obj_wca in wca_by_full.items():
+                kp = f"{obj_wca['stage']}|||{obj_wca['productName1C']}"
+                if kp not in wca_by_pname:
+                    wca_by_pname[kp] = (k_wca, obj_wca)
+
+            # 3. Tạo items V01: Giữ nguyên WCB từ Data_Mass WCB, cộng chính xác WCA từ Data_Mass WCA, và thêm toàn bộ model riêng của WCA!
             items_v01 = []
+            matched_wca_keys = set()
+
             for it in items:
                 it_v01 = dict(it)
-                wca_branch = {'plan': {}, 'fact': {}, 'planDay': {}, 'planNight': {}, 'factDay': {}, 'factNight': {}}
-                wcb_branch = {'plan': {}, 'fact': {}, 'planDay': {}, 'planNight': {}, 'factDay': {}, 'factNight': {}}
-                all_plan = dict(it['plan'])
-                all_fact = dict(it['fact'])
-                all_planDay = dict(it['planDay'])
-                all_planNight = dict(it['planNight'])
-                all_factDay = dict(it['factDay'])
-                all_factNight = dict(it['factNight'])
+                wca_branch = _empty_item_branches()
+                wcb_branch = _empty_item_branches()
+                all_plan, all_fact = {}, {}
+                all_planDay, all_planNight = {}, {}
+                all_factDay, all_factNight = {}, {}
 
                 stg, mdl, pnm = it['stage'], it['model'], it['productName1C']
-                wca_match = wca_items_dict.get(f'{stg}|||{mdl}|||{pnm}') or wca_items_dict.get(f'{stg}|||{pnm}')
+                k_exact = f'{stg}|||{mdl}|||{pnm}'
+                wca_match = wca_by_full.get(k_exact)
+                if wca_match is not None:
+                    matched_wca_keys.add(k_exact)
+                else:
+                    kp_info = wca_by_pname.get(f'{stg}|||{pnm}')
+                    if kp_info:
+                        matched_wca_keys.add(kp_info[0])
+                        wca_match = kp_info[1]
 
-                all_dates_set = set(all_plan.keys()).union(set(all_fact.keys()))
+                all_dates_set = set(it['plan'].keys()).union(set(it['fact'].keys()))
                 if wca_match:
                     all_dates_set = all_dates_set.union(set(wca_match['plan'].keys())).union(set(wca_match['fact'].keys()))
 
                 for d in all_dates_set:
                     std_d = _to_std_d(d)
-                    tot_pd = all_planDay.get(d, 0)
-                    tot_pn = all_planNight.get(d, 0)
-                    tot_p = all_plan.get(d, 0)
-                    tot_fd = all_factDay.get(d, 0)
-                    tot_fn = all_factNight.get(d, 0)
-                    tot_f = all_fact.get(d, 0)
+                    b_pd = it['planDay'].get(d, 0)
+                    b_pn = it['planNight'].get(d, 0)
+                    b_p = it['plan'].get(d, 0)
+                    b_fd = it['factDay'].get(d, 0)
+                    b_fn = it['factNight'].get(d, 0)
+                    b_f = it['fact'].get(d, 0)
 
                     if std_d < SPLIT_CUTOFF_STD:
-                        # Trước 27/11/2026: 100% thuộc về WCB
-                        if tot_pd: wcb_branch['planDay'][d] = tot_pd
-                        if tot_pn: wcb_branch['planNight'][d] = tot_pn
-                        if tot_p: wcb_branch['plan'][d] = tot_p
-                        if tot_fd: wcb_branch['factDay'][d] = tot_fd
-                        if tot_fn: wcb_branch['factNight'][d] = tot_fn
-                        if tot_f: wcb_branch['fact'][d] = tot_f
+                        if b_pd: wcb_branch['planDay'][d] = b_pd; all_planDay[d] = b_pd
+                        if b_pn: wcb_branch['planNight'][d] = b_pn; all_planNight[d] = b_pn
+                        if b_p:  wcb_branch['plan'][d] = b_p;       all_plan[d] = b_p
+                        if b_fd: wcb_branch['factDay'][d] = b_fd;   all_factDay[d] = b_fd
+                        if b_fn: wcb_branch['factNight'][d] = b_fn; all_factNight[d] = b_fn
+                        if b_f:  wcb_branch['fact'][d] = b_f;       all_fact[d] = b_f
                     else:
-                        # Từ 27/11/2026 trở đi: Tách WCA và WCB
-                        wca_pd = wca_match['planDay'].get(d, 0) if wca_match else 0
-                        wca_pn = wca_match['planNight'].get(d, 0) if wca_match else 0
-                        wca_p = wca_match['plan'].get(d, 0) if wca_match else 0
-                        wca_fd = wca_match['factDay'].get(d, 0) if wca_match else 0
-                        wca_fn = wca_match['factNight'].get(d, 0) if wca_match else 0
-                        wca_f = wca_match['fact'].get(d, 0) if wca_match else 0
+                        a_pd = wca_match['planDay'].get(d, 0) if wca_match else 0
+                        a_pn = wca_match['planNight'].get(d, 0) if wca_match else 0
+                        a_p  = wca_match['plan'].get(d, 0) if wca_match else 0
+                        a_fd = wca_match['factDay'].get(d, 0) if wca_match else 0
+                        a_fn = wca_match['factNight'].get(d, 0) if wca_match else 0
+                        a_f  = wca_match['fact'].get(d, 0) if wca_match else 0
 
-                        if wca_pd > 0: wca_branch['planDay'][d] = wca_pd
-                        if wca_pn > 0: wca_branch['planNight'][d] = wca_pn
-                        if wca_p > 0: wca_branch['plan'][d] = wca_p
-                        if wca_fd > 0: wca_branch['factDay'][d] = wca_fd
-                        if wca_fn > 0: wca_branch['factNight'][d] = wca_fn
-                        if wca_f > 0: wca_branch['fact'][d] = wca_f
+                        if a_pd > 0: wca_branch['planDay'][d] = a_pd
+                        if a_pn > 0: wca_branch['planNight'][d] = a_pn
+                        if a_p  > 0: wca_branch['plan'][d] = a_p
+                        if a_fd > 0: wca_branch['factDay'][d] = a_fd
+                        if a_fn > 0: wca_branch['factNight'][d] = a_fn
+                        if a_f  > 0: wca_branch['fact'][d] = a_f
 
-                        # Logic loại trừ: WCB = max(0, Total - WCA)
-                        wcb_pd = max(0, tot_pd - wca_pd)
-                        wcb_pn = max(0, tot_pn - wca_pn)
-                        wcb_p = max(0, tot_p - wca_p)
-                        wcb_fd = max(0, tot_fd - wca_fd)
-                        wcb_fn = max(0, tot_fn - wca_fn)
-                        wcb_f = max(0, tot_f - wca_f)
+                        if b_pd > 0: wcb_branch['planDay'][d] = b_pd
+                        if b_pn > 0: wcb_branch['planNight'][d] = b_pn
+                        if b_p  > 0: wcb_branch['plan'][d] = b_p
+                        if b_fd > 0: wcb_branch['factDay'][d] = b_fd
+                        if b_fn > 0: wcb_branch['factNight'][d] = b_fn
+                        if b_f  > 0: wcb_branch['fact'][d] = b_f
 
-                        if wcb_pd > 0: wcb_branch['planDay'][d] = wcb_pd
-                        if wcb_pn > 0: wcb_branch['planNight'][d] = wcb_pn
-                        if wcb_p > 0: wcb_branch['plan'][d] = wcb_p
-                        if wcb_fd > 0: wcb_branch['factDay'][d] = wcb_fd
-                        if wcb_fn > 0: wcb_branch['factNight'][d] = wcb_fn
-                        if wcb_f > 0: wcb_branch['fact'][d] = wcb_f
-
-                        eff_tot_p = max(tot_p, wca_p + wcb_p)
-                        eff_tot_pd = max(tot_pd, wca_pd + wcb_pd)
-                        eff_tot_pn = max(tot_pn, wca_pn + wcb_pn)
-                        if eff_tot_p > 0: all_plan[d] = eff_tot_p
-                        if eff_tot_pd > 0: all_planDay[d] = eff_tot_pd
-                        if eff_tot_pn > 0: all_planNight[d] = eff_tot_pn
+                        if b_pd + a_pd > 0: all_planDay[d] = b_pd + a_pd
+                        if b_pn + a_pn > 0: all_planNight[d] = b_pn + a_pn
+                        if b_p  + a_p  > 0: all_plan[d] = b_p + a_p
+                        if b_fd + a_fd > 0: all_factDay[d] = b_fd + a_fd
+                        if b_fn + a_fn > 0: all_factNight[d] = b_fn + a_fn
+                        if b_f  + a_f  > 0: all_fact[d] = b_f + a_f
 
                 it_v01['plan'] = all_plan
                 it_v01['fact'] = all_fact
@@ -1875,32 +1972,74 @@ def sync_datamass():
                 it_v01['wcb'] = wcb_branch
                 items_v01.append(it_v01)
 
-            # 4. Tạo Manpower V01
-            manpower_v01 = []
-            for m in manpower:
-                stg, met = m['stage'], m['metric']
-                m_v01 = {'stage': stg, 'metric': met, 'daily': dict(m['daily']), 'daily_wca': {}, 'daily_wcb': {}}
-                wca_mp_entry = wca_mp.get((stg, met), {})
+            # Bổ sung toàn bộ Model chỉ có trong Data_Mass WCA (ví dụ Hub 2, Keypad, NVR...) vào V01!
+            wca_only_added = 0
+            for k_wca, wca_obj in wca_by_full.items():
+                if k_wca in matched_wca_keys:
+                    continue
+                it_wca_only = dict(wca_obj)
+                it_wca_only['wca'] = {
+                    'plan': dict(wca_obj['plan']),
+                    'fact': dict(wca_obj['fact']),
+                    'planDay': dict(wca_obj['planDay']),
+                    'planNight': dict(wca_obj['planNight']),
+                    'factDay': dict(wca_obj['factDay']),
+                    'factNight': dict(wca_obj['factNight']),
+                }
+                it_wca_only['wcb'] = _empty_item_branches()
+                items_v01.append(it_wca_only)
+                wca_only_added += 1
 
-                for d_key, val in m['daily'].items():
+            # 4. Tạo Manpower V01: kết hợp đầy đủ các dòng & tất cả ngày của Data_Mass WCB + Data_Mass WCA
+            wcb_mp_by_key = {}
+            ordered_mp_keys = []
+            for m in manpower:
+                k_mp = (_norm_mp_stage(m['stage']), m['metric'])
+                wcb_mp_by_key[k_mp] = m
+                if k_mp not in ordered_mp_keys:
+                    ordered_mp_keys.append(k_mp)
+            for k_wca_mp in wca_mp.keys():
+                if k_wca_mp not in ordered_mp_keys:
+                    ordered_mp_keys.append(k_wca_mp)
+
+            # Ghi nhận thêm ngày có mặt trên sheet WCB có phân ca Day/Night để không bị fallback 0.4 khi Night=0
+            manpower_v01 = []
+            for k_mp in ordered_mp_keys:
+                stg, met = k_mp
+                wcb_raw = (wcb_mp_by_key.get(k_mp) or {}).get('daily', {})
+                wca_raw = wca_mp.get(k_mp, {})
+                m_v01 = {'stage': stg, 'metric': met, 'daily': {}, 'daily_wca': {}, 'daily_wcb': {}}
+
+                all_d_keys = set(wcb_raw.keys()).union(set(wca_raw.keys()))
+                for d_key in all_d_keys:
                     base_d = d_key.split('_')[0]
                     std_d = _to_std_d(base_d)
+                    wcb_v = wcb_raw.get(d_key)
                     if std_d < SPLIT_CUTOFF_STD:
-                        m_v01['daily_wcb'][d_key] = val
-                    else:
-                        wca_v = wca_mp_entry.get(d_key, 0.0)
-                        if wca_v > 0:
-                            m_v01['daily_wca'][d_key] = wca_v
-                        wcb_v = max(0.0, round(val - wca_v, 1))
-                        if wcb_v > 0:
+                        if wcb_v is not None:
                             m_v01['daily_wcb'][d_key] = wcb_v
-                        m_v01['daily'][d_key] = max(val, round(wca_v + wcb_v, 1))
+                            m_v01['daily'][d_key] = wcb_v
+                    else:
+                        wca_v = wca_raw.get(d_key)
+                        if wcb_v is not None:
+                            m_v01['daily_wcb'][d_key] = round(float(wcb_v), 1)
+                        if wca_v is not None:
+                            m_v01['daily_wca'][d_key] = round(float(wca_v), 1)
+                        b_num = float(wcb_v) if wcb_v is not None else 0.0
+                        a_num = float(wca_v) if wca_v is not None else 0.0
+                        if (wcb_v is not None or wca_v is not None):
+                            m_v01['daily'][d_key] = round(b_num + a_num, 1)
+
                 manpower_v01.append(m_v01)
 
+            data_v01['dates'] = validDates_v01
+            data_v01['weeks'] = weeks_v01
             data_v01['items'] = items_v01
             data_v01['manpower'] = manpower_v01
-            print(f"✅ Đã tạo Dataset V01 thành công: {len(items_v01)} items, {len(manpower_v01)} manpower records (Tách WCA/WCB từ 27/11/2026)")
+            print(f"✅ Đã tạo Dataset V01 chuẩn xác: {len(items_v01)} items (+{wca_only_added} WCA-only), {len(manpower_v01)} manpower records (WCB & WCA độc lập từ 27/11/2026)")
         except Exception as v01_err:
+            import traceback
+            traceback.print_exc()
             print(f"⚠️ Lỗi xử lý Dataset V01 ({v01_err}) -> Giữ data_v01 = data_v00")
             data_v01 = dict(data_v00)
             data_v01['version'] = 'V01'
@@ -1954,12 +2093,13 @@ def sync_datamass():
     with open(STATUS_FILE, 'w', encoding='utf-8') as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
 
-    try:
-        from github_sync_helper import auto_push_data_to_github
-        gh_res = auto_push_data_to_github()
-        status['github_sync'] = gh_res
-    except Exception as gh_ex:
-        print(f"⚠️ [GitHub Auto-Sync Warning]: {gh_ex}")
+    if push_github:
+        try:
+            from github_sync_helper import auto_push_data_to_github
+            gh_res = auto_push_data_to_github()
+            status['github_sync'] = gh_res
+        except Exception as gh_ex:
+            print(f"⚠️ [GitHub Auto-Sync Warning]: {gh_ex}")
 
     return status
 

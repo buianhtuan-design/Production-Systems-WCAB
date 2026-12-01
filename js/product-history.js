@@ -121,6 +121,10 @@
   window.ProductHistoryState = {
     records: initialRecords,
     activeSubView: getInitialSubView(), // 'input' hoặc 'summary'
+    _lastAuthIdentityKey: '',
+    pendingLineFilter: 'ALL',
+    isPendingListCollapsed: false,
+    _batchScanDedupMap: {},
     
     // Draft form nhập data trên Mobile (Mặc định cho tiếp nhận sản phẩm lỗi: Đang sửa)
     mobileDraft: {
@@ -128,6 +132,8 @@
       qrCode: '',
       scanTime: '',
       scannedAt: '',
+      batchMode: false,
+      batchQrItems: [],
       model: '',
       stage: 'ASSEMBLY',
       workcell: 'WCA',
@@ -135,6 +141,8 @@
       date: getTodayDateString(),
       shift: 'DAY',
       repairer: '',
+      repairerUsername: '',
+      receivedBy: '',
       defectDesc: '',
       rootCause: '',
       action: '',
@@ -245,18 +253,61 @@
     return localStorage.getItem('AJAX_USER_ROLE') || 'viewer';
   }
 
-  function getCurrentUserName() {
-    const planner = localStorage.getItem('AJAX_SIM_PLANNER_NAME');
-    if (planner && planner.trim()) return planner.trim();
-    if (window.AppStore && window.AppStore.currentUser && window.AppStore.currentUser.fullName) {
-      return window.AppStore.currentUser.fullName;
+  function getCurrentUserInfo() {
+    let authUser = null;
+    if (window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function') {
+      try {
+        authUser = window.UserAuth.getCurrentUser();
+      } catch (e) {}
     }
+    if (!authUser || !authUser.fullName) {
+      try {
+        const raw = localStorage.getItem('AJAX_CURRENT_USER_INFO');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.fullName || parsed.username)) {
+            authUser = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+    if (authUser && (authUser.fullName || authUser.username)) {
+      return {
+        username: String(authUser.username || '').trim(),
+        fullName: String(authUser.fullName || authUser.username || '').trim(),
+        role: String(authUser.role || getCurrentUserRole()).toLowerCase()
+      };
+    }
+
+    if (window.AppStore && window.AppStore.currentUser && (window.AppStore.currentUser.fullName || window.AppStore.currentUser.username)) {
+      const cu = window.AppStore.currentUser;
+      return {
+        username: String(cu.username || '').trim(),
+        fullName: String(cu.fullName || cu.username || '').trim(),
+        role: String(cu.role || getCurrentUserRole()).toLowerCase()
+      };
+    }
+
+    const planner = localStorage.getItem('AJAX_SIM_PLANNER_NAME');
+    if (planner && planner.trim()) {
+      return { username: '', fullName: planner.trim(), role: getCurrentUserRole() };
+    }
+
     const role = getCurrentUserRole();
-    if (role === 'admin') return 'Bùi Anh Tuấn (Admin)';
-    if (role === 'ktv') return 'Kỹ Thuật Viên Sửa Chữa (KTV)';
-    if (role === 'planner') return 'Lập Kế Hoạch (Planner)';
-    if (role === 'editor') return 'KTV Sửa Chữa (Editor)';
-    return 'Khách (Chỉ xem)';
+    if (role === 'admin') return { username: 'admin', fullName: 'Bùi Anh Tuấn (Admin)', role };
+    if (role === 'ktv') return { username: '', fullName: 'Kỹ Thuật Viên Sửa Chữa (KTV)', role };
+    if (role === 'planner') return { username: '', fullName: 'Lập Kế Hoạch (Planner)', role };
+    if (role === 'editor') return { username: '', fullName: 'KTV Sửa Chữa (Editor)', role };
+    return { username: '', fullName: 'Khách (Chỉ xem)', role: 'viewer' };
+  }
+
+  function getCurrentUserIdentityKey() {
+    const info = getCurrentUserInfo();
+    return `${info.role}::${info.username || info.fullName}`;
+  }
+
+  function getCurrentUserName() {
+    return getCurrentUserInfo().fullName;
   }
 
   function canUserInputData() {
@@ -415,41 +466,55 @@
     return 0;
   }
 
-  async function syncProductRepairRecordToGitHubCloud(recordOrId, action = 'save') {
+  async function syncProductRepairRecordsToGitHubCloud(recordsOrId, action = 'save') {
     if (typeof window.githubUpdateJsonFileWithRetry !== 'function') return false;
     const isDelete = action === 'delete';
-    const targetId = isDelete ? String(recordOrId || '') : String((recordOrId && recordOrId.id) || '');
-    if (!targetId) return false;
+    if (isDelete) {
+      const targetId = String(recordsOrId || '');
+      if (!targetId) return false;
+      const res = await window.githubUpdateJsonFileWithRetry(
+        GH_REPAIR_HISTORY_API_URL,
+        `KTV Product Repair [delete]: ${targetId}`,
+        (list) => (Array.isArray(list) ? list : []).filter(r => r && !isLegacySeedRecord(r) && r.id !== targetId)
+      );
+      return !!(res && res.ok);
+    }
 
-    const qrHint = isDelete ? targetId : (recordOrId.qrCode || targetId);
-    const statusHint = isDelete ? 'delete' : (recordOrId.result || recordOrId.status || 'save');
-    const commitMsg = `KTV Product Repair [${statusHint}]: ${qrHint}`;
+    const batchList = (Array.isArray(recordsOrId) ? recordsOrId : [recordsOrId]).filter(r => r && r.id);
+    if (batchList.length === 0) return false;
+
+    const commitMsg = batchList.length === 1
+      ? `KTV Product Repair [${batchList[0].result || batchList[0].status || 'save'}]: ${batchList[0].qrCode || batchList[0].id}`
+      : `KTV Product Repair Batch [${batchList.length} QR]: ${batchList[0].defectDesc || batchList[0].stage || 'save'}`;
 
     const res = await window.githubUpdateJsonFileWithRetry(
       GH_REPAIR_HISTORY_API_URL,
       commitMsg,
       (list) => {
         const cleanList = (Array.isArray(list) ? list : []).filter(r => r && !isLegacySeedRecord(r));
-        if (isDelete) {
-          return cleanList.filter(r => r.id !== targetId);
-        }
-        const idx = cleanList.findIndex(r => r.id === targetId);
-        if (idx >= 0) {
-          const prev = cleanList[idx];
-          const merged = {
-            ...prev,
-            ...recordOrId,
-            scanTime: recordOrId.scanTime || prev.scanTime || prev.timestamp || recordOrId.timestamp || '',
-            scannedAt: recordOrId.scannedAt || prev.scannedAt || prev.createdAt || recordOrId.createdAt || ''
-          };
-          cleanList[idx] = merged;
-        } else {
-          cleanList.unshift(recordOrId);
+        for (let i = batchList.length - 1; i >= 0; i--) {
+          const rec = batchList[i];
+          const idx = cleanList.findIndex(r => r.id === rec.id);
+          if (idx >= 0) {
+            const prev = cleanList[idx];
+            cleanList[idx] = {
+              ...prev,
+              ...rec,
+              scanTime: rec.scanTime || prev.scanTime || prev.timestamp || rec.timestamp || '',
+              scannedAt: rec.scannedAt || prev.scannedAt || prev.createdAt || rec.createdAt || ''
+            };
+          } else {
+            cleanList.unshift(rec);
+          }
         }
         return cleanList;
       }
     );
     return !!(res && res.ok);
+  }
+
+  async function syncProductRepairRecordToGitHubCloud(recordOrId, action = 'save') {
+    return await syncProductRepairRecordsToGitHubCloud(recordOrId, action);
   }
 
   async function syncRepairDeleteRequestToGitHubCloud(reqObjOrId, action = 'submit', extraMeta = {}) {
@@ -695,38 +760,35 @@
     }
   }
 
-  async function saveProductRepairRecord(record) {
+  async function saveProductRepairRecordsBatch(recordsList) {
+    const cleanRecords = (Array.isArray(recordsList) ? recordsList : [recordsList]).filter(Boolean);
+    if (cleanRecords.length === 0) return [];
+
     const now = new Date();
     const nowStr = formatLocalDateTime(now);
-    if (!record.id) {
-      record.id = 'PRH_' + Date.now();
-    }
-    if (!record.createdAt) {
-      record.createdAt = now.toISOString();
-    }
-    if (!record.scanTime) {
-      record.scanTime = record.timestamp || nowStr;
-    }
-    if (!record.scannedAt) {
-      record.scannedAt = record.createdAt || now.toISOString();
-    }
-    if (!record.timestamp) {
-      record.timestamp = nowStr;
-    }
-
     const state = window.ProductHistoryState;
-    if (window._sessionDeletedRepairIds instanceof Set) {
-      window._sessionDeletedRepairIds.delete(record.id);
-    }
-    if (window._sessionSavedRepairMap instanceof Map) {
-      window._sessionSavedRepairMap.set(record.id, record);
-    }
 
-    const existingIdx = state.records.findIndex(r => r.id === record.id);
-    if (existingIdx >= 0) {
-      state.records[existingIdx] = record;
-    } else {
-      state.records.unshift(record);
+    for (let i = cleanRecords.length - 1; i >= 0; i--) {
+      const record = cleanRecords[i];
+      if (!record.id) record.id = `PRH_${Date.now()}_${i}`;
+      if (!record.createdAt) record.createdAt = now.toISOString();
+      if (!record.scanTime) record.scanTime = record.timestamp || nowStr;
+      if (!record.scannedAt) record.scannedAt = record.createdAt || now.toISOString();
+      if (!record.timestamp) record.timestamp = nowStr;
+
+      if (window._sessionDeletedRepairIds instanceof Set) {
+        window._sessionDeletedRepairIds.delete(record.id);
+      }
+      if (window._sessionSavedRepairMap instanceof Map) {
+        window._sessionSavedRepairMap.set(record.id, record);
+      }
+
+      const existingIdx = state.records.findIndex(r => r.id === record.id);
+      if (existingIdx >= 0) {
+        state.records[existingIdx] = record;
+      } else {
+        state.records.unshift(record);
+      }
     }
 
     try {
@@ -736,10 +798,13 @@
     let apiOk = false;
     if (!isGitHubPagesOrigin()) {
       try {
+        const payload = cleanRecords.length === 1
+          ? { action: 'save', record: cleanRecords[0] }
+          : { action: 'save_batch', records: cleanRecords };
         const res = await fetch('/api/product-repair-history', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save', record })
+          body: JSON.stringify(payload)
         });
         apiOk = !!(res && res.ok);
       } catch (e) {}
@@ -747,20 +812,26 @@
 
     let ghOk = false;
     try {
-      ghOk = await syncProductRepairRecordToGitHubCloud(record, 'save');
+      ghOk = await syncProductRepairRecordsToGitHubCloud(cleanRecords, 'save');
     } catch (e) {}
 
-    record._synced = apiOk || ghOk;
+    const synced = apiOk || ghOk;
+    cleanRecords.forEach(r => { r._synced = synced; });
     window.ProductHistoryState.lastSyncInfo = formatLocalDateTime(new Date());
 
-    if (!apiOk && !ghOk && window.showToast) {
+    if (!synced && window.showToast) {
       window.showToast('warning', '⚠️ Đã lưu tạm trên máy nhưng chưa thể đồng bộ lên máy chủ / GitHub Cloud. Hãy kiểm tra kết nối mạng!');
     }
 
     if (document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
       window.renderProductHistoryView();
     }
-    return record;
+    return cleanRecords;
+  }
+
+  async function saveProductRepairRecord(record) {
+    const saved = await saveProductRepairRecordsBatch([record]);
+    return saved[0] || record;
   }
 
   async function deleteProductRepairRecord(recordId) {
@@ -914,12 +985,20 @@
     const activeSubView = s.activeSubView || 'summary';
     const isAuthorized = canUserInputData();
     const currentUserRole = getCurrentUserRole();
-    const currentUserName = getCurrentUserName();
+    const currentUserInfo = getCurrentUserInfo();
+    const currentUserName = currentUserInfo.fullName;
+    const authIdentityKey = getCurrentUserIdentityKey();
     const activeVer = (window.AppStore && window.AppStore.appVersion) || 'V01';
 
-    // Đảm bảo tên người sửa chữa mặc định được cập nhật khi chuyển từ Viewer sang KTV/Admin
-    if (!s.mobileDraft.repairer || (isAuthorized && s.mobileDraft.repairer === 'Khách (Chỉ xem)')) {
+    // Luôn đồng bộ người sửa chữa theo tài khoản KTV/Admin hiện tại mỗi khi đổi tài khoản hoặc khởi tạo form
+    if (
+      authIdentityKey !== s._lastAuthIdentityKey ||
+      !s.mobileDraft.repairer ||
+      (isAuthorized && s.mobileDraft.repairer === 'Khách (Chỉ xem)')
+    ) {
       s.mobileDraft.repairer = currentUserName;
+      s.mobileDraft.repairerUsername = currentUserInfo.username || '';
+      s._lastAuthIdentityKey = authIdentityKey;
     }
 
     // Đảm bảo không trùng modal timeline khi render lại container
@@ -1062,16 +1141,33 @@
   // =========================================================================
   function renderDataInputView(s, isAuthorized, currentUserName, currentUserRole) {
     const draft = s.mobileDraft;
+    const currentUserInfo = getCurrentUserInfo();
     const currentStage = draft.stage || 'ASSEMBLY';
     const stageModelOptions = getAvailable1CModelOptions(currentStage);
     const currentStageLines = currentStage === 'HARD TEST' 
       ? HARD_TEST_LINES 
       : (currentStage === 'ASSEMBLY' ? ASSEMBLY_LINES : LINE_OPTIONS);
 
-    // Danh sách các sản phẩm đang chờ sửa chữa (In-Progress Repairs)
-    const pendingRepairs = s.records.filter(r => 
+    // Danh sách các sản phẩm đang chờ sửa chữa (In-Progress Repairs) + bộ lọc theo Line
+    const pendingRepairs = s.records.filter(r =>
       r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa'
     );
+    const pendingLineCounts = {};
+    pendingRepairs.forEach(r => {
+      const ln = (r.line || 'Chưa rõ Line').trim() || 'Chưa rõ Line';
+      pendingLineCounts[ln] = (pendingLineCounts[ln] || 0) + 1;
+    });
+    const pendingLinesAvailable = Object.keys(pendingLineCounts).sort((a, b) => a.localeCompare(b));
+    if (s.pendingLineFilter && s.pendingLineFilter !== 'ALL' && !pendingLineCounts[s.pendingLineFilter]) {
+      s.pendingLineFilter = 'ALL';
+    }
+    const activePendingLine = s.pendingLineFilter || 'ALL';
+    const filteredPendingRepairs = activePendingLine === 'ALL'
+      ? pendingRepairs
+      : pendingRepairs.filter(r => ((r.line || 'Chưa rõ Line').trim() || 'Chưa rõ Line') === activePendingLine);
+
+    const batchItems = Array.isArray(draft.batchQrItems) ? draft.batchQrItems : [];
+    const isBatchMode = !!draft.batchMode;
 
     // Kiểm tra lịch sử QR đã từng sửa chưa
     let qrHistoryBadge = '';
@@ -1115,7 +1211,7 @@
           <div>
             ${isAuthorized ? `
               <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700;">
-                👤 ${currentUserName}
+                👤 ${currentUserName}${currentUserInfo.username ? ` (@${currentUserInfo.username})` : ''}
               </span>
             ` : `
               <div style="display: flex; gap: 0.4rem;">
@@ -1144,21 +1240,41 @@
           </div>
         ` : ''}
 
-        <!-- KHU VỰC QUÉT QR CODE (CAMERA SCANNER HOẶC CHỌN ẢNH) -->
-        <div style="background: #0f172a; border: 2px solid ${s.isCameraScanning ? '#38bdf8' : 'rgba(56, 189, 248, 0.4)'}; border-radius: 12px; padding: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+        <!-- KHU VỰC QUÉT QR CODE (HỖ TRỢ QUÉT 1 MÃ LẺ HOẶC QUÉT LOẠT NHIỀU MÃ QR CÙNG 1 LỖI) -->
+        <div style="background: #0f172a; border: 2px solid ${s.isCameraScanning ? '#38bdf8' : (isBatchMode ? 'rgba(16, 185, 129, 0.55)' : 'rgba(56, 189, 248, 0.4)')}; border-radius: 12px; padding: 0.9rem; box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+
+          <!-- CHỌN CHẾ ĐỘ QUÉT: 1 MÃ LẺ vs QUÉT LOẠT NHIỀU QR -->
+          <div style="display: flex; gap: 0.45rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
+            <button
+              type="button"
+              onclick="window.handleToggleBatchQrMode(false)"
+              class="prh-quick-chip ${!isBatchMode ? 'active' : ''}"
+              style="flex: 1; min-width: 145px; justify-content: center; padding: 0.5rem 0.75rem; font-size: 0.8rem; font-weight: 800; ${!isBatchMode ? 'background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #38bdf8;' : ''}"
+            >
+              📷 Quét 1 Mã QR Lẻ
+            </button>
+            <button
+              type="button"
+              onclick="window.handleToggleBatchQrMode(true)"
+              class="prh-quick-chip ${isBatchMode ? 'active prh-quick-chip-success' : ''}"
+              style="flex: 1; min-width: 185px; justify-content: center; padding: 0.5rem 0.75rem; font-size: 0.8rem; font-weight: 800; ${isBatchMode ? 'background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #34d399;' : ''}"
+            >
+              📦 Quét Loạt Nhiều QR (${batchItems.length} mã)
+            </button>
+          </div>
           
           ${s.isCameraScanning ? `
             <!-- KHUNG CAMERA HOẠT ĐỘNG TRỰC TIẾP TRÊN MOBILE -->
             <div style="text-align: center;">
-              <div style="font-size: 0.85rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
+              <div style="font-size: 0.85rem; font-weight: 800; color: ${isBatchMode ? '#34d399' : '#38bdf8'}; margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
                 <span class="pulse-dot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ef4444;"></span>
-                <span>ĐANG BẬT CAMERA QUÉT MÃ QR...</span>
+                <span>${isBatchMode ? 'ĐANG QUÉT LOẠT LIÊN TỤC NHIỀU MÃ QR...' : 'ĐANG BẬT CAMERA QUÉT MÃ QR...'}</span>
               </div>
               <div id="mobileCameraStatusText" style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.5rem;">
                 📷 Đang khởi động camera...
               </div>
 
-              <div style="position: relative; width: 100%; max-width: 420px; height: 280px; margin: 0 auto; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid #38bdf8;">
+              <div style="position: relative; width: 100%; max-width: 420px; height: 280px; margin: 0 auto; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid ${isBatchMode ? '#34d399' : '#38bdf8'};">
                 <video id="mobileCameraVideo" autoplay playsinline webkit-playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(${s.cameraZoom === 2 ? 1.85 : 1}); transition: transform 0.2s ease;"></video>
 
                 <!-- Nút chạm phát thủ công nếu iOS Safari chặn autoplay -->
@@ -1176,8 +1292,23 @@
                 <div style="position: absolute; inset: 15px; border: 2px dashed rgba(56, 189, 248, 0.85); border-radius: 10px; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 3;">
                   <div style="width: 100%; height: 2px; background: linear-gradient(90deg, transparent, #34d399, transparent); box-shadow: 0 0 12px #34d399; animation: scanLaserAnim 1.8s infinite ease-in-out;"></div>
                   <div style="margin-top: auto; margin-bottom: 8px; font-size: 0.72rem; font-weight: 700; color: #34d399; background: rgba(0,0,0,0.65); padding: 0.15rem 0.5rem; border-radius: 4px;">
-                    Hướng camera iPhone / Android về mã QR / DataMatrix trên sản phẩm
+                    ${isBatchMode ? 'Quét lần lượt từng mã QR -> Camera tự cộng dồn vào danh sách' : 'Hướng camera iPhone / Android về mã QR / DataMatrix trên sản phẩm'}
                   </div>
+                </div>
+              </div>
+
+              <!-- BANNER TRỰC TIẾP KHI ĐANG QUÉT LOẠT NHIỀU QR BẰNG CAMERA -->
+              <div id="mobileBatchQrLiveBanner" style="${isBatchMode ? '' : 'display: none;'} margin: 0.65rem auto 0; max-width: 420px; background: rgba(16, 185, 129, 0.1); border: 1.5px solid rgba(16, 185, 129, 0.45); border-radius: 8px; padding: 0.55rem 0.7rem; text-align: left;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <span style="font-size: 0.76rem; font-weight: 800; color: #34d399;">📦 Đã quét vào loạt: <strong id="mobileBatchLiveCount">${batchItems.length}</strong> mã QR</span>
+                  <button type="button" onclick="window.handleStopCameraScanner()" style="background: #10b981; color: #000; border: none; border-radius: 5px; padding: 0.25rem 0.6rem; font-size: 0.72rem; font-weight: 900; cursor: pointer;">✅ Xong Quét (${batchItems.length})</button>
+                </div>
+                <div id="mobileBatchLiveChips" style="display: flex; flex-wrap: wrap; gap: 0.3rem; max-height: 90px; overflow-y: auto;">
+                  ${batchItems.length === 0 ? '<span style="font-size: 0.72rem; color: #94a3b8; font-style: italic;">Đang chờ quét mã QR đầu tiên...</span>' : batchItems.map(it => `
+                    <span style="font-family: monospace; font-size: 0.72rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); padding: 0.15rem 0.45rem; border-radius: 4px;">
+                      ${it.qrCode} <span style="color: #94a3b8; font-size: 0.65rem;">(${(it.scanTime || '').split(' ')[1] || ''})</span>
+                    </span>
+                  `).join('')}
                 </div>
               </div>
 
@@ -1196,95 +1327,194 @@
           ` : `
             <!-- KHUNG KÍCH HOẠT CAMERA & Ô NHẬP QR CODE -->
             <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-              <!-- NÚT BẬT CAMERA QUÉT QR (ĐÃ BỎ CHỨC NĂNG CHỌN ẢNH QR THEO YÊU CẦU) -->
               <button
                 type="button"
                 class="btn"
                 onclick="window.handleStartCameraForMobileInput()"
-                style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: #0284c7; color: #fff; font-weight: 900; font-size: 0.95rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);"
+                style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: ${isBatchMode ? 'linear-gradient(135deg, #059669, #0284c7)' : '#0284c7'}; color: #fff; font-weight: 900; font-size: 0.95rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);"
               >
-                <span style="font-size: 1.25rem;">📷</span>
-                <span>BẬT CAMERA QUÉT MÃ QR CODE</span>
+                <span style="font-size: 1.25rem;">${isBatchMode ? '📦' : '📷'}</span>
+                <span>${isBatchMode ? 'BẬT CAMERA QUÉT LOẠT NHIỀU MÃ QR' : 'BẬT CAMERA QUÉT MÃ QR CODE'}</span>
               </button>
 
-              <!-- Ô NHẬP MÃ QR CODE TRỰC TIẾP -->
-              <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
-                  <span style="font-size: 0.75rem; font-weight: 700; color: #38bdf8;">
-                    MÃ QR CODE SẢN PHẨM (BẮT BUỘC):
-                  </span>
-                  <span id="mobileScanTimeBadge" style="display: ${draft.scanTime ? 'inline-block' : 'none'}; font-family: monospace; font-size: 0.72rem; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.12rem 0.45rem; border-radius: 4px;">
-                    📷 Scan QR: ${draft.scanTime || ''}
-                  </span>
-                </div>
-                <div style="display: flex; gap: 0.4rem;">
-                  <input
-                    type="text"
-                    id="mobileInputQrCode"
-                    class="font-mono"
-                    placeholder="Quét hoặc gõ mã QR (VD: device 31c0794b142)..."
-                    value="${draft.qrCode}"
-                    oninput="window.handleMobileDraftChange('qrCode', this.value)"
-                    onkeydown="if(event.key === 'Enter') { window.handleCheckQrInputHistory(); }"
-                    style="flex: 1; padding: 0.65rem 0.85rem; font-size: 1rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 2px solid #38bdf8; border-radius: 8px; outline: none; box-sizing: border-box;"
-                  />
-                  ${draft.qrCode ? `
-                    <button type="button" onclick="window.handleClearMobileQr()" style="padding: 0 0.75rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; font-weight: 800; cursor: pointer;">
-                      ✕
+              ${isBatchMode ? `
+                <!-- CHẾ ĐỘ QUÉT / NHẬP LOẠT NHIỀU MÃ QR CÙNG 1 LỖI -->
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1.5px solid rgba(16, 185, 129, 0.4); border-radius: 8px; padding: 0.7rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem;">
+                    <span style="font-size: 0.78rem; font-weight: 800; color: #34d399;">
+                      📦 DANH SÁCH MÃ QR QUÉT LOẠT CÙNG 1 LỖI (${batchItems.length} MÃ):
+                    </span>
+                    ${batchItems.length > 0 ? `
+                      <button type="button" onclick="window.handleClearBatchQrQueue()" style="background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 5px; padding: 0.2rem 0.5rem; font-size: 0.7rem; font-weight: 800; cursor: pointer;">
+                        🗑️ Xóa hết (${batchItems.length})
+                      </button>
+                    ` : ''}
+                  </div>
+                  <div style="font-size: 0.72rem; color: #cbd5e1; margin-bottom: 0.45rem;">
+                    Quét liên tiếp bằng Camera hoặc bắn/nhập nhiều mã (nhấn <strong>Enter</strong> hoặc cách nhau bởi dấu phẩy / xuống dòng), sau đó điền thông tin lỗi bên dưới để lưu 1 lần cho tất cả!
+                  </div>
+                  <div style="display: flex; gap: 0.4rem; margin-bottom: 0.5rem;">
+                    <input
+                      type="text"
+                      id="mobileBatchQrManualInput"
+                      class="font-mono"
+                      placeholder="Bắn máy quét / gõ QR rồi bấm Thêm hoặc Enter (nhiều mã cách dấu phẩy)..."
+                      onkeydown="if(event.key === 'Enter') { event.preventDefault(); window.handleAddBatchQrFromInput(); }"
+                      style="flex: 1; padding: 0.55rem 0.75rem; font-size: 0.875rem; font-weight: 700; background: #0b1329; color: #34d399; border: 1.5px solid rgba(52, 211, 153, 0.55); border-radius: 6px; outline: none; box-sizing: border-box;"
+                    />
+                    <button
+                      type="button"
+                      onclick="window.handleAddBatchQrFromInput()"
+                      style="flex-shrink: 0; background: #10b981; color: #000; border: none; border-radius: 6px; padding: 0 0.85rem; font-weight: 900; font-size: 0.8rem; cursor: pointer;"
+                    >
+                      ➕ Thêm QR
                     </button>
-                  ` : ''}
+                  </div>
+                  <div id="mobileBatchQrQueueList" style="display: flex; flex-wrap: wrap; gap: 0.35rem; max-height: 165px; overflow-y: auto;">
+                    ${batchItems.length === 0 ? `
+                      <div style="width: 100%; padding: 0.55rem; text-align: center; font-size: 0.75rem; color: #94a3b8; border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 6px;">
+                        Chưa có mã QR nào trong danh sách loạt. Hãy bật Camera quét liên tục hoặc nhập mã ở trên.
+                      </div>
+                    ` : batchItems.map((it, idx) => `
+                      <div style="display: inline-flex; align-items: center; gap: 0.35rem; background: #0b1329; border: 1px solid ${it.inProgressId ? '#f59e0b' : 'rgba(56, 189, 248, 0.55)'}; border-radius: 6px; padding: 0.25rem 0.5rem;">
+                        <span style="font-size: 0.68rem; color: #94a3b8; font-weight: 800;">#${idx + 1}</span>
+                        <span style="font-family: monospace; font-size: 0.8rem; font-weight: 800; color: #38bdf8;">${it.qrCode}</span>
+                        ${it.scanTime ? `<span style="font-family: monospace; font-size: 0.66rem; color: #34d399;">${(it.scanTime.split(' ')[1] || it.scanTime)}</span>` : ''}
+                        ${it.inProgressId ? `<span style="font-size: 0.62rem; background: rgba(245, 158, 11, 0.2); color: #fbbf24; padding: 0.05rem 0.3rem; border-radius: 3px; font-weight: 800;">Đang sửa</span>` : ''}
+                        <button
+                          type="button"
+                          onclick="window.handleRemoveBatchQrItem('${encodeURIComponent(it.qrCode)}')"
+                          style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: none; border-radius: 4px; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; cursor: pointer; padding: 0;"
+                          title="Xóa mã QR này khỏi loạt"
+                        >✕</button>
+                      </div>
+                    `).join('')}
+                  </div>
                 </div>
-              </div>
+              ` : `
+                <!-- Ô NHẬP MÃ QR CODE TRỰC TIẾP (CHẾ ĐỘ 1 MÃ LẺ) -->
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
+                    <span style="font-size: 0.75rem; font-weight: 700; color: #38bdf8;">
+                      MÃ QR CODE SẢN PHẨM (BẮT BUỘC):
+                    </span>
+                    <span id="mobileScanTimeBadge" style="display: ${draft.scanTime ? 'inline-block' : 'none'}; font-family: monospace; font-size: 0.72rem; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); padding: 0.12rem 0.45rem; border-radius: 4px;">
+                      📷 Scan QR: ${draft.scanTime || ''}
+                    </span>
+                  </div>
+                  <div style="display: flex; gap: 0.4rem;">
+                    <input
+                      type="text"
+                      id="mobileInputQrCode"
+                      class="font-mono"
+                      placeholder="Quét hoặc gõ mã QR (VD: device 31c0794b142)..."
+                      value="${draft.qrCode}"
+                      oninput="window.handleMobileDraftChange('qrCode', this.value)"
+                      onkeydown="if(event.key === 'Enter') { window.handleCheckQrInputHistory(); }"
+                      style="flex: 1; padding: 0.65rem 0.85rem; font-size: 1rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 2px solid #38bdf8; border-radius: 8px; outline: none; box-sizing: border-box;"
+                    />
+                    ${draft.qrCode ? `
+                      <button type="button" onclick="window.handleClearMobileQr()" style="padding: 0 0.75rem; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; font-weight: 800; cursor: pointer;">
+                        ✕
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
 
-              ${qrHistoryBadge}
+                ${qrHistoryBadge}
+              `}
             </div>
           `}
         </div>
 
-        <!-- DANH SÁCH SẢN PHẨM ĐANG CHỜ SỬA CHỮA (QUICK ACCESS CHO KTV TRÊN ĐIỆN THOẠI) -->
+        <!-- DANH SÁCH SẢN PHẨM ĐANG CHỜ SỬA CHỮA (CÓ BỘ LỌC THEO LINE + THU GỌN) -->
         ${pendingRepairs.length > 0 ? `
           <div style="background: rgba(245, 158, 11, 0.08); border: 1.5px solid rgba(245, 158, 11, 0.45); border-radius: 10px; padding: 0.75rem 0.85rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: ${s.isPendingListCollapsed ? '0' : '0.5rem'};">
               <div style="font-size: 0.825rem; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 0.4rem;">
                 <span style="font-size: 1rem;">🔧</span>
-                <span>DANH SÁCH SẢN PHẨM ĐANG SỬA CHỮA (${pendingRepairs.length} SẢN PHẨM)</span>
+                <span>DANH SÁCH SẢN PHẨM ĐANG SỬA CHỮA (${filteredPendingRepairs.length}${activePendingLine !== 'ALL' ? ` / ${pendingRepairs.length}` : ''} SẢN PHẨM)</span>
               </div>
-              <span style="font-size: 0.7rem; color: #f59e0b; font-weight: 700;">Chạm vào sản phẩm để sửa tiếp ➔</span>
+              <div style="display: flex; align-items: center; gap: 0.45rem;">
+                <select
+                  id="pendingRepairsLineFilterSelect"
+                  onchange="window.handleSetPendingLineFilter(this.value)"
+                  style="padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: 800; background: #0f172a; color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 5px; cursor: pointer;"
+                >
+                  <option value="ALL" ${activePendingLine === 'ALL' ? 'selected' : ''}>Tất cả các Line (${pendingRepairs.length})</option>
+                  ${pendingLinesAvailable.map(ln => `
+                    <option value="${ln.replace(/"/g, '&quot;')}" ${activePendingLine === ln ? 'selected' : ''}>${ln} (${pendingLineCounts[ln]})</option>
+                  `).join('')}
+                </select>
+                <button
+                  type="button"
+                  onclick="window.handleTogglePendingListCollapse()"
+                  style="background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; padding: 0.25rem 0.55rem; font-size: 0.72rem; font-weight: 800; cursor: pointer;"
+                >
+                  ${s.isPendingListCollapsed ? '▼ Mở rộng' : '▲ Thu gọn'}
+                </button>
+              </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 0.45rem; max-height: 250px; overflow-y: auto;">
-              ${pendingRepairs.map(r => {
-                const isSelected = draft.recordId === r.id;
-                return `
-                  <div
-                    onclick="window.handleEditInMobileDraft('${r.id}')"
-                    style="background: #0f172a; border: 1.5px solid ${isSelected ? '#38bdf8' : 'rgba(245, 158, 11, 0.35)'}; border-radius: 8px; padding: 0.55rem 0.75rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s; gap: 0.5rem; ${isSelected ? 'box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);' : ''}"
-                  >
-                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">
-                      <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
-                        <span style="font-family: monospace; font-size: 0.825rem; font-weight: 800; color: #38bdf8;">${r.qrCode}</span>
-                        <span style="font-size: 0.68rem; padding: 0.1rem 0.35rem; border-radius: 4px; background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); font-weight: 700;">${r.stage}</span>
-                        <span style="font-size: 0.72rem; color: #fbbf24; font-weight: 700;">${r.line || ''}</span>
-                        <span style="font-size: 0.68rem; color: #f59e0b; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 3px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3);">${r.result || 'Đang sửa'}</span>
-                      </div>
-                      <div style="font-size: 0.75rem; color: #cbd5e1; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis;">
-                        <strong>${r.model || 'Chưa chọn Model'}</strong>
-                      </div>
-                      <div style="font-size: 0.725rem; color: #f87171; margin-top: 0.1rem; overflow: hidden; text-overflow: ellipsis;">
-                        ⚠️ Lỗi: <strong>${r.defectDesc || '--'}</strong>
-                      </div>
-                    </div>
+
+            ${!s.isPendingListCollapsed ? `
+              <!-- Nút lọc nhanh 1 chạm theo từng Line đang có hàng chờ sửa -->
+              <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem;">
+                <button
+                  type="button"
+                  onclick="window.handleSetPendingLineFilter('ALL')"
+                  style="padding: 0.22rem 0.55rem; font-size: 0.72rem; font-weight: 800; border-radius: 5px; cursor: pointer; border: 1px solid ${activePendingLine === 'ALL' ? '#f59e0b' : 'rgba(255,255,255,0.18)'}; background: ${activePendingLine === 'ALL' ? 'rgba(245, 158, 11, 0.28)' : 'rgba(15, 23, 42, 0.75)'}; color: ${activePendingLine === 'ALL' ? '#fbbf24' : '#cbd5e1'};"
+                >
+                  All (${pendingRepairs.length})
+                </button>
+                ${pendingLinesAvailable.map(ln => {
+                  const isLineActive = activePendingLine === ln;
+                  return `
                     <button
                       type="button"
-                      onclick="event.stopPropagation(); window.handleEditInMobileDraft('${r.id}');"
-                      style="flex-shrink: 0; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 900; font-size: 0.75rem; padding: 0.45rem 0.75rem; border-radius: 6px; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);"
+                      onclick="window.handleSetPendingLineFilter('${ln.replace(/'/g, "\\'")}')"
+                      style="padding: 0.22rem 0.55rem; font-size: 0.72rem; font-weight: 800; border-radius: 5px; cursor: pointer; border: 1px solid ${isLineActive ? '#38bdf8' : 'rgba(255,255,255,0.18)'}; background: ${isLineActive ? 'rgba(56, 189, 248, 0.25)' : 'rgba(15, 23, 42, 0.75)'}; color: ${isLineActive ? '#38bdf8' : '#cbd5e1'};"
                     >
-                      <span>✏️</span>
-                      <span>Sửa tiếp</span>
+                      ${ln} (${pendingLineCounts[ln]})
                     </button>
-                  </div>
-                `;
-              }).join('')}
-            </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 0.45rem; max-height: 250px; overflow-y: auto;">
+                ${filteredPendingRepairs.map(r => {
+                  const isSelected = draft.recordId === r.id;
+                  return `
+                    <div
+                      onclick="window.handleEditInMobileDraft('${r.id}')"
+                      style="background: #0f172a; border: 1.5px solid ${isSelected ? '#38bdf8' : 'rgba(245, 158, 11, 0.35)'}; border-radius: 8px; padding: 0.55rem 0.75rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s; gap: 0.5rem; ${isSelected ? 'box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);' : ''}"
+                    >
+                      <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                          <span style="font-family: monospace; font-size: 0.825rem; font-weight: 800; color: #38bdf8;">${r.qrCode}</span>
+                          <span style="font-size: 0.68rem; padding: 0.1rem 0.35rem; border-radius: 4px; background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); font-weight: 700;">${r.stage}</span>
+                          <span style="font-size: 0.72rem; color: #fbbf24; font-weight: 700;">${r.line || ''}</span>
+                          <span style="font-size: 0.68rem; color: #f59e0b; font-weight: 800; padding: 0.1rem 0.35rem; border-radius: 3px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3);">${r.result || 'Đang sửa'}</span>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #cbd5e1; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis;">
+                          <strong>${r.model || 'Chưa chọn Model'}</strong>
+                        </div>
+                        <div style="font-size: 0.725rem; color: #f87171; margin-top: 0.1rem; overflow: hidden; text-overflow: ellipsis;">
+                          ⚠️ Lỗi: <strong>${r.defectDesc || '--'}</strong>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onclick="event.stopPropagation(); window.handleEditInMobileDraft('${r.id}');"
+                        style="flex-shrink: 0; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 900; font-size: 0.75rem; padding: 0.45rem 0.75rem; border-radius: 6px; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.3rem; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);"
+                      >
+                        <span>✏️</span>
+                        <span>Sửa tiếp</span>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
           </div>
         ` : ''}
 
@@ -1624,13 +1854,21 @@
           <!-- 9. NGƯỜI SỬA CHỮA & GHI CHÚ -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
             <div>
-              <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.25rem;">Người sửa chữa (KTV):</label>
+              <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #34d399; margin-bottom: 0.25rem;">
+                Người sửa chữa (Tài khoản KTV đang đăng nhập):
+              </label>
               <input
                 type="text"
+                id="mobileInputRepairer"
                 value="${draft.repairer || currentUserName}"
                 oninput="window.handleMobileDraftChange('repairer', this.value)"
-                style="width: 100%; padding: 0.45rem 0.65rem; font-size: 0.8rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; box-sizing: border-box;"
+                style="width: 100%; padding: 0.45rem 0.65rem; font-size: 0.8rem; font-weight: 700; background: #0f172a; color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 6px; box-sizing: border-box;"
               />
+              ${draft.receivedBy && draft.receivedBy !== (draft.repairer || currentUserName) ? `
+                <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.2rem;">
+                  Tiếp nhận ban đầu: <strong style="color: #cbd5e1;">${draft.receivedBy}</strong>
+                </div>
+              ` : ''}
             </div>
             <div>
               <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.25rem;">Ngày sửa chữa:</label>
@@ -1654,44 +1892,48 @@
             />
           </div>
 
-          <!-- CÁC NÚT BẤM HÀNH ĐỘNG TO BẢN (ACTION BUTTONS CHO MOBILE) -->
+          <!-- CÁC NÚT BẤM HÀNH ĐỘNG TO BẢN (HỖ TRỢ LƯU ĐƠN LẺ & LƯU LOẠT NHIỀU QR) -->
           <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
-            
-            <!-- NÚT 1: LƯU TIẾP NHẬN (BƯỚC 1 - TRẠNG THÁI: ĐANG SỬA) -->
-            <button
-              type="button"
-              onclick="window.handleSaveReceiptInProgress(false)"
-              style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);"
-            >
-              <div style="display: flex; align-items: center; gap: 0.4rem;">
-                <span style="font-size: 1.15rem;">🔧</span>
-                <span>1. LƯU TIẾP NHẬN ➔ TRẠNG THÁI: ĐANG SỬA</span>
-              </div>
-              <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Quét QR &amp; Nhập lỗi trước, lưu vào danh sách đang sửa)</div>
-            </button>
+            ${(() => {
+              const batchSuffix = isBatchMode ? ` (${batchItems.length} MÃ QR)` : '';
+              return `
+                <!-- NÚT 1: LƯU TIẾP NHẬN (BƯỚC 1 - TRẠNG THÁI: ĐANG SỬA) -->
+                <button
+                  type="button"
+                  onclick="window.handleSaveReceiptInProgress(false)"
+                  style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);"
+                >
+                  <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="font-size: 1.15rem;">🔧</span>
+                    <span>1. LƯU TIẾP NHẬN${batchSuffix} ➔ TRẠNG THÁI: ĐANG SỬA</span>
+                  </div>
+                  <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">${isBatchMode ? '(Lưu toàn bộ loạt mã QR đã quét với cùng lỗi này vào danh sách Đang sửa)' : '(Quét QR & Nhập lỗi trước, lưu vào danh sách đang sửa)'}</div>
+                </button>
 
-            <!-- NÚT 2: HOÀN TẤT ĐÃ SỬA XONG (BƯỚC 2 - OK - INPUT LINE) -->
-            <button
-              type="button"
-              onclick="window.handleSaveCompletedRepair('OK')"
-              style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);"
-            >
-              <div style="display: flex; align-items: center; gap: 0.4rem;">
-                <span style="font-size: 1.15rem;">✅</span>
-                <span>2. HOÀN TẤT ➔ ĐÃ SỬA XONG (OK - INPUT LINE)</span>
-              </div>
-              <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Đã tìm ra nguyên nhân &amp; cách xử lý đạt chuẩn, hồi phục về chuyền)</div>
-            </button>
+                <!-- NÚT 2: HOÀN TẤT ĐÃ SỬA XONG (BƯỚC 2 - OK - INPUT LINE) -->
+                <button
+                  type="button"
+                  onclick="window.handleSaveCompletedRepair('OK')"
+                  style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);"
+                >
+                  <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="font-size: 1.15rem;">✅</span>
+                    <span>2. HOÀN TẤT${batchSuffix} ➔ ĐÃ SỬA XONG (OK - INPUT LINE)</span>
+                  </div>
+                  <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Đã tìm ra nguyên nhân &amp; cách xử lý đạt chuẩn, hồi phục về chuyền)</div>
+                </button>
 
-            <!-- NÚT 3: KHÔNG SỬA ĐƯỢC ➔ BÁO HỦY PHẾ PHẨM (SCRAP) -->
-            <button
-              type="button"
-              onclick="window.handleSaveCompletedRepair('SCRAP')"
-              style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.9rem; font-weight: 800; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);"
-            >
-              <span>🗑️</span>
-              <span>3. KHÔNG SỬA ĐƯỢC ➔ BÁO HỦY PHẾ PHẨM (SCRAP)</span>
-            </button>
+                <!-- NÚT 3: KHÔNG SỬA ĐƯỢC ➔ BÁO HỦY PHẾ PHẨM (SCRAP) -->
+                <button
+                  type="button"
+                  onclick="window.handleSaveCompletedRepair('SCRAP')"
+                  style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.9rem; font-weight: 800; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);"
+                >
+                  <span>🗑️</span>
+                  <span>3. KHÔNG SỬA ĐƯỢC${batchSuffix} ➔ BÁO HỦY PHẾ PHẨM (SCRAP)</span>
+                </button>
+              `;
+            })()}
 
             <!-- NÚT 4 & 5: LƯU & QUÉT TIẾP & ĐẶT LẠI FORM -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.15rem;">
@@ -2464,20 +2706,25 @@
     window.renderProductHistoryView();
   };
 
-  window.handleResetMobileDraft = function() {
-    const curRep = getCurrentUserName();
+  function resetMobileDraftPreservingContext(d, keepBatchMode = false) {
+    const userInfo = getCurrentUserInfo();
+    const prev = d || {};
     window.ProductHistoryState.mobileDraft = {
       recordId: '',
       qrCode: '',
       scanTime: '',
       scannedAt: '',
+      batchMode: keepBatchMode,
+      batchQrItems: [],
       model: '',
-      stage: 'ASSEMBLY',
-      workcell: 'WCA',
-      line: 'Line 1C',
+      stage: prev.stage || 'ASSEMBLY',
+      workcell: prev.workcell || 'WCA',
+      line: prev.line || 'Line 1C',
       date: getTodayDateString(),
-      shift: 'DAY',
-      repairer: curRep,
+      shift: prev.shift || 'DAY',
+      repairer: userInfo.fullName,
+      repairerUsername: userInfo.username || '',
+      receivedBy: '',
       defectDesc: '',
       rootCause: '',
       action: '',
@@ -2485,6 +2732,141 @@
       status: 'Đang sửa',
       note: ''
     };
+  }
+
+  function updateBatchCameraLiveBannerUI() {
+    const items = (window.ProductHistoryState.mobileDraft && window.ProductHistoryState.mobileDraft.batchQrItems) || [];
+    const countEl = document.getElementById('mobileBatchLiveCount');
+    if (countEl) countEl.textContent = String(items.length);
+    const doneBtn = document.querySelector('#mobileBatchQrLiveBanner button');
+    if (doneBtn) doneBtn.textContent = `✅ Xong Quét (${items.length})`;
+    const chipsEl = document.getElementById('mobileBatchLiveChips');
+    if (chipsEl) {
+      if (items.length === 0) {
+        chipsEl.innerHTML = '<span style="font-size: 0.72rem; color: #94a3b8; font-style: italic;">Đang chờ quét mã QR đầu tiên...</span>';
+      } else {
+        chipsEl.innerHTML = items.map(it => `
+          <span style="font-family: monospace; font-size: 0.72rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); padding: 0.15rem 0.45rem; border-radius: 4px;">
+            ${it.qrCode} <span style="color: #94a3b8; font-size: 0.65rem;">(${(it.scanTime || '').split(' ')[1] || ''})</span>
+          </span>
+        `).join('');
+        chipsEl.scrollTop = chipsEl.scrollHeight;
+      }
+    }
+  }
+
+  function addQrToBatchQueue(rawQr, scanTimeStr, scannedAtIso) {
+    const s = window.ProductHistoryState;
+    const d = s.mobileDraft;
+    const cleaned = String(rawQr || '').trim();
+    if (!cleaned) return { added: false, reason: 'empty' };
+
+    if (!Array.isArray(d.batchQrItems)) d.batchQrItems = [];
+    const dup = d.batchQrItems.some(it => (it.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase());
+    if (dup) return { added: false, reason: 'duplicate', qrCode: cleaned };
+
+    const inProgress = s.records.find(r =>
+      (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase() &&
+      (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+    );
+    const existing = inProgress || s.records.find(r => (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase());
+    if (existing) {
+      if (!d.model && existing.model) d.model = existing.model;
+      if (!d.defectDesc && existing.defectDesc) d.defectDesc = existing.defectDesc;
+    }
+
+    d.batchQrItems.push({
+      qrCode: cleaned,
+      scanTime: (inProgress && (inProgress.scanTime || inProgress.timestamp)) || scanTimeStr,
+      scannedAt: (inProgress && (inProgress.scannedAt || inProgress.createdAt)) || scannedAtIso,
+      inProgressId: inProgress ? inProgress.id : '',
+      receivedBy: inProgress ? (inProgress.receivedBy || inProgress.repairer || '') : ''
+    });
+    return { added: true, qrCode: cleaned, total: d.batchQrItems.length };
+  }
+
+  window.handleToggleBatchQrMode = function(enableBatch) {
+    const s = window.ProductHistoryState;
+    const d = s.mobileDraft;
+    const nextBatch = !!enableBatch;
+    if (!!d.batchMode === nextBatch) return;
+
+    d.batchMode = nextBatch;
+    if (!Array.isArray(d.batchQrItems)) d.batchQrItems = [];
+
+    if (nextBatch) {
+      const singleQr = (d.qrCode || '').trim();
+      if (singleQr) {
+        const now = new Date();
+        addQrToBatchQueue(singleQr, d.scanTime || formatLocalDateTime(now), d.scannedAt || now.toISOString());
+      }
+      d.recordId = '';
+      d.qrCode = '';
+    } else if (!d.qrCode && d.batchQrItems.length === 1) {
+      d.qrCode = d.batchQrItems[0].qrCode;
+      d.scanTime = d.batchQrItems[0].scanTime || '';
+      d.scannedAt = d.batchQrItems[0].scannedAt || '';
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.handleAddBatchQrFromInput = function() {
+    const inp = document.getElementById('mobileBatchQrManualInput');
+    if (!inp) return;
+    const raw = (inp.value || '').trim();
+    if (!raw) return;
+
+    const parts = raw.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+    const now = new Date();
+    const scanTimeStr = formatLocalDateTime(now);
+    const scannedAtIso = now.toISOString();
+    let addedCount = 0;
+    let dupCount = 0;
+
+    parts.forEach(part => {
+      const res = addQrToBatchQueue(part, scanTimeStr, scannedAtIso);
+      if (res.added) addedCount++;
+      else if (res.reason === 'duplicate') dupCount++;
+    });
+
+    inp.value = '';
+    window.renderProductHistoryView();
+    if (window.showToast) {
+      if (addedCount > 0) {
+        window.showToast('success', `📦 Đã thêm ${addedCount} mã QR vào danh sách loạt${dupCount > 0 ? ` (bỏ qua ${dupCount} mã trùng)` : ''}`);
+      } else if (dupCount > 0) {
+        window.showToast('info', 'Mã QR này đã có trong danh sách loạt');
+      }
+    }
+  };
+
+  window.handleRemoveBatchQrItem = function(encodedQr) {
+    const targetQr = decodeURIComponent(encodedQr || '').trim().toLowerCase();
+    const d = window.ProductHistoryState.mobileDraft;
+    if (!Array.isArray(d.batchQrItems)) return;
+    d.batchQrItems = d.batchQrItems.filter(it => (it.qrCode || '').trim().toLowerCase() !== targetQr);
+    window.renderProductHistoryView();
+  };
+
+  window.handleClearBatchQrQueue = function() {
+    const d = window.ProductHistoryState.mobileDraft;
+    d.batchQrItems = [];
+    window.renderProductHistoryView();
+  };
+
+  window.handleSetPendingLineFilter = function(lineVal) {
+    window.ProductHistoryState.pendingLineFilter = lineVal || 'ALL';
+    window.renderProductHistoryView();
+  };
+
+  window.handleTogglePendingListCollapse = function() {
+    window.ProductHistoryState.isPendingListCollapsed = !window.ProductHistoryState.isPendingListCollapsed;
+    window.renderProductHistoryView();
+  };
+
+  window.handleResetMobileDraft = function() {
+    const curKeepBatch = !!(window.ProductHistoryState.mobileDraft && window.ProductHistoryState.mobileDraft.batchMode);
+    resetMobileDraftPreservingContext(window.ProductHistoryState.mobileDraft, curKeepBatch);
     window.renderProductHistoryView();
     if (window.showToast) window.showToast('info', 'Đã đặt lại form để tiếp nhận sản phẩm lỗi mới');
   };
@@ -2497,18 +2879,25 @@
     const r = window.ProductHistoryState.records.find(item => item.id === recordId);
     if (!r) return;
 
+    const currentUserInfo = getCurrentUserInfo();
+    const activeRepairerName = currentUserInfo.fullName;
+
     window.ProductHistoryState.mobileDraft = {
       recordId: r.id,
       qrCode: r.qrCode || '',
       scanTime: r.scanTime || r.timestamp || '',
       scannedAt: r.scannedAt || r.createdAt || '',
+      batchMode: false,
+      batchQrItems: [],
       model: r.model || '',
       stage: r.stage || 'ASSEMBLY',
       workcell: (r.workcell || 'WCA').toUpperCase(),
       line: r.line || (r.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
       date: r.date || getTodayDateString(),
       shift: r.shift || 'DAY',
-      repairer: r.repairer || getCurrentUserName(),
+      repairer: activeRepairerName,
+      repairerUsername: currentUserInfo.username || '',
+      receivedBy: r.receivedBy || r.repairer || activeRepairerName,
       defectDesc: r.defectDesc || '',
       rootCause: r.rootCause || '',
       action: r.action || '',
@@ -2520,7 +2909,7 @@
     window.ProductHistoryState.activeSubView = 'input';
     window.renderProductHistoryView();
     if (window.showToast) {
-      window.showToast('info', `✏️ Đã tải sản phẩm [${r.qrCode}] lên form để tiếp tục sửa chữa`);
+      window.showToast('info', `✏️ Đã tải sản phẩm [${r.qrCode}] lên form (KTV xử lý: ${activeRepairerName})`);
     }
 
     setTimeout(() => {
@@ -2532,7 +2921,149 @@
     }, 150);
   };
 
-  // BƯỚC 1: LƯU TIẾP NHẬN SẢN PHẨM LỖI (TRẠNG THÁI: ĐANG SỬA)
+  function collectTargetQrItemsFromDraft(d) {
+    if (d.batchMode) {
+      const queued = Array.isArray(d.batchQrItems) ? [...d.batchQrItems] : [];
+      const manualInput = document.getElementById('mobileBatchQrManualInput');
+      if (manualInput && manualInput.value.trim()) {
+        const extraParts = manualInput.value.trim().split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+        const now = new Date();
+        const nowStr = formatLocalDateTime(now);
+        const nowIso = now.toISOString();
+        extraParts.forEach(part => {
+          if (!queued.some(it => (it.qrCode || '').trim().toLowerCase() === part.toLowerCase())) {
+            const inProg = window.ProductHistoryState.records.find(r =>
+              (r.qrCode || '').trim().toLowerCase() === part.toLowerCase() &&
+              (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+            );
+            queued.push({
+              qrCode: part,
+              scanTime: (inProg && (inProg.scanTime || inProg.timestamp)) || nowStr,
+              scannedAt: (inProg && (inProg.scannedAt || inProg.createdAt)) || nowIso,
+              inProgressId: inProg ? inProg.id : '',
+              receivedBy: inProg ? (inProg.receivedBy || inProg.repairer || '') : ''
+            });
+          }
+        });
+      }
+      return queued;
+    }
+
+    const singleQr = (d.qrCode || '').trim();
+    if (!singleQr) return [];
+    return [{
+      qrCode: singleQr,
+      scanTime: d.scanTime || '',
+      scannedAt: d.scannedAt || '',
+      inProgressId: d.recordId || '',
+      receivedBy: d.receivedBy || ''
+    }];
+  }
+
+  function resolveEffectiveRepairerForSave(d) {
+    const userInfo = getCurrentUserInfo();
+    const typed = (d.repairer || '').trim();
+    const chosen = (typed && typed !== 'Khách (Chỉ xem)') ? typed : userInfo.fullName;
+    return {
+      repairer: chosen,
+      repairerUsername: userInfo.username || d.repairerUsername || ''
+    };
+  }
+
+  function buildRepairRecordForTarget(d, item, index, now, mode, statusType) {
+    const timestamp = formatLocalDateTime(now);
+    const nowIso = now.toISOString();
+    const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
+    const targetId = item.inProgressId || (!d.batchMode && d.recordId) || '';
+    const existingRec = targetId ? window.ProductHistoryState.records.find(r => r.id === targetId) : null;
+    const scanTime = item.scanTime || (existingRec && (existingRec.scanTime || existingRec.timestamp)) || timestamp;
+    const scannedAt = item.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || nowIso;
+    const repInfo = resolveEffectiveRepairerForSave(d);
+    const receivedBy = item.receivedBy || d.receivedBy || (existingRec && (existingRec.receivedBy || existingRec.repairer)) || repInfo.repairer;
+
+    if (mode === 'RECEIPT') {
+      return {
+        id: targetId || `PRH_${Date.now()}_${index}`,
+        qrCode: item.qrCode,
+        scanTime,
+        scannedAt,
+        statusUpdatedAt: timestamp,
+        completedTime: '',
+        completedAt: '',
+        statusTransition: existingRec ? `${existingRec.status || 'Đang sửa'} ➔ Đang sửa` : 'Tiếp nhận lỗi ➔ Đang sửa',
+        model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
+        stage: d.stage || 'ASSEMBLY',
+        workcell: d.workcell || 'WCA',
+        line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
+        date: d.date || getTodayDateString(),
+        shift: d.shift || 'DAY',
+        shiftName,
+        repairer: repInfo.repairer,
+        repairerUsername: repInfo.repairerUsername,
+        receivedBy,
+        defectDesc: (d.defectDesc || '').trim(),
+        rootCause: d.rootCause || '',
+        action: d.action || '',
+        result: 'Đang sửa',
+        status: 'Đang sửa',
+        note: d.note || '',
+        timestamp,
+        createdAt: (existingRec && existingRec.createdAt) || nowIso
+      };
+    }
+
+    let resultVal = 'OK';
+    let statusVal = 'Input Line';
+    let completedTime = timestamp;
+    let completedAt = nowIso;
+    let statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Input Line (OK)`;
+
+    if (statusType === 'SCRAP') {
+      resultVal = 'Hủy (Scrap)';
+      statusVal = 'Hủy (Scrap)';
+      completedTime = '';
+      completedAt = '';
+      statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Hủy (Scrap)`;
+    } else if (statusType === 'WAITING_PARTS') {
+      resultVal = 'Chờ linh kiện';
+      statusVal = 'Đang sửa';
+      completedTime = '';
+      completedAt = '';
+      statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Chờ linh kiện`;
+    }
+
+    return {
+      id: targetId || `PRH_${Date.now()}_${index}`,
+      qrCode: item.qrCode,
+      scanTime,
+      scannedAt,
+      statusUpdatedAt: timestamp,
+      completedTime,
+      completedAt,
+      statusTransition,
+      repairDuration: completedTime ? formatRepairDuration(scanTime, completedTime) : '',
+      model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
+      stage: d.stage || 'ASSEMBLY',
+      workcell: d.workcell || 'WCA',
+      line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
+      date: d.date || getTodayDateString(),
+      shift: d.shift || 'DAY',
+      shiftName,
+      repairer: repInfo.repairer,
+      repairerUsername: repInfo.repairerUsername,
+      receivedBy,
+      defectDesc: (d.defectDesc || '').trim(),
+      rootCause: d.rootCause || (statusType === 'SCRAP' ? 'Hư hỏng không thể phục hồi' : 'PCB NG'),
+      action: d.action || (statusType === 'SCRAP' ? 'Báo hủy phế phẩm (Scrap)' : 'Đã sửa chữa và kiểm tra lại'),
+      result: resultVal,
+      status: statusVal,
+      note: d.note || '',
+      timestamp,
+      createdAt: (existingRec && existingRec.createdAt) || nowIso
+    };
+  }
+
+  // BƯỚC 1: LƯU TIẾP NHẬN SẢN PHẨM LỖI (HỖ TRỢ ĐƠN LẺ & QUÉT LOẠT NHIỀU QR - TRẠNG THÁI: ĐANG SỬA)
   window.handleSaveReceiptInProgress = async function(scanNext = false) {
     if (!canUserInputData()) {
       showRequireAuthModal();
@@ -2540,12 +3071,14 @@
     }
 
     const d = window.ProductHistoryState.mobileDraft;
-    const qrCode = (d.qrCode || '').trim();
+    const targets = collectTargetQrItemsFromDraft(d);
     const defectDesc = (d.defectDesc || '').trim();
 
-    if (!qrCode) {
-      alert('Vui lòng quét hoặc nhập Mã QR Code sản phẩm lỗi!');
-      const inp = document.getElementById('mobileInputQrCode');
+    if (targets.length === 0) {
+      alert(d.batchMode
+        ? 'Danh sách Quét Loạt đang trống! Vui lòng bật Camera quét hoặc thêm ít nhất 1 mã QR.'
+        : 'Vui lòng quét hoặc nhập Mã QR Code sản phẩm lỗi!');
+      const inp = document.getElementById(d.batchMode ? 'mobileBatchQrManualInput' : 'mobileInputQrCode');
       if (inp) inp.focus();
       return;
     }
@@ -2557,73 +3090,20 @@
       return;
     }
 
-    const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
     const now = new Date();
-    const timestamp = formatLocalDateTime(now);
-    const existingRec = d.recordId ? window.ProductHistoryState.records.find(r => r.id === d.recordId) : null;
-    const scanTime = d.scanTime || (existingRec && (existingRec.scanTime || existingRec.timestamp)) || timestamp;
-    const scannedAt = d.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || now.toISOString();
-    const resolvedRepairer = (d.repairer && d.repairer !== 'Khách (Chỉ xem)') ? d.repairer : getCurrentUserName();
+    const recordsToSave = targets.map((item, idx) => buildRepairRecordForTarget(d, item, idx, now, 'RECEIPT', 'Đang sửa'));
+    const savedList = await saveProductRepairRecordsBatch(recordsToSave);
+    const synced = savedList.length > 0 && savedList[0]._synced;
 
-    const record = {
-      id: d.recordId || ('PRH_' + Date.now()),
-      qrCode,
-      scanTime,
-      scannedAt,
-      statusUpdatedAt: timestamp,
-      completedTime: '',
-      completedAt: '',
-      statusTransition: existingRec ? `${existingRec.status || 'Đang sửa'} ➔ Đang sửa` : 'Tiếp nhận lỗi ➔ Đang sửa',
-      model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
-      stage: d.stage || 'ASSEMBLY',
-      workcell: d.workcell || 'WCA',
-      line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
-      date: d.date || getTodayDateString(),
-      shift: d.shift || 'DAY',
-      shiftName,
-      repairer: resolvedRepairer,
-      defectDesc,
-      rootCause: d.rootCause || '',
-      action: d.action || '',
-      result: 'Đang sửa',
-      status: 'Đang sửa',
-      note: d.note || '',
-      timestamp,
-      createdAt: (existingRec && existingRec.createdAt) || now.toISOString()
-    };
-
-    const saved = await saveProductRepairRecord(record);
-
-    if (window.showToast && saved && saved._synced) {
-      window.showToast('warning', `🔧 ĐÃ LƯU & ĐỒNG BỘ TIẾP NHẬN: QR [${qrCode}] ➔ ĐANG SỬA (Scan lúc ${scanTime})`);
+    if (window.showToast && synced) {
+      if (recordsToSave.length > 1) {
+        window.showToast('warning', `📦🔧 ĐÃ LƯU LOẠT ${recordsToSave.length} MÃ QR ➔ ĐANG SỬA (KTV: ${recordsToSave[0].repairer})`);
+      } else {
+        window.showToast('warning', `🔧 ĐÃ LƯU & ĐỒNG BỘ TIẾP NHẬN: QR [${recordsToSave[0].qrCode}] ➔ ĐANG SỬA (Scan lúc ${recordsToSave[0].scanTime})`);
+      }
     }
 
-    // Làm mới lại draft để sẵn sàng cho sản phẩm tiếp theo
-    const keepStage = d.stage;
-    const keepWc = d.workcell;
-    const keepLine = d.line;
-    const keepShift = d.shift;
-    const keepRep = resolvedRepairer;
-
-    window.ProductHistoryState.mobileDraft = {
-      recordId: '',
-      qrCode: '',
-      scanTime: '',
-      scannedAt: '',
-      model: '',
-      stage: keepStage,
-      workcell: keepWc,
-      line: keepLine,
-      date: getTodayDateString(),
-      shift: keepShift,
-      repairer: keepRep,
-      defectDesc: '',
-      rootCause: '',
-      action: '',
-      result: 'Đang sửa',
-      status: 'Đang sửa',
-      note: ''
-    };
+    resetMobileDraftPreservingContext(d, !!d.batchMode);
 
     if (scanNext) {
       window.renderProductHistoryView();
@@ -2635,7 +3115,7 @@
     }
   };
 
-  // BƯỚC 2: HOÀN TẤT SỬA CHỮA (OK ĐÃ SỬA, HOẶC BÁO HỦY SCRAP, HOẶC CHỜ LINH KIỆN)
+  // BƯỚC 2: HOÀN TẤT SỬA CHỮA (HỖ TRỢ ĐƠN LẺ & QUÉT LOẠT NHIỀU QR - OK / SCRAP / CHỜ LINH KIỆN)
   window.handleSaveCompletedRepair = async function(statusType = 'OK') {
     if (!canUserInputData()) {
       showRequireAuthModal();
@@ -2643,12 +3123,14 @@
     }
 
     const d = window.ProductHistoryState.mobileDraft;
-    const qrCode = (d.qrCode || '').trim();
+    const targets = collectTargetQrItemsFromDraft(d);
     const defectDesc = (d.defectDesc || '').trim();
 
-    if (!qrCode) {
-      alert('Vui lòng quét hoặc nhập Mã QR Code sản phẩm!');
-      const inp = document.getElementById('mobileInputQrCode');
+    if (targets.length === 0) {
+      alert(d.batchMode
+        ? 'Danh sách Quét Loạt đang trống! Vui lòng bật Camera quét hoặc thêm ít nhất 1 mã QR.'
+        : 'Vui lòng quét hoặc nhập Mã QR Code sản phẩm!');
+      const inp = document.getElementById(d.batchMode ? 'mobileBatchQrManualInput' : 'mobileInputQrCode');
       if (inp) inp.focus();
       return;
     }
@@ -2676,105 +3158,32 @@
         return;
       }
     } else if (statusType === 'SCRAP') {
-      const confirmed = confirm(`Xác nhận báo HỦY PHẾ PHẨM (Scrap) cho sản phẩm QR [${qrCode}]?`);
+      const label = targets.length > 1
+        ? `${targets.length} sản phẩm trong danh sách Quét Loạt`
+        : `sản phẩm QR [${targets[0].qrCode}]`;
+      const confirmed = confirm(`Xác nhận báo HỦY PHẾ PHẨM (Scrap) cho ${label}?`);
       if (!confirmed) return;
     }
 
-    const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
     const now = new Date();
     const timestamp = formatLocalDateTime(now);
-    const existingRec = d.recordId ? window.ProductHistoryState.records.find(r => r.id === d.recordId) : null;
-    const scanTime = d.scanTime || (existingRec && (existingRec.scanTime || existingRec.timestamp)) || timestamp;
-    const scannedAt = d.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || now.toISOString();
-    const resolvedRepairer = (d.repairer && d.repairer !== 'Khách (Chỉ xem)') ? d.repairer : getCurrentUserName();
+    const recordsToSave = targets.map((item, idx) => buildRepairRecordForTarget(d, item, idx, now, 'COMPLETE', statusType));
+    const savedList = await saveProductRepairRecordsBatch(recordsToSave);
+    const synced = savedList.length > 0 && savedList[0]._synced;
 
-    let resultVal = 'OK';
-    let statusVal = 'Input Line';
-    let completedTime = timestamp;
-    let completedAt = now.toISOString();
-    let statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Input Line (OK)`;
-
-    if (statusType === 'SCRAP') {
-      resultVal = 'Hủy (Scrap)';
-      statusVal = 'Hủy (Scrap)';
-      completedTime = '';
-      completedAt = '';
-      statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Hủy (Scrap)`;
-    } else if (statusType === 'WAITING_PARTS') {
-      resultVal = 'Chờ linh kiện';
-      statusVal = 'Đang sửa';
-      completedTime = '';
-      completedAt = '';
-      statusTransition = `${(existingRec && existingRec.status) || d.status || 'Đang sửa'} ➔ Chờ linh kiện`;
-    }
-
-    const record = {
-      id: d.recordId || ('PRH_' + Date.now()),
-      qrCode,
-      scanTime,
-      scannedAt,
-      statusUpdatedAt: timestamp,
-      completedTime,
-      completedAt,
-      statusTransition,
-      repairDuration: completedTime ? formatRepairDuration(scanTime, completedTime) : '',
-      model: d.model || (d.stage === 'ASSEMBLY' ? 'Ajax StreetSiren white EU (напівфабрикат)' : 'Ajax Model'),
-      stage: d.stage || 'ASSEMBLY',
-      workcell: d.workcell || 'WCA',
-      line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
-      date: d.date || getTodayDateString(),
-      shift: d.shift || 'DAY',
-      shiftName,
-      repairer: resolvedRepairer,
-      defectDesc,
-      rootCause: d.rootCause || (statusType === 'SCRAP' ? 'Hư hỏng không thể phục hồi' : 'PCB NG'),
-      action: d.action || (statusType === 'SCRAP' ? 'Báo hủy phế phẩm (Scrap)' : 'Đã sửa chữa và kiểm tra lại'),
-      result: resultVal,
-      status: statusVal,
-      note: d.note || '',
-      timestamp,
-      createdAt: (existingRec && existingRec.createdAt) || now.toISOString()
-    };
-
-    const saved = await saveProductRepairRecord(record);
-
-    if (window.showToast && saved && saved._synced) {
+    if (window.showToast && synced) {
+      const isBatch = recordsToSave.length > 1;
+      const targetDesc = isBatch ? `LOẠT ${recordsToSave.length} MÃ QR` : `QR [${recordsToSave[0].qrCode}]`;
       if (statusType === 'OK') {
-        window.showToast('success', `✅ ĐÃ HOÀN TẤT & ĐỒNG BỘ: QR [${qrCode}] ➔ OK (Input Line) lúc ${completedTime}`);
+        window.showToast('success', `✅ ĐÃ HOÀN TẤT & ĐỒNG BỘ: ${targetDesc} ➔ OK (Input Line) lúc ${timestamp}`);
       } else if (statusType === 'SCRAP') {
-        window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): QR [${qrCode}] lúc ${timestamp}`);
+        window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): ${targetDesc} lúc ${timestamp}`);
       } else {
-        window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: QR [${qrCode}] lúc ${timestamp}`);
+        window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: ${targetDesc} lúc ${timestamp}`);
       }
     }
 
-    // Làm mới lại draft
-    const keepStage = d.stage;
-    const keepWc = d.workcell;
-    const keepLine = d.line;
-    const keepShift = d.shift;
-    const keepRep = resolvedRepairer;
-
-    window.ProductHistoryState.mobileDraft = {
-      recordId: '',
-      qrCode: '',
-      scanTime: '',
-      scannedAt: '',
-      model: '',
-      stage: keepStage,
-      workcell: keepWc,
-      line: keepLine,
-      date: getTodayDateString(),
-      shift: keepShift,
-      repairer: keepRep,
-      defectDesc: '',
-      rootCause: '',
-      action: '',
-      result: 'Đang sửa',
-      status: 'Đang sửa',
-      note: ''
-    };
-
+    resetMobileDraftPreservingContext(d, !!d.batchMode);
     window.renderProductHistoryView();
   };
 
@@ -2801,6 +3210,30 @@
     const now = new Date();
     const scanTimeStr = formatLocalDateTime(now);
     const scannedAtIso = now.toISOString();
+
+    // CHẾ ĐỘ QUÉT LOẠT NHIỀU MÃ QR CÙNG 1 LỖI: giữ nguyên Camera & cộng dồn vào danh sách
+    if (s.mobileDraft && s.mobileDraft.batchMode) {
+      const dedupKey = cleaned.toLowerCase();
+      const nowMs = now.getTime();
+      if (!s._batchScanDedupMap) s._batchScanDedupMap = {};
+      if (s._batchScanDedupMap[dedupKey] && (nowMs - s._batchScanDedupMap[dedupKey] < 1600)) {
+        return false;
+      }
+      s._batchScanDedupMap[dedupKey] = nowMs;
+
+      const addedRes = addQrToBatchQueue(cleaned, scanTimeStr, scannedAtIso);
+      if (addedRes.added) {
+        playBeepSound();
+        triggerVibrate();
+        updateBatchCameraLiveBannerUI();
+        if (window.showToast) {
+          window.showToast('success', `📦 +1 QR [${cleaned}] ➔ Tổng loạt: ${addedRes.total} mã`);
+        }
+      } else if (addedRes.reason === 'duplicate' && window.showToast) {
+        window.showToast('info', `Mã [${cleaned}] đã có trong danh sách loạt`);
+      }
+      return false;
+    }
 
     playBeepSound();
     triggerVibrate();

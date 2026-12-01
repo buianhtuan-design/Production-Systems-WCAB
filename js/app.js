@@ -3492,9 +3492,13 @@ function renderDataMassView() {
         const dayOfWeek = dObj.getDay();
         const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
 
+        const resolvedPeople = (typeof window.resolveDayNightPlanPeople === 'function')
+          ? window.resolveDayNightPlanPeople(d)
+          : { planDay: d.peopleDay || 0, planNight: d.peopleNight || 0, planTotal: d.people || 0 };
+
         if (isSplit) {
-          planDay = d.peopleDay || Math.round((d.people || 0) * 0.6 * 10) / 10;
-          planNight = d.peopleNight || Math.round(((d.people || 0) - planDay) * 10) / 10;
+          planDay = resolvedPeople.planDay;
+          planNight = resolvedPeople.planNight;
 
           actDay = window.AppStore.getActualAttendance(d.date, 'Day', targetSaveStage);
           actNight = window.AppStore.getActualAttendance(d.date, 'Night', targetSaveStage);
@@ -3540,14 +3544,14 @@ function renderDataMassView() {
         } else {
           // Single shift view (ALL, DAY, or NIGHT)
           if (shiftFilter === 'DAY') {
-            planVal = d.peopleDay || Math.round((d.people || 0) * 0.6 * 10) / 10;
+            planVal = resolvedPeople.planDay;
             actVal = window.AppStore.getActualAttendance(d.date, 'Day', targetSaveStage);
           } else if (shiftFilter === 'NIGHT') {
-            planVal = d.peopleNight || Math.round(((d.people || 0) - Math.round((d.people || 0) * 0.6 * 10) / 10) * 10) / 10;
+            planVal = resolvedPeople.planNight;
             actVal = window.AppStore.getActualAttendance(d.date, 'Night', targetSaveStage);
           } else {
             // ALL
-            planVal = d.people || (d.peopleDay + d.peopleNight) || 0;
+            planVal = resolvedPeople.planTotal;
             actVal = window.AppStore.getActualAttendance(d.date, 'ALL', targetSaveStage);
           }
 
@@ -5537,9 +5541,12 @@ window.renderManpowerLoadingPlanChart = function(schedule, stagesForManpower, is
   const rawDaily = curStage.daily || [];
   const processedDays = rawDaily.map(d => {
     let planVal = 0, actVal = 0;
+    const resolvedP = (typeof window.resolveDayNightPlanPeople === 'function')
+      ? window.resolveDayNightPlanPeople(d)
+      : { planDay: d.peopleDay || 0, planNight: d.peopleNight || 0, planTotal: d.people || 0 };
     if (isSplit) {
-      const planDay = d.peopleDay || Math.round((d.people || 0) * 0.6 * 10) / 10;
-      const planNight = d.peopleNight || Math.round(((d.people || 0) - planDay) * 10) / 10;
+      const planDay = resolvedP.planDay;
+      const planNight = resolvedP.planNight;
       const actDay = window.AppStore.getActualAttendance(d.date, 'Day', targetSaveStage);
       const actNight = window.AppStore.getActualAttendance(d.date, 'Night', targetSaveStage);
 
@@ -5555,13 +5562,13 @@ window.renderManpowerLoadingPlanChart = function(schedule, stagesForManpower, is
       }
     } else {
       if (shiftFilter === 'DAY') {
-        planVal = d.peopleDay || Math.round((d.people || 0) * 0.6 * 10) / 10;
+        planVal = resolvedP.planDay;
         actVal = window.AppStore.getActualAttendance(d.date, 'Day', targetSaveStage);
       } else if (shiftFilter === 'NIGHT') {
-        planVal = d.peopleNight || Math.round(((d.people || 0) - Math.round((d.people || 0) * 0.6 * 10) / 10) * 10) / 10;
+        planVal = resolvedP.planNight;
         actVal = window.AppStore.getActualAttendance(d.date, 'Night', targetSaveStage);
       } else {
-        planVal = d.people || (d.peopleDay + d.peopleNight) || 0;
+        planVal = resolvedP.planTotal;
         actVal = window.AppStore.getActualAttendance(d.date, 'ALL', targetSaveStage);
       }
     }
@@ -7654,12 +7661,15 @@ function buildManpowerMatrixClean() {
 
     sum.daily.forEach(d => {
       const isSel = selectedDateSet.has(d.date);
+      const resolvedExp = (typeof window.resolveDayNightPlanPeople === 'function')
+        ? window.resolveDayNightPlanPeople(d)
+        : { planDay: d.peopleDay || 0, planNight: d.peopleNight || 0, planTotal: d.people || 0 };
       if (isSplit) {
-        const planDay = d.peopleDay || Math.round((d.people || 0) * 0.6 * 10) / 10;
-        const planNight = d.peopleNight || Math.round(((d.people || 0) - planDay) * 10) / 10;
+        const planDay = resolvedExp.planDay;
+        const planNight = resolvedExp.planNight;
 
-        const actDay = isAutoSum ? (d.peopleDay || planDay) : getDomAttendance(d.date, 'Day');
-        const actNight = isAutoSum ? (d.peopleNight || planNight) : getDomAttendance(d.date, 'Night');
+        const actDay = isAutoSum ? planDay : getDomAttendance(d.date, 'Day');
+        const actNight = isAutoSum ? planNight : getDomAttendance(d.date, 'Night');
 
         const balDay = Math.round((actDay - planDay) * 10) / 10;
         const balNight = Math.round((actNight - planNight) * 10) / 10;
@@ -7706,11 +7716,11 @@ function buildManpowerMatrixClean() {
       } else {
         let planVal = 0;
         if (shiftFilter === 'DAY') {
-          planVal = d.peopleDay || Math.round((d.people || 0) * 0.6 * 10) / 10;
+          planVal = resolvedExp.planDay;
         } else if (shiftFilter === 'NIGHT') {
-          planVal = d.peopleNight || Math.round(((d.people || 0) - Math.round((d.people || 0) * 0.6 * 10) / 10) * 10) / 10;
+          planVal = resolvedExp.planNight;
         } else {
-          planVal = d.people || (d.peopleDay + d.peopleNight) || 0;
+          planVal = resolvedExp.planTotal;
         }
 
         const actVal = isAutoSum 

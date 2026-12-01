@@ -684,6 +684,23 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     records[existing_idx] = record
                 else:
                     records.insert(0, record)
+            elif action == 'save_batch':
+                batch_records = payload.get('records') or []
+                if isinstance(batch_records, list):
+                    for idx_b, rec in enumerate(reversed(batch_records)):
+                        if not isinstance(rec, dict):
+                            continue
+                        if not rec.get('id'):
+                            rec['id'] = f"PRH_{int(time.time() * 1000)}_{idx_b}"
+                        if not rec.get('createdAt'):
+                            rec['createdAt'] = time.strftime('%Y-%m-%dT%H:%M:%S+07:00')
+                        if not rec.get('timestamp'):
+                            rec['timestamp'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                        existing_idx = next((i for i, r in enumerate(records) if r.get('id') == rec.get('id')), -1)
+                        if existing_idx >= 0:
+                            records[existing_idx] = rec
+                        else:
+                            records.insert(0, rec)
             elif action == 'bulk_replace':
                 if isinstance(payload.get('records'), list):
                     records = payload.get('records')

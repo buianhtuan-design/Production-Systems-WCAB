@@ -241,10 +241,10 @@
   }
 
   /**
-   * Chuẩn hóa toàn bộ otMap về 1 khóa duy nhất YYYY-MM-DD_Day hoặc YYYY-MM-DD_Night
-   * Loại bỏ khóa trùng lặp dạng MM/DD/YYYY_Shift gây lỗi nhảy OT hoặc đếm trùng khi web refresh
+   * Chuẩn hóa toàn bộ otMap / compOffMap về 1 khóa duy nhất YYYY-MM-DD_Day hoặc YYYY-MM-DD_Night
+   * Loại bỏ khóa trùng lặp dạng MM/DD/YYYY_Shift gây lỗi nhảy ca hoặc đếm trùng khi web refresh
    */
-  function sanitizeOtMap(rawMap) {
+  function sanitizeShiftLineMap(rawMap) {
     const clean = {};
     if (!rawMap || typeof rawMap !== 'object') return clean;
     const entries = Object.entries(rawMap);
@@ -273,6 +273,16 @@
     return clean;
   }
 
+  const sanitizeOtMap = sanitizeShiftLineMap;
+
+  function countShiftMapEntries(map) {
+    let cnt = 0;
+    Object.values(map || {}).forEach(arr => {
+      if (Array.isArray(arr)) cnt += arr.length;
+    });
+    return cnt;
+  }
+
   function getTodayFormatted() {
     const d = new Date();
     const dd = String(d.getDate()).padStart(2, '0');
@@ -284,6 +294,16 @@
   function getStageStorageKey(stage) {
     const s = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
     return (s === 'ASSEMBLY') ? 'AJAX_ASSEMBLY_ADJUSTMENT_PLAN' : `AJAX_OVERTIME_ADJ_${s}`;
+  }
+
+  function getCompOffStorageKey(stage) {
+    const s = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
+    return `AJAX_COMP_OFF_ADJ_${s}`;
+  }
+
+  function getMakeUpStorageKey(stage) {
+    const s = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
+    return `AJAX_MAKE_UP_ADJ_${s}`;
   }
 
   // Dữ liệu mẫu khởi tạo ban đầu cho Assembly (chỉ dùng khóa chuẩn duy nhất YYYY-MM-DD_Shift)
@@ -299,27 +319,49 @@
     return {};
   }
 
-  function loadStoredOtMap(stage) {
-    const s = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
-    const key = getStageStorageKey(s);
+  function loadStoredShiftLineMap(storageKey, fallbackMap = {}) {
     try {
-      const saved = localStorage.getItem(key);
+      const saved = localStorage.getItem(storageKey);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') return sanitizeOtMap(parsed);
+        if (parsed && typeof parsed === 'object') return sanitizeShiftLineMap(parsed);
       }
     } catch (e) {}
-    return getSampleDefaultOtMap(s);
+    return fallbackMap;
+  }
+
+  function saveStoredShiftLineMap(storageKey, map) {
+    const clean = sanitizeShiftLineMap(map);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(clean));
+    } catch (e) {}
+    return clean;
+  }
+
+  function loadStoredOtMap(stage) {
+    const s = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
+    return loadStoredShiftLineMap(getStageStorageKey(s), getSampleDefaultOtMap(s));
   }
 
   function saveStoredOtMap(map, stage) {
     const s = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
-    const key = getStageStorageKey(s);
-    const clean = sanitizeOtMap(map);
-    try {
-      localStorage.setItem(key, JSON.stringify(clean));
-    } catch (e) {}
-    return clean;
+    return saveStoredShiftLineMap(getStageStorageKey(s), map);
+  }
+
+  function loadStoredCompOffMap(stage) {
+    return loadStoredShiftLineMap(getCompOffStorageKey(stage), {});
+  }
+
+  function saveStoredCompOffMap(map, stage) {
+    return saveStoredShiftLineMap(getCompOffStorageKey(stage), map);
+  }
+
+  function loadStoredMakeUpMap(stage) {
+    return loadStoredShiftLineMap(getMakeUpStorageKey(stage), {});
+  }
+
+  function saveStoredMakeUpMap(map, stage) {
+    return saveStoredShiftLineMap(getMakeUpStorageKey(stage), map);
   }
 
   function loadHistoryPlans() {
@@ -408,10 +450,16 @@
   const initialStage = localStorage.getItem(SELECTED_STAGE_KEY) || DEFAULT_STAGE;
   const validStage = STAGE_CONFIGS[initialStage] ? initialStage : DEFAULT_STAGE;
 
-  // Store toàn cục quản lý Kế Hoạch Điều Chỉnh Overtime
+  // Store toàn cục quản lý Kế Hoạch Điều Chỉnh Overtime, Nghỉ Bù & Làm Bù
+  const TOOL_MODE_KEY = 'AJAX_ADJ_TOOL_MODE';
+  const storedToolMode = localStorage.getItem(TOOL_MODE_KEY) || 'AUTO';
+
   window.AssemblyAdjustmentStore = {
     selectedStage: validStage,
     otMap: loadStoredOtMap(validStage),
+    compOffMap: loadStoredCompOffMap(validStage),
+    makeUpMap: loadStoredMakeUpMap(validStage),
+    toolMode: ['AUTO', 'OT', 'NB', 'LB'].includes(storedToolMode) ? storedToolMode : 'AUTO',
     isCollapsed: localStorage.getItem(COLLAPSED_KEY) === 'true',
     dateViewMode: localStorage.getItem(DATE_VIEW_KEY) || 'ACTIVE_SCHEDULE',
     customFromDate: localStorage.getItem(FROM_DATE_KEY) || '',
@@ -465,27 +513,27 @@
   function sanitizePlanRecord(plan) {
     if (!plan || typeof plan !== 'object') return null;
     const copy = JSON.parse(JSON.stringify(plan));
-    if (copy.otMap && typeof copy.otMap === 'object') {
-      copy.otMap = sanitizeOtMap(copy.otMap);
-      let cnt = 0;
-      Object.values(copy.otMap).forEach(arr => {
-        if (Array.isArray(arr)) cnt += arr.length;
-      });
-      copy.otCount = cnt;
-    }
-    if (copy.allStagesOtMap && typeof copy.allStagesOtMap === 'object') {
-      const cleanAll = {};
-      let totalCnt = 0;
-      Object.keys(copy.allStagesOtMap).forEach(stg => {
-        const cleanM = sanitizeOtMap(copy.allStagesOtMap[stg]);
-        cleanAll[stg] = cleanM;
-        Object.values(cleanM).forEach(arr => {
-          if (Array.isArray(arr)) totalCnt += arr.length;
+    [
+      ['otMap', 'otCount', 'allStagesOtMap', 'totalOtCountAllStages'],
+      ['compOffMap', 'compOffCount', 'allStagesCompOffMap', 'totalCompOffCountAllStages'],
+      ['makeUpMap', 'makeUpCount', 'allStagesMakeUpMap', 'totalMakeUpCountAllStages']
+    ].forEach(([mapKey, cntKey, allKey, totalKey]) => {
+      if (copy[mapKey] && typeof copy[mapKey] === 'object') {
+        copy[mapKey] = sanitizeShiftLineMap(copy[mapKey]);
+        copy[cntKey] = countShiftMapEntries(copy[mapKey]);
+      }
+      if (copy[allKey] && typeof copy[allKey] === 'object') {
+        const cleanAll = {};
+        let totalCnt = 0;
+        Object.keys(copy[allKey]).forEach(stg => {
+          const cleanM = sanitizeShiftLineMap(copy[allKey][stg]);
+          cleanAll[stg] = cleanM;
+          totalCnt += countShiftMapEntries(cleanM);
         });
-      });
-      copy.allStagesOtMap = cleanAll;
-      copy.totalOtCountAllStages = totalCnt;
-    }
+        copy[allKey] = cleanAll;
+        copy[totalKey] = totalCnt;
+      }
+    });
     if (copy.planDate) copy.planDate = shortenYear26(copy.planDate);
     if (copy.dateStr) copy.dateStr = shortenYear26(copy.dateStr);
     return copy;
@@ -625,20 +673,32 @@
     const store = window.AssemblyAdjustmentStore;
     const isAdmin = isAdjustmentAdmin();
 
-    // 1. Cập nhật tất cả các công đoạn nếu remotePlan có allStagesOtMap (luôn sanitize khóa ngày chuẩn)
-    if (cleanPlan.allStagesOtMap && typeof cleanPlan.allStagesOtMap === 'object') {
-      Object.keys(cleanPlan.allStagesOtMap).forEach(stg => {
-        const m = cleanPlan.allStagesOtMap[stg];
-        if (m && typeof m === 'object') {
-          saveStoredOtMap(m, stg);
-        }
-      });
-    }
+    // 1. Cập nhật tất cả các công đoạn nếu remotePlan có allStagesOtMap / allStagesCompOffMap / allStagesMakeUpMap
+    [
+      ['allStagesOtMap', saveStoredOtMap],
+      ['allStagesCompOffMap', saveStoredCompOffMap],
+      ['allStagesMakeUpMap', saveStoredMakeUpMap]
+    ].forEach(([allKey, saveFn]) => {
+      if (cleanPlan[allKey] && typeof cleanPlan[allKey] === 'object') {
+        Object.keys(cleanPlan[allKey]).forEach(stg => {
+          const m = cleanPlan[allKey][stg];
+          if (m && typeof m === 'object') saveFn(m, stg);
+        });
+      }
+    });
 
     const incomingStage = (cleanPlan.stage && STAGE_CONFIGS[cleanPlan.stage]) ? cleanPlan.stage : (store.selectedStage || DEFAULT_STAGE);
     let cleanIncomingMap = {};
     if (cleanPlan.otMap && typeof cleanPlan.otMap === 'object') {
       cleanIncomingMap = saveStoredOtMap(cleanPlan.otMap, incomingStage);
+    }
+    let cleanIncomingCompOffMap = null;
+    if (cleanPlan.compOffMap && typeof cleanPlan.compOffMap === 'object') {
+      cleanIncomingCompOffMap = saveStoredCompOffMap(cleanPlan.compOffMap, incomingStage);
+    }
+    let cleanIncomingMakeUpMap = null;
+    if (cleanPlan.makeUpMap && typeof cleanPlan.makeUpMap === 'object') {
+      cleanIncomingMakeUpMap = saveStoredMakeUpMap(cleanPlan.makeUpMap, incomingStage);
     }
 
     // Khi người dùng chủ động bấm Đồng Bộ Plan: chuyển đúng sang công đoạn của bản kế hoạch mới nhất
@@ -651,8 +711,12 @@
 
     if (store.selectedStage === incomingStage) {
       store.otMap = { ...cleanIncomingMap };
+      store.compOffMap = cleanIncomingCompOffMap ? { ...cleanIncomingCompOffMap } : loadStoredCompOffMap(store.selectedStage);
+      store.makeUpMap = cleanIncomingMakeUpMap ? { ...cleanIncomingMakeUpMap } : loadStoredMakeUpMap(store.selectedStage);
     } else {
       store.otMap = loadStoredOtMap(store.selectedStage);
+      store.compOffMap = loadStoredCompOffMap(store.selectedStage);
+      store.makeUpMap = loadStoredMakeUpMap(store.selectedStage);
     }
 
     if (cleanPlan.planner) {
@@ -900,11 +964,10 @@
   }
 
   /**
-   * Lấy danh sách line OT đã phân bổ cho 1 ca theo công đoạn
+   * Đọc danh sách Line từ 1 map theo ngày & ca (dùng chung cho OT và Nghỉ Bù)
    */
-  function getAssignedOtLines(dateStr, shift, stage, customOtMap) {
-    const store = window.AssemblyAdjustmentStore;
-    const map = customOtMap || store.otMap || {};
+  function getAssignedLinesFromMap(dateStr, shift, rawMap) {
+    const map = rawMap || {};
     const norm = normalizeDateKey(dateStr);
     const key1 = `${norm}_${shift}`;
 
@@ -930,42 +993,80 @@
   }
 
   /**
-   * Kiểm tra xem 1 Line có làm việc (chính thức hoặc OT) trong ngày dateStr hay không
+   * Lấy danh sách line OT đã phân bổ cho 1 ca theo công đoạn
    */
-  function isLineWorkingOnCalendarDate(lineName, dateStr, otMap, stage) {
+  function getAssignedOtLines(dateStr, shift, stage, customOtMap) {
+    const store = window.AssemblyAdjustmentStore;
+    const map = customOtMap || store.otMap || {};
+    return getAssignedLinesFromMap(dateStr, shift, map);
+  }
+
+  /**
+   * Lấy danh sách line Nghỉ Bù đã điều chỉnh cho 1 ca theo công đoạn
+   */
+  function getAssignedCompOffLines(dateStr, shift, stage, customCompOffMap) {
+    const store = window.AssemblyAdjustmentStore;
+    const map = customCompOffMap || store.compOffMap || {};
+    return getAssignedLinesFromMap(dateStr, shift, map);
+  }
+
+  /**
+   * Lấy danh sách line Làm Bù đã điều chỉnh cho 1 ca theo công đoạn
+   */
+  function getAssignedMakeUpLines(dateStr, shift, stage, customMakeUpMap) {
+    const store = window.AssemblyAdjustmentStore;
+    const map = customMakeUpMap || store.makeUpMap || {};
+    return getAssignedLinesFromMap(dateStr, shift, map);
+  }
+
+  /**
+   * Kiểm tra xem 1 Line có làm việc (chính thức trừ Nghỉ Bù, hoặc OT / Làm Bù) trong ngày dateStr hay không
+   */
+  function isLineWorkingOnCalendarDate(lineName, dateStr, otMap, stage, compOffMap, makeUpMap) {
     const stageId = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
-    // 1. Ca Ngày chính thức
+    const compOffDay = getAssignedCompOffLines(dateStr, 'Day', stageId, compOffMap);
+    const compOffNight = getAssignedCompOffLines(dateStr, 'Night', stageId, compOffMap);
+
+    // 1. Ca Ngày chính thức (trừ khi Line đó đã đánh dấu Nghỉ Bù)
     const dayStd = getStandardWorkingLines(dateStr, 'Day', stageId);
-    if (dayStd.workingLines.includes(lineName)) return true;
+    if (dayStd.workingLines.includes(lineName) && !compOffDay.includes(lineName)) return true;
 
-    // 2. Ca Đêm chính thức
+    // 2. Ca Đêm chính thức (trừ khi Line đó đã đánh dấu Nghỉ Bù)
     const nightStd = getStandardWorkingLines(dateStr, 'Night', stageId);
-    if (nightStd.workingLines.includes(lineName)) return true;
+    if (nightStd.workingLines.includes(lineName) && !compOffNight.includes(lineName)) return true;
 
-    // 3. Ca Ngày OT
+    // 3. Ca Ngày OT / Làm Bù
     const otDay = getAssignedOtLines(dateStr, 'Day', stageId, otMap);
     if (otDay.includes(lineName)) return true;
+    const makeUpDay = getAssignedMakeUpLines(dateStr, 'Day', stageId, makeUpMap);
+    if (makeUpDay.includes(lineName)) return true;
 
-    // 4. Ca Đêm OT
+    // 4. Ca Đêm OT / Làm Bù
     const otNight = getAssignedOtLines(dateStr, 'Night', stageId, otMap);
     if (otNight.includes(lineName)) return true;
+    const makeUpNight = getAssignedMakeUpLines(dateStr, 'Night', stageId, makeUpMap);
+    if (makeUpNight.includes(lineName)) return true;
 
     return false;
   }
 
   /**
-   * QUY TẮC AN TOÀN: 1 LINE KHÔNG ĐƯỢC LÀM VIỆC LIÊN TỤC > 5 NGÀY
+   * QUY TẮC AN TOÀN: 1 LINE KHÔNG ĐƯỢC LÀM VIỆC LIÊN TỤC > 5 NGÀY (áp dụng cho cả OT & Làm Bù)
    */
-  function checkConsecutiveWorkingDays(lineName, targetDateStr, targetShift, currentOtMap, stage) {
-    const stageId = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
+  function checkConsecutiveWorkingDays(lineName, targetDateStr, targetShift, currentOtMap, stage, currentMakeUpMap, targetMode = 'OT') {
+    const store = window.AssemblyAdjustmentStore;
+    const stageId = stage || store?.selectedStage || DEFAULT_STAGE;
+    const compOffMap = store?.compOffMap || {};
     const normTarget = normalizeDateKey(targetDateStr);
-    
-    // Tạo bản đồ OT thử nghiệm khi thêm target OT
-    const testOtMap = JSON.parse(JSON.stringify(currentOtMap || {}));
     const targetKey = `${normTarget}_${targetShift}`;
-    if (!Array.isArray(testOtMap[targetKey])) testOtMap[targetKey] = [];
-    if (!testOtMap[targetKey].includes(lineName)) {
-      testOtMap[targetKey].push(lineName);
+
+    const testOtMap = JSON.parse(JSON.stringify(currentOtMap || {}));
+    const testMakeUpMap = JSON.parse(JSON.stringify((currentMakeUpMap !== undefined ? currentMakeUpMap : store?.makeUpMap) || {}));
+    const destMap = (targetMode === 'LB') ? testMakeUpMap : testOtMap;
+
+    if (!Array.isArray(destMap[targetKey])) destMap[targetKey] = [];
+    if (!destMap[targetKey].includes(lineName)) {
+      destMap[targetKey].push(lineName);
     }
 
     // Đếm số ngày làm việc liên tục ngay trước ngày mục tiêu
@@ -973,7 +1074,7 @@
     let firstDate = normTarget;
     for (let i = 1; i <= 14; i++) {
       const prevDate = shiftDateStr(normTarget, -i);
-      if (isLineWorkingOnCalendarDate(lineName, prevDate, testOtMap, stageId)) {
+      if (isLineWorkingOnCalendarDate(lineName, prevDate, testOtMap, stageId, compOffMap, testMakeUpMap)) {
         streakBefore++;
         firstDate = prevDate;
       } else {
@@ -986,7 +1087,7 @@
     let lastDate = normTarget;
     for (let i = 1; i <= 14; i++) {
       const nextDate = shiftDateStr(normTarget, i);
-      if (isLineWorkingOnCalendarDate(lineName, nextDate, testOtMap, stageId)) {
+      if (isLineWorkingOnCalendarDate(lineName, nextDate, testOtMap, stageId, compOffMap, testMakeUpMap)) {
         streakAfter++;
         lastDate = nextDate;
       } else {
@@ -1046,6 +1147,30 @@
    * Lấy dữ liệu Kế Hoạch Nhân Lực cho 1 ngày cụ thể theo từng công đoạn
    * Đồng bộ 100% với Bảng 1 "TÌNH TRẠNG NHÂN LỰC & CÂN ĐỐI CA"
    */
+  function toResolvedPlanEntry(dObj) {
+    if (typeof window.resolveDayNightPlanPeople === 'function') {
+      const r = window.resolveDayNightPlanPeople(dObj);
+      return { total: r.planTotal, planDay: r.planDay, planNight: r.planNight };
+    }
+    const hasDay = (typeof dObj.peopleDay === 'number' && !isNaN(dObj.peopleDay));
+    const hasNight = (typeof dObj.peopleNight === 'number' && !isNaN(dObj.peopleNight));
+    const tot = (typeof dObj.people === 'number' && !isNaN(dObj.people)) ? dObj.people : 0;
+    const planDay = (hasDay || hasNight) ? (hasDay ? dObj.peopleDay : 0) : Math.round(tot * 0.6 * 10) / 10;
+    const planNight = (hasDay || hasNight) ? (hasNight ? dObj.peopleNight : 0) : Math.round((tot - planDay) * 10) / 10;
+    return {
+      total: Math.round(((tot > 0 || (!hasDay && !hasNight)) ? tot : (planDay + planNight)) * 10) / 10,
+      planDay: Math.round(planDay * 10) / 10,
+      planNight: Math.round(planNight * 10) / 10
+    };
+  }
+
+  function toMdYVariant(dateStr) {
+    const norm = normalizeDateKey(dateStr);
+    const parts = norm.split('-');
+    if (parts.length !== 3) return String(dateStr || '').trim();
+    return `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}/${parts[0]}`;
+  }
+
   function getStagePlanForDate(stageName, dateStr, stageDailyMap) {
     const norm = normalizeDateKey(dateStr);
     const raw = String(dateStr).trim();
@@ -1066,15 +1191,7 @@
     const foundStage = stages.find(matchStage);
     if (foundStage && Array.isArray(foundStage.daily)) {
       const found = foundStage.daily.find(d => normalizeDateKey(d.date) === norm || d.date === raw);
-      if (found) {
-        const planDay = (typeof found.peopleDay === 'number') ? found.peopleDay : Math.round((found.people || 0) * 0.6 * 10) / 10;
-        const planNight = (typeof found.peopleNight === 'number') ? found.peopleNight : Math.round(((found.people || 0) - planDay) * 10) / 10;
-        return {
-          total: Math.round(((found.people || (planDay + planNight)) || 0) * 10) / 10,
-          planDay: Math.round(planDay * 10) / 10,
-          planNight: Math.round(planNight * 10) / 10
-        };
-      }
+      if (found) return toResolvedPlanEntry(found);
     }
 
     const sched = window.__LATEST_SCHEDULE__;
@@ -1082,15 +1199,21 @@
       const sTarget = sched.stageSummaries.find(matchStage);
       if (sTarget && Array.isArray(sTarget.daily)) {
         const found = sTarget.daily.find(d => normalizeDateKey(d.date) === norm || d.date === raw);
-        if (found) {
-          const planDay = (typeof found.peopleDay === 'number') ? found.peopleDay : Math.round((found.people || 0) * 0.6 * 10) / 10;
-          const planNight = (typeof found.peopleNight === 'number') ? found.peopleNight : Math.round(((found.people || 0) - planDay) * 10) / 10;
-          return {
-            total: Math.round(((found.people || (planDay + planNight)) || 0) * 10) / 10,
-            planDay: Math.round(planDay * 10) / 10,
-            planNight: Math.round(planNight * 10) / 10
-          };
-        }
+        if (found) return toResolvedPlanEntry(found);
+      }
+    }
+
+    // Tổng Hard Test đồng bộ 100% theo công thức getHardtestTotalPlanForDate (SUM HARDTEST + OPTICS ASM + A IMP ASM)
+    if ((stageName === 'HARD TEST' || stageName === 'SUM HARDTEST') && window.AppStore && typeof window.AppStore.getHardtestTotalPlanForDate === 'function') {
+      const mdyKey = toMdYVariant(dateStr);
+      const pDay = window.AppStore.getHardtestTotalPlanForDate(mdyKey, 'Day');
+      const pNight = window.AppStore.getHardtestTotalPlanForDate(mdyKey, 'Night');
+      if (pDay > 0 || pNight > 0) {
+        return {
+          total: Math.round((pDay + pNight) * 10) / 10,
+          planDay: Math.round(pDay * 10) / 10,
+          planNight: Math.round(pNight * 10) / 10
+        };
       }
     }
 
@@ -1104,10 +1227,12 @@
         const valDay = getDailyManpowerValue(targetMp.daily, dateStr, '_Day');
         const valNight = getDailyManpowerValue(targetMp.daily, dateStr, '_Night');
         const valTotal = getDailyManpowerValue(targetMp.daily, dateStr, '');
+        const hasDay = (valDay !== undefined);
+        const hasNight = (valNight !== undefined);
 
-        if (valDay !== undefined || valNight !== undefined || valTotal !== undefined) {
-          const pDay = valDay !== undefined ? valDay : Math.round((valTotal || 0) * 0.6 * 10) / 10;
-          const pNight = valNight !== undefined ? valNight : Math.round(((valTotal || 0) - pDay) * 10) / 10;
+        if (hasDay || hasNight || valTotal !== undefined) {
+          const pDay = (hasDay || hasNight) ? (hasDay ? valDay : 0) : Math.round((valTotal || 0) * 0.6 * 10) / 10;
+          const pNight = (hasDay || hasNight) ? (hasNight ? valNight : 0) : Math.round(((valTotal || 0) - pDay) * 10) / 10;
           return {
             total: Math.round(((valTotal !== undefined ? valTotal : (pDay + pNight)) || 0) * 10) / 10,
             planDay: Math.round(pDay * 10) / 10,
@@ -1123,6 +1248,15 @@
   /**
    * Tính toán toàn bộ các chỉ tiêu của 1 cột (Ngày & Ca)
    */
+  function sumLinesHeadcount(lineNames, stageId, field = 'total') {
+    let total = 0;
+    (lineNames || []).forEach(lName => {
+      const cfg = getLineStaffingConfig(lName, stageId);
+      total += (cfg && typeof cfg[field] === 'number') ? cfg[field] : 0;
+    });
+    return Math.round(total * 10) / 10;
+  }
+
   function calculateShiftAdjustmentMetrics(dateStr, shift, stageDailyMap, stage) {
     const stageId = stage || window.AssemblyAdjustmentStore?.selectedStage || DEFAULT_STAGE;
     const stageConfig = STAGE_CONFIGS[stageId] || STAGE_CONFIGS[DEFAULT_STAGE];
@@ -1130,56 +1264,92 @@
 
     const { kip, workingLines } = getStandardWorkingLines(dateStr, shift, stageId);
     const assignedOt = getAssignedOtLines(dateStr, shift, stageId);
-    
-    // Loại bỏ line OT nếu line đó trùng với line đang làm việc chính thức
+    const assignedCompOff = getAssignedCompOffLines(dateStr, shift, stageId);
+    const assignedMakeUp = getAssignedMakeUpLines(dateStr, shift, stageId);
+
+    // Loại bỏ line OT / Làm Bù nếu trùng với line làm việc chính thức; Làm Bù và OT loại trừ lẫn nhau trên cùng 1 ô ca
     const validOtLines = assignedOt.filter(l => !workingLines.includes(l));
+    const validCompOffLines = assignedCompOff.filter(l => workingLines.includes(l));
+    const validMakeUpLines = assignedMakeUp.filter(l => !workingLines.includes(l) && !validOtLines.includes(l));
 
     const planData = getStagePlanForDate(stageId, dateStr, stageDailyMap);
     const planValue = (shift === 'Day') ? planData.planDay : planData.planNight;
     const standardDivisor = stageConfig.standardStaffing || 14.0;
     const planLines = Math.round((planValue / standardDivisor) * 10) / 10;
 
-    const normalCount = workingLines.length;
+    const baseNormalCount = workingLines.length;
     const otCount = validOtLines.length;
-    const totalLines = normalCount + otCount; // 2b. Thực Tế Có Số Line
+    const compOffCount = validCompOffLines.length;
+    const makeUpCount = validMakeUpLines.length;
+    const normalCount = Math.max(0, baseNormalCount - compOffCount);
+    const totalLines = Math.max(0, baseNormalCount + otCount + makeUpCount - compOffCount); // 2b. Thực Tế Có Số Line
     const diffLines = Math.round((totalLines - planLines) * 10) / 10; // Chênh Lệch Sau Điều Chỉnh / Ca
 
-    let otPeople = 0;
-    validOtLines.forEach(lName => {
-      const cfg = getLineStaffingConfig(lName, stageId);
-      otPeople += cfg.total;
-    });
-    otPeople = Math.round(otPeople * 10) / 10;
+    const otPeople = sumLinesHeadcount(validOtLines, stageId, 'total');
+    const compOffPeople = sumLinesHeadcount(validCompOffLines, stageId, 'total');
+    const compOffDirectPeople = sumLinesHeadcount(validCompOffLines, stageId, 'direct');
+    const makeUpPeople = sumLinesHeadcount(validMakeUpLines, stageId, 'total');
+    const makeUpDirectPeople = sumLinesHeadcount(validMakeUpLines, stageId, 'direct');
 
     const linesStatus = {};
     activeLines.forEach(lineName => {
       const lineCfg = getLineStaffingConfig(lineName, stageId);
       if (workingLines.includes(lineName)) {
-        linesStatus[lineName] = { 
-          status: 'NORMAL', 
-          text: String(Math.round(lineCfg.direct)), 
-          directVal: lineCfg.direct,
-          totalVal: lineCfg.total,
-          isOt: false, 
-          isWorking: true 
-        };
+        if (validCompOffLines.includes(lineName)) {
+          linesStatus[lineName] = {
+            status: 'COMP_OFF',
+            text: 'NB',
+            directVal: lineCfg.direct,
+            totalVal: lineCfg.total,
+            isOt: false,
+            isCompOff: true,
+            isMakeUp: false,
+            isWorking: false
+          };
+        } else {
+          linesStatus[lineName] = {
+            status: 'NORMAL',
+            text: String(Math.round(lineCfg.direct)),
+            directVal: lineCfg.direct,
+            totalVal: lineCfg.total,
+            isOt: false,
+            isCompOff: false,
+            isMakeUp: false,
+            isWorking: true
+          };
+        }
       } else if (validOtLines.includes(lineName)) {
-        linesStatus[lineName] = { 
-          status: 'OT', 
-          text: 'OT', 
+        linesStatus[lineName] = {
+          status: 'OT',
+          text: 'OT',
           directVal: lineCfg.direct,
           totalVal: lineCfg.total,
-          isOt: true, 
-          isWorking: false 
+          isOt: true,
+          isCompOff: false,
+          isMakeUp: false,
+          isWorking: false
+        };
+      } else if (validMakeUpLines.includes(lineName)) {
+        linesStatus[lineName] = {
+          status: 'MAKE_UP',
+          text: 'LB',
+          directVal: lineCfg.direct,
+          totalVal: lineCfg.total,
+          isOt: false,
+          isCompOff: false,
+          isMakeUp: true,
+          isWorking: true
         };
       } else {
-        linesStatus[lineName] = { 
-          status: 'OFF', 
-          text: '', 
+        linesStatus[lineName] = {
+          status: 'OFF',
+          text: '',
           directVal: lineCfg.direct,
           totalVal: lineCfg.total,
-          isOt: false, 
-          isWorking: false 
+          isOt: false,
+          isCompOff: false,
+          isMakeUp: false,
+          isWorking: false
         };
       }
     });
@@ -1192,10 +1362,18 @@
       planLines,
       normalCount,
       otCount,
+      compOffCount,
+      makeUpCount,
       totalLines,
       diffLines,
       otPeople,
+      compOffPeople,
+      compOffDirectPeople,
+      makeUpPeople,
+      makeUpDirectPeople,
       validOtLines,
+      validCompOffLines,
+      validMakeUpLines,
       workingLines,
       linesStatus
     };
@@ -1303,9 +1481,11 @@
     store.selectedStage = newStage;
     localStorage.setItem(SELECTED_STAGE_KEY, newStage);
     store.otMap = loadStoredOtMap(newStage);
+    store.compOffMap = loadStoredCompOffMap(newStage);
+    store.makeUpMap = loadStoredMakeUpMap(newStage);
     window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
     if (window.showToast) {
-      window.showToast('info', `Đã chuyển Kế Hoạch Điều Chỉnh Overtime sang công đoạn: ${STAGE_CONFIGS[newStage].name}`);
+      window.showToast('info', `Đã chuyển Kế Hoạch Điều Chỉnh Overtime, Nghỉ Bù & Làm Bù sang công đoạn: ${STAGE_CONFIGS[newStage].name}`);
     }
   };
 
@@ -1334,7 +1514,7 @@
     const activeStageConfig = STAGE_CONFIGS[activeStageId] || STAGE_CONFIGS[DEFAULT_STAGE];
     const activeLines = activeStageConfig.lines || STAGE_CONFIGS[DEFAULT_STAGE].lines;
 
-    // Xây dựng bản đồ stageDailyMap
+    // Xây dựng bản đồ stageDailyMap đồng bộ 100% với Bảng 1 & Biểu đồ trên toàn bộ khoảng ngày đang hiển thị
     const stageDailyMap = {};
     const stages = window.__LATEST_MP_STAGES__ || [];
     const matchStage = (s) => {
@@ -1344,21 +1524,43 @@
       return false;
     };
 
+    const fillDailyMapFromSummary = (sumObj) => {
+      if (!sumObj || !Array.isArray(sumObj.daily)) return;
+      sumObj.daily.forEach(d => {
+        const entry = toResolvedPlanEntry(d);
+        stageDailyMap[normalizeDateKey(d.date)] = entry;
+        stageDailyMap[String(d.date).trim()] = entry;
+      });
+    };
+
+    if (window.AppStore && typeof window.AppStore.getStageDailySummaries === 'function' && dates.length > 0) {
+      try {
+        const queryStage = (activeStageId === 'HARD TEST') ? 'HARDTEST_TOTAL' : activeStageId;
+        const freshRes = window.AppStore.getStageDailySummaries({
+          fromDate: toMdYVariant(dates[0]),
+          toDate: toMdYVariant(dates[dates.length - 1]),
+          shiftFilter: 'ALL',
+          stageFilter: queryStage
+        });
+        const freshSum = freshRes.hardtestGroupSummary && activeStageId === 'HARD TEST'
+          ? freshRes.hardtestGroupSummary
+          : ((freshRes.summaries || []).find(matchStage) || freshRes.totalSummary);
+        fillDailyMapFromSummary(freshSum);
+      } catch (e) {}
+    }
+
     const currentStageSum = (stagesForManpower || []).find(matchStage)
       || stages.find(matchStage)
       || (activeSched && activeSched.stageSummaries ? activeSched.stageSummaries.find(matchStage) : null);
 
     if (currentStageSum && Array.isArray(currentStageSum.daily)) {
       currentStageSum.daily.forEach(d => {
-        const planDay = (typeof d.peopleDay === 'number') ? d.peopleDay : Math.round((d.people || 0) * 0.6 * 10) / 10;
-        const planNight = (typeof d.peopleNight === 'number') ? d.peopleNight : Math.round(((d.people || 0) - planDay) * 10) / 10;
-        const entry = {
-          total: Math.round(((d.people || (planDay + planNight)) || 0) * 10) / 10,
-          planDay: Math.round(planDay * 10) / 10,
-          planNight: Math.round(planNight * 10) / 10
-        };
-        stageDailyMap[normalizeDateKey(d.date)] = entry;
-        stageDailyMap[String(d.date).trim()] = entry;
+        const normD = normalizeDateKey(d.date);
+        if (!stageDailyMap[normD]) {
+          const entry = toResolvedPlanEntry(d);
+          stageDailyMap[normD] = entry;
+          stageDailyMap[String(d.date).trim()] = entry;
+        }
       });
     }
 
@@ -1380,6 +1582,10 @@
       totalDiffLines: 0,
       totalOtLinesCount: colsData.reduce((acc, c) => acc + c.otCount, 0),
       totalOtPeopleCount: Math.round(colsData.reduce((acc, c) => acc + c.otPeople, 0) * 10) / 10,
+      totalCompOffLinesCount: colsData.reduce((acc, c) => acc + (c.compOffCount || 0), 0),
+      totalCompOffPeopleCount: Math.round(colsData.reduce((acc, c) => acc + (c.compOffPeople || 0), 0) * 10) / 10,
+      totalMakeUpLinesCount: colsData.reduce((acc, c) => acc + (c.makeUpCount || 0), 0),
+      totalMakeUpPeopleCount: Math.round(colsData.reduce((acc, c) => acc + (c.makeUpPeople || 0), 0) * 10) / 10,
       totalShortageShifts: colsData.filter(c => c.diffLines < 0).length,
       linesSummary: {}
     };
@@ -1388,23 +1594,35 @@
     activeLines.forEach(lineName => {
       const lineCfg = getLineStaffingConfig(lineName, activeStageId);
       let otShifts = 0;
+      let compOffShifts = 0;
+      let makeUpShifts = 0;
       let normalShifts = 0;
 
       colsData.forEach(c => {
         if (c.validOtLines.includes(lineName)) otShifts++;
-        if (c.workingLines.includes(lineName)) normalShifts++;
+        if (c.validCompOffLines && c.validCompOffLines.includes(lineName)) compOffShifts++;
+        if (c.validMakeUpLines && c.validMakeUpLines.includes(lineName)) makeUpShifts++;
+        if (c.workingLines.includes(lineName) && !(c.validCompOffLines && c.validCompOffLines.includes(lineName))) normalShifts++;
       });
 
       const totalLineOtPeople = Math.round(otShifts * lineCfg.total * 10) / 10;
+      const totalLineCompOffPeople = Math.round(compOffShifts * lineCfg.total * 10) / 10;
+      const totalLineMakeUpPeople = Math.round(makeUpShifts * lineCfg.total * 10) / 10;
       summary.linesSummary[lineName] = {
         otShifts,
+        compOffShifts,
+        makeUpShifts,
         normalShifts,
         totalLineOtPeople,
+        totalLineCompOffPeople,
+        totalLineMakeUpPeople,
         direct: lineCfg.direct,
         total: lineCfg.total,
         owningKip: lineCfg.owningKip
       };
     });
+
+    const activeToolMode = store.toolMode || 'AUTO';
 
     const historyCount = (store.history || []).length;
     const activeFromIso = store.customFromDate || (dates.length > 0 ? normalizeDateKey(dates[0]) : '');
@@ -1580,6 +1798,41 @@
 
         <!-- Body Container (Hỗ trợ thu gọn/mở rộng) -->
         <div id="assemblyAdjustmentTableBodyWrap" style="${isCollapsed ? 'display: none;' : 'margin-top: 0.75rem;'}">
+          <!-- THANH TÍCH HỢP CHỌN CHẾ ĐỘ ĐIỀU CHỈNH: OT • NGHỈ BÙ (NB) • LÀM BÙ (LB) -->
+          <div id="adjToolModeBar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem; padding: 0.45rem 0.75rem; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px;">
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <span style="font-size: 0.76rem; font-weight: 800; color: #e2e8f0;">🎛️ Tích hợp chọn điều chỉnh:</span>
+              <button type="button" onclick="window.handleSetAssemblyToolMode('AUTO')" data-tool-mode="AUTO"
+                      style="padding: 0.24rem 0.6rem; font-size: 0.74rem; font-weight: 800; border-radius: 6px; cursor: pointer; border: 1.5px solid ${activeToolMode === 'AUTO' ? '#a855f7' : 'rgba(148,163,184,0.28)'}; background: ${activeToolMode === 'AUTO' ? 'rgba(168, 85, 247, 0.25)' : 'rgba(15,23,42,0.75)'}; color: ${activeToolMode === 'AUTO' ? '#e9d5ff' : '#cbd5e1'};"
+                      title="Mặc định thông minh: Bấm ô trống (+) để bật/tắt OT; bấm ô số (VD: 14) để bật/tắt Nghỉ Bù (NB); bấm ô LB để tắt LB">
+                ✨ Tự động (OT &amp; NB)
+              </button>
+              <button type="button" onclick="window.handleSetAssemblyToolMode('OT')" data-tool-mode="OT"
+                      style="padding: 0.24rem 0.6rem; font-size: 0.74rem; font-weight: 900; border-radius: 6px; cursor: pointer; border: 1.5px solid ${activeToolMode === 'OT' ? '#facc15' : 'rgba(250,204,21,0.35)'}; background: ${activeToolMode === 'OT' ? '#fde047' : 'rgba(250,204,21,0.1)'}; color: ${activeToolMode === 'OT' ? '#000000' : '#fde047'};"
+                      title="Chế độ OT: Bấm vào các ô ca đang nghỉ (+) để bật/hủy Tăng Ca (OT)">
+                ⚡ OT (${summary.totalOtLinesCount})
+              </button>
+              <button type="button" onclick="window.handleSetAssemblyToolMode('NB')" data-tool-mode="NB"
+                      style="padding: 0.24rem 0.6rem; font-size: 0.74rem; font-weight: 900; border-radius: 6px; cursor: pointer; border: 1.5px solid ${activeToolMode === 'NB' ? '#38bdf8' : 'rgba(56,189,248,0.35)'}; background: ${activeToolMode === 'NB' ? '#38bdf8' : 'rgba(56,189,248,0.1)'}; color: ${activeToolMode === 'NB' ? '#082f49' : '#38bdf8'};"
+                      title="Chế độ Nghỉ Bù (NB): Bấm vào các ô Line đang có lịch làm (VD: 14) để cho Nghỉ Bù">
+                🛌 Nghỉ Bù - NB (${summary.totalCompOffLinesCount})
+              </button>
+              <button type="button" onclick="window.handleSetAssemblyToolMode('LB')" data-tool-mode="LB"
+                      style="padding: 0.24rem 0.6rem; font-size: 0.74rem; font-weight: 900; border-radius: 6px; cursor: pointer; border: 1.5px solid ${activeToolMode === 'LB' ? '#4ade80' : 'rgba(74,222,128,0.35)'}; background: ${activeToolMode === 'LB' ? '#4ade80' : 'rgba(74,222,128,0.1)'}; color: ${activeToolMode === 'LB' ? '#052e16' : '#4ade80'};"
+                      title="Chế độ Làm Bù (LB): Bấm vào các ô ca đang nghỉ (+) để bố trí Line Làm Bù">
+                🔄 Làm Bù - LB (${summary.totalMakeUpLinesCount})
+              </button>
+            </div>
+            <div style="font-size: 0.72rem; color: #94a3b8;">
+              <strong style="color: ${activeToolMode === 'LB' ? '#4ade80' : (activeToolMode === 'NB' ? '#38bdf8' : (activeToolMode === 'OT' ? '#fde047' : '#e9d5ff'))};">
+                ${activeToolMode === 'LB' ? '🔄 Đang chọn: LÀM BÙ (LB) — bấm ô (+) hoặc OT để chuyển thành LB'
+                  : (activeToolMode === 'NB' ? '🛌 Đang chọn: NGHỈ BÙ (NB) — bấm ô có số người (14) để cho NB'
+                  : (activeToolMode === 'OT' ? '⚡ Đang chọn: TĂNG CA (OT) — bấm ô (+) hoặc LB để chuyển thành OT'
+                  : '✨ Chế độ Tự động: (+) ➔ OT • (14) ➔ NB • Chọn nút 🔄 Làm Bù để gán LB'))}
+              </strong>
+            </div>
+          </div>
+
           <div class="table-container assembly-adj-scroll-wrap" style="overflow: auto; max-height: 620px; border: 1px solid var(--border-glass, #334155); border-radius: 8px;">
             <table class="data-table assembly-adj-table" id="assemblyAdjustmentTable" style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem;">
               <thead>
@@ -1719,18 +1972,82 @@
                   `).join('')}
                 </tr>
 
-                <!-- HÀNG 4: SỐ NGƯỜI OT (CÓ BORDER DÀY PHÂN TÁCH VỚI KHỐI LINE) -->
-                <tr class="adj-row-ot-people" style="background: rgba(245, 158, 11, 0.08); border-bottom: 2px solid var(--border-glass, #475569);">
-                  <td class="sticky-col-cell" style="position: sticky; left: 0; z-index: 10; background: #1f1b0e; font-weight: 800; color: #fbbf24; border-right: 1px solid var(--border-glass, #334155); border-bottom: 2px solid var(--border-glass, #475569); padding: 0.35rem 0.55rem; min-width: 220px; max-width: 220px; width: 220px; box-sizing: border-box; white-space: nowrap;">
+                <!-- HÀNG 4: SỐ NGƯỜI OT -->
+                <tr class="adj-row-ot-people" style="background: rgba(245, 158, 11, 0.08); border-bottom: 1px solid var(--border-glass, #334155);">
+                  <td class="sticky-col-cell" style="position: sticky; left: 0; z-index: 10; background: #1f1b0e; font-weight: 800; color: #fbbf24; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem; min-width: 220px; max-width: 220px; width: 220px; box-sizing: border-box; white-space: nowrap;">
                     👥 Số Người OT
                   </td>
                   <!-- TỔNG SỐ NGƯỜI OT (BÊN TRÁI) -->
-                  <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: right; font-weight: 900; color: #000000; background: #fde047; border-right: 2px solid #d97706; border-bottom: 2px solid var(--border-glass, #475569); padding: 0.35rem 0.5rem; font-size: 0.88rem; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
+                  <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: right; font-weight: 900; color: #000000; background: #fde047; border-right: 2px solid #d97706; border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.5rem; font-size: 0.88rem; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
                     ${summary.totalOtPeopleCount > 0 ? summary.totalOtPeopleCount : ''}
                   </td>
                   ${colsData.map(cd => `
-                    <td style="text-align: right; font-weight: 900; color: #fbbf24; font-size: 0.88rem; border-right: 1px solid var(--border-glass, #334155); border-bottom: 2px solid var(--border-glass, #475569); padding: 0.35rem 0.55rem;">
+                    <td style="text-align: right; font-weight: 900; color: #fbbf24; font-size: 0.88rem; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem;">
                       ${cd.otPeople > 0 ? cd.otPeople : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <!-- HÀNG 5: SỐ LINE NGHỈ BÙ -->
+                <tr class="adj-row-compoff-lines" style="background: rgba(56, 189, 248, 0.06); border-bottom: 1px solid var(--border-glass, #334155);">
+                  <td class="sticky-col-cell" style="position: sticky; left: 0; z-index: 10; background: #0c1b2a; font-weight: 700; color: #38bdf8; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem; min-width: 220px; max-width: 220px; width: 220px; box-sizing: border-box; white-space: nowrap;">
+                    🛌 Số Line Nghỉ Bù
+                  </td>
+                  <!-- TỔNG SỐ LINE NGHỈ BÙ (BÊN TRÁI) -->
+                  <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: right; font-weight: 900; color: #082f49; background: #7dd3fc; border-right: 2px solid #0284c7; border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.5rem; font-size: 0.88rem; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
+                    ${summary.totalCompOffLinesCount > 0 ? summary.totalCompOffLinesCount : ''}
+                  </td>
+                  ${colsData.map(cd => `
+                    <td style="text-align: right; font-weight: 800; color: #38bdf8; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem;">
+                      ${cd.compOffCount > 0 ? cd.compOffCount : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <!-- HÀNG 6: SỐ NGƯỜI NGHỈ BÙ -->
+                <tr class="adj-row-compoff-people" style="background: rgba(56, 189, 248, 0.09); border-bottom: 1px solid var(--border-glass, #334155);">
+                  <td class="sticky-col-cell" style="position: sticky; left: 0; z-index: 10; background: #0e2033; font-weight: 800; color: #7dd3fc; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem; min-width: 220px; max-width: 220px; width: 220px; box-sizing: border-box; white-space: nowrap;">
+                    💤 Số Người Nghỉ Bù
+                  </td>
+                  <!-- TỔNG SỐ NGƯỜI NGHỈ BÙ (BÊN TRÁI) -->
+                  <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: right; font-weight: 900; color: #082f49; background: #7dd3fc; border-right: 2px solid #0284c7; border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.5rem; font-size: 0.88rem; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
+                    ${summary.totalCompOffPeopleCount > 0 ? summary.totalCompOffPeopleCount : ''}
+                  </td>
+                  ${colsData.map(cd => `
+                    <td style="text-align: right; font-weight: 900; color: #7dd3fc; font-size: 0.88rem; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem;" title="${cd.compOffCount > 0 ? `Nghỉ bù ${cd.compOffCount} Line (${cd.compOffPeople} tổng / ${cd.compOffDirectPeople} trực tiếp)` : ''}">
+                      ${cd.compOffPeople > 0 ? cd.compOffPeople : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <!-- HÀNG 7: SỐ LINE LÀM BÙ -->
+                <tr class="adj-row-makeup-lines" style="background: rgba(74, 222, 128, 0.06); border-bottom: 1px solid var(--border-glass, #334155);">
+                  <td class="sticky-col-cell" style="position: sticky; left: 0; z-index: 10; background: #0a1f16; font-weight: 700; color: #4ade80; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem; min-width: 220px; max-width: 220px; width: 220px; box-sizing: border-box; white-space: nowrap;">
+                    🔄 Số Line Làm Bù
+                  </td>
+                  <!-- TỔNG SỐ LINE LÀM BÙ (BÊN TRÁI) -->
+                  <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: right; font-weight: 900; color: #052e16; background: #86efac; border-right: 2px solid #16a34a; border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.5rem; font-size: 0.88rem; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
+                    ${summary.totalMakeUpLinesCount > 0 ? summary.totalMakeUpLinesCount : ''}
+                  </td>
+                  ${colsData.map(cd => `
+                    <td style="text-align: right; font-weight: 800; color: #4ade80; border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.55rem;">
+                      ${cd.makeUpCount > 0 ? cd.makeUpCount : ''}
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <!-- HÀNG 8: SỐ NGƯỜI LÀM BÙ (CÓ BORDER DÀY PHÂN TÁCH VỚI KHỐI LINE) -->
+                <tr class="adj-row-makeup-people" style="background: rgba(74, 222, 128, 0.09); border-bottom: 2px solid var(--border-glass, #475569);">
+                  <td class="sticky-col-cell" style="position: sticky; left: 0; z-index: 10; background: #0c261b; font-weight: 800; color: #86efac; border-right: 1px solid var(--border-glass, #334155); border-bottom: 2px solid var(--border-glass, #475569); padding: 0.35rem 0.55rem; min-width: 220px; max-width: 220px; width: 220px; box-sizing: border-box; white-space: nowrap;">
+                    🧑‍🔧 Số Người Làm Bù
+                  </td>
+                  <!-- TỔNG SỐ NGƯỜI LÀM BÙ (BÊN TRÁI) -->
+                  <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: right; font-weight: 900; color: #052e16; background: #86efac; border-right: 2px solid #16a34a; border-bottom: 2px solid var(--border-glass, #475569); padding: 0.35rem 0.5rem; font-size: 0.88rem; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
+                    ${summary.totalMakeUpPeopleCount > 0 ? summary.totalMakeUpPeopleCount : ''}
+                  </td>
+                  ${colsData.map(cd => `
+                    <td style="text-align: right; font-weight: 900; color: #86efac; font-size: 0.88rem; border-right: 1px solid var(--border-glass, #334155); border-bottom: 2px solid var(--border-glass, #475569); padding: 0.35rem 0.55rem;" title="${cd.makeUpCount > 0 ? `Làm bù ${cd.makeUpCount} Line (${cd.makeUpPeople} tổng / ${cd.makeUpDirectPeople} trực tiếp)` : ''}">
+                      ${cd.makeUpPeople > 0 ? cd.makeUpPeople : ''}
                     </td>
                   `).join('')}
                 </tr>
@@ -1739,8 +2056,10 @@
                 <!-- CÁC DÒNG LINE CHI TIẾT CỦA CÔNG ĐOẠN ĐANG CHỌN           -->
                 <!-- ======================================================== -->
                 ${activeLines.map(lineName => {
-                  const lineSum = summary.linesSummary[lineName] || { otShifts: 0, direct: 14, total: 19 };
+                  const lineSum = summary.linesSummary[lineName] || { otShifts: 0, compOffShifts: 0, makeUpShifts: 0, direct: 14, total: 19 };
                   const otCount = lineSum.otShifts;
+                  const compOffShifts = lineSum.compOffShifts || 0;
+                  const makeUpShifts = lineSum.makeUpShifts || 0;
                   const lineDisplayName = activeStageConfig.id === 'ASSEMBLY' ? `Line ${lineName}` : `${activeStageConfig.id} ${lineName}`;
                   return `
                     <tr class="adj-row-line hover-row" data-line="${lineName}">
@@ -1751,13 +2070,25 @@
                         </small>
                       </td>
 
-                      <!-- CỘT TỔNG CỘNG CHO TỪNG LINE (CHỈ HIỂN THỊ "OT X", NẾU 0 OT THÌ ĐỂ TRỐNG) -->
+                      <!-- CỘT TỔNG CỘNG CHO TỪNG LINE (HIỂN THỊ "OT X" / "NB Y" / "LB Z", NẾU 0 THÌ ĐỂ TRỐNG) -->
                       <td class="sticky-col-summary-cell" style="position: sticky; left: 220px; z-index: 9; text-align: center; border-right: 2px solid rgba(245, 158, 11, 0.5); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.3rem 0.35rem; background: #0b1329; box-shadow: 4px 0 10px rgba(0,0,0,0.25); min-width: 75px; max-width: 75px; width: 75px; box-sizing: border-box;">
-                        ${otCount > 0 ? `
-                          <div style="text-align: center;">
-                            <span style="background: #fde047; color: #000000; font-weight: 900; font-size: 0.76rem; padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-block;" title="${lineDisplayName} có ${otCount} ca làm thêm (OT)">
-                              OT ${otCount}
-                            </span>
+                        ${(otCount > 0 || compOffShifts > 0 || makeUpShifts > 0) ? `
+                          <div style="display: flex; flex-direction: column; gap: 0.18rem; align-items: center;">
+                            ${otCount > 0 ? `
+                              <span style="background: #fde047; color: #000000; font-weight: 900; font-size: 0.72rem; padding: 0.1rem 0.42rem; border-radius: 4px; display: inline-block;" title="${lineDisplayName} có ${otCount} ca làm thêm (OT)">
+                                OT ${otCount}
+                              </span>
+                            ` : ''}
+                            ${compOffShifts > 0 ? `
+                              <span style="background: #38bdf8; color: #082f49; font-weight: 900; font-size: 0.72rem; padding: 0.1rem 0.42rem; border-radius: 4px; display: inline-block;" title="${lineDisplayName} có ${compOffShifts} ca Nghỉ Bù">
+                                NB ${compOffShifts}
+                              </span>
+                            ` : ''}
+                            ${makeUpShifts > 0 ? `
+                              <span style="background: #4ade80; color: #052e16; font-weight: 900; font-size: 0.72rem; padding: 0.1rem 0.42rem; border-radius: 4px; display: inline-block;" title="${lineDisplayName} có ${makeUpShifts} ca Làm Bù">
+                                LB ${makeUpShifts}
+                              </span>
+                            ` : ''}
                           </div>
                         ` : ''}
                       </td>
@@ -1767,17 +2098,49 @@
                         const st = cd.linesStatus[lineName];
                         if (!st) return '<td></td>';
                         if (st.status === 'NORMAL') {
-                          return `
-                            <td style="text-align: center; font-weight: 700; color: var(--text-primary, #f8fafc); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; background: rgba(255, 255, 255, 0.02);" title="Line chính thức của Kíp ${cd.kip} (${st.text} người trực tiếp theo Cấu Hình Line &amp; Định Mức)">
-                              ${st.text}
-                            </td>
-                          `;
+                          if (canPlan) {
+                            return `
+                              <td class="adj-cell-normal" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'NORMAL')"
+                                  style="text-align: center; font-weight: 700; color: var(--text-primary, #f8fafc); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; background: rgba(255, 255, 255, 0.02); cursor: pointer;"
+                                  title="Line chính thức Kíp ${cd.kip} (${st.text}ng trực tiếp / ${st.totalVal}ng tổng) • Click để cho Line NGHỈ BÙ (NB)">
+                                ${st.text}
+                              </td>
+                            `;
+                          } else {
+                            return `
+                              <td style="text-align: center; font-weight: 700; color: var(--text-primary, #f8fafc); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; background: rgba(255, 255, 255, 0.02);" title="Line chính thức của Kíp ${cd.kip} (${st.text} người trực tiếp theo Cấu Hình Line &amp; Định Mức)">
+                                ${st.text}
+                              </td>
+                            `;
+                          }
+                        } else if (st.status === 'COMP_OFF') {
+                          if (canPlan) {
+                            return `
+                              <td class="adj-cell-compoff" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'COMP_OFF')"
+                                  style="text-align: center; font-weight: 900; background: #38bdf8; color: #082f49; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: pointer; transition: transform 0.1s ease;"
+                                  title="Line đang NGHỈ BÙ (${st.directVal}ng trực tiếp / ${st.totalVal}ng tổng) • Click để HỦY Nghỉ Bù">
+                                <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
+                                  NB
+                                </span>
+                              </td>
+                            `;
+                          } else {
+                            return `
+                              <td class="adj-cell-compoff adj-cell-readonly" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'COMP_OFF')"
+                                  style="text-align: center; font-weight: 900; background: #0284c7; color: #f8fafc; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: not-allowed; opacity: 0.88;"
+                                  title="[Chỉ Xem] Line đang NGHỈ BÙ (${st.totalVal} người)">
+                                <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
+                                  NB
+                                </span>
+                              </td>
+                            `;
+                          }
                         } else if (st.status === 'OT') {
                           if (canPlan) {
                             return `
-                              <td class="adj-cell-ot" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
+                              <td class="adj-cell-ot" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'OT')"
                                   style="text-align: center; font-weight: 900; background: #fde047; color: #000000; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: pointer; transition: transform 0.1s ease;"
-                                  title="Line làm thêm (OT): ${st.totalVal} người • Click để HỦY chọn">
+                                  title="Line làm thêm (OT): ${st.totalVal} người • Click để ${activeToolMode === 'LB' ? 'chuyển sang Làm Bù (LB)' : 'HỦY chọn OT'}">
                                 <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
                                   OT
                                 </span>
@@ -1785,7 +2148,7 @@
                             `;
                           } else {
                             return `
-                              <td class="adj-cell-ot adj-cell-readonly" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
+                              <td class="adj-cell-ot adj-cell-readonly" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'OT')"
                                   style="text-align: center; font-weight: 900; background: #eab308; color: #000000; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: not-allowed; opacity: 0.88;"
                                   title="[Chỉ Xem: Cần quyền Admin hoặc được Admin duyệt để chỉnh sửa] Line làm thêm (OT): ${st.totalVal} người">
                                 <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
@@ -1794,20 +2157,42 @@
                               </td>
                             `;
                           }
+                        } else if (st.status === 'MAKE_UP') {
+                          if (canPlan) {
+                            return `
+                              <td class="adj-cell-makeup" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'MAKE_UP')"
+                                  style="text-align: center; font-weight: 900; background: #4ade80; color: #052e16; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: pointer; transition: transform 0.1s ease;"
+                                  title="Line LÀM BÙ (LB): ${st.directVal}ng trực tiếp / ${st.totalVal}ng tổng • Click để ${activeToolMode === 'OT' ? 'chuyển sang OT' : 'HỦY Làm Bù'}">
+                                <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
+                                  LB
+                                </span>
+                              </td>
+                            `;
+                          } else {
+                            return `
+                              <td class="adj-cell-makeup adj-cell-readonly" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'MAKE_UP')"
+                                  style="text-align: center; font-weight: 900; background: #16a34a; color: #f0fdf4; border-right: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.15); padding: 0.35rem 0.4rem; cursor: not-allowed; opacity: 0.88;"
+                                  title="[Chỉ Xem] Line LÀM BÙ (LB): ${st.totalVal} người">
+                                <span style="display: inline-block; padding: 0.1rem 0.35rem; border-radius: 4px; font-weight: 900;">
+                                  LB
+                                </span>
+                              </td>
+                            `;
+                          }
                         } else {
                           if (canPlan) {
                             return `
-                              <td class="adj-cell-empty" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
+                              <td class="adj-cell-empty" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'OFF')"
                                   style="text-align: center; color: var(--text-muted, #64748b); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; cursor: pointer;"
-                                  title="Line đang nghỉ (${st.totalVal} người) • Click để BẬT làm thêm (OT)">
+                                  title="Line đang nghỉ (${st.totalVal} người) • Click để bật ${activeToolMode === 'LB' ? 'Làm Bù (LB)' : 'làm thêm (OT)'}">
                                 <span class="adj-hover-plus" style="opacity: 0.15; font-size: 0.7rem; font-weight: 700;">+</span>
                               </td>
                             `;
                           } else {
                             return `
-                              <td class="adj-cell-empty adj-cell-readonly" onclick="window.toggleAssemblyLineOt('${cd.dateStr}', '${cd.shift}', '${lineName}')" 
+                              <td class="adj-cell-empty adj-cell-readonly" onclick="window.handleAssemblyCellClick('${cd.dateStr}', '${cd.shift}', '${lineName}', 'OFF')"
                                   style="text-align: center; color: var(--text-muted, #64748b); border-right: 1px solid var(--border-glass, #334155); border-bottom: 1px solid var(--border-glass, #334155); padding: 0.35rem 0.4rem; cursor: not-allowed;"
-                                  title="[Chỉ Xem: Cần quyền Admin hoặc được Admin duyệt để bật OT] Line đang nghỉ (${st.totalVal} người)">
+                                  title="[Chỉ Xem: Cần quyền Admin hoặc được Admin duyệt để chỉnh sửa] Line đang nghỉ (${st.totalVal} người)">
                                 <span style="opacity: 0.12; font-size: 0.7rem;">-</span>
                               </td>
                             `;
@@ -1824,11 +2209,11 @@
           <!-- Bottom Legend -->
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.55rem; padding: 0.4rem 0.75rem; background: rgba(15, 23, 42, 0.4); border-radius: 6px; font-size: 0.75rem; color: var(--text-muted, #94a3b8);">
             <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-              ${isAdmin ? `
-                <span>💡 <strong>Hướng dẫn:</strong> Bấm ô Line nghỉ để bật <strong style="color: #fde047;">OT</strong>. Bấm ô <strong style="color: #fde047;">OT</strong> để hủy.</span>
+              ${canPlan ? `
+                <span>💡 <strong>Hướng dẫn:</strong> Dùng thanh <strong>Tích hợp chọn</strong> phía trên để đặt/hủy <strong style="color: #fde047;">OT</strong> (ô +), <strong style="color: #38bdf8;">Nghỉ Bù - NB</strong> (ô đang làm 14), hoặc <strong style="color: #4ade80;">Làm Bù - LB</strong> (ô +).</span>
                 <span style="color: #fbbf24; font-weight: 700;">🛡️ Giới hạn an toàn: 1 Line không được làm liên tục quá 5 ngày.</span>
               ` : `
-                <span>👁️ <strong>Chế độ: Chỉ Xem</strong> — <span style="color: #fca5a5; font-weight: 600;">Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền bật/hủy Line OT và lưu kế hoạch.</span></span>
+                <span>👁️ <strong>Chế độ: Chỉ Xem</strong> — <span style="color: #fca5a5; font-weight: 600;">Chỉ tài khoản Quản Trị Viên (Admin) mới có quyền bật/hủy Line OT / NB / LB và lưu kế hoạch.</span></span>
                 <span style="color: #fbbf24; font-weight: 700;">🛡️ Giới hạn an toàn: 1 Line không được làm liên tục quá 5 ngày.</span>
               `}
             </div>
@@ -1859,65 +2244,203 @@
     }
   };
 
+  function ensureCanPlanOvertimeOrWarn() {
+    if (canUserPlanOvertime()) return true;
+    const warnMsg = '⚠️ Bạn chưa được cấp quyền điều chỉnh Overtime / Nghỉ Bù / Làm Bù! Vui lòng bấm "📝 Xin Quyền Lập Kế Hoạch OT" để gửi yêu cầu tới Admin Bùi Anh Tuấn.';
+    if (window.showToast) {
+      window.showToast('warning', warnMsg);
+    } else {
+      alert(warnMsg);
+    }
+    return false;
+  }
+
   /**
-   * Bật / Tắt một Line OT (Kèm kiểm tra quy định an toàn không làm việc liên tục > 5 ngày)
+   * Chuyển đổi chế độ chọn tích hợp: AUTO | OT | NB | LB
    */
-  window.toggleAssemblyLineOt = function(dateStr, shift, lineName) {
-    if (!canUserPlanOvertime()) {
-      const warnMsg = '⚠️ Bạn chưa được cấp quyền điều chỉnh Overtime! Vui lòng bấm "📝 Xin Quyền Lập Kế Hoạch OT" để gửi yêu cầu tới Admin Bùi Anh Tuấn.';
+  window.handleSetAssemblyToolMode = function(mode) {
+    const validModes = ['AUTO', 'OT', 'NB', 'LB'];
+    const nextMode = validModes.includes(mode) ? mode : 'AUTO';
+    const store = window.AssemblyAdjustmentStore;
+    store.toolMode = nextMode;
+    try {
+      localStorage.setItem(TOOL_MODE_KEY, nextMode);
+    } catch (e) {}
+    window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+  };
+
+  /**
+   * Bộ điều phối click ô ca thống nhất cho OT, Nghỉ Bù (NB) và Làm Bù (LB)
+   */
+  window.handleAssemblyCellClick = function(dateStr, shift, lineName, cellStatus) {
+    if (!ensureCanPlanOvertimeOrWarn()) return;
+    const mode = (window.AssemblyAdjustmentStore && window.AssemblyAdjustmentStore.toolMode) || 'AUTO';
+
+    if (cellStatus === 'NORMAL') {
+      if (mode === 'OT' || mode === 'LB') {
+        const label = mode === 'LB' ? 'Làm Bù (LB)' : 'Tăng Ca (OT)';
+        if (window.showToast) {
+          window.showToast('info', `Line ${lineName} đang làm chính thức — hãy bấm ô trống (+) đang nghỉ để đặt ${label}, hoặc chọn chế độ "Nghỉ Bù - NB".`);
+        }
+        return;
+      }
+      window.toggleAssemblyLineCompOff(dateStr, shift, lineName);
+      return;
+    }
+
+    if (cellStatus === 'COMP_OFF') {
+      window.toggleAssemblyLineCompOff(dateStr, shift, lineName);
+      return;
+    }
+
+    if (mode === 'NB') {
       if (window.showToast) {
-        window.showToast('warning', warnMsg);
-      } else {
-        alert(warnMsg);
+        window.showToast('info', `Line ${lineName} đang nghỉ ca này — hãy bấm vào ô có số người (VD: 14) để cho Nghỉ Bù (NB).`);
       }
       return;
     }
+
+    if (mode === 'LB') {
+      window.toggleAssemblyLineMakeUp(dateStr, shift, lineName, { switchFromOt: cellStatus === 'OT' });
+      return;
+    }
+
+    if (cellStatus === 'MAKE_UP' && mode === 'AUTO') {
+      window.toggleAssemblyLineMakeUp(dateStr, shift, lineName);
+      return;
+    }
+
+    // Chế độ AUTO (trên OFF/OT) hoặc OT: đặt/hủy OT (hoặc chuyển LB -> OT khi đang ở chế độ OT)
+    window.toggleAssemblyLineOt(dateStr, shift, lineName, { switchFromMakeUp: cellStatus === 'MAKE_UP' && mode === 'OT' });
+  };
+
+  function toggleOffSlotAdjustment(dateStr, shift, lineName, targetType, options = {}) {
+    if (!ensureCanPlanOvertimeOrWarn()) return;
     const store = window.AssemblyAdjustmentStore;
     const currentStage = store.selectedStage || DEFAULT_STAGE;
     const norm = normalizeDateKey(dateStr);
     const key = `${norm}_${shift}`;
 
-    // Luôn chuẩn hóa otMap trước khi thao tác để loại bỏ hoàn toàn mọi khóa trùng lặp (MM/DD/YYYY vs YYYY-MM-DD)
-    store.otMap = sanitizeOtMap(store.otMap);
+    store.otMap = sanitizeShiftLineMap(store.otMap);
+    store.makeUpMap = sanitizeShiftLineMap(store.makeUpMap);
 
-    let currentList = Array.isArray(store.otMap[key]) ? [...store.otMap[key]] : [];
+    const isMakeUp = (targetType === 'LB');
+    const primaryMap = isMakeUp ? store.makeUpMap : store.otMap;
+    const otherMap = isMakeUp ? store.otMap : store.makeUpMap;
+    const savePrimary = isMakeUp ? saveStoredMakeUpMap : saveStoredOtMap;
+    const saveOther = isMakeUp ? saveStoredOtMap : saveStoredMakeUpMap;
 
+    let currentList = Array.isArray(primaryMap[key]) ? [...primaryMap[key]] : [];
     const existingIdx = currentList.indexOf(lineName);
+
     if (existingIdx !== -1) {
-      // HỦY CHỌN OT: Không bao giờ vi phạm an toàn vì số ngày liên tục giảm xuống
+      currentList.splice(existingIdx, 1);
+      if (currentList.length > 0) primaryMap[key] = currentList;
+      else delete primaryMap[key];
+
+      if (isMakeUp) store.makeUpMap = savePrimary(primaryMap, currentStage);
+      else store.otMap = savePrimary(primaryMap, currentStage);
+
+      markLocalDraftModified();
+      window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+      if (window.showToast) {
+        const label = isMakeUp ? 'Làm Bù (LB)' : 'làm thêm (OT)';
+        window.showToast('info', `🗑️ Đã hủy Line ${lineName} ${label} cho ${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}!`);
+      }
+      return;
+    }
+
+    // Kiểm tra quy tắc an toàn 1 Line không làm liên tục > 5 ngày
+    const safetyCheck = checkConsecutiveWorkingDays(lineName, dateStr, shift, store.otMap, currentStage, store.makeUpMap, isMakeUp ? 'LB' : 'OT');
+    if (!safetyCheck.allowed) {
+      const warnMsg = `⚠️ VI PHẠM NGUYÊN TẮC AN TOÀN: Line ${lineName} không được làm việc liên tục quá 5 ngày! (Hiện tại nếu thêm ca này sẽ là ${safetyCheck.consecutiveDays} ngày làm việc liên tục từ ${safetyCheck.firstDate} đến ${safetyCheck.lastDate}). Vui lòng bố trí Line khác!`;
+      if (window.showToast) window.showToast('danger', warnMsg);
+      else alert(warnMsg);
+      return;
+    }
+
+    // Loại bỏ trạng thái đối nghịch (OT <-> LB) nếu đang chuyển đổi trực tiếp trên cùng ô
+    if (Array.isArray(otherMap[key]) && otherMap[key].includes(lineName)) {
+      const filteredOther = otherMap[key].filter(l => l !== lineName);
+      if (filteredOther.length > 0) otherMap[key] = filteredOther;
+      else delete otherMap[key];
+      if (isMakeUp) store.otMap = saveOther(otherMap, currentStage);
+      else store.makeUpMap = saveOther(otherMap, currentStage);
+    }
+
+    currentList.push(lineName);
+    primaryMap[key] = currentList;
+    if (isMakeUp) store.makeUpMap = savePrimary(primaryMap, currentStage);
+    else store.otMap = savePrimary(primaryMap, currentStage);
+
+    markLocalDraftModified();
+    window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
+    const lineStaff = getLineStaffingConfig(lineName, currentStage);
+    if (window.showToast) {
+      if (isMakeUp) {
+        window.showToast('info', `🔄 Đã bật Line ${lineName} LÀM BÙ (+${lineStaff.direct} trực tiếp / +${lineStaff.total} tổng) cho ${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}!`);
+      } else {
+        window.showToast('info', `⚡ Đã bật Line ${lineName} làm thêm (${lineStaff.total} người OT) cho ${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}!`);
+      }
+    }
+  }
+
+  /**
+   * Bật / Tắt một Line OT (Kèm kiểm tra quy định an toàn không làm việc liên tục > 5 ngày)
+   */
+  window.toggleAssemblyLineOt = function(dateStr, shift, lineName, options = {}) {
+    toggleOffSlotAdjustment(dateStr, shift, lineName, 'OT', options);
+  };
+
+  /**
+   * Bật / Tắt một Line Làm Bù - LB (Kèm kiểm tra quy định an toàn không làm việc liên tục > 5 ngày)
+   */
+  window.toggleAssemblyLineMakeUp = function(dateStr, shift, lineName, options = {}) {
+    toggleOffSlotAdjustment(dateStr, shift, lineName, 'LB', options);
+  };
+
+  /**
+   * Bật / Tắt Nghỉ Bù (NB) cho 1 Line đang làm việc chính thức trong ca
+   */
+  window.toggleAssemblyLineCompOff = function(dateStr, shift, lineName) {
+    if (!ensureCanPlanOvertimeOrWarn()) return;
+    const store = window.AssemblyAdjustmentStore;
+    const currentStage = store.selectedStage || DEFAULT_STAGE;
+    const { workingLines } = getStandardWorkingLines(dateStr, shift, currentStage);
+    if (!workingLines.includes(lineName)) {
+      if (window.showToast) window.showToast('warning', `Line ${lineName} không thuộc ca làm chính thức ngày ${formatDateDisplay(dateStr)}.`);
+      return;
+    }
+
+    const norm = normalizeDateKey(dateStr);
+    const key = `${norm}_${shift}`;
+    store.compOffMap = sanitizeShiftLineMap(store.compOffMap);
+
+    let currentList = Array.isArray(store.compOffMap[key]) ? [...store.compOffMap[key]] : [];
+    const existingIdx = currentList.indexOf(lineName);
+    const lineStaff = getLineStaffingConfig(lineName, currentStage);
+
+    if (existingIdx !== -1) {
       currentList.splice(existingIdx, 1);
       if (currentList.length > 0) {
-        store.otMap[key] = currentList;
+        store.compOffMap[key] = currentList;
       } else {
-        delete store.otMap[key];
+        delete store.compOffMap[key];
       }
-      store.otMap = saveStoredOtMap(store.otMap, currentStage);
+      store.compOffMap = saveStoredCompOffMap(store.compOffMap, currentStage);
       markLocalDraftModified();
       window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
       if (window.showToast) {
-        window.showToast('info', `🗑️ Đã hủy Line ${lineName} làm thêm cho ${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}!`);
+        window.showToast('info', `↩️ Đã hủy Nghỉ Bù Line ${lineName} (${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}) — làm việc bình thường!`);
       }
     } else {
-      // BẬT CHỌN OT: Kiểm tra nguyên tắc an toàn lao động không được làm liên tục > 5 ngày
-      const safetyCheck = checkConsecutiveWorkingDays(lineName, dateStr, shift, store.otMap, currentStage);
-      if (!safetyCheck.allowed) {
-        const warnMsg = `⚠️ VI PHẠM NGUYÊN TẮC AN TOÀN: Line ${lineName} không được làm việc liên tục quá 5 ngày! (Hiện tại nếu thêm ca này sẽ là ${safetyCheck.consecutiveDays} ngày làm việc liên tục từ ${safetyCheck.firstDate} đến ${safetyCheck.lastDate}). Vui lòng bố trí Line khác!`;
-        if (window.showToast) {
-          window.showToast('danger', warnMsg);
-        } else {
-          alert(warnMsg);
-        }
-        return;
-      }
-
       currentList.push(lineName);
-      store.otMap[key] = currentList;
-      store.otMap = saveStoredOtMap(store.otMap, currentStage);
+      store.compOffMap[key] = currentList;
+      store.compOffMap = saveStoredCompOffMap(store.compOffMap, currentStage);
       markLocalDraftModified();
       window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
-      const lineStaff = getLineStaffingConfig(lineName, currentStage);
       if (window.showToast) {
-        window.showToast('info', `⚡ Đã bật Line ${lineName} làm thêm (${lineStaff.total} người OT) cho ${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}!`);
+        window.showToast('info', `🛌 Đã điều chỉnh Line ${lineName} NGHỈ BÙ (-${lineStaff.direct} trực tiếp / -${lineStaff.total} tổng) cho ${shift === 'Day' ? 'Ca Ngày' : 'Ca Đêm'} ${formatDateDisplay(dateStr)}!`);
       }
     }
   };
@@ -1979,6 +2502,8 @@
     const store = window.AssemblyAdjustmentStore;
     const currentStage = store.selectedStage || DEFAULT_STAGE;
     store.otMap = saveStoredOtMap(store.otMap, currentStage);
+    store.compOffMap = saveStoredCompOffMap(store.compOffMap, currentStage);
+    store.makeUpMap = saveStoredMakeUpMap(store.makeUpMap, currentStage);
     localStorage.setItem(SELECTED_STAGE_KEY, currentStage);
     localStorage.setItem(PLANNER_KEY, store.plannerName || 'Lê Ngọc Duy GLD');
     localStorage.setItem(PLAN_DATE_KEY, shortenYear26(store.planDate || getTodayFormatted()));
@@ -1997,13 +2522,12 @@
 
     markLocalDraftModified();
 
-    let draftOtCount = 0;
-    Object.values(store.otMap || {}).forEach(arr => {
-      if (Array.isArray(arr)) draftOtCount += arr.length;
-    });
+    const draftOtCount = countShiftMapEntries(store.otMap);
+    const draftCompOffCount = countShiftMapEntries(store.compOffMap);
+    const draftMakeUpCount = countShiftMapEntries(store.makeUpMap);
 
     if (window.showToast) {
-      window.showToast('success', `💾 Đã lưu tạm thành công Kế Hoạch Điều Chỉnh Line OT (${draftOtCount} ca OT) — an toàn khi tải lại trang!`);
+      window.showToast('success', `💾 Đã lưu tạm thành công Kế Hoạch Điều Chỉnh (${draftOtCount} ca OT / ${draftCompOffCount} ca NB / ${draftMakeUpCount} ca LB) — an toàn khi tải lại trang!`);
     }
   };
 
@@ -2020,29 +2544,46 @@
     const now = new Date();
     const planId = 'ADJ_' + now.getTime();
     
-    // 1. Chuẩn hóa & lưu lại map của công đoạn hiện tại vào storage
+    // 1. Chuẩn hóa & lưu lại map OT + Nghỉ Bù + Làm Bù của công đoạn hiện tại vào storage
     store.otMap = saveStoredOtMap(store.otMap, currentStage);
+    store.compOffMap = saveStoredCompOffMap(store.compOffMap, currentStage);
+    store.makeUpMap = saveStoredMakeUpMap(store.makeUpMap, currentStage);
 
-    // 2. Thu thập toàn bộ OT map đã chuẩn hóa của TẤT CẢ các công đoạn
+    // 2. Thu thập toàn bộ map OT / CompOff / MakeUp đã chuẩn hóa của TẤT CẢ các công đoạn
     const allStagesOtMap = {};
     let totalOtCountAllStages = 0;
+    const allStagesCompOffMap = {};
+    let totalCompOffCountAllStages = 0;
+    const allStagesMakeUpMap = {};
+    let totalMakeUpCountAllStages = 0;
+
     Object.keys(STAGE_CONFIGS).forEach(stgKey => {
-      const map = sanitizeOtMap((stgKey === currentStage) ? (store.otMap || {}) : loadStoredOtMap(stgKey));
-      let count = 0;
-      Object.values(map || {}).forEach(arr => {
-        if (Array.isArray(arr)) count += arr.length;
-      });
+      const map = sanitizeShiftLineMap((stgKey === currentStage) ? (store.otMap || {}) : loadStoredOtMap(stgKey));
+      const count = countShiftMapEntries(map);
       if (count > 0 || stgKey === currentStage) {
         allStagesOtMap[stgKey] = JSON.parse(JSON.stringify(map || {}));
         totalOtCountAllStages += count;
       }
+
+      const compMap = sanitizeShiftLineMap((stgKey === currentStage) ? (store.compOffMap || {}) : loadStoredCompOffMap(stgKey));
+      const compCount = countShiftMapEntries(compMap);
+      if (compCount > 0 || stgKey === currentStage) {
+        allStagesCompOffMap[stgKey] = JSON.parse(JSON.stringify(compMap || {}));
+        totalCompOffCountAllStages += compCount;
+      }
+
+      const muMap = sanitizeShiftLineMap((stgKey === currentStage) ? (store.makeUpMap || {}) : loadStoredMakeUpMap(stgKey));
+      const muCount = countShiftMapEntries(muMap);
+      if (muCount > 0 || stgKey === currentStage) {
+        allStagesMakeUpMap[stgKey] = JSON.parse(JSON.stringify(muMap || {}));
+        totalMakeUpCountAllStages += muCount;
+      }
     });
 
-    // Đếm tổng số ca OT công đoạn hiện tại (đã loại trùng khóa ngày)
-    let otCount = 0;
-    Object.values(store.otMap || {}).forEach(arr => {
-      if (Array.isArray(arr)) otCount += arr.length;
-    });
+    // Đếm tổng số ca OT, Nghỉ Bù & Làm Bù công đoạn hiện tại
+    const otCount = countShiftMapEntries(store.otMap);
+    const compOffCount = countShiftMapEntries(store.compOffMap);
+    const makeUpCount = countShiftMapEntries(store.makeUpMap);
 
     const activeDates = resolveAdjustmentDates(window.__LATEST_SCHEDULE__);
     const saveFrom = store.customFromDate || (activeDates.length > 0 ? normalizeDateKey(activeDates[0]) : '');
@@ -2070,7 +2611,15 @@
       otCount,
       otMap: JSON.parse(JSON.stringify(store.otMap || {})),
       allStagesOtMap,
-      totalOtCountAllStages
+      totalOtCountAllStages,
+      compOffCount,
+      compOffMap: JSON.parse(JSON.stringify(store.compOffMap || {})),
+      allStagesCompOffMap,
+      totalCompOffCountAllStages,
+      makeUpCount,
+      makeUpMap: JSON.parse(JSON.stringify(store.makeUpMap || {})),
+      allStagesMakeUpMap,
+      totalMakeUpCountAllStages
     };
 
     if (!Array.isArray(store.history)) store.history = [];
@@ -2248,7 +2797,7 @@
                       <span style="color: var(--text-muted); font-size: 0.78rem;">📅 ${escapeHtml(shortenYear26(h.planDate || h.dateStr))} lúc ${h.timeStr || ''}</span>
                     </div>
                     <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.25rem;">
-                      ⚡ Tổng cộng: <strong style="color: #fde047;">${h.otCount || 0} ca OT</strong> đã bố trí
+                      ⚡ <strong style="color: #fde047;">${h.otCount || 0} ca OT</strong> • 🛌 <strong style="color: #38bdf8;">${h.compOffCount || 0} ca Nghỉ Bù</strong> • 🔄 <strong style="color: #4ade80;">${h.makeUpCount || 0} ca Làm Bù</strong>
                     </div>
                   </div>
                   <div style="display: flex; gap: 0.35rem;">
@@ -2294,17 +2843,23 @@
     store.selectedStage = restoredStage;
     localStorage.setItem(SELECTED_STAGE_KEY, restoredStage);
 
-    // Khôi phục tất cả công đoạn nếu bản ghi có allStagesOtMap
-    if (found.allStagesOtMap && typeof found.allStagesOtMap === 'object') {
-      Object.keys(found.allStagesOtMap).forEach(stg => {
-        const m = found.allStagesOtMap[stg];
-        if (m && typeof m === 'object') {
-          saveStoredOtMap(m, stg);
-        }
-      });
-    }
+    // Khôi phục tất cả công đoạn nếu bản ghi có allStagesOtMap / allStagesCompOffMap / allStagesMakeUpMap
+    [
+      ['allStagesOtMap', saveStoredOtMap],
+      ['allStagesCompOffMap', saveStoredCompOffMap],
+      ['allStagesMakeUpMap', saveStoredMakeUpMap]
+    ].forEach(([allKey, saveFn]) => {
+      if (found[allKey] && typeof found[allKey] === 'object') {
+        Object.keys(found[allKey]).forEach(stg => {
+          const m = found[allKey][stg];
+          if (m && typeof m === 'object') saveFn(m, stg);
+        });
+      }
+    });
 
     store.otMap = saveStoredOtMap(found.otMap || {}, restoredStage);
+    store.compOffMap = saveStoredCompOffMap(found.compOffMap || {}, restoredStage);
+    store.makeUpMap = saveStoredMakeUpMap(found.makeUpMap || {}, restoredStage);
     markLocalDraftModified();
     store.plannerName = found.planner;
     localStorage.setItem(PLANNER_KEY, found.planner);
@@ -2384,12 +2939,14 @@
     const store = window.AssemblyAdjustmentStore;
     const currentStage = store.selectedStage || DEFAULT_STAGE;
     const stageName = STAGE_CONFIGS[currentStage]?.name || currentStage;
-    if (!confirm(`Bạn có chắc chắn muốn đặt lại tất cả Line Overtime của công đoạn [${stageName}] về mặc định ban đầu không?`)) return;
+    if (!confirm(`Bạn có chắc chắn muốn đặt lại tất cả Line Overtime, Nghỉ Bù & Làm Bù của công đoạn [${stageName}] về mặc định ban đầu không?`)) return;
     store.otMap = saveStoredOtMap(getSampleDefaultOtMap(currentStage), currentStage);
+    store.compOffMap = saveStoredCompOffMap({}, currentStage);
+    store.makeUpMap = saveStoredMakeUpMap({}, currentStage);
     markLocalDraftModified();
     window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
     if (window.showToast) {
-      window.showToast('success', `Đã đặt lại Kế Hoạch Điều Chỉnh Overtime công đoạn [${stageName}] về mặc định!`);
+      window.showToast('success', `Đã đặt lại Kế Hoạch Điều Chỉnh Overtime, Nghỉ Bù & Làm Bù công đoạn [${stageName}] về mặc định!`);
     }
   };
 
@@ -2411,9 +2968,10 @@
     dates.forEach(dStr => {
       ['Day', 'Night'].forEach(shift => {
         const metrics = calculateShiftAdjustmentMetrics(dStr, shift, null, currentStage);
-        if (metrics.otPeople > 0) {
+        const netAdjustment = Math.round((metrics.otPeople + (metrics.makeUpPeople || 0) - (metrics.compOffPeople || 0)) * 10) / 10;
+        if (netAdjustment !== 0 || metrics.otPeople > 0 || (metrics.compOffPeople || 0) > 0 || (metrics.makeUpPeople || 0) > 0) {
           if (window.AppStore && typeof window.AppStore.setActualSupplement === 'function') {
-            window.AppStore.setActualSupplement(dStr, shift, targetSaveStage, metrics.otPeople);
+            window.AppStore.setActualSupplement(dStr, shift, targetSaveStage, netAdjustment);
             appliedCount++;
           }
         }
@@ -2425,7 +2983,7 @@
     }
 
     if (window.showToast) {
-      window.showToast('success', `Đã áp dụng thành công Số Người OT của ${appliedCount} ca công đoạn [${STAGE_CONFIGS[currentStage]?.name || currentStage}] vào Bảng 1 (Tình Trạng Nhân Lực & Cân Đối Ca)!`);
+      window.showToast('success', `Đã áp dụng thành công chênh lệch OT + Làm Bù - Nghỉ Bù của ${appliedCount} ca công đoạn [${STAGE_CONFIGS[currentStage]?.name || currentStage}] vào Bảng 1 (Tình Trạng Nhân Lực & Cân Đối Ca)!`);
     }
   };
 

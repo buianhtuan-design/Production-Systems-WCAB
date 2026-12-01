@@ -2860,17 +2860,37 @@ class Store {
           }
         });
 
-        // Determine manpower (People)
+        // Determine manpower (People) - KHÔNG tự nhân 0.6/0.4 khi đã có số liệu riêng theo ca (tránh biến ca = 0 thành 0.4 * tổng)
         let peopleVal = 0, peopleDay = 0, peopleNight = 0;
         if (mpPeople && mpPeople.daily) {
-          peopleDay = mpPeople.daily[`${d}_Day`] || Math.round((mpPeople.daily[d] || 0) * 0.6 * 10) / 10;
-          peopleNight = mpPeople.daily[`${d}_Night`] || Math.round((mpPeople.daily[d] || 0) * 0.4 * 10) / 10;
-          if (shiftFilter === 'DAY') {
-            peopleVal = peopleDay;
-          } else if (shiftFilter === 'NIGHT') {
-            peopleVal = peopleNight;
+          const rawDay = mpPeople.daily[`${d}_Day`];
+          const rawNight = mpPeople.daily[`${d}_Night`];
+          const rawTot = mpPeople.daily[d];
+          const hasDay = (rawDay !== undefined && rawDay !== null);
+          const hasNight = (rawNight !== undefined && rawNight !== null);
+          if (hasDay || hasNight) {
+            peopleDay = hasDay ? (parseFloat(rawDay) || 0) : 0;
+            peopleNight = hasNight ? (parseFloat(rawNight) || 0) : 0;
+            if (shiftFilter === 'DAY') {
+              peopleVal = peopleDay;
+            } else if (shiftFilter === 'NIGHT') {
+              peopleVal = peopleNight;
+            } else {
+              peopleVal = (rawTot !== undefined && rawTot !== null)
+                ? (parseFloat(rawTot) || 0)
+                : Math.round((peopleDay + peopleNight) * 10) / 10;
+            }
           } else {
-            peopleVal = mpPeople.daily[d] || (peopleDay + peopleNight);
+            const tot = parseFloat(rawTot) || 0;
+            peopleDay = Math.round(tot * 0.6 * 10) / 10;
+            peopleNight = Math.round((tot - peopleDay) * 10) / 10;
+            if (shiftFilter === 'DAY') {
+              peopleVal = peopleDay;
+            } else if (shiftFilter === 'NIGHT') {
+              peopleVal = peopleNight;
+            } else {
+              peopleVal = tot;
+            }
           }
         }
         if (peopleVal === 0 && dayStdHours > 0) {
@@ -3930,7 +3950,7 @@ class Store {
           }).filter(it => hasPos(it.plan) || hasPos(it.fact) || hasPos(it.planDay) || hasPos(it.planNight) || hasPos(it.factDay) || hasPos(it.factNight)),
           manpower: (baseData.manpower || []).map(m => ({
             ...m,
-            daily: m.daily_wcb || m.daily || {}
+            daily: m.daily_wcb || {}
           }))
         };
       } else {
@@ -5007,4 +5027,28 @@ window.findBomByProductName = function(productName, stage) {
   }
 
   return null;
+};
+
+/**
+ * Helper dùng chung giải mã nhân lực Ca Ngày / Ca Đêm (không gán giả 60/40 nếu đã có giá trị số kể cả 0)
+ */
+window.resolveDayNightPlanPeople = function(d) {
+  if (!d) return { planDay: 0, planNight: 0, planTotal: 0 };
+  const hasDay = (typeof d.peopleDay === 'number' && !isNaN(d.peopleDay));
+  const hasNight = (typeof d.peopleNight === 'number' && !isNaN(d.peopleNight));
+  const tot = (typeof d.people === 'number' && !isNaN(d.people)) ? d.people : 0;
+  let planDay, planNight;
+  if (hasDay || hasNight) {
+    planDay = hasDay ? d.peopleDay : 0;
+    planNight = hasNight ? d.peopleNight : 0;
+  } else {
+    planDay = Math.round(tot * 0.6 * 10) / 10;
+    planNight = Math.round((tot - planDay) * 10) / 10;
+  }
+  const planTotal = (tot > 0 || (!hasDay && !hasNight)) ? tot : Math.round((planDay + planNight) * 10) / 10;
+  return {
+    planDay: Math.round(planDay * 10) / 10,
+    planNight: Math.round(planNight * 10) / 10,
+    planTotal: Math.round(planTotal * 10) / 10
+  };
 };
