@@ -200,5 +200,17 @@
     "status": "active",
     "description": "Finisher - Wc B",
     "createdAt": "2026-12-01T13:49:41.807Z"
+  },
+  {
+    "username": "leduy",
+    "fullName": "Lê Ngọc Duy",
+    "employeeId": "000016074",
+    "position": "Gld",
+    "team": "Wc A",
+    "role": "planner",
+    "password": "duythuy060313",
+    "status": "active",
+    "description": "Gld - Wc A",
+    "createdAt": "2026-12-01T13:49:44.698Z"
   }
 ]
