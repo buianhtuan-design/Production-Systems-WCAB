@@ -1,20 +1,20 @@
 [
   {
-    "id": "REQ_1796138396169",
+    "id": "REQ_1796138914930",
     "fullName": "Nguyễn Thành Long",
     "employeeId": "17153",
     "position": "LL",
-    "team": "WCA",
+    "team": "Team hard test",
     "username": "Long2703",
     "password": "long2703",
-    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "",
     "status": "PENDING",
     "assignedRole": "",
     "reviewedBy": "",
     "reviewedAt": "",
     "rejectReason": "",
-    "createdAt": "2026-12-01 15:19:56"
+    "createdAt": "2026-12-01 15:28:34"
   },
   {
     "id": "REQ_1796131832732",
