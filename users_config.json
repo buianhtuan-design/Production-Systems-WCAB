@@ -104,5 +104,17 @@
     "status": "active",
     "description": "Line leader - Team Assembly",
     "createdAt": "2026-12-01T06:55:15.634Z"
+  },
+  {
+    "username": "Vantrang",
+    "fullName": "Lê Văn Tráng",
+    "employeeId": "AJAX-15348",
+    "position": "KTV sửa chữa",
+    "team": "Team assembly",
+    "role": "ktv",
+    "password": "15348",
+    "status": "active",
+    "description": "KTV sửa chữa - Team assembly",
+    "createdAt": "2026-12-01T06:55:21.173Z"
   }
 ]
