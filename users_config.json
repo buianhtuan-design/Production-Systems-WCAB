@@ -176,5 +176,17 @@
     "status": "active",
     "description": "Leader - Team Assembly 2A . WC B",
     "createdAt": "2026-12-01T13:49:35.408Z"
+  },
+  {
+    "username": "phamquochoang",
+    "fullName": "Phạm Quốc Hoàng",
+    "employeeId": "15444",
+    "position": "Finisher",
+    "team": "Team Assembly 2A . WC B",
+    "role": "ktv",
+    "password": "030194",
+    "status": "active",
+    "description": "Finisher - Team Assembly 2A . WC B",
+    "createdAt": "2026-12-01T13:49:39.920Z"
   }
 ]
