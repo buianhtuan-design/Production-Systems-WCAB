@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796103570669",
+    "fullName": "Lê Văn Tráng",
+    "employeeId": "AJAX-15348",
+    "position": "KTV sửa chữa",
+    "team": "Team assembly",
+    "username": "Vantrang",
+    "password": "15348",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "KTV trực sửa chữa line 1b",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-01 05:39:30"
+  },
+  {
     "id": "REQ_1796101785311",
     "fullName": "Pham Trong",
     "employeeId": "18034",
