@@ -6181,15 +6181,15 @@
     "qrCode": "c052c30805",
     "scanTime": "2026-12-02 01:04:05",
     "scannedAt": "2026-12-01T18:04:05.451Z",
-    "statusUpdatedAt": "2026-12-02 05:01:40",
+    "statusUpdatedAt": "2026-12-02 12:40:51",
     "completedTime": "2026-12-02 05:01:40",
-    "completedAt": "2026-12-01T22:01:40.589Z",
+    "completedAt": "2026-12-01T22:01:40.000Z",
     "statusTransition": "Đang sửa ➔ Input Line (OK)",
     "model": "Ajax, MCO.001.OVB.001v8_DIP",
     "stage": "FOCUS",
     "workcell": "WCA",
     "line": "HT A",
-    "date": "2026-12-02",
+    "date": "2026-12-01",
     "shift": "NIGHT",
     "shiftName": "Ca Đêm",
     "repairer": "Nguyennamsang",
@@ -6203,7 +6203,8 @@
     "note": "",
     "timestamp": "2026-12-02 05:01:40",
     "createdAt": "2026-12-01T18:04:53.063Z",
-    "repairDuration": "3g 57p"
+    "repairDuration": "3g 57p",
+    "issueArea": "Rework"
   },
   {
     "id": "PRH_1796148229224_0",
