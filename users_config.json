@@ -224,5 +224,17 @@
     "status": "active",
     "description": "Group Ledader - Assy",
     "createdAt": "2026-12-01T13:49:49.662Z"
+  },
+  {
+    "username": "Thang Phan",
+    "fullName": "Phan Văn Thắng",
+    "employeeId": "16422",
+    "position": "GL",
+    "team": "Workcell B",
+    "role": "planner",
+    "password": "editor123",
+    "status": "active",
+    "description": "GL - Workcell B",
+    "createdAt": "2026-12-02T01:58:07.812Z"
   }
 ]
