@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796217537700",
+    "fullName": "Vũ Mạnh Tiến",
+    "employeeId": "000016765",
+    "position": "Finisher",
+    "team": "Assembly 3C",
+    "username": "Vũ Tiến",
+    "password": "123456",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "KTV sửa chữa line 3C",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-02 13:18:57"
+  },
+  {
     "id": "REQ_1796217263045",
     "fullName": "Hàng A Trống",
     "employeeId": "000014030",
