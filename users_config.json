@@ -18,10 +18,11 @@
     "status": "active",
     "createdAt": "2026-11-30T12:46:41.000Z",
     "description": "Nhân Viên - Sản Xuất",
-    "updatedAt": "2026-12-02T08:33:38.458Z",
+    "updatedAt": "2026-12-02T08:33:40.813Z",
     "roles": [
       "planner",
-      "ktv"
+      "ktv",
+      "viewer"
     ]
   },
   {
