@@ -18,7 +18,11 @@
     "status": "active",
     "createdAt": "2026-11-30T12:46:41.000Z",
     "description": "Nhân Viên - Sản Xuất",
-    "updatedAt": "2026-11-30T12:46:51.000Z"
+    "updatedAt": "2026-12-02T08:33:38.458Z",
+    "roles": [
+      "planner",
+      "ktv"
+    ]
   },
   {
     "username": "le.van.linh",
