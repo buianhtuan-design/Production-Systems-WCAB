@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796184818952",
+    "fullName": "Tạ Minh Phương",
+    "employeeId": "14095",
+    "position": "SFPD Line Leader",
+    "team": "Assembly Workcell B Team 1D",
+    "username": "ta.phuong",
+    "password": "160421",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-02 04:13:38"
+  },
+  {
     "id": "REQ_1796174843069",
     "fullName": "Phan Văn Thắng",
     "employeeId": "16422",
