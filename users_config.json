@@ -252,7 +252,12 @@
     "password": "editor123",
     "status": "active",
     "description": "GL - Workcell B",
-    "createdAt": "2026-12-02T01:58:07.812Z"
+    "createdAt": "2026-12-02T01:58:07.812Z",
+    "roles": [
+      "planner",
+      "ktv"
+    ],
+    "updatedAt": "2026-12-02T08:33:30.234Z"
   },
   {
     "username": "Long2703",
