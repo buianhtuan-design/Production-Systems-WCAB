@@ -264,7 +264,12 @@
     "password": "12345678",
     "status": "active",
     "description": "Group Ledader - Assy",
-    "createdAt": "2026-12-01T13:49:49.662Z"
+    "createdAt": "2026-12-01T13:49:49.662Z",
+    "roles": [
+      "planner",
+      "viewer"
+    ],
+    "updatedAt": "2026-12-02T08:42:49.250Z"
   },
   {
     "username": "Thang Phan",
