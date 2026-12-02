@@ -267,9 +267,10 @@
     "createdAt": "2026-12-01T13:49:49.662Z",
     "roles": [
       "planner",
+      "ktv",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:42:49.250Z"
+    "updatedAt": "2026-12-02T08:42:51.926Z"
   },
   {
     "username": "Thang Phan",
