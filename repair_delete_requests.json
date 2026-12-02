@@ -1,5 +1,21 @@
 [
   {
+    "id": "DEL_REQ_1796203366207",
+    "recordId": "PRH_1796202863752_0",
+    "qrCode": "31bd9df60a2",
+    "model": "Ajax KeyPad TouchScreen (8EU) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "line": "Line 1C",
+    "workcell": "WCA",
+    "defectDesc": "mạch lẻ chờ hardtest",
+    "result": "Đang sửa",
+    "requester": "Bùi Minh Hiếu",
+    "reason": "test phần mềm",
+    "status": "PENDING",
+    "createdAt": "2026-12-02T09:22:46.207Z",
+    "timestamp": "2026-12-02 16:22:46"
+  },
+  {
     "id": "DEL_REQ_1796203353670",
     "recordId": "PRH_1796202866714_0",
     "qrCode": "31bd9df60a2",
