@@ -218,7 +218,12 @@
     "password": "duythuy060313",
     "status": "active",
     "description": "Gld - Wc A",
-    "createdAt": "2026-12-01T13:49:44.698Z"
+    "createdAt": "2026-12-01T13:49:44.698Z",
+    "roles": [
+      "planner",
+      "ktv"
+    ],
+    "updatedAt": "2026-12-02T08:32:55.090Z"
   },
   {
     "username": "Lich Nguyen",
