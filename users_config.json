@@ -373,5 +373,17 @@
     "status": "active",
     "description": "Finisher - Assembly 3C",
     "createdAt": "2026-12-02T14:12:01.089Z"
+  },
+  {
+    "username": "Hàng Trống",
+    "fullName": "Hàng A Trống",
+    "employeeId": "000014030",
+    "position": "Finisher",
+    "team": "Assembly 1C",
+    "role": "ktv",
+    "password": "123456",
+    "status": "active",
+    "description": "Finisher - Assembly 1C",
+    "createdAt": "2026-12-02T14:12:14.337Z"
   }
 ]
