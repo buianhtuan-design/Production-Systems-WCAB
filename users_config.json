@@ -152,12 +152,16 @@
     "employeeId": "000016538",
     "position": "LLD",
     "team": "Wc B",
-    "role": "viewer",
+    "role": "ktv",
     "password": "123456",
     "status": "active",
     "description": "LLD - Wc B",
     "createdAt": "2026-12-01T13:49:19.211Z",
-    "updatedAt": "2026-12-02T08:06:51.735Z"
+    "updatedAt": "2026-12-02T08:33:34.137Z",
+    "roles": [
+      "ktv",
+      "viewer"
+    ]
   },
   {
     "username": "Thanh thanh",
