@@ -404,6 +404,7 @@
    */
   function canUserPlanOvertime() {
     if (isAdjustmentAdmin()) return true;
+    if (window.UserAuth && typeof window.UserAuth.canEdit === 'function' && window.UserAuth.canEdit()) return true;
     const r = window.UserAuth ? window.UserAuth.getCurrentRole() : (localStorage.getItem('AJAX_USER_ROLE') || 'viewer');
     if (r === 'planner' || r === 'editor' || r === 'admin') return true;
 

@@ -929,7 +929,9 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
 
             elif action == 'approve':
                 req_id = payload.get('requestId')
-                assigned_role = payload.get('assignedRole', 'editor').strip().lower()
+                raw_roles = payload.get('assignedRoles') if payload.get('assignedRoles') is not None else payload.get('assignedRole', 'editor')
+                assigned_roles = self._normalize_user_roles(raw_roles, 'editor')
+                assigned_role = self._get_primary_user_role(assigned_roles)
                 reviewed_by = payload.get('reviewedBy', 'Bùi Anh Tuấn (Admin)').strip()
 
                 target_req = next((r for r in requests if r.get('id') == req_id), None)
@@ -938,6 +940,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
 
                 target_req['status'] = 'APPROVED'
                 target_req['assignedRole'] = assigned_role
+                target_req['assignedRoles'] = assigned_roles
                 target_req['reviewedBy'] = reviewed_by
                 target_req['reviewedAt'] = time.strftime('%Y-%m-%d %H:%M:%S')
 
@@ -947,6 +950,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 existing_user = next((u for u in current_users if u.get('username', '').strip().lower() == uname.lower()), None)
                 if existing_user:
                     existing_user['role'] = assigned_role
+                    existing_user['roles'] = assigned_roles
                     existing_user['fullName'] = target_req.get('fullName') or existing_user.get('fullName', uname)
                     existing_user['employeeId'] = target_req.get('employeeId', '')
                     existing_user['position'] = target_req.get('position', '')
@@ -962,6 +966,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                         "position": target_req.get('position', ''),
                         "team": target_req.get('team', ''),
                         "role": assigned_role,
+                        "roles": assigned_roles,
                         "password": target_req.get('password') or '123456',
                         "status": "active",
                         "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
@@ -1224,6 +1229,38 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             err_data = {'success': False, 'error': str(e)}
             self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
 
+    @staticmethod
+    def _normalize_user_roles(raw_roles, fallback_role='viewer'):
+        valid_order = ('admin', 'planner', 'ktv', 'editor', 'viewer')
+        items = []
+        if isinstance(raw_roles, list):
+            items = raw_roles
+        elif isinstance(raw_roles, str) and raw_roles.strip():
+            items = [p.strip() for p in raw_roles.replace(';', ',').split(',') if p.strip()]
+        elif fallback_role:
+            items = [str(fallback_role).strip()]
+
+        cleaned = []
+        seen = set()
+        for item in items:
+            r = str(item or '').strip().lower()
+            if r and r in valid_order and r not in seen:
+                seen.add(r)
+                cleaned.append(r)
+
+        if not cleaned:
+            fb = str(fallback_role or 'viewer').strip().lower()
+            cleaned = [fb if fb in valid_order else 'viewer']
+        return cleaned
+
+    @staticmethod
+    def _get_primary_user_role(roles_list):
+        roles = AutoSyncHandler._normalize_user_roles(roles_list, 'viewer')
+        for candidate in ('admin', 'planner', 'ktv', 'editor', 'viewer'):
+            if candidate in roles:
+                return candidate
+        return roles[0] if roles else 'viewer'
+
     def handle_api_get_users(self):
         users_file = os.path.join(WORKSPACE_DIR, 'users_config.json')
         users = []
@@ -1233,6 +1270,12 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     users = json.load(f)
                 if not isinstance(users, list):
                     users = []
+                for u in users:
+                    if isinstance(u, dict):
+                        norm = self._normalize_user_roles(u.get('roles'), u.get('role', 'viewer'))
+                        u['roles'] = norm
+                        if not u.get('role'):
+                            u['role'] = self._get_primary_user_role(norm)
             except Exception as e:
                 print(f"[Error reading users]: {e}")
 
@@ -1288,12 +1331,17 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     raise ValueError("Thiếu thông tin tên đăng nhập (username)!")
                 raw_uname = str(new_user['username']).strip()
                 uname_check = raw_uname.lower()
+                raw_roles = new_user.get('roles') if new_user.get('roles') is not None else new_user.get('role', 'planner')
+                norm_roles = self._normalize_user_roles(raw_roles, 'planner')
+                prim_role = self._get_primary_user_role(norm_roles)
                 # Nếu đã tồn tại username thì cập nhật thông tin (Upsert an toàn)
                 found = False
                 for u in current_users:
                     if u.get('username', '').strip().lower() == uname_check:
                         if new_user.get('fullName'): u['fullName'] = new_user['fullName'].strip()
-                        if new_user.get('role'): u['role'] = new_user['role'].strip().lower()
+                        if new_user.get('roles') is not None or new_user.get('role'):
+                            u['roles'] = norm_roles
+                            u['role'] = prim_role
                         if new_user.get('password'): u['password'] = new_user['password'].strip()
                         if 'employeeId' in new_user: u['employeeId'] = str(new_user['employeeId']).strip()
                         if 'position' in new_user: u['position'] = str(new_user['position']).strip()
@@ -1309,7 +1357,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                         "employeeId": (new_user.get('employeeId') or '').strip(),
                         "position": (new_user.get('position') or '').strip(),
                         "team": (new_user.get('team') or '').strip(),
-                        "role": new_user.get('role', 'planner').strip().lower(),
+                        "role": prim_role,
+                        "roles": norm_roles,
                         "password": (new_user.get('password') or '123456').strip(),
                         "createdAt": time.strftime('%Y-%m-%dT%H:%M:%S.000Z'),
                         "description": (new_user.get('description') or '').strip()
@@ -1325,7 +1374,13 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 for u in current_users:
                     if u.get('username', '').strip().lower() == uname_target:
                         if updated_user.get('fullName'): u['fullName'] = updated_user['fullName'].strip()
-                        if updated_user.get('role'): u['role'] = updated_user['role'].strip().lower()
+                        if updated_user.get('roles') is not None or updated_user.get('role'):
+                            norm_roles = self._normalize_user_roles(
+                                updated_user.get('roles') if updated_user.get('roles') is not None else updated_user.get('role'),
+                                u.get('role', 'viewer')
+                            )
+                            u['roles'] = norm_roles
+                            u['role'] = self._get_primary_user_role(norm_roles)
                         if updated_user.get('password'): u['password'] = updated_user['password'].strip()
                         if 'employeeId' in updated_user: u['employeeId'] = str(updated_user['employeeId']).strip()
                         if 'position' in updated_user: u['position'] = str(updated_user['position']).strip()

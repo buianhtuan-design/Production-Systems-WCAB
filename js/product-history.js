@@ -365,38 +365,47 @@
       } catch (e) {}
     }
     if (authUser && (authUser.fullName || authUser.username)) {
+      const roleArr = Array.isArray(authUser.roles) && authUser.roles.length > 0
+        ? authUser.roles.map(x => String(x || '').trim().toLowerCase()).filter(Boolean)
+        : [String(authUser.role || getCurrentUserRole()).toLowerCase()];
       return {
         username: String(authUser.username || '').trim(),
         fullName: String(authUser.fullName || authUser.username || '').trim(),
-        role: String(authUser.role || getCurrentUserRole()).toLowerCase()
+        role: String(authUser.role || getCurrentUserRole()).toLowerCase(),
+        roles: roleArr
       };
     }
 
     if (window.AppStore && window.AppStore.currentUser && (window.AppStore.currentUser.fullName || window.AppStore.currentUser.username)) {
       const cu = window.AppStore.currentUser;
+      const roleArr = Array.isArray(cu.roles) && cu.roles.length > 0
+        ? cu.roles.map(x => String(x || '').trim().toLowerCase()).filter(Boolean)
+        : [String(cu.role || getCurrentUserRole()).toLowerCase()];
       return {
         username: String(cu.username || '').trim(),
         fullName: String(cu.fullName || cu.username || '').trim(),
-        role: String(cu.role || getCurrentUserRole()).toLowerCase()
+        role: String(cu.role || getCurrentUserRole()).toLowerCase(),
+        roles: roleArr
       };
     }
 
     const planner = localStorage.getItem('AJAX_SIM_PLANNER_NAME');
     if (planner && planner.trim()) {
-      return { username: '', fullName: planner.trim(), role: getCurrentUserRole() };
+      return { username: '', fullName: planner.trim(), role: getCurrentUserRole(), roles: [getCurrentUserRole()] };
     }
 
     const role = getCurrentUserRole();
-    if (role === 'admin') return { username: 'admin', fullName: 'Bùi Anh Tuấn (Admin)', role };
-    if (role === 'ktv') return { username: '', fullName: 'Kỹ Thuật Viên Sửa Chữa (KTV)', role };
-    if (role === 'planner') return { username: '', fullName: 'Lập Kế Hoạch (Planner)', role };
-    if (role === 'editor') return { username: '', fullName: 'KTV Sửa Chữa (Editor)', role };
-    return { username: '', fullName: 'Khách (Chỉ xem)', role: 'viewer' };
+    if (role === 'admin') return { username: 'admin', fullName: 'Bùi Anh Tuấn (Admin)', role, roles: ['admin'] };
+    if (role === 'ktv') return { username: '', fullName: 'Kỹ Thuật Viên Sửa Chữa (KTV)', role, roles: ['ktv'] };
+    if (role === 'planner') return { username: '', fullName: 'Lập Kế Hoạch (Planner)', role, roles: ['planner'] };
+    if (role === 'editor') return { username: '', fullName: 'KTV Sửa Chữa (Editor)', role, roles: ['editor'] };
+    return { username: '', fullName: 'Khách (Chỉ xem)', role: 'viewer', roles: ['viewer'] };
   }
 
   function getCurrentUserIdentityKey() {
     const info = getCurrentUserInfo();
-    return `${info.role}::${info.username || info.fullName}`;
+    const roleKey = (Array.isArray(info.roles) && info.roles.length > 0) ? info.roles.join('+') : info.role;
+    return `${roleKey}::${info.username || info.fullName}`;
   }
 
   function getCurrentUserName() {
@@ -404,8 +413,12 @@
   }
 
   function canUserInputData() {
-    const role = getCurrentUserRole();
-    return (role === 'admin' || role === 'ktv' || role === 'editor');
+    if (window.UserAuth && typeof window.UserAuth.canEditKtv === 'function') {
+      return !!window.UserAuth.canEditKtv();
+    }
+    const info = getCurrentUserInfo();
+    const roles = Array.isArray(info.roles) ? info.roles : [info.role];
+    return roles.includes('admin') || roles.includes('ktv') || roles.includes('editor');
   }
 
   function showRequireAuthModal() {

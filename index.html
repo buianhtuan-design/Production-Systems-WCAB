@@ -1710,15 +1710,27 @@
                     <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc;">Mật Khẩu Đăng Nhập</label>
                     <input id="newUserPassword" type="password" class="form-control font-mono" placeholder="Nhập mật khẩu (để trống mặc định: 123456)..." value="" style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
                   </div>
-                  <!-- Phân Quyền -->
-                  <div class="form-group" style="margin: 0;">
-                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #a855f7;">Phân Quyền (Vai Trò) *</label>
-                    <select id="newUserRole" class="form-control" required style="font-size: 0.8rem; padding: 0.4rem 0.6rem; background: #0b1329; color: #c084fc; border: 1.5px solid rgba(168, 85, 247, 0.5); border-radius: 6px; cursor: pointer; font-weight: 700;">
-                      <option value="planner">📋 Lập Kế Hoạch Sản Xuất (Planner)</option>
-                      <option value="ktv">🔧 Kỹ Thuật Viên Sửa Chữa (KTV)</option>
-                      <option value="viewer">👁️ Chỉ Xem / Tra Cứu (Viewer)</option>
-                      <option value="admin">👑 Quản Trị Viên Tối Cao (Admin)</option>
-                    </select>
+                  <!-- Phân Quyền (Hỗ trợ chọn nhiều quyền) -->
+                  <div class="form-group" style="margin: 0; grid-column: span 2;">
+                    <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #a855f7;">Phân Quyền (Có thể chọn nhiều vai trò cho 1 user) *</label>
+                    <div id="newUserRolesGroup" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.45rem; background: #0b1329; padding: 0.5rem 0.65rem; border: 1.5px solid rgba(168, 85, 247, 0.5); border-radius: 6px;">
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="planner" checked style="accent-color: #38bdf8; width: 15px; height: 15px; cursor: pointer;">
+                        <span>📋 Lập Kế Hoạch (Planner)</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #34d399; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="ktv" style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
+                        <span>🔧 KTV Sửa Chữa (KTV)</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="viewer" style="accent-color: #94a3b8; width: 15px; height: 15px; cursor: pointer;">
+                        <span>👁️ Chỉ Xem (Viewer)</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #f87171; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="admin" style="accent-color: #ef4444; width: 15px; height: 15px; cursor: pointer;">
+                        <span>👑 Quản Trị Viên (Admin)</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
 
@@ -1807,7 +1819,7 @@
                     <th>Họ &amp; Tên Hiển Thị (Người Lập)</th>
                     <th>Mã NV &amp; Chức Vụ</th>
                     <th>Team / Xưởng</th>
-                    <th>Phân Quyền</th>
+                    <th style="min-width: 235px;">Phân Quyền (Chọn Nhiều Quyền)</th>
                     <th>Mật Khẩu</th>
                     <th style="width: 130px; text-align: center;">Thao Tác</th>
                   </tr>
@@ -2707,7 +2719,7 @@
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261201_wcb_wca_v2"></script>
   <script src="js/data.js?v=20261201_wcb_wca_v2"></script>
-  <script src="js/app.js?v=20261201_wcb_wca_v2"></script>
+  <script src="js/app.js?v=20261202_multi_role_v1"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261118_group_sort_v1"></script>
@@ -2719,10 +2731,10 @@
   <script src="js/report-issue.js?v=20261201_wc_v2"></script>
   <script src="js/prod-history.js?v=20261107_prod_hist_v1"></script>
   <script src="js/plan-fact-check.js?v=20261115_adj_v3"></script>
-  <script src="js/assembly-adjustment.js?v=20261201_wcb_wca_v3"></script>
+  <script src="js/assembly-adjustment.js?v=20261202_multi_role_v1"></script>
   <script src="js/jsQR.min.js?v=20261201_v1"></script>
   <script src="js/zxing.min.js?v=20261201_v1"></script>
-  <script src="js/product-history.js?v=20261202_sort_pending_newest_v1"></script>
+  <script src="js/product-history.js?v=20261202_multi_role_v1"></script>
 
   <!-- ======================================================== -->
   <!-- MODAL: ĐĂNG KÝ & XIN CẤP QUYỀN TRUY CẬP (ACCESS REQUEST) -->

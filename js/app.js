@@ -234,11 +234,61 @@ window.syncRequestToGitHubCloud = async function(reqObj) {
   return !!res.ok;
 };
 
-window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRole, reason) {
+window.VALID_USER_ROLE_KEYS = ['admin', 'planner', 'ktv', 'editor', 'viewer'];
+
+window.normalizeUserRolesList = function(rolesInput, fallbackRole = 'viewer') {
+  let raw = [];
+  if (Array.isArray(rolesInput)) {
+    raw = rolesInput;
+  } else if (typeof rolesInput === 'string' && rolesInput.trim()) {
+    raw = rolesInput.split(/[;,]+/).map(s => s.trim()).filter(Boolean);
+  } else if (fallbackRole) {
+    raw = [String(fallbackRole).trim()];
+  }
+  const seen = new Set();
+  const out = [];
+  raw.forEach(item => {
+    const r = String(item || '').trim().toLowerCase();
+    if (r && window.VALID_USER_ROLE_KEYS.includes(r) && !seen.has(r)) {
+      seen.add(r);
+      out.push(r);
+    }
+  });
+  if (out.length === 0) {
+    const fb = String(fallbackRole || 'viewer').trim().toLowerCase();
+    out.push(window.VALID_USER_ROLE_KEYS.includes(fb) ? fb : 'viewer');
+  }
+  return out;
+};
+
+window.getPrimaryRoleFromList = function(rolesInput, fallbackRole = 'viewer') {
+  const roles = window.normalizeUserRolesList(rolesInput, fallbackRole);
+  const priority = ['admin', 'planner', 'ktv', 'editor', 'viewer'];
+  for (let i = 0; i < priority.length; i++) {
+    if (roles.includes(priority[i])) return priority[i];
+  }
+  return roles[0] || 'viewer';
+};
+
+window.formatMultiRolesSummary = function(rolesInput, fallbackRole = 'viewer') {
+  const roles = window.normalizeUserRolesList(rolesInput, fallbackRole);
+  const labels = {
+    admin: '👑 Admin',
+    planner: '📋 Lập KH',
+    ktv: '🔧 KTV',
+    editor: '✍️ Nhập data',
+    viewer: '👁️ Chỉ xem'
+  };
+  return roles.map(r => labels[r] || r.toUpperCase()).join(' + ');
+};
+
+window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRoleOrRoles, reason) {
   if (!targetReq) return false;
   const reqUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/user_access_requests.json';
   const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
   const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+  const assignedRoles = window.normalizeUserRolesList(assignedRoleOrRoles, 'viewer');
+  const assignedRole = window.getPrimaryRoleFromList(assignedRoles, 'viewer');
 
   // 1. Cập nhật user_access_requests.json trên GitHub (kèm retry nếu xung đột SHA)
   const reqRes = await window.githubUpdateJsonFileWithRetry(
@@ -256,6 +306,7 @@ window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRol
       if (action === 'approve') {
         found.status = 'APPROVED';
         found.assignedRole = assignedRole;
+        found.assignedRoles = assignedRoles;
         found.reviewedBy = 'Bùi Anh Tuấn (Admin)';
         found.reviewedAt = nowStr;
       } else if (action === 'reject') {
@@ -273,12 +324,13 @@ window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRol
   if (action === 'approve' && targetReq.username) {
     usersRes = await window.githubUpdateJsonFileWithRetry(
       usersUrl,
-      `Admin activated user: ${targetReq.username} (${assignedRole})`,
+      `Admin activated user: ${targetReq.username} (${assignedRoles.join(',')})`,
       (usersList) => {
         const unameLower = targetReq.username.trim().toLowerCase();
         const existing = usersList.find(u => u && u.username && u.username.trim().toLowerCase() === unameLower);
         if (existing) {
           existing.role = assignedRole;
+          existing.roles = assignedRoles;
           existing.fullName = targetReq.fullName || existing.fullName;
           existing.password = targetReq.password || existing.password;
           existing.employeeId = targetReq.employeeId || existing.employeeId || '';
@@ -294,6 +346,7 @@ window.syncApprovalToGitHubCloud = async function(targetReq, action, assignedRol
             position: targetReq.position || '',
             team: targetReq.team || '',
             role: assignedRole,
+            roles: assignedRoles,
             password: targetReq.password || '123456',
             status: 'active',
             description: `${targetReq.position || ''} - ${targetReq.team || ''}`.replace(/^\s*-\s*|\s*-\s*$/g, ''),
@@ -312,17 +365,23 @@ window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or
   if (!userObj || !userObj.username) return false;
   const usersUrl = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json';
   const targetUname = userObj.username.trim().toLowerCase();
+  const hasRolesInput = (userObj.roles !== undefined && userObj.roles !== null) || Boolean(userObj.role);
+  const normRoles = hasRolesInput ? window.normalizeUserRolesList(userObj.roles || userObj.role, userObj.role || 'viewer') : null;
+  const primRole = normRoles ? window.getPrimaryRoleFromList(normRoles, 'viewer') : '';
 
   const res = await window.githubUpdateJsonFileWithRetry(
     usersUrl,
-    `Admin ${action} user: ${userObj.username} (${userObj.role || ''})`,
+    `Admin ${action} user: ${userObj.username} (${normRoles ? normRoles.join(',') : (userObj.role || '')})`,
     (usersList) => {
       if (action === 'delete') {
         return usersList.filter(u => !(u && u.username && u.username.trim().toLowerCase() === targetUname));
       }
       const existing = usersList.find(u => u && u.username && u.username.trim().toLowerCase() === targetUname);
       if (existing) {
-        if (userObj.role) existing.role = userObj.role;
+        if (normRoles) {
+          existing.roles = normRoles;
+          existing.role = primRole;
+        }
         if (userObj.fullName) existing.fullName = userObj.fullName;
         if (userObj.password) existing.password = userObj.password;
         if (userObj.employeeId !== undefined) existing.employeeId = userObj.employeeId;
@@ -332,13 +391,15 @@ window.syncDirectUserToGitHubCloud = async function(userObj, action = 'create_or
         existing.status = 'active';
         existing.updatedAt = new Date().toISOString();
       } else {
+        const createRoles = normRoles || window.normalizeUserRolesList(userObj.role, 'viewer');
         usersList.push({
           username: userObj.username.trim(),
           fullName: userObj.fullName || userObj.username,
           employeeId: userObj.employeeId || '',
           position: userObj.position || userObj.description || '',
           team: userObj.team || '',
-          role: userObj.role || 'viewer',
+          role: window.getPrimaryRoleFromList(createRoles, 'viewer'),
+          roles: createRoles,
           password: userObj.password || '123456',
           status: 'active',
           description: userObj.description || '',
@@ -484,17 +545,24 @@ window.loadUnifiedUsersList = async function() {
     if (!key) return;
     if (window._deletedUsersSet && window._deletedUsersSet.has(key)) return;
 
+    const normRoles = window.normalizeUserRolesList(u.roles, u.role || 'viewer');
+    const normalizedObj = {
+      ...u,
+      roles: normRoles,
+      role: window.getPrimaryRoleFromList(normRoles, u.role || 'viewer')
+    };
+
     if (!userMap.has(key)) {
-      userMap.set(key, u);
+      userMap.set(key, normalizedObj);
     } else {
       const existing = userMap.get(key);
       if (key === 'admin') {
         return; // Luôn giữ thông tin admin chuẩn
       }
       const existingTime = new Date(existing.updatedAt || existing.createdAt || 0).getTime();
-      const uTime = new Date(u.updatedAt || u.createdAt || 0).getTime();
+      const uTime = new Date(normalizedObj.updatedAt || normalizedObj.createdAt || 0).getTime();
       if (uTime >= existingTime) {
-        userMap.set(key, { ...existing, ...u });
+        userMap.set(key, { ...existing, ...normalizedObj });
       }
     }
   }
@@ -504,6 +572,7 @@ window.loadUnifiedUsersList = async function() {
     username: "admin",
     fullName: "Bùi Anh Tuấn (Admin)",
     role: "admin",
+    roles: ["admin"],
     password: "admin123",
     createdAt: "2026-11-06T00:00:00.000Z",
     description: "Quản trị viên tối cao, toàn quyền hệ thống"
@@ -658,12 +727,24 @@ window.handleFetchAccessRequests = async function() {
         </td>
         <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
         <td>
-          <select id="assignRole_${r.id}" class="form-control" style="font-size: 0.75rem; padding: 0.25rem 0.45rem; background: #0b1329; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 6px; cursor: pointer; font-weight: 700;">
-            <option value="ktv" ${isKtv ? 'selected' : ''}>🔧 KTV Sửa Chữa (KTV)</option>
-            <option value="planner" ${(!isKtv && isPlan) ? 'selected' : ''}>📋 Lập Kế Hoạch (Planner)</option>
-            <option value="viewer" ${(!isKtv && !isPlan) ? 'selected' : ''}>👁️ Chỉ Xem (Viewer)</option>
-            <option value="admin">👑 Quản Trị Viên (Admin)</option>
-          </select>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(92px, 1fr)); gap: 0.25rem;">
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="ktv" ${isKtv ? 'checked' : ''} style="accent-color: #10b981; cursor: pointer;">
+              <span>🔧 KTV</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #c084fc; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="planner" ${(!isKtv && isPlan) ? 'checked' : ''} style="accent-color: #38bdf8; cursor: pointer;">
+              <span>📋 Lập KH</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #94a3b8; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="viewer" ${(!isKtv && !isPlan) ? 'checked' : ''} style="accent-color: #94a3b8; cursor: pointer;">
+              <span>👁️ Chỉ xem</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #f87171; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="admin" style="accent-color: #ef4444; cursor: pointer;">
+              <span>👑 Admin</span>
+            </label>
+          </div>
         </td>
         <td style="text-align: center;">
           <div style="display: inline-flex; gap: 0.35rem; align-items: center;">
@@ -697,10 +778,14 @@ window.handleFetchAccessRequests = async function() {
 };
 
 window.handleApproveUserRequest = async function(requestId) {
+  const checkedBoxes = Array.from(document.querySelectorAll(`input[name="assignReqRoles_${requestId}"]:checked`)).map(el => el.value);
   const roleSelect = document.getElementById(`assignRole_${requestId}`);
-  const assignedRole = roleSelect ? roleSelect.value : 'viewer';
+  const rawAssigned = checkedBoxes.length > 0 ? checkedBoxes : (roleSelect ? [roleSelect.value] : ['viewer']);
+  const assignedRoles = window.normalizeUserRolesList(rawAssigned, 'viewer');
+  const assignedRole = window.getPrimaryRoleFromList(assignedRoles, 'viewer');
+  const rolesDisplayText = window.formatMultiRolesSummary(assignedRoles, assignedRole);
 
-  if (!confirm(`Xác nhận PHÊ DUYỆT yêu cầu cấp quyền này với vai trò: ${assignedRole.toUpperCase()}?`)) {
+  if (!confirm(`Xác nhận PHÊ DUYỆT yêu cầu cấp quyền này với quyền: ${rolesDisplayText}?`)) {
     return;
   }
 
@@ -742,6 +827,7 @@ window.handleApproveUserRequest = async function(requestId) {
       ...targetReq,
       status: 'APPROVED',
       assignedRole: assignedRole,
+      assignedRoles: assignedRoles,
       reviewedBy: 'Bùi Anh Tuấn (Admin)',
       reviewedAt: nowReviewedAt
     };
@@ -758,6 +844,7 @@ window.handleApproveUserRequest = async function(requestId) {
       position: updatedReq.position || '',
       team: updatedReq.team || '',
       role: assignedRole,
+      roles: assignedRoles,
       password: updatedReq.password || '123456',
       status: 'active',
       description: `${updatedReq.position || ''} - ${updatedReq.team || ''}`.replace(/^\s*-\s*|\s*-\s*$/g, ''),
@@ -812,6 +899,7 @@ window.handleApproveUserRequest = async function(requestId) {
           action: 'approve',
           requestId,
           assignedRole,
+          assignedRoles,
           reviewedBy: 'Bùi Anh Tuấn (Admin)'
         })
       });
@@ -828,7 +916,7 @@ window.handleApproveUserRequest = async function(requestId) {
     let cloudSucceeded = false;
     if (typeof window.syncApprovalToGitHubCloud === 'function') {
       try {
-        cloudSucceeded = await window.syncApprovalToGitHubCloud(updatedReq, 'approve', assignedRole);
+        cloudSucceeded = await window.syncApprovalToGitHubCloud(updatedReq, 'approve', assignedRoles);
       } catch (cloudErr) {
         console.warn('Cập nhật phê duyệt lên GitHub Cloud:', cloudErr);
       }
@@ -839,7 +927,7 @@ window.handleApproveUserRequest = async function(requestId) {
         window.showToast('warning', `⚠️ Đã duyệt tạm trên giao diện nhưng đồng bộ lên GitHub Cloud chưa thành công. Vui lòng kiểm tra mạng!`);
       }
     } else if (window.showToast) {
-      window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG "${updatedReq.fullName}" với vai trò ${assignedRole.toUpperCase()}! Tài khoản đã chuyển xuống danh sách hoạt động.`);
+      window.showToast('success', `🎉 ĐÃ PHÊ DUYỆT THÀNH CÔNG "${updatedReq.fullName}" với quyền: ${rolesDisplayText}! Tài khoản đã chuyển xuống danh sách hoạt động.`);
     }
 
     // Refresh both tables ngay lập tức
@@ -1037,42 +1125,72 @@ async function computeSha256(str) {
 }
 
 window.UserAuth = {
-  getRole: function() {
+  getRoles: function() {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const paramRole = (urlParams.get('role') || '').toLowerCase();
       if (paramRole === 'admin') {
         const auth = localStorage.getItem('AJAX_PROPLAN_AUTH') || sessionStorage.getItem('AJAX_PROPLAN_AUTH');
-        if (auth === AUTH_PASSWORD_HASH) return 'admin';
+        if (auth === AUTH_PASSWORD_HASH) return ['admin'];
       }
     } catch(e) {}
 
-    const r = localStorage.getItem('AJAX_USER_ROLE') || sessionStorage.getItem('AJAX_USER_ROLE');
-    
     let userInfo = null;
     try {
       const saved = localStorage.getItem('AJAX_CURRENT_USER_INFO') || sessionStorage.getItem('AJAX_CURRENT_USER_INFO');
       if (saved) userInfo = JSON.parse(saved);
     } catch(e) {}
 
-    // Admin via password hash or admin account
-    if (localStorage.getItem('AJAX_PROPLAN_AUTH') === AUTH_PASSWORD_HASH || 
+    const r = localStorage.getItem('AJAX_USER_ROLE') || sessionStorage.getItem('AJAX_USER_ROLE');
+
+    // Admin via password hash or root admin account
+    if (localStorage.getItem('AJAX_PROPLAN_AUTH') === AUTH_PASSWORD_HASH ||
         sessionStorage.getItem('AJAX_PROPLAN_AUTH') === AUTH_PASSWORD_HASH ||
         (r === 'admin' && userInfo && userInfo.username === 'admin')) {
-      return 'admin';
+      return ['admin'];
     }
+
+    if (userInfo && Array.isArray(userInfo.roles) && userInfo.roles.length > 0) {
+      return window.normalizeUserRolesList(userInfo.roles, r || 'viewer');
+    }
+
+    try {
+      const savedRoles = localStorage.getItem('AJAX_USER_ROLES') || sessionStorage.getItem('AJAX_USER_ROLES');
+      if (savedRoles) {
+        const parsedRoles = JSON.parse(savedRoles);
+        if (Array.isArray(parsedRoles) && parsedRoles.length > 0) {
+          return window.normalizeUserRolesList(parsedRoles, r || 'viewer');
+        }
+      }
+    } catch(e) {}
 
     if (r === 'planner' || r === 'ktv' || r === 'admin' || r === 'editor') {
-      return r === 'editor' ? 'planner' : r;
+      return [r === 'editor' ? 'planner' : r];
     }
 
-    // Mặc định xem tự do cho tất cả người dùng (Viewer)
-    return 'viewer';
+    return ['viewer'];
+  },
+
+  hasRole: function(roleKey) {
+    const key = String(roleKey || '').trim().toLowerCase();
+    if (!key) return false;
+    const roles = this.getRoles();
+    if (roles.includes('admin')) return true;
+    if (roles.includes(key)) return true;
+    if ((key === 'planner' || key === 'ktv') && roles.includes('editor')) return true;
+    return false;
+  },
+
+  getRole: function() {
+    const roles = this.getRoles();
+    return window.getPrimaryRoleFromList(roles, 'viewer');
   },
 
   clearSession: function() {
     localStorage.removeItem('AJAX_USER_ROLE');
     sessionStorage.removeItem('AJAX_USER_ROLE');
+    localStorage.removeItem('AJAX_USER_ROLES');
+    sessionStorage.removeItem('AJAX_USER_ROLES');
     localStorage.removeItem('AJAX_CURRENT_USER_INFO');
     sessionStorage.removeItem('AJAX_CURRENT_USER_INFO');
     localStorage.removeItem('AJAX_PROPLAN_AUTH');
@@ -1091,56 +1209,79 @@ window.UserAuth = {
   },
 
   canEdit: function() {
-    const role = this.getCurrentRole();
-    return role === 'admin' || role === 'planner' || role === 'editor';
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('planner') || roles.includes('editor');
   },
 
   canEditKtv: function() {
-    const role = this.getCurrentRole();
-    return role === 'admin' || role === 'ktv' || role === 'editor';
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('ktv') || roles.includes('editor');
   },
 
   canReset: function() {
-    return this.getCurrentRole() === 'admin';
+    return this.getRoles().includes('admin');
   },
 
   canSync: function() {
-    const role = this.getCurrentRole();
-    return role === 'admin' || role === 'planner' || role === 'editor';
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('planner') || roles.includes('editor');
   },
 
   canManageUsers: function() {
-    return this.getCurrentRole() === 'admin';
+    return this.getRoles().includes('admin');
   },
 
   isAdmin: function() {
-    return this.getCurrentRole() === 'admin';
+    return this.getRoles().includes('admin');
   },
 
   getCurrentUser: function() {
     try {
       const saved = localStorage.getItem('AJAX_CURRENT_USER_INFO') || sessionStorage.getItem('AJAX_CURRENT_USER_INFO');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed) {
+          if (!Array.isArray(parsed.roles) || parsed.roles.length === 0) {
+            parsed.roles = this.getRoles();
+          }
+          return parsed;
+        }
+      }
     } catch(e) {}
-    const role = this.getCurrentRole();
+    const roles = this.getRoles();
+    const role = window.getPrimaryRoleFromList(roles, 'viewer');
     const name = localStorage.getItem('AJAX_SIM_PLANNER_NAME') || sessionStorage.getItem('AJAX_SIM_PLANNER_NAME') || (role === 'admin' ? 'Bùi Anh Tuấn (Admin)' : (role === 'planner' ? 'Lập Kế Hoạch' : (role === 'ktv' ? 'Kỹ Thuật Viên' : 'Khách Xem')));
     return {
       username: role === 'admin' ? 'admin' : (role || 'viewer'),
       fullName: name,
-      role: role || 'viewer'
+      role: role || 'viewer',
+      roles: roles
     };
   },
 
-  setRole: function(roleKey, remember) {
-    const r = (roleKey || 'viewer').toLowerCase();
+  setRoles: function(rolesInput, remember) {
+    const roles = window.normalizeUserRolesList(rolesInput, 'viewer');
+    const primary = window.getPrimaryRoleFromList(roles, 'viewer');
     if (remember) {
-      localStorage.setItem('AJAX_USER_ROLE', r);
-      if (r === 'admin') localStorage.setItem('AJAX_PROPLAN_AUTH', AUTH_PASSWORD_HASH);
+      localStorage.setItem('AJAX_USER_ROLE', primary);
+      localStorage.setItem('AJAX_USER_ROLES', JSON.stringify(roles));
+      if (roles.includes('admin')) localStorage.setItem('AJAX_PROPLAN_AUTH', AUTH_PASSWORD_HASH);
+      else localStorage.removeItem('AJAX_PROPLAN_AUTH');
     } else {
-      sessionStorage.setItem('AJAX_USER_ROLE', r);
-      if (r === 'admin') sessionStorage.setItem('AJAX_PROPLAN_AUTH', AUTH_PASSWORD_HASH);
+      sessionStorage.setItem('AJAX_USER_ROLE', primary);
+      sessionStorage.setItem('AJAX_USER_ROLES', JSON.stringify(roles));
+      if (roles.includes('admin')) sessionStorage.setItem('AJAX_PROPLAN_AUTH', AUTH_PASSWORD_HASH);
+      else sessionStorage.removeItem('AJAX_PROPLAN_AUTH');
     }
     this.applyRoleToUI();
+  },
+
+  setRole: function(roleKey, remember) {
+    if (Array.isArray(roleKey)) {
+      return this.setRoles(roleKey, remember);
+    }
+    const r = (roleKey || 'viewer').toLowerCase();
+    return this.setRoles([r], remember);
   },
 
   logout: function() {
@@ -1162,9 +1303,13 @@ window.UserAuth = {
   },
 
   applyRoleToUI: function() {
+    const roles = this.getRoles();
     const role = this.getCurrentRole();
     const meta = this.getRoleMeta(role);
+    const isMulti = roles.length > 1;
+    const isAdminFlag = this.isAdmin();
     document.body.setAttribute('data-user-role', role);
+    document.body.setAttribute('data-user-roles', roles.join(','));
 
     // Update Top Navigation Role Badge & Login/Logout button
     const badge = document.getElementById('topNavRoleBadge');
@@ -1172,22 +1317,24 @@ window.UserAuth = {
     const user = this.getCurrentUser();
     const hasRealName = user && user.fullName && user.fullName !== 'Người Dùng' && user.fullName !== 'guest' && user.fullName !== 'Khách Xem';
     const displayName = hasRealName ? user.fullName : (role === 'viewer' ? 'Chỉ Xem' : meta.shortName);
+    const multiShort = isMulti ? roles.map(r => (this.getRoleMeta(r).shortName || r)).join(' + ') : (role === 'viewer' ? 'Chỉ Xem' : meta.shortName);
+    const multiIcons = isMulti ? roles.map(r => this.getRoleMeta(r).icon || '').join('') : meta.icon;
 
     if (badge) {
       badge.className = `top-nav-role-badge role-${role}`;
       badge.innerHTML = `
-        <span class="role-icon">${meta.icon}</span>
+        <span class="role-icon">${multiIcons}</span>
         <div class="role-text-wrap">
-          <span class="role-name">${role === 'viewer' ? 'Khách Xem' : meta.shortName}</span>
-          <span class="role-tag">${role === 'viewer' ? 'Chỉ Xem' : displayName}</span>
+          <span class="role-name">${multiShort}</span>
+          <span class="role-tag">${role === 'viewer' && !isMulti ? 'Chỉ Xem' : displayName}</span>
         </div>
         <span class="role-arrow">▾</span>
       `;
-      badge.title = `Vai trò hiện tại: ${meta.name} (${displayName}) — Bấm để đổi vai trò / đăng nhập`;
+      badge.title = `Vai trò hiện tại: ${window.formatMultiRolesSummary(roles, role)} (${displayName}) — Bấm để đổi vai trò / đăng nhập`;
     }
 
     if (loginBtn) {
-      if (role === 'viewer') {
+      if (role === 'viewer' && !isMulti) {
         loginBtn.innerHTML = '<span>🔑 Đăng Nhập</span>';
         loginBtn.onclick = () => window.openRoleSwitchModal();
         loginBtn.className = 'btn btn-primary';
@@ -1209,7 +1356,7 @@ window.UserAuth = {
     // Toggle Tab Cài Đặt (Chỉ Admin mới thấy và truy cập được)
     const settingsNavLink = document.getElementById('navLinkSettings') || document.querySelector('.nav-link[data-tab="settings"]');
     if (settingsNavLink) {
-      if (role === 'admin') {
+      if (isAdminFlag) {
         settingsNavLink.style.setProperty('display', 'flex', 'important');
       } else {
         settingsNavLink.style.setProperty('display', 'none', 'important');
@@ -1225,7 +1372,7 @@ window.UserAuth = {
     // Toggle Reset Data Button (Admin only)
     const resetBtn = document.getElementById('btnResetDefaultData') || document.querySelector('button[onclick="handleResetDefaultData()"]');
     if (resetBtn) {
-      if (role === 'admin') {
+      if (isAdminFlag) {
         resetBtn.style.display = 'inline-flex';
         if (typeof resetBtn.removeAttribute === 'function') {
           resetBtn.removeAttribute('disabled');
@@ -1258,13 +1405,13 @@ window.UserAuth = {
     // Toggle Customizer Buttons (Admin only)
     const tabCustBtn = document.getElementById('btnTabCustomizer');
     if (tabCustBtn) {
-      tabCustBtn.style.setProperty('display', (role === 'admin') ? 'inline-flex' : 'none', 'important');
+      tabCustBtn.style.setProperty('display', isAdminFlag ? 'inline-flex' : 'none', 'important');
     }
     const visualInspBtn = document.getElementById('btnVisualInspectorToggle');
     if (visualInspBtn) {
-      visualInspBtn.style.setProperty('display', (role === 'admin') ? 'inline-flex' : 'none', 'important');
+      visualInspBtn.style.setProperty('display', isAdminFlag ? 'inline-flex' : 'none', 'important');
     }
-    if (role !== 'admin' && window.VisualElementStyler && window.VisualElementStyler.isActive) {
+    if (!isAdminFlag && window.VisualElementStyler && window.VisualElementStyler.isActive) {
       window.VisualElementStyler.toggleInspectorMode();
     }
 
@@ -1552,6 +1699,7 @@ window.openRoleSwitchModal = function() {
   const modal = document.getElementById('roleSwitchModal');
   if (!modal) return;
 
+  const currentRoles = window.UserAuth.getRoles();
   const currentRole = window.UserAuth.getCurrentRole();
   const currentMeta = window.UserAuth.getRoleMeta(currentRole);
   const currentUser = window.UserAuth.getCurrentUser();
@@ -1561,16 +1709,30 @@ window.openRoleSwitchModal = function() {
   const desc = document.getElementById('modalRoleDesc');
   const logoutBtn = document.getElementById('btnRoleModalLogout');
 
-  if (avatar) avatar.innerText = currentMeta.icon;
+  if (avatar) {
+    avatar.innerText = currentRoles.length > 1
+      ? currentRoles.map(r => window.UserAuth.getRoleMeta(r).icon || '').join('')
+      : currentMeta.icon;
+  }
   if (title) {
     const hasRealName = currentUser && currentUser.fullName && currentUser.fullName !== 'Người Dùng' && currentUser.fullName !== 'guest' && currentUser.fullName !== 'Khách Xem';
     const uName = hasRealName ? currentUser.fullName : currentMeta.shortName;
-    title.innerText = (currentRole === 'viewer') ? 'Chỉ Xem (Viewer)' : `${currentMeta.name} — ${uName}`;
+    if (currentRole === 'viewer' && currentRoles.length <= 1) {
+      title.innerText = 'Chỉ Xem (Viewer)';
+    } else if (currentRoles.length > 1) {
+      title.innerText = `${window.formatMultiRolesSummary(currentRoles, currentRole)} — ${uName}`;
+    } else {
+      title.innerText = `${currentMeta.name} — ${uName}`;
+    }
   }
-  if (desc) desc.innerText = currentMeta.desc;
+  if (desc) {
+    desc.innerText = currentRoles.length > 1
+      ? currentRoles.map(r => window.UserAuth.getRoleMeta(r).desc).filter(Boolean).join(' • ')
+      : currentMeta.desc;
+  }
 
   if (logoutBtn) {
-    logoutBtn.style.display = (currentRole !== 'viewer') ? 'inline-flex' : 'none';
+    logoutBtn.style.display = (currentRole !== 'viewer' || currentRoles.length > 1) ? 'inline-flex' : 'none';
   }
 
   window.switchRoleModalTab('user');
@@ -1609,27 +1771,29 @@ window.handleRoleModalUserLogin = async function(e) {
     const matchedUser = (Array.isArray(usersList)) ? usersList.find(u => u && u.username && u.username.toLowerCase() === username.toLowerCase()) : null;
 
     if (matchedUser) {
-      if (matchedUser.password === password || (matchedUser.role === 'admin' && (password === AUTH_PLAIN_FALLBACK || password === 'admin123'))) {
-        const roleToAssign = matchedUser.role || 'planner';
+      const matchedRoles = window.normalizeUserRolesList(matchedUser.roles, matchedUser.role || 'planner');
+      const roleToAssign = window.getPrimaryRoleFromList(matchedRoles, 'planner');
+      if (matchedUser.password === password || (matchedRoles.includes('admin') && (password === AUTH_PLAIN_FALLBACK || password === 'admin123'))) {
         const fullName = matchedUser.fullName || matchedUser.username;
 
-        const uInfo = { username: matchedUser.username, fullName, role: roleToAssign };
+        const uInfo = { username: matchedUser.username, fullName, role: roleToAssign, roles: matchedRoles };
         localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
         sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
         localStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
         sessionStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
         if (window.AppStore) window.AppStore.simPlannerName = fullName;
 
-        window.UserAuth.setRole(roleToAssign, true);
+        window.UserAuth.setRoles(matchedRoles, true);
         window.closeRoleSwitchModal();
 
         const meta = window.UserAuth.getRoleMeta(roleToAssign);
         if (window.showToast) {
-          window.showToast('success', `${meta.icon} Chào mừng ${fullName}! Đăng nhập thành công với vai trò: ${meta.name}`);
+          const roleText = matchedRoles.length > 1 ? window.formatMultiRolesSummary(matchedRoles, roleToAssign) : meta.name;
+          window.showToast('success', `${meta.icon} Chào mừng ${fullName}! Đăng nhập thành công với quyền: ${roleText}`);
         }
-        if (roleToAssign === 'ktv' && typeof window.switchToTab === 'function') {
+        if (matchedRoles.includes('ktv') && !matchedRoles.includes('planner') && !matchedRoles.includes('admin') && typeof window.switchToTab === 'function') {
           setTimeout(() => window.switchToTab('product-qr-history'), 100);
-        } else if ((roleToAssign === 'planner' || roleToAssign === 'editor') && typeof window.switchToTab === 'function') {
+        } else if ((matchedRoles.includes('planner') || matchedRoles.includes('editor')) && typeof window.switchToTab === 'function') {
           const curTab = document.querySelector('.nav-link.active')?.getAttribute('data-tab');
           if (!curTab || curTab === 'settings') {
             setTimeout(() => window.switchToTab('datamass'), 100);
@@ -1652,23 +1816,25 @@ window.handleRoleModalUserLogin = async function(e) {
     if (myReq) {
       if (myReq.status === 'APPROVED') {
         if (myReq.password === password || password === '123456') {
-          const roleToAssign = myReq.assignedRole || 'planner';
+          const assignedRoles = window.normalizeUserRolesList(myReq.assignedRoles, myReq.assignedRole || 'planner');
+          const roleToAssign = window.getPrimaryRoleFromList(assignedRoles, 'planner');
           const fullName = myReq.fullName || myReq.username;
-          const uInfo = { username: myReq.username, fullName, role: roleToAssign };
+          const uInfo = { username: myReq.username, fullName, role: roleToAssign, roles: assignedRoles };
           localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
           sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(uInfo));
           localStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
           sessionStorage.setItem('AJAX_SIM_PLANNER_NAME', fullName);
           if (window.AppStore) window.AppStore.simPlannerName = fullName;
 
-          window.UserAuth.setRole(roleToAssign, true);
+          window.UserAuth.setRoles(assignedRoles, true);
           window.closeRoleSwitchModal();
 
           const meta = window.UserAuth.getRoleMeta(roleToAssign);
           if (window.showToast) {
-            window.showToast('success', `${meta.icon} Chào mừng ${fullName}! Đăng nhập thành công: ${meta.name}`);
+            const roleText = assignedRoles.length > 1 ? window.formatMultiRolesSummary(assignedRoles, roleToAssign) : meta.name;
+            window.showToast('success', `${meta.icon} Chào mừng ${fullName}! Đăng nhập thành công: ${roleText}`);
           }
-          if (roleToAssign === 'ktv' && typeof window.switchToTab === 'function') {
+          if (assignedRoles.includes('ktv') && !assignedRoles.includes('planner') && !assignedRoles.includes('admin') && typeof window.switchToTab === 'function') {
             setTimeout(() => window.switchToTab('product-qr-history'), 100);
           }
           return;
@@ -4002,7 +4168,7 @@ function renderDataMassView() {
     }).join('');
 
     const canManageMpConfig = window.UserAuth ? window.UserAuth.isAdmin() : true;
-    const isViewer = window.UserAuth ? (window.UserAuth.getCurrentRole() === 'viewer') : false;
+    const isViewer = window.UserAuth ? (window.UserAuth.getCurrentRole() === 'viewer' && !window.UserAuth.canEdit()) : false;
     const bannersHtml = isCompact ? `
       <div style="margin-bottom: 0.5rem; display: flex; justify-content: flex-end; align-items: center; padding: 0.2rem 0.5rem; gap: 0.4rem;">
         ${canManageMpConfig ? `
@@ -9796,15 +9962,20 @@ window.handleFetchUsersList = async function() {
       countBadge.textContent = `Tổng cộng: ${users.length} tài khoản`;
     }
 
-    // Synchronize passwords into local user roles
+    // Synchronize passwords across ALL assigned roles of each user
     users.forEach(u => {
-      if (u.role && u.password) {
-        const roleKey = u.role.toUpperCase();
-        if (window.USER_ROLES[roleKey] && Array.isArray(window.USER_ROLES[roleKey].passwords)) {
-          if (!window.USER_ROLES[roleKey].passwords.includes(u.password)) {
-            window.USER_ROLES[roleKey].passwords.push(u.password);
+      const uRoles = window.normalizeUserRolesList(u.roles, u.role || 'viewer');
+      u.roles = uRoles;
+      u.role = window.getPrimaryRoleFromList(uRoles, u.role || 'viewer');
+      if (u.password) {
+        uRoles.forEach(rName => {
+          const roleKey = String(rName || '').toUpperCase();
+          if (window.USER_ROLES[roleKey] && Array.isArray(window.USER_ROLES[roleKey].passwords)) {
+            if (!window.USER_ROLES[roleKey].passwords.includes(u.password)) {
+              window.USER_ROLES[roleKey].passwords.push(u.password);
+            }
           }
-        }
+        });
       }
     });
 
@@ -9819,10 +9990,18 @@ window.handleFetchUsersList = async function() {
       return;
     }
 
+    const multiRoleOpts = [
+      { key: 'planner', label: '📋 Lập KH', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
+      { key: 'ktv', label: '🔧 KTV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
+      { key: 'viewer', label: '👁️ Chỉ xem', color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' },
+      { key: 'admin', label: '👑 Admin', color: '#f87171', bg: 'rgba(239, 68, 68, 0.16)', border: 'rgba(239, 68, 68, 0.55)' }
+    ];
+
     let html = '';
     users.forEach((u, idx) => {
       const isSystemAdmin = u.username === 'admin';
-      const role = (u.role || 'viewer').toLowerCase();
+      const userRoles = window.normalizeUserRolesList(u.roles, u.role || 'viewer');
+      const role = window.getPrimaryRoleFromList(userRoles, 'viewer');
 
       let badgeClass = 'badge-role-viewer';
       let roleLabel = '👁️ Chỉ xem';
@@ -9845,6 +10024,8 @@ window.handleFetchUsersList = async function() {
       const empId = u.employeeId || '--';
       const pos = u.position || u.description || '--';
       const team = u.team || '--';
+      const encodedUname = encodeURIComponent(u.username || '');
+      const multiSummary = window.formatMultiRolesSummary(userRoles, role);
 
       html += `
         <tr data-username="${u.username}">
@@ -9871,12 +10052,35 @@ window.handleFetchUsersList = async function() {
             ${isSystemAdmin ? `
               <span class="${badgeClass}">${roleLabel}</span>
             ` : `
-              <select class="form-control" onchange="handleUpdateUserRole('${u.username}', this.value)" style="font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.5rem; background: #0f172a; color: #38bdf8; cursor: pointer; border-radius: 6px; border: 1.5px solid rgba(56, 189, 248, 0.4);">
-                <option value="planner" ${role === 'planner' ? 'selected' : ''}>📋 Lập KH</option>
-                <option value="ktv" ${role === 'ktv' ? 'selected' : ''}>🔧 KTV Sửa Chữa</option>
-                <option value="viewer" ${role === 'viewer' ? 'selected' : ''}>👁️ Chỉ xem</option>
-                <option value="admin" ${role === 'admin' ? 'selected' : ''}>👑 Admin</option>
-              </select>
+              <div id="userMultiRoleCell_${idx}" style="display: flex; flex-direction: column; gap: 0.32rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; flex-wrap: wrap;">
+                  <span id="userRoleSummary_${idx}" style="font-size: 0.7rem; font-weight: 800; color: ${userRoles.length > 1 ? '#c084fc' : '#94a3b8'};">
+                    ${userRoles.length > 1 ? `⭐ ${userRoles.length} quyền: ` : ''}${multiSummary}
+                  </span>
+                  <span id="userRoleSaveStatus_${idx}" style="font-size: 0.68rem; font-weight: 700; color: #34d399;"></span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(96px, 1fr)); gap: 0.25rem;">
+                  ${multiRoleOpts.map(opt => {
+                    const checked = userRoles.includes(opt.key) || (opt.key === 'planner' && userRoles.includes('editor')) || (opt.key === 'ktv' && userRoles.includes('editor'));
+                    return `
+                      <label
+                        data-role-pill="${opt.key}"
+                        style="display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.2rem 0.4rem; border-radius: 5px; font-size: 0.72rem; font-weight: 700; cursor: pointer; user-select: none; margin: 0; border: 1px solid ${checked ? opt.border : 'rgba(255,255,255,0.12)'}; background: ${checked ? opt.bg : 'rgba(15, 23, 42, 0.65)'}; color: ${checked ? opt.color : '#64748b'}; transition: all 0.15s;"
+                        title="Tích để bật / tắt quyền ${opt.label} cho ${u.fullName || u.username}"
+                      >
+                        <input
+                          type="checkbox"
+                          value="${opt.key}"
+                          ${checked ? 'checked' : ''}
+                          onchange="window.handleToggleUserMultiRole('${encodedUname}', '${opt.key}', this.checked, ${idx})"
+                          style="width: 13px; height: 13px; margin: 0; cursor: pointer; accent-color: ${opt.color};"
+                        />
+                        <span>${opt.label}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
             `}
           </td>
           <td>
@@ -9944,9 +10148,10 @@ window.handleCreateNewUserSubmit = async function(e) {
   const teamInput = document.getElementById('newUserTeam');
   const passwordInput = document.getElementById('newUserPassword');
   const roleSelect = document.getElementById('newUserRole');
+  const checkedNewRoles = Array.from(document.querySelectorAll('#newUserRolesGroup input[name="newUserRoles"]:checked')).map(el => el.value);
   const descInput = document.getElementById('newUserDesc');
 
-  if (!usernameInput || !fullNameInput || !passwordInput || !roleSelect) return;
+  if (!usernameInput || !fullNameInput || !passwordInput || (checkedNewRoles.length === 0 && !roleSelect)) return;
 
   const rawUsername = usernameInput.value.trim();
   const username = rawUsername.replace(/\s+/g, ' '); // Chuẩn hóa khoảng trắng kép, giữ nguyên chữ hoa/thường
@@ -9955,7 +10160,9 @@ window.handleCreateNewUserSubmit = async function(e) {
   const position = posInput ? posInput.value.trim() : '';
   const team = teamInput ? teamInput.value.trim() : '';
   const password = passwordInput.value.trim() || '123456';
-  const role = roleSelect.value;
+  const roles = window.normalizeUserRolesList(checkedNewRoles.length > 0 ? checkedNewRoles : (roleSelect ? [roleSelect.value] : ['planner']), 'planner');
+  const role = window.getPrimaryRoleFromList(roles, 'planner');
+  const rolesDisplay = window.formatMultiRolesSummary(roles, role);
   const description = descInput ? descInput.value.trim() : '';
 
   if (!username || username.length < 2) {
@@ -9974,7 +10181,7 @@ window.handleCreateNewUserSubmit = async function(e) {
     const existingUsers = await window.loadUnifiedUsersList();
     if (Array.isArray(existingUsers) && existingUsers.some(u => u && u.username && u.username.toLowerCase() === username.toLowerCase())) {
       isExisting = true;
-      if (!window.confirm(`⚠️ Tên đăng nhập "${username}" đã tồn tại trên hệ thống!\n\nBạn có muốn CẬP NHẬT thông tin & vai trò (${role.toUpperCase()}) cho người dùng này không?`)) {
+      if (!window.confirm(`⚠️ Tên đăng nhập "${username}" đã tồn tại trên hệ thống!\n\nBạn có muốn CẬP NHẬT thông tin & quyền (${rolesDisplay}) cho người dùng này không?`)) {
         usernameInput.focus();
         return;
       }
@@ -9989,6 +10196,7 @@ window.handleCreateNewUserSubmit = async function(e) {
     team,
     password,
     role,
+    roles,
     description,
     status: 'active',
     createdAt: new Date().toISOString(),
@@ -10042,7 +10250,7 @@ window.handleCreateNewUserSubmit = async function(e) {
   if (!backendOk && !cloudOk) {
     if (window.showToast) window.showToast('warning', `⚠️ Đã lưu tạm người dùng "${fullName}" nhưng đồng bộ GitHub Cloud chưa thành công.`);
   } else if (window.showToast) {
-    window.showToast('success', `🎉 Đã lưu thành công người dùng "${fullName}" với vai trò: ${role.toUpperCase()} và đồng bộ dữ liệu!`);
+    window.showToast('success', `🎉 Đã lưu thành công người dùng "${fullName}" với quyền: ${rolesDisplay} và đồng bộ dữ liệu!`);
   }
 
   // Reset and hide form
@@ -10112,18 +10320,92 @@ window.handleDeleteUser = async function(username) {
   await handleFetchUsersList();
 };
 
-window.handleUpdateUserRole = async function(username, newRole) {
+window._multiRoleSaveTimers = window._multiRoleSaveTimers || {};
+
+window.handleToggleUserMultiRole = function(encodedUsername, roleKey, isChecked, rowIdx) {
+  const username = decodeURIComponent(encodedUsername || '');
   if (!username) return;
+
+  const cell = document.getElementById(`userMultiRoleCell_${rowIdx}`);
+  let selectedRoles = [];
+  if (cell) {
+    selectedRoles = Array.from(cell.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+    if (selectedRoles.length === 0) {
+      // Đảm bảo mỗi tài khoản luôn có tối thiểu quyền Chỉ xem (viewer)
+      const viewerCb = cell.querySelector('input[type="checkbox"][value="viewer"]');
+      if (viewerCb) viewerCb.checked = true;
+      selectedRoles = ['viewer'];
+    }
+    const pillStyles = {
+      planner: { color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
+      ktv: { color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
+      viewer: { color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' },
+      admin: { color: '#f87171', bg: 'rgba(239, 68, 68, 0.16)', border: 'rgba(239, 68, 68, 0.55)' }
+    };
+    cell.querySelectorAll('label[data-role-pill]').forEach(lbl => {
+      const k = lbl.getAttribute('data-role-pill');
+      const cb = lbl.querySelector('input[type="checkbox"]');
+      const active = !!(cb && cb.checked);
+      const st = pillStyles[k] || pillStyles.viewer;
+      lbl.style.borderColor = active ? st.border : 'rgba(255,255,255,0.12)';
+      lbl.style.background = active ? st.bg : 'rgba(15, 23, 42, 0.65)';
+      lbl.style.color = active ? st.color : '#64748b';
+    });
+  } else {
+    selectedRoles = [roleKey];
+  }
+
+  const nextRoles = window.normalizeUserRolesList(selectedRoles, 'viewer');
+  const nextPrimary = window.getPrimaryRoleFromList(nextRoles, 'viewer');
+
+  const summaryEl = document.getElementById(`userRoleSummary_${rowIdx}`);
+  if (summaryEl) {
+    summaryEl.style.color = nextRoles.length > 1 ? '#c084fc' : '#94a3b8';
+    summaryEl.textContent = `${nextRoles.length > 1 ? `⭐ ${nextRoles.length} quyền: ` : ''}${window.formatMultiRolesSummary(nextRoles, nextPrimary)}`;
+  }
+
+  const statusEl = document.getElementById(`userRoleSaveStatus_${rowIdx}`);
+  if (statusEl) {
+    statusEl.style.color = '#fbbf24';
+    statusEl.textContent = '⏳ Đang lưu...';
+  }
+
+  const uKey = username.trim().toLowerCase();
+  if (window._multiRoleSaveTimers[uKey]) {
+    clearTimeout(window._multiRoleSaveTimers[uKey]);
+  }
+  window._multiRoleSaveTimers[uKey] = setTimeout(() => {
+    delete window._multiRoleSaveTimers[uKey];
+    window.handleUpdateUserRole(username, nextRoles, { skipFullRefresh: true, statusElementId: `userRoleSaveStatus_${rowIdx}` });
+  }, 320);
+};
+
+window.handleUpdateUserRole = async function(username, newRoleOrRoles, opts = {}) {
+  if (!username) return;
+
+  const nextRoles = window.normalizeUserRolesList(newRoleOrRoles, 'viewer');
+  const nextPrimaryRole = window.getPrimaryRoleFromList(nextRoles, 'viewer');
+  const rolesSummary = window.formatMultiRolesSummary(nextRoles, nextPrimaryRole);
 
   const uKey = username.trim().toLowerCase();
   const existingMem = (Array.isArray(window._serverUsersList) ? window._serverUsersList.find(u => u && u.username && u.username.trim().toLowerCase() === uKey) : null) || {};
-  window._sessionUserOverrides = window._sessionUserOverrides || {};
-  window._sessionUserOverrides[uKey] = {
+  const updatedRecord = {
     ...existingMem,
     username: existingMem.username || username,
-    role: newRole,
+    role: nextPrimaryRole,
+    roles: nextRoles,
     updatedAt: new Date().toISOString()
   };
+
+  window._sessionUserOverrides = window._sessionUserOverrides || {};
+  window._sessionUserOverrides[uKey] = updatedRecord;
+
+  if (Array.isArray(window._serverUsersList)) {
+    const idxMem = window._serverUsersList.findIndex(u => u && u.username && u.username.trim().toLowerCase() === uKey);
+    if (idxMem >= 0) {
+      window._serverUsersList[idxMem] = { ...window._serverUsersList[idxMem], role: nextPrimaryRole, roles: nextRoles, updatedAt: updatedRecord.updatedAt };
+    }
+  }
 
   // 1. Cập nhật trong localStorage
   try {
@@ -10133,25 +10415,39 @@ window.handleUpdateUserRole = async function(username, newRole) {
       if (Array.isArray(localUsers)) {
         const found = localUsers.find(u => u && u.username && u.username.toLowerCase() === uKey);
         if (found) {
-          found.role = newRole;
-          found.updatedAt = new Date().toISOString();
+          found.role = nextPrimaryRole;
+          found.roles = nextRoles;
+          found.updatedAt = updatedRecord.updatedAt;
           localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(localUsers));
         }
       }
     }
   } catch (e) {}
 
-  // 2. Thử gọi backend
+  // Nếu user đang sửa chính là tài khoản đang đăng nhập, cập nhật phiên ngay
+  try {
+    const curUser = window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function' ? window.UserAuth.getCurrentUser() : null;
+    if (curUser && curUser.username && curUser.username.trim().toLowerCase() === uKey) {
+      const nextUInfo = { ...curUser, role: nextPrimaryRole, roles: nextRoles };
+      localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(nextUInfo));
+      sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(nextUInfo));
+      window.UserAuth.setRoles(nextRoles, true);
+    }
+  } catch (e) {}
+
+  // 2. Thử gọi backend (/api/users)
+  let apiOk = false;
   try {
     const res = await fetch('/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'update',
-        user: { username, role: newRole }
+        user: { username, role: nextPrimaryRole, roles: nextRoles }
       })
     });
     if (res && res.ok) {
+      apiOk = true;
       const text = await res.text();
       try { JSON.parse(text); } catch (e) {}
     }
@@ -10159,17 +10455,28 @@ window.handleUpdateUserRole = async function(username, newRole) {
     console.warn('Backend /api/users không phản hồi:', err);
   }
 
-  // 3. Đồng bộ vai trò lên GitHub Cloud
+  // 3. Đồng bộ danh sách quyền lên GitHub Cloud (users_config.json)
+  let cloudOk = false;
   if (typeof window.syncDirectUserToGitHubCloud === 'function') {
     try {
-      await window.syncDirectUserToGitHubCloud({ username, role: newRole }, 'create_or_update');
+      cloudOk = await window.syncDirectUserToGitHubCloud({ username, role: nextPrimaryRole, roles: nextRoles }, 'create_or_update');
     } catch (cloudErr) {
       console.warn('Đồng bộ vai trò người dùng lên GitHub Cloud:', cloudErr);
     }
   }
 
-  if (window.showToast) {
-    window.showToast('success', `🔄 Đã cập nhật vai trò của "${username}" thành "${newRole.toUpperCase()}"!`);
+  if (opts && opts.statusElementId) {
+    const stEl = document.getElementById(opts.statusElementId);
+    if (stEl) {
+      stEl.style.color = (apiOk || cloudOk) ? '#34d399' : '#fbbf24';
+      stEl.textContent = (apiOk || cloudOk) ? '✅ Đã lưu' : '⚠️ Lưu cục bộ';
+    }
   }
-  await handleFetchUsersList();
+
+  if (window.showToast) {
+    window.showToast('success', `🔄 Đã cập nhật phân quyền của "${username}": ${rolesSummary}`);
+  }
+  if (!opts || !opts.skipFullRefresh) {
+    await handleFetchUsersList();
+  }
 };
