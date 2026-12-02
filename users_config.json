@@ -361,5 +361,17 @@
     "status": "active",
     "description": "Finisher - ASSEMBLY 2C",
     "createdAt": "2026-12-02T14:11:56.245Z"
+  },
+  {
+    "username": "Vũ Tiến",
+    "fullName": "Vũ Mạnh Tiến",
+    "employeeId": "000016765",
+    "position": "Finisher",
+    "team": "Assembly 3C",
+    "role": "ktv",
+    "password": "123456",
+    "status": "active",
+    "description": "Finisher - Assembly 3C",
+    "createdAt": "2026-12-02T14:12:01.089Z"
   }
 ]
