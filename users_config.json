@@ -248,5 +248,17 @@
     "status": "active",
     "description": "LL - Team hard test",
     "createdAt": "2026-12-02T01:58:10.739Z"
+  },
+  {
+    "username": "ta.phuong",
+    "fullName": "Tạ Minh Phương",
+    "employeeId": "14095",
+    "position": "SFPD Line Leader",
+    "team": "Assembly Workcell B Team 1D",
+    "role": "viewer",
+    "password": "160421",
+    "status": "active",
+    "description": "SFPD Line Leader - Assembly Workcell B Team 1D",
+    "createdAt": "2026-12-02T06:10:33.137Z"
   }
 ]
