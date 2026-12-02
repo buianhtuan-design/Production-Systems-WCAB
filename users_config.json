@@ -147,11 +147,12 @@
     "employeeId": "000016538",
     "position": "LLD",
     "team": "Wc B",
-    "role": "planner",
+    "role": "viewer",
     "password": "123456",
     "status": "active",
     "description": "LLD - Wc B",
-    "createdAt": "2026-12-01T13:49:19.211Z"
+    "createdAt": "2026-12-01T13:49:19.211Z",
+    "updatedAt": "2026-12-02T08:06:51.735Z"
   },
   {
     "username": "Thanh thanh",
