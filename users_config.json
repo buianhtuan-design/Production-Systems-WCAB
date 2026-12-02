@@ -260,5 +260,17 @@
     "status": "active",
     "description": "SFPD Line Leader - Assembly Workcell B Team 1D",
     "createdAt": "2026-12-02T06:10:33.137Z"
+  },
+  {
+    "username": "hoang.hung",
+    "fullName": "Hoàng Kim Hưng",
+    "employeeId": "13954",
+    "position": "Finisher",
+    "team": "Assembly Workcell B Team 1D",
+    "role": "ktv",
+    "password": "12345678",
+    "status": "active",
+    "description": "Finisher - Assembly Workcell B Team 1D",
+    "createdAt": "2026-12-02T06:10:38.227Z"
   }
 ]
