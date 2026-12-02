@@ -36,17 +36,17 @@
       "2B",
       "3B"
     ],
-    "assyDirect": 40.0,
-    "assyTotal": 55.0,
+    "assyDirect": 42.0,
+    "assyTotal": 57.0,
     "assyLinesDirect": {
       "1B": 14.0,
       "2B": 14.0,
-      "3B": 12.0
+      "3B": 14.0
     },
     "assyLinesTotal": {
       "1B": 19.0,
       "2B": 19.0,
-      "3B": 17.0
+      "3B": 19.0
     },
     "htDirect": 24.0,
     "htTotal": 27.0,
