@@ -235,9 +235,10 @@
     "createdAt": "2026-12-01T13:49:44.698Z",
     "roles": [
       "planner",
-      "ktv"
+      "ktv",
+      "viewer"
     ],
-    "updatedAt": "2026-12-02T08:32:55.090Z"
+    "updatedAt": "2026-12-02T08:34:04.863Z"
   },
   {
     "username": "Lich Nguyen",
