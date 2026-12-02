@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796174840349",
+    "fullName": "Phan Văn Thắng",
+    "employeeId": "16422",
+    "position": "GL",
+    "team": "Workcell B",
+    "username": "Thang Phan",
+    "password": "editor123",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-02 01:27:20"
+  },
+  {
     "id": "REQ_1796138914930",
     "fullName": "Nguyễn Thành Long",
     "employeeId": "17153",
