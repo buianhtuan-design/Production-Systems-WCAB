@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796196141896",
+    "fullName": "Bùi Minh Hiếu",
+    "employeeId": "15739",
+    "position": "Sữa chữa",
+    "team": "Assembly",
+    "username": "Bùi Minh Hiếu",
+    "password": "12345",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "line 2D",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-02 07:22:21"
+  },
+  {
     "id": "REQ_1796185052741",
     "fullName": "Hoàng Kim Hưng",
     "employeeId": "13954",
