@@ -42,9 +42,61 @@
     if (!str) return null;
     const s = String(str).trim();
     if (!s) return null;
+    // Ưu tiên parse định dạng YYYY-MM-DD HH:mm(:ss) theo giờ địa phương chuẩn
+    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]) - 1, day = Number(m[3]);
+      const hh = m[4] !== undefined ? Number(m[4]) : 8;
+      const mm = m[5] !== undefined ? Number(m[5]) : 0;
+      const ss = m[6] !== undefined ? Number(m[6]) : 0;
+      const dLocal = new Date(y, mo, day, hh, mm, ss);
+      return isNaN(dLocal.getTime()) ? null : dLocal;
+    }
     const iso = s.includes('T') ? s : s.replace(' ', 'T');
     const d = new Date(iso);
     return isNaN(d.getTime()) ? null : d;
+  }
+
+  /**
+   * Quy luật phân loại Ngày & Ca sản xuất:
+   * - Ca Ngày (DAY):  08:00 AM -> 19:59:59 (trước 20:00 PM) cùng ngày
+   * - Ca Đêm (NIGHT): 20:00 PM ngày D -> 07:59:59 AM ngày D + 1 (từ 00:00 -> 07:59 AM thuộc Ca Đêm ngày D - 1)
+   */
+  function computeProductionDateAndShiftFromDateObj(dt) {
+    const d = (dt instanceof Date && !isNaN(dt.getTime())) ? dt : new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const hour = d.getHours();
+    const prodDt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (hour < 8) {
+      prodDt.setDate(prodDt.getDate() - 1);
+    }
+    const prodDate = `${prodDt.getFullYear()}-${pad(prodDt.getMonth() + 1)}-${pad(prodDt.getDate())}`;
+    const shift = (hour >= 8 && hour < 20) ? 'DAY' : 'NIGHT';
+    const shiftName = shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
+    return { prodDate, shift, shiftName };
+  }
+
+  function resolveRecordProductionDateShift(r) {
+    if (!r) return { prodDate: '--', shift: 'DAY', shiftName: 'Ca Ngày' };
+    if (r._manualDateOverride && r.date) {
+      const sh = (r.shift || 'DAY').toUpperCase() === 'NIGHT' ? 'NIGHT' : 'DAY';
+      return {
+        prodDate: r.date,
+        shift: sh,
+        shiftName: r.shiftName || (sh === 'DAY' ? 'Ca Ngày' : 'Ca Đêm')
+      };
+    }
+    const tsStr = r.scanTime || r.timestamp || r.completedTime || r.createdAt || '';
+    const parsed = parseDateTimeLoose(tsStr);
+    if (parsed) {
+      return computeProductionDateAndShiftFromDateObj(parsed);
+    }
+    const fallbackShift = (r.shift || 'DAY').toUpperCase() === 'NIGHT' ? 'NIGHT' : 'DAY';
+    return {
+      prodDate: r.date || '--',
+      shift: fallbackShift,
+      shiftName: r.shiftName || (fallbackShift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm')
+    };
   }
 
   function formatRepairDuration(startStr, endStr) {
@@ -96,11 +148,13 @@
     }
   } catch (e) {}
 
-  // Lấy ngày hiện tại định dạng yyyy-mm-dd
+  // Lấy Ngày & Ca sản xuất hiện tại theo quy luật Ca Ngày (08:00-20:00) & Ca Đêm (20:00-08:00 hôm sau)
+  function getCurrentProductionShiftInfo() {
+    return computeProductionDateAndShiftFromDateObj(new Date());
+  }
+
   function getTodayDateString() {
-    const d = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    return getCurrentProductionShiftInfo().prodDate;
   }
 
   // Khởi tạo chế độ ban đầu (SubView): 'input' hoặc 'summary'
@@ -125,8 +179,23 @@
     pendingLineFilter: 'ALL',
     isPendingListCollapsed: false,
     _batchScanDedupMap: {},
+    selectedInlineRowIds: [],
+    inlineEditingRowIds: [],
+    inlineEditDraftMap: {},
+    inlineEditFocusField: '',
+    inlineBulkField: 'issueArea',
+    inlineBulkValue: '',
+    duplicateQrConfirm: null,
+    summaryLookup: {
+      isOpen: false,
+      query: '',
+      isScanning: false,
+      mediaStream: null,
+      cameraZoom: 1,
+      cameraDeviceId: ''
+    },
     
-    // Draft form nhập data trên Mobile (Mặc định cho tiếp nhận sản phẩm lỗi: Đang sửa)
+    // Draft form nhập data trên Mobile (Mặc định theo Ngày/Ca sản xuất hiện tại)
     mobileDraft: {
       recordId: '',
       qrCode: '',
@@ -134,13 +203,14 @@
       scannedAt: '',
       batchMode: false,
       batchQrItems: [],
+      confirmedRecurringMap: {},
       model: '',
       stage: 'ASSEMBLY',
       workcell: 'WCA',
       line: 'Line 1C',
       issueArea: '',
       date: getTodayDateString(),
-      shift: 'DAY',
+      shift: getCurrentProductionShiftInfo().shift,
       repairer: '',
       repairerUsername: '',
       receivedBy: '',
@@ -481,12 +551,27 @@
 
   function getRecordUpdateScore(r) {
     if (!r) return 0;
-    const candidates = [r.completedAt, r.statusUpdatedAt, r.completedTime, r.timestamp, r.createdAt];
+    const candidates = [r.completedAt, r.statusUpdatedAt, r.completedTime, r.timestamp, r.createdAt, r.scanTime, r.scannedAt];
     for (let i = 0; i < candidates.length; i++) {
       const dt = parseDateTimeLoose(candidates[i]);
       if (dt) return dt.getTime();
     }
     return 0;
+  }
+
+  function compareRepairRecordsPriority(a, b) {
+    const aPending = isPendingRepairRecord(a) ? 0 : 1;
+    const bPending = isPendingRepairRecord(b) ? 0 : 1;
+    if (aPending !== bPending) return aPending - bPending;
+
+    const scoreDiff = getRecordUpdateScore(b) - getRecordUpdateScore(a);
+    if (scoreDiff !== 0) return scoreDiff;
+
+    const aStr = String((a && (a.timestamp || a.scanTime || a.createdAt)) || '');
+    const bStr = String((b && (b.timestamp || b.scanTime || b.createdAt)) || '');
+    if (aStr !== bStr) return bStr.localeCompare(aStr);
+
+    return String((b && b.id) || '').localeCompare(String((a && a.id) || ''));
   }
 
   async function syncProductRepairRecordsToGitHubCloud(recordsOrId, action = 'save') {
@@ -701,7 +786,9 @@
         const activeEl = document.activeElement;
         const isTyping = silent && activeEl && tabEl && tabEl.contains(activeEl) &&
           (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT');
-        if (tabEl && tabEl.classList.contains('active') && !window.ProductHistoryState.isCameraScanning && !isTyping) {
+        const hasInlineActive = (window.ProductHistoryState.inlineEditingRowIds && window.ProductHistoryState.inlineEditingRowIds.length > 0)
+          || (window.ProductHistoryState.selectedInlineRowIds && window.ProductHistoryState.selectedInlineRowIds.length > 0);
+        if (tabEl && tabEl.classList.contains('active') && !window.ProductHistoryState.isCameraScanning && !isTyping && !hasInlineActive) {
           window.renderProductHistoryView();
         }
       }
@@ -908,8 +995,11 @@
         if (recArea !== String(s.selectedIssueArea).trim().toLowerCase()) return false;
       }
       if (s.selectedWorkcell !== 'ALL' && (r.workcell || '').toUpperCase() !== s.selectedWorkcell.toUpperCase()) return false;
-      if (s.selectedDate && (r.date || '') !== s.selectedDate) return false;
-      if (s.selectedShift !== 'ALL' && (r.shift || '') !== s.selectedShift) return false;
+      if (s.selectedDate || s.selectedShift !== 'ALL') {
+        const prodMeta = resolveRecordProductionDateShift(r);
+        if (s.selectedDate && prodMeta.prodDate !== s.selectedDate) return false;
+        if (s.selectedShift !== 'ALL' && prodMeta.shift !== s.selectedShift) return false;
+      }
       if (s.selectedLine !== 'ALL' && (r.line || '') !== s.selectedLine) return false;
       if (s.selectedModel !== 'ALL' && !(r.model || '').toLowerCase().includes(s.selectedModel.toLowerCase())) return false;
       if (s.selectedRepairer !== 'ALL' && (r.repairer || '') !== s.selectedRepairer) return false;
@@ -929,11 +1019,12 @@
           || (r.defectDesc || '').toLowerCase().includes(kw)
           || (r.rootCause || '').toLowerCase().includes(kw)
           || (r.action || '').toLowerCase().includes(kw)
-          || (r.repairer || '').toLowerCase().includes(kw);
+          || (r.repairer || '').toLowerCase().includes(kw)
+          || (r.note || '').toLowerCase().includes(kw);
         if (!match) return false;
       }
       return true;
-    });
+    }).sort(compareRepairRecordsPriority);
   }
 
   function isPendingRepairRecord(r) {
@@ -1032,7 +1123,10 @@
 
     // Nếu chuyển sang chế độ khác, dừng camera đang chạy nếu có
     if (window.ProductHistoryState.isCameraScanning) {
-      window.handleStopCameraScanner();
+      window.handleStopCameraScanner(true);
+    }
+    if (window.ProductHistoryState.summaryLookup && window.ProductHistoryState.summaryLookup.isScanning) {
+      stopCameraStreamForTarget('summary');
     }
 
     window.renderProductHistoryView();
@@ -1048,6 +1142,10 @@
     const s = window.ProductHistoryState;
     const activeVideo = document.getElementById('mobileCameraVideo');
     if (s && s.isCameraScanning && s.mediaStream && activeVideo && activeVideo.srcObject === s.mediaStream) {
+      return;
+    }
+    const activeSummaryVideo = document.getElementById('summaryCameraVideo');
+    if (s && s.summaryLookup && s.summaryLookup.isScanning && s.summaryLookup.mediaStream && activeSummaryVideo && activeSummaryVideo.srcObject === s.summaryLookup.mediaStream) {
       return;
     }
 
@@ -1085,6 +1183,15 @@
     const wasPickerOpen = Boolean(stalePickerModal && stalePickerModal.style && stalePickerModal.style.display === 'flex');
     if (stalePickerModal && stalePickerModal.parentNode === document.body) {
       stalePickerModal.remove();
+    }
+    const staleDupModal = document.getElementById('qrDuplicateConfirmModal');
+    if (staleDupModal && staleDupModal.parentNode === document.body) {
+      staleDupModal.remove();
+    }
+    const staleLookupModal = document.getElementById('summaryQrLookupModal');
+    const wasLookupOpen = Boolean((s.summaryLookup && s.summaryLookup.isOpen) || (staleLookupModal && staleLookupModal.style && staleLookupModal.style.display === 'flex'));
+    if (staleLookupModal && staleLookupModal.parentNode === document.body) {
+      staleLookupModal.remove();
     }
 
     container.innerHTML = `
@@ -1208,6 +1315,34 @@
         </div>
       </div>
 
+      <!-- MODAL CẢNH BÁO TRÙNG LẶP QR & XÁC NHẬN LỖI PHÁT SINH LẠI -->
+      <div id="qrDuplicateConfirmModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 10002; align-items: center; justify-content: center; padding: 0.75rem;">
+        <div class="modal-card" style="background: #1e293b; border: 2px solid #f59e0b; border-radius: 12px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; box-shadow: 0 18px 40px rgba(0,0,0,0.7); padding: 1.2rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 0.65rem; margin-bottom: 0.85rem;">
+            <div style="font-weight: 900; font-size: 1rem; color: #fbbf24; display: flex; align-items: center; gap: 0.45rem;">
+              <span style="font-size: 1.25rem;">⚠️</span>
+              <span>CẢNH BÁO MÃ QR ĐÃ ĐƯỢC INPUT TRƯỚC ĐÓ</span>
+            </div>
+            <button type="button" onclick="window.handleCancelDuplicateRecurringQr()" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer; padding: 0.2rem 0.5rem;">✕</button>
+          </div>
+          <div id="qrDuplicateConfirmContent"></div>
+        </div>
+      </div>
+
+      <!-- MODAL QUÉT QR TRA CỨU LỊCH SỬ TRONG TAB TỔNG HỢP DATA -->
+      <div id="summaryQrLookupModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 10000; align-items: center; justify-content: center; padding: 0.75rem;">
+        <div class="modal-card" style="background: #1e293b; border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 12px; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; box-shadow: 0 18px 40px rgba(0,0,0,0.7); padding: 1.15rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.7rem; margin-bottom: 0.85rem;">
+            <div style="font-weight: 900; font-size: 1rem; color: #38bdf8; display: flex; align-items: center; gap: 0.45rem;">
+              <span>📷</span>
+              <span>SCAN QR TRA CỨU LỊCH SỬ ĐÃ INPUT TRONG TAB TỔNG HỢP</span>
+            </div>
+            <button type="button" onclick="window.handleCloseSummaryQrLookupModal()" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer; padding: 0.2rem 0.5rem;">✕</button>
+          </div>
+          <div id="summaryQrLookupContent"></div>
+        </div>
+      </div>
+
       <!-- MODAL CẢNH BÁO YÊU CẦU ĐĂNG NHẬP CHO VIEWER -->
       <div id="authRequireModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10001; align-items: center; justify-content: center; padding: 1rem;">
         <div style="background: #1e293b; border: 2px solid #fbbf24; border-radius: 12px; width: 100%; max-width: 440px; padding: 1.5rem; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.6);">
@@ -1229,7 +1364,11 @@
     setupMobileInputEvents();
 
     // Khôi phục modal tra cứu QR nếu người dùng đang mở trước khi đồng bộ nền
-    if (openLifecycleQr && typeof window.handleOpenQrLifecycleModal === 'function') {
+    if (s.duplicateQrConfirm && typeof window.renderDuplicateQrConfirmModal === 'function') {
+      window.renderDuplicateQrConfirmModal();
+    } else if (wasLookupOpen && typeof window.handleOpenSummaryQrLookupModal === 'function') {
+      window.handleOpenSummaryQrLookupModal(false);
+    } else if (openLifecycleQr && typeof window.handleOpenQrLifecycleModal === 'function') {
       window.handleOpenQrLifecycleModal(encodeURIComponent(openLifecycleQr));
     } else if (wasPickerOpen && typeof window.handleClickPendingKpiCard === 'function') {
       window.handleClickPendingKpiCard();
@@ -1269,23 +1408,43 @@
     const batchItems = Array.isArray(draft.batchQrItems) ? draft.batchQrItems : [];
     const isBatchMode = !!draft.batchMode;
 
-    // Kiểm tra lịch sử QR đã từng sửa chưa
+    // Kiểm tra lịch sử QR đã từng sửa / phát sinh lại chưa
     let qrHistoryBadge = '';
     if (draft.qrCode && draft.qrCode.trim()) {
-      const existingMatches = s.records.filter(r => (r.qrCode || '').trim().toLowerCase() === draft.qrCode.trim().toLowerCase());
+      const priorCompleted = findPriorCompletedRecordsForQr(draft.qrCode, draft.recordId || '');
+      const existingMatches = s.records
+        .filter(r => (r.qrCode || '').trim().toLowerCase() === draft.qrCode.trim().toLowerCase())
+        .sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
       if (existingMatches.length > 0) {
         const last = existingMatches[0];
+        const isConfirmedRecurring = isQrRecurringConfirmed(draft, draft.qrCode);
+        const needsDupConfirm = !draft.recordId && priorCompleted.length > 0 && !isConfirmedRecurring;
+        const badgeBorder = needsDupConfirm ? 'rgba(245, 158, 11, 0.75)' : (isConfirmedRecurring ? 'rgba(16, 185, 129, 0.65)' : 'rgba(56, 189, 248, 0.5)');
+        const badgeBg = needsDupConfirm ? 'rgba(245, 158, 11, 0.14)' : (isConfirmedRecurring ? 'rgba(16, 185, 129, 0.12)' : 'rgba(56, 189, 248, 0.12)');
+        const titleColor = needsDupConfirm ? '#fbbf24' : (isConfirmedRecurring ? '#34d399' : '#38bdf8');
+        const titleText = needsDupConfirm
+          ? `⚠️ CẢNH BÁO TRÙNG LẶP: MÃ QR ĐÃ ĐƯỢC INPUT ${priorCompleted.length} LẦN!`
+          : (isConfirmedRecurring
+            ? `✅ ĐÃ XÁC NHẬN "Lỗi phát sinh lại" (${existingMatches.length} lần trước ➔ Ghi chú: Lỗi phát sinh lại)`
+            : `🔍 MÃ QR ĐÃ TỪNG SỬA CHỮA: ${existingMatches.length} LẦN`);
         qrHistoryBadge = `
-          <div style="background: rgba(56, 189, 248, 0.12); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 8px; padding: 0.65rem 0.85rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;">
+          <div style="background: ${badgeBg}; border: 1.5px solid ${badgeBorder}; border-radius: 8px; padding: 0.65rem 0.85rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;">
             <div>
-              <div style="font-weight: 800; color: #38bdf8; font-size: 0.825rem;">🔍 MÃ QR ĐÃ TỪNG SỬA CHỮA: ${existingMatches.length} LẦN</div>
+              <div style="font-weight: 800; color: ${titleColor}; font-size: 0.825rem;">${titleText}</div>
               <div style="font-size: 0.75rem; color: #cbd5e1; margin-top: 0.15rem;">
                 Model: <strong>${last.model || '--'}</strong> • Gần nhất: <span style="color: #34d399; font-weight: 700;">${last.status || 'Input Line'}</span> (${last.timestamp || last.date})
               </div>
             </div>
-            <button type="button" onclick="window.handleOpenQrLifecycleModal('${encodeURIComponent(draft.qrCode)}')" style="background: rgba(56, 189, 248, 0.25); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.6); font-weight: 700; font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer;">
-              👁️ Xem Lịch Sử Cũ
-            </button>
+            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              ${needsDupConfirm ? `
+                <button type="button" onclick="window.handlePromptDuplicateQrConfirm('${encodeURIComponent(draft.qrCode)}', 'single')" style="background: #f59e0b; color: #0f172a; border: none; font-weight: 900; font-size: 0.75rem; padding: 0.32rem 0.7rem; border-radius: 6px; cursor: pointer;">
+                  ⚠️ Xác nhận "Lỗi phát sinh lại"
+                </button>
+              ` : ''}
+              <button type="button" onclick="window.handleOpenQrLifecycleModal('${encodeURIComponent(draft.qrCode)}')" style="background: rgba(56, 189, 248, 0.25); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.6); font-weight: 700; font-size: 0.75rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer;">
+                👁️ Xem Lịch Sử Cũ
+              </button>
+            </div>
           </div>
         `;
       }
@@ -1510,7 +1669,8 @@
                       placeholder="Quét hoặc gõ mã QR (VD: device 31c0794b142)..."
                       value="${draft.qrCode}"
                       oninput="window.handleMobileDraftChange('qrCode', this.value)"
-                      onkeydown="if(event.key === 'Enter') { window.handleCheckQrInputHistory(); }"
+                      onblur="window.handleCheckQrDuplicatePrompt(false)"
+                      onkeydown="if(event.key === 'Enter') { event.preventDefault(); window.handleCheckQrInputHistory(); }"
                       style="flex: 1; padding: 0.65rem 0.85rem; font-size: 1rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 2px solid #38bdf8; border-radius: 8px; outline: none; box-sizing: border-box;"
                     />
                     ${draft.qrCode ? `
@@ -2032,6 +2192,7 @@
             <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 0.25rem;">Ghi chú thêm (Tùy chọn):</label>
             <input
               type="text"
+              id="mobileInputNote"
               placeholder="Ghi chú thêm linh kiện thay thế, thông số đo..."
               value="${draft.note}"
               oninput="window.handleMobileDraftChange('note', this.value)"
@@ -2241,6 +2402,15 @@
             ` : ''}
             <button
               type="button"
+              class="btn btn-primary"
+              onclick="window.handleOpenSummaryQrLookupModal(true)"
+              style="font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.9rem; border-radius: 6px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border: 1px solid #38bdf8; cursor: pointer; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);"
+              title="Quét Camera / Ảnh / Nhập mã QR để kiểm tra nhanh đã được input trong tab Tổng hợp hay chưa"
+            >
+              <span>📷 Quét QR Tra Cứu</span>
+            </button>
+            <button
+              type="button"
               class="btn btn-secondary"
               onclick="window.handleExportRepairCsv()"
               style="font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.85rem; border-radius: 6px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); cursor: pointer;"
@@ -2280,7 +2450,12 @@
         <!-- BỘ LỌC DỮ LIỆU ĐA CHIỀU (ĐƯA LÊN TRÊN CÙNG) -->
         <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.28);">
           <div style="font-size: 0.8rem; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin-bottom: 0.65rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;">
-            <span>🔍 Bộ Lọc Dữ Liệu Tổng Hợp (Công Đoạn / Ngày / Ca / Line / Model / KTV)</span>
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span>🔍 Bộ Lọc Dữ Liệu Tổng Hợp (Công Đoạn / Ngày / Ca / Line / Model / KTV)</span>
+              <span style="font-size: 0.69rem; font-weight: 700; text-transform: none; background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); padding: 0.12rem 0.45rem; border-radius: 4px;" title="Mọi lượt quét từ 08:00 đến 20:00 thuộc Ca Ngày; từ 20:00 đến 08:00 sáng hôm sau thuộc Ca Đêm của ngày hôm trước">
+                ⏰ Ca Ngày: 08:00–20:00 • Ca Đêm: 20:00–08:00 hôm sau
+              </span>
+            </div>
             <button type="button" class="btn btn-xs" onclick="window.handleResetProductHistoryFilters()" style="padding: 0.2rem 0.6rem; font-size: 0.725rem; background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 4px; cursor: pointer;">
               🔄 Xóa bộ lọc
             </button>
@@ -2520,27 +2695,82 @@
               <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 4px;">
                 Hiển thị ${filtered.length} bản ghi
               </span>
+              <span style="font-size: 0.7rem; color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.12rem 0.45rem; border-radius: 4px;" title="Tự động ưu tiên các sản phẩm chưa xử lý xong lên đầu, sau đó sắp xếp mới nhất lên trên">
+                ⇅ Ưu tiên: Chưa xử lý ➔ Mới nhất
+              </span>
               ${s.lastSyncInfo ? `
                 <span style="font-size: 0.7rem; color: #34d399; font-weight: 600; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.12rem 0.45rem; border-radius: 4px;">
                   🔄 Đồng bộ: ${s.lastSyncInfo}
                 </span>
               ` : ''}
+              ${currentUserRole === 'admin' ? `
+                <span style="font-size: 0.7rem; color: #fbbf24; font-weight: 700; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.12rem 0.48rem; border-radius: 4px;">
+                  📝 Admin: Tích chọn nhiều dòng hoặc chạm ô bất kỳ để sửa &amp; lưu hàng loạt
+                </span>
+              ` : ''}
             </div>
-            <div>
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              ${s.scannedQrFilter ? `
+                <span style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 800; background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.5); padding: 0.22rem 0.5rem; border-radius: 5px;">
+                  <span>🎯 Lọc QR:</span>
+                  <span class="font-mono">${s.scannedQrFilter}</span>
+                  <button type="button" onclick="window.handleClearScannedQrFilter()" style="background: none; border: none; color: #f87171; font-weight: 900; cursor: pointer; padding: 0 0.15rem;" title="Bỏ lọc QR này">✕</button>
+                </span>
+              ` : ''}
+              <button
+                type="button"
+                onclick="window.handleOpenSummaryQrLookupModal(true)"
+                style="padding: 0.35rem 0.65rem; font-size: 0.75rem; font-weight: 800; background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;"
+                title="Quét QR kiểm tra đã được input hay chưa"
+              >
+                <span>📷 Scan Tra Cứu</span>
+              </button>
               <input
                 type="text"
                 placeholder="Tìm nhanh trong bảng..."
                 value="${s.searchKeyword}"
                 oninput="window.handleFilterChange('searchKeyword', this.value)"
-                style="padding: 0.35rem 0.75rem; font-size: 0.775rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; min-width: 240px;"
+                style="padding: 0.35rem 0.75rem; font-size: 0.775rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; min-width: 220px;"
               />
             </div>
           </div>
+
+          ${currentUserRole === 'admin' ? renderAdminBatchEditToolbar(filtered, issueAreaFilterOptions, lineFilterOptions, repairersList) : ''}
+
+          <datalist id="inlineIssueAreaDatalist">
+            ${issueAreaFilterOptions.map(a => `<option value="${a.replace(/"/g, '&quot;')}">`).join('')}
+          </datalist>
+          <datalist id="inlineLineDatalist">
+            ${lineFilterOptions.map(l => `<option value="${l.replace(/"/g, '&quot;')}">`).join('')}
+          </datalist>
+          <datalist id="inlineRepairerDatalist">
+            ${repairersList.map(rep => `<option value="${rep.replace(/"/g, '&quot;')}">`).join('')}
+          </datalist>
+          <datalist id="inlineDefectDatalist">
+            ${Array.from(new Set([...COMMON_DEFECTS, ...s.records.map(x => x.defectDesc).filter(Boolean)])).map(d => `<option value="${String(d).replace(/"/g, '&quot;')}">`).join('')}
+          </datalist>
+          <datalist id="inlineCauseDatalist">
+            ${Array.from(new Set([...COMMON_CAUSES, ...s.records.map(x => x.rootCause).filter(Boolean)])).map(c => `<option value="${String(c).replace(/"/g, '&quot;')}">`).join('')}
+          </datalist>
+          <datalist id="inlineActionDatalist">
+            ${Array.from(new Set([...COMMON_ACTIONS, ...s.records.map(x => x.action).filter(Boolean)])).map(a => `<option value="${String(a).replace(/"/g, '&quot;')}">`).join('')}
+          </datalist>
 
           <div style="overflow-x: auto; max-height: 640px;">
             <table class="table" style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
               <thead style="background: #0f172a; position: sticky; top: 0; z-index: 10; border-bottom: 1.5px solid rgba(255,255,255,0.15);">
                 <tr>
+                  ${currentUserRole === 'admin' ? `
+                    <th style="padding: 0.6rem 0.4rem; text-align: center; width: 38px;">
+                      <input
+                        type="checkbox"
+                        ${filtered.length > 0 && filtered.every(r => (s.selectedInlineRowIds || []).includes(r.id)) ? 'checked' : ''}
+                        onchange="window.handleToggleAllFilteredInlineSelect(this.checked)"
+                        title="Chọn / Bỏ chọn tất cả bản ghi đang hiển thị để sửa hàng loạt"
+                        style="width: 15px; height: 15px; cursor: pointer; accent-color: #f59e0b;"
+                      />
+                    </th>
+                  ` : ''}
                   <th style="padding: 0.6rem 0.45rem; text-align: center; width: 45px; color: #94a3b8;">STT</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 120px; color: #2dd4bf;">Nơi Phát Sinh</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 190px; color: #f8fafc;">Model</th>
@@ -2564,7 +2794,7 @@
               <tbody>
                 ${filtered.length === 0 ? `
                   <tr>
-                    <td colspan="18" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                    <td colspan="${currentUserRole === 'admin' ? 19 : 18}" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
                       <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</div>
                       <div>Không tìm thấy bản ghi sửa chữa nào phù hợp</div>
                       <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Thử điều chỉnh lại bộ lọc hoặc chuyển sang tab "Người Nhập Data" để ghi nhận mới</div>
@@ -2604,17 +2834,42 @@
                   const areaColor = explicitArea ? '#2dd4bf' : '#cbd5e1';
                   const areaBorder = explicitArea ? 'rgba(45, 212, 191, 0.4)' : 'rgba(148, 163, 184, 0.28)';
 
+                  const prodMeta = resolveRecordProductionDateShift(r);
+                  const isAdminUser = currentUserRole === 'admin';
+                  const isRowChecked = isAdminUser && (s.selectedInlineRowIds || []).includes(r.id);
+                  const isRowEditing = isAdminUser && (s.inlineEditingRowIds || []).includes(r.id);
+
+                  if (isRowEditing) {
+                    return renderAdminInlineEditableRow(r, idx, prodMeta, scanRaw, okRaw, qrOccMap, occBg, occColor, occCount, isRowChecked);
+                  }
+
+                  const cellEditAttr = (fieldKey) => isAdminUser
+                    ? `onclick="window.handleStartInlineEditRow('${r.id}', '${fieldKey}')" title="Admin: Bấm để sửa trực tiếp ô này tại bảng" style-hover="editable"`
+                    : '';
+                  const cellEditCursor = isAdminUser ? 'cursor: pointer;' : '';
+
                   return `
-                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: ${isRowChecked ? 'rgba(245, 158, 11, 0.08)' : 'transparent'}; transition: background 0.15s;" onmouseover="this.style.background='${isRowChecked ? 'rgba(245, 158, 11, 0.14)' : 'rgba(255,255,255,0.03)'}'" onmouseout="this.style.background='${isRowChecked ? 'rgba(245, 158, 11, 0.08)' : 'transparent'}'">
+                      ${isAdminUser ? `
+                        <td style="padding: 0.55rem 0.4rem; text-align: center;">
+                          <input
+                            type="checkbox"
+                            ${isRowChecked ? 'checked' : ''}
+                            onchange="window.handleToggleInlineRowSelect('${r.id}', this.checked)"
+                            title="Chọn dòng này để sửa &amp; lưu hàng loạt"
+                            style="width: 15px; height: 15px; cursor: pointer; accent-color: #f59e0b;"
+                          />
+                        </td>
+                      ` : ''}
                       <td style="padding: 0.55rem 0.45rem; text-align: center; color: #94a3b8; font-weight: 700;">${idx + 1}</td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center;">
-                        <span style="display: inline-block; padding: 0.16rem 0.5rem; border-radius: 5px; font-size: 0.725rem; font-weight: 800; background: ${areaBg}; color: ${areaColor}; border: 1px solid ${areaBorder};" title="${explicitArea ? 'Khu vực phát sinh được KTV chọn/nhập' : 'Mặc định theo công đoạn bản ghi'}">
+                      <td ${cellEditAttr('issueArea')} style="padding: 0.55rem 0.55rem; text-align: center; ${cellEditCursor}">
+                        <span style="display: inline-block; padding: 0.16rem 0.5rem; border-radius: 5px; font-size: 0.725rem; font-weight: 800; background: ${areaBg}; color: ${areaColor}; border: 1px solid ${areaBorder};" title="${isAdminUser ? 'Bấm để sửa Nơi Phát Sinh (Admin)' : (explicitArea ? 'Khu vực phát sinh được KTV chọn/nhập' : 'Mặc định theo công đoạn bản ghi')}">
                           ${explicitArea ? `📍 ${issueAreaLabel}` : issueAreaLabel}
                         </span>
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; color: #f8fafc; font-weight: 600;">
+                      <td ${cellEditAttr('model')} style="padding: 0.55rem 0.55rem; color: #f8fafc; font-weight: 600; ${cellEditCursor}">
                         <div>${r.model || 'Chưa chọn Model'}</div>
                         ${r.modelGroup ? `<div style="font-size: 0.7rem; color: #94a3b8;">Nhóm: ${r.modelGroup}</div>` : ''}
                       </td>
@@ -2644,57 +2899,64 @@
                         </button>
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; color: #f87171; font-weight: 600;">
-                        ${r.defectDesc || '--'}
+                      <td ${cellEditAttr('defectDesc')} style="padding: 0.55rem 0.55rem; color: #f87171; font-weight: 600; ${cellEditCursor}">
+                        <div>${r.defectDesc || '--'}</div>
+                        ${(r.note || '').trim() ? `
+                          <div style="margin-top: 0.22rem;">
+                            <span style="display: inline-block; font-size: 0.67rem; font-weight: 800; padding: 0.1rem 0.38rem; border-radius: 4px; background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.42);">
+                              📌 ${(r.note || '').trim()}
+                            </span>
+                          </div>
+                        ` : ''}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; color: #fbbf24;">
+                      <td ${cellEditAttr('rootCause')} style="padding: 0.55rem 0.55rem; color: #fbbf24; ${cellEditCursor}">
                         ${r.rootCause || '<span style="color: #64748b; font-style: italic;">(Chưa xác định)</span>'}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; color: #38bdf8;">
+                      <td ${cellEditAttr('action')} style="padding: 0.55rem 0.55rem; color: #38bdf8; ${cellEditCursor}">
                         ${r.action || '<span style="color: #64748b; font-style: italic;">(Đang xử lý)</span>'}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center;">
+                      <td ${cellEditAttr('result')} style="padding: 0.55rem 0.55rem; text-align: center; ${cellEditCursor}">
                         <span style="display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 800; font-size: 0.725rem; background: ${resBg}; color: ${resColor}; border: 1px solid ${resColor}55;">
                           ${r.result || 'OK'}
                         </span>
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center;">
+                      <td ${cellEditAttr('status')} style="padding: 0.55rem 0.55rem; text-align: center; ${cellEditCursor}">
                         <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.725rem; font-weight: 700; background: ${statusBg}; color: ${statusColor}; border: 1px solid ${statusColor}55;">
                           ${r.status || 'Đang sửa'}
                         </span>
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center; color: #cbd5e1; font-weight: 600;">
+                      <td ${cellEditAttr('stage')} style="padding: 0.55rem 0.55rem; text-align: center; color: #cbd5e1; font-weight: 600; ${cellEditCursor}">
                         ${r.stage || 'STAGE'}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center;">
+                      <td ${cellEditAttr('workcell')} style="padding: 0.55rem 0.55rem; text-align: center; ${cellEditCursor}">
                         <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.725rem; font-weight: 800; background: ${wcBg}; color: ${wcColor}; border: 1px solid ${wcColor}55;">
                           ${wc}
                         </span>
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center; color: #cbd5e1;">
+                      <td ${cellEditAttr('line')} style="padding: 0.55rem 0.55rem; text-align: center; color: #cbd5e1; ${cellEditCursor}">
                         ${r.line || '--'}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem;">
-                        <div>${r.date || '--'}</div>
-                        <div style="color: #fbbf24; font-weight: 600;">${r.shiftName || (r.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm')}</div>
+                      <td ${cellEditAttr('date')} style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem; ${cellEditCursor}" title="Quy luật Ca: Ngày 08:00–20:00, Đêm 20:00–08:00 hôm sau">
+                        <div>${prodMeta.prodDate}</div>
+                        <div style="color: #fbbf24; font-weight: 600;">${prodMeta.shiftName}</div>
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem; font-family: monospace;">
+                      <td ${cellEditAttr('scanTime')} style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem; font-family: monospace; ${cellEditCursor}">
                         ${scanRaw ? `
                           <div style="color: #38bdf8; font-weight: 800;">📷 ${scanParts.timePart || scanParts.datePart}</div>
                           ${scanParts.timePart ? `<div style="color: #94a3b8; font-size: 0.68rem;">${scanParts.datePart}</div>` : ''}
                         ` : '<span style="color: #64748b;">--</span>'}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem;">
+                      <td ${cellEditAttr('completedTime')} style="padding: 0.55rem 0.55rem; text-align: center; font-size: 0.725rem; ${cellEditCursor}">
                         ${okRaw && (!isPending || r.result === 'Chờ linh kiện' || r.status === 'Chờ test lại') ? `
                           <div style="font-family: monospace; color: ${isOk ? '#34d399' : (isScrap ? '#f87171' : '#fbbf24')}; font-weight: 800;">
                             ${isOk ? '✅' : (isScrap ? '🗑️' : '🔄')} ${okParts.timePart || okParts.datePart}
@@ -2708,19 +2970,30 @@
                         `}
                       </td>
 
-                      <td style="padding: 0.55rem 0.55rem; text-align: center; font-weight: 600; color: #f8fafc;">
+                      <td ${cellEditAttr('repairer')} style="padding: 0.55rem 0.55rem; text-align: center; font-weight: 600; color: #f8fafc; ${cellEditCursor}">
                         ${r.repairer || '--'}
                       </td>
 
                       <td style="padding: 0.55rem 0.45rem; text-align: center;">
                         ${isAuthorized ? `
                         <div style="display: inline-flex; gap: 0.25rem;">
+                          ${isAdminUser ? `
+                            <button
+                              type="button"
+                              class="btn btn-xs"
+                              onclick="window.handleStartInlineEditRow('${r.id}', 'defectDesc')"
+                              style="padding: 0.2rem 0.45rem; background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 4px; cursor: pointer;"
+                              title="Admin: Sửa trực tiếp các cột trên dòng này"
+                            >
+                              📝
+                            </button>
+                          ` : ''}
                           <button
                             type="button"
                             class="btn btn-xs"
                             onclick="window.handleEditInMobileDraft('${r.id}')"
                             style="padding: 0.2rem 0.45rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 4px; cursor: pointer;"
-                            title="Chỉnh sửa bản ghi này"
+                            title="Mở bản ghi lên form nhập"
                           >
                             ✏️
                           </button>
@@ -2767,6 +3040,632 @@
       </div>
     `;
   }
+
+  function escapeHtmlAttrVal(val) {
+    return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  const INLINE_EDIT_FIELDS = [
+    'issueArea', 'model', 'qrCode', 'defectDesc', 'rootCause', 'action',
+    'result', 'status', 'stage', 'workcell', 'line', 'date', 'shift',
+    'scanTime', 'completedTime', 'repairer'
+  ];
+
+  function createInitialInlineDraftForRecord(r) {
+    const prodMeta = resolveRecordProductionDateShift(r);
+    const isOk = (r.result === 'OK' || r.status === 'Input Line') && !isPendingRepairRecord(r) && r.result !== 'Hủy (Scrap)';
+    const scanRaw = r.scanTime || r.timestamp || '';
+    const okRaw = r.completedTime || (isOk ? (r.statusUpdatedAt || r.timestamp || '') : (r.statusUpdatedAt && r.statusUpdatedAt !== scanRaw ? r.statusUpdatedAt : ''));
+    return {
+      issueArea: (r.issueArea || '').trim(),
+      model: r.model || '',
+      qrCode: r.qrCode || '',
+      defectDesc: r.defectDesc || '',
+      rootCause: r.rootCause || '',
+      action: r.action || '',
+      result: r.result || 'OK',
+      status: r.status || 'Input Line',
+      stage: r.stage || 'ASSEMBLY',
+      workcell: (r.workcell || 'WCA').toUpperCase(),
+      line: r.line || '',
+      date: prodMeta.prodDate !== '--' ? prodMeta.prodDate : (r.date || getTodayDateString()),
+      shift: prodMeta.shift || 'DAY',
+      scanTime: scanRaw,
+      completedTime: okRaw,
+      repairer: r.repairer || ''
+    };
+  }
+
+  function syncCurrentInlineDomIntoDraftMap() {
+    const s = window.ProductHistoryState;
+    if (!s.inlineEditDraftMap) s.inlineEditDraftMap = {};
+    (s.inlineEditingRowIds || []).forEach(rid => {
+      const rec = s.records.find(x => x.id === rid);
+      const baseDraft = s.inlineEditDraftMap[rid] || (rec ? createInitialInlineDraftForRecord(rec) : {});
+      INLINE_EDIT_FIELDS.forEach(f => {
+        const el = typeof document !== 'undefined' ? document.getElementById(`inlineEdit_${rid}_${f}`) : null;
+        if (el) {
+          baseDraft[f] = String(el.value || '');
+        }
+      });
+      s.inlineEditDraftMap[rid] = baseDraft;
+    });
+  }
+
+  function buildUpdatedRecordFromInlineDraft(existing, draftVals, nowTs) {
+    const prevMeta = resolveRecordProductionDateShift(existing);
+    const nextQr = String(draftVals.qrCode || '').trim();
+    const nextDate = String(draftVals.date || '').trim() || prevMeta.prodDate;
+    const nextShift = String(draftVals.shift || '').trim() || prevMeta.shift;
+    const nextScanTime = String(draftVals.scanTime || '').trim();
+    const nextCompletedTime = String(draftVals.completedTime || '').trim();
+    const nextResult = String(draftVals.result || '').trim() || existing.result || 'OK';
+    const nextStatus = String(draftVals.status || '').trim() || existing.status || 'Input Line';
+
+    const scanChanged = nextScanTime !== (existing.scanTime || existing.timestamp || '');
+    const dateOrShiftChanged = (nextDate !== prevMeta.prodDate || nextShift !== prevMeta.shift);
+    const scanDt = nextScanTime ? parseDateTimeLoose(nextScanTime) : null;
+    const scanDerived = scanDt ? computeProductionDateAndShiftFromDateObj(scanDt) : null;
+
+    let finalDate = nextDate;
+    let finalShift = nextShift;
+    let manualOverride = Boolean(existing._manualDateOverride);
+    if (dateOrShiftChanged) {
+      manualOverride = true;
+    } else if (scanChanged && scanDerived) {
+      finalDate = scanDerived.prodDate;
+      finalShift = scanDerived.shift;
+      manualOverride = false;
+    }
+    if (scanDerived && finalDate === scanDerived.prodDate && finalShift === scanDerived.shift) {
+      manualOverride = false;
+    }
+
+    const finalCompletedTime = (nextResult === 'Đang sửa' || nextStatus === 'Đang sửa') ? '' : (nextCompletedTime || '');
+    const completedDt = finalCompletedTime ? parseDateTimeLoose(finalCompletedTime) : null;
+    const durStr = (nextScanTime && finalCompletedTime) ? formatRepairDuration(nextScanTime, finalCompletedTime) : '';
+
+    const updatedRecord = {
+      ...existing,
+      issueArea: String(draftVals.issueArea || '').trim(),
+      model: String(draftVals.model || '').trim() || existing.model || '',
+      qrCode: nextQr,
+      defectDesc: String(draftVals.defectDesc || '').trim(),
+      rootCause: String(draftVals.rootCause || '').trim(),
+      action: String(draftVals.action || '').trim(),
+      result: nextResult,
+      status: nextStatus,
+      stage: String(draftVals.stage || '').trim() || existing.stage || 'ASSEMBLY',
+      workcell: (String(draftVals.workcell || '').trim() || existing.workcell || 'WCA').toUpperCase(),
+      line: String(draftVals.line || '').trim() || existing.line || '',
+      date: finalDate,
+      shift: finalShift,
+      shiftName: finalShift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm',
+      scanTime: nextScanTime || existing.scanTime || '',
+      completedTime: finalCompletedTime,
+      completedAt: completedDt ? completedDt.toISOString() : (finalCompletedTime ? (existing.completedAt || '') : ''),
+      repairDuration: durStr,
+      repairer: String(draftVals.repairer || '').trim() || existing.repairer || '',
+      statusUpdatedAt: nowTs,
+      timestamp: finalCompletedTime || nextScanTime || nowTs,
+      _manualDateOverride: manualOverride
+    };
+    if (!updatedRecord._manualDateOverride) {
+      delete updatedRecord._manualDateOverride;
+    }
+    return updatedRecord;
+  }
+
+  function renderAdminBatchEditToolbar(filtered, issueAreaFilterOptions, lineFilterOptions, repairersList) {
+    const s = window.ProductHistoryState;
+    const selIds = s.selectedInlineRowIds || [];
+    const editIds = s.inlineEditingRowIds || [];
+    const targetIds = Array.from(new Set([...editIds, ...selIds]));
+    const bulkField = s.inlineBulkField || 'issueArea';
+    const bulkValue = s.inlineBulkValue || '';
+    const bulkDatalistMap = {
+      issueArea: 'inlineIssueAreaDatalist',
+      defectDesc: 'inlineDefectDatalist',
+      rootCause: 'inlineCauseDatalist',
+      action: 'inlineActionDatalist',
+      line: 'inlineLineDatalist',
+      repairer: 'inlineRepairerDatalist'
+    };
+
+    const renderBulkValueInput = () => {
+      if (bulkField === 'result') {
+        return `<select id="inlineBulkValueInput" onchange="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="padding: 0.28rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;">
+          ${['OK', 'Đang sửa', 'Chờ linh kiện', 'Hủy (Scrap)', 'NG'].map(o => `<option value="${o}" ${bulkValue === o ? 'selected' : ''}>${o}</option>`).join('')}
+        </select>`;
+      }
+      if (bulkField === 'status') {
+        return `<select id="inlineBulkValueInput" onchange="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="padding: 0.28rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;">
+          ${['Input Line', 'Đang sửa', 'Chờ test lại', 'Hủy (Scrap)', 'Phế phẩm'].map(o => `<option value="${o}" ${bulkValue === o ? 'selected' : ''}>${o}</option>`).join('')}
+        </select>`;
+      }
+      if (bulkField === 'stage') {
+        return `<select id="inlineBulkValueInput" onchange="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="padding: 0.28rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;">
+          ${STAGE_OPTIONS.map(o => `<option value="${o.value}" ${bulkValue === o.value ? 'selected' : ''}>${o.value}</option>`).join('')}
+        </select>`;
+      }
+      if (bulkField === 'workcell') {
+        return `<select id="inlineBulkValueInput" onchange="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="padding: 0.28rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;">
+          <option value="WCA" ${bulkValue === 'WCA' ? 'selected' : ''}>WCA</option>
+          <option value="WCB" ${bulkValue === 'WCB' ? 'selected' : ''}>WCB</option>
+        </select>`;
+      }
+      if (bulkField === 'shift') {
+        return `<select id="inlineBulkValueInput" onchange="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="padding: 0.28rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;">
+          <option value="DAY" ${bulkValue === 'DAY' ? 'selected' : ''}>Ca Ngày (08:00-20:00)</option>
+          <option value="NIGHT" ${bulkValue === 'NIGHT' ? 'selected' : ''}>Ca Đêm (20:00-08:00)</option>
+        </select>`;
+      }
+      if (bulkField === 'date') {
+        return `<input type="date" id="inlineBulkValueInput" value="${escapeHtmlAttrVal(bulkValue)}" oninput="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="padding: 0.25rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;" />`;
+      }
+      const listAttr = bulkDatalistMap[bulkField] ? `list="${bulkDatalistMap[bulkField]}"` : '';
+      return `<input type="text" id="inlineBulkValueInput" ${listAttr} value="${escapeHtmlAttrVal(bulkValue)}" placeholder="Nhập giá trị muốn áp dụng hàng loạt..." oninput="window.handleInlineBulkControlChange('inlineBulkValue', this.value)" style="min-width: 210px; padding: 0.28rem 0.55rem; font-size: 0.76rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.45); border-radius: 5px;" />`;
+    };
+
+    return `
+      <div id="adminBatchEditToolbar" style="padding: 0.6rem 1rem; background: ${editIds.length > 0 || selIds.length > 0 ? 'rgba(245, 158, 11, 0.1)' : 'rgba(15, 23, 42, 0.55)'}; border-bottom: 1px solid ${editIds.length > 0 || selIds.length > 0 ? 'rgba(245, 158, 11, 0.4)' : 'rgba(255,255,255,0.08)'}; display: flex; flex-direction: column; gap: 0.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+            <span style="font-size: 0.75rem; font-weight: 800; color: #fbbf24;">🛠️ CHỈNH SỬA HÀNG LOẠT (ADMIN):</span>
+            <span style="font-size: 0.72rem; background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 700;">
+              ☑️ Đã chọn: ${selIds.length}
+            </span>
+            <span style="font-size: 0.72rem; background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 700;">
+              📝 Đang mở sửa: ${editIds.length} dòng
+            </span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+            ${selIds.length > 0 ? `
+              <button
+                type="button"
+                onclick="window.handleOpenBatchInlineEdit('SELECTED')"
+                style="padding: 0.32rem 0.7rem; font-size: 0.75rem; font-weight: 800; background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 5px; cursor: pointer;"
+              >
+                📝 Mở sửa ${selIds.length} dòng đã chọn
+              </button>
+            ` : ''}
+            ${filtered.length > 0 ? `
+              <button
+                type="button"
+                onclick="window.handleOpenBatchInlineEdit('ALL_FILTERED')"
+                style="padding: 0.32rem 0.7rem; font-size: 0.75rem; font-weight: 700; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 5px; cursor: pointer;"
+                title="Mở chế độ sửa trực tiếp cho toàn bộ ${filtered.length} dòng đang lọc"
+              >
+                ✏️ Sửa tất cả (${filtered.length})
+              </button>
+            ` : ''}
+            ${editIds.length > 0 ? `
+              <button
+                type="button"
+                onclick="window.handleSaveBatchInlineEditRows()"
+                style="padding: 0.35rem 0.85rem; font-size: 0.78rem; font-weight: 900; background: linear-gradient(135deg, #10b981, #059669); color: #000; border: none; border-radius: 5px; cursor: pointer; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);"
+              >
+                💾 LƯU HÀNG LOẠT (${editIds.length} dòng)
+              </button>
+            ` : ''}
+            ${(editIds.length > 0 || selIds.length > 0) ? `
+              <button
+                type="button"
+                onclick="window.handleCancelInlineEditRow()"
+                style="padding: 0.32rem 0.65rem; font-size: 0.75rem; font-weight: 700; background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 5px; cursor: pointer;"
+              >
+                ✕ Hủy tất cả
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        ${targetIds.length > 0 ? `
+          <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; padding-top: 0.45rem; border-top: 1px dashed rgba(245, 158, 11, 0.3);">
+            <span style="font-size: 0.72rem; color: #cbd5e1; font-weight: 700;">⚡ Điền nhanh 1 cột cho ${targetIds.length} dòng đang chọn/sửa:</span>
+            <select id="inlineBulkFieldSelect" onchange="window.handleInlineBulkFieldSelectChange(this.value)" style="padding: 0.28rem 0.45rem; font-size: 0.76rem; background: #0f172a; color: #2dd4bf; font-weight: 700; border: 1px solid rgba(45,212,191,0.45); border-radius: 5px;">
+              <option value="issueArea" ${bulkField === 'issueArea' ? 'selected' : ''}>Nơi Phát Sinh</option>
+              <option value="model" ${bulkField === 'model' ? 'selected' : ''}>Model</option>
+              <option value="defectDesc" ${bulkField === 'defectDesc' ? 'selected' : ''}>Nội Dung Lỗi</option>
+              <option value="rootCause" ${bulkField === 'rootCause' ? 'selected' : ''}>Nguyên Nhân</option>
+              <option value="action" ${bulkField === 'action' ? 'selected' : ''}>Cách Xử Lý</option>
+              <option value="result" ${bulkField === 'result' ? 'selected' : ''}>Kết Quả</option>
+              <option value="status" ${bulkField === 'status' ? 'selected' : ''}>Hiện trạng</option>
+              <option value="stage" ${bulkField === 'stage' ? 'selected' : ''}>Công Đoạn</option>
+              <option value="workcell" ${bulkField === 'workcell' ? 'selected' : ''}>Workcell</option>
+              <option value="line" ${bulkField === 'line' ? 'selected' : ''}>Line</option>
+              <option value="date" ${bulkField === 'date' ? 'selected' : ''}>Ngày sản xuất</option>
+              <option value="shift" ${bulkField === 'shift' ? 'selected' : ''}>Ca làm việc</option>
+              <option value="repairer" ${bulkField === 'repairer' ? 'selected' : ''}>Người Sửa Chữa</option>
+            </select>
+            ${renderBulkValueInput()}
+            <button
+              type="button"
+              onclick="window.handleApplyInlineBulkField()"
+              style="padding: 0.3rem 0.7rem; font-size: 0.75rem; font-weight: 800; background: rgba(56, 189, 248, 0.22); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 5px; cursor: pointer;"
+            >
+              ⚡ Áp dụng vào ${targetIds.length} dòng
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderAdminInlineEditableRow(r, idx, prodMeta, scanRaw, okRaw, qrOccMap, occBg, occColor, occCount, isRowChecked) {
+    const rid = r.id;
+    const s = window.ProductHistoryState;
+    if (!s.inlineEditDraftMap) s.inlineEditDraftMap = {};
+    if (!s.inlineEditDraftMap[rid]) {
+      s.inlineEditDraftMap[rid] = createInitialInlineDraftForRecord(r);
+    }
+    const dv = s.inlineEditDraftMap[rid];
+
+    const inpStyle = 'width: 100%; min-width: 85px; padding: 0.3rem 0.4rem; font-size: 0.75rem; background: #0b1329; color: #f8fafc; border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 5px; box-sizing: border-box;';
+    const selStyle = 'width: 100%; min-width: 78px; padding: 0.28rem 0.35rem; font-size: 0.75rem; background: #0b1329; color: #f8fafc; border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 5px; box-sizing: border-box;';
+    const kdAttr = `onkeydown="window.handleInlineEditKeyDown(event, '${rid}')"`;
+    const chgInp = (f) => `oninput="window.handleInlineFieldDraftChange('${rid}', '${f}', this.value)"`;
+    const chgSel = (f) => `onchange="window.handleInlineFieldDraftChange('${rid}', '${f}', this.value)"`;
+
+    const resultChoices = Array.from(new Set(['OK', 'Đang sửa', 'Chờ linh kiện', 'Hủy (Scrap)', 'NG', dv.result || 'OK']));
+    const statusChoices = Array.from(new Set(['Input Line', 'Đang sửa', 'Chờ test lại', 'Hủy (Scrap)', 'Phế phẩm', dv.status || 'Input Line']));
+    const stageValues = Array.from(new Set([...STAGE_OPTIONS.map(o => o.value), dv.stage || 'ASSEMBLY']));
+
+    return `
+      <tr id="inlineEditRow_${rid}" style="background: rgba(245, 158, 11, 0.1); border-bottom: 2px solid rgba(245, 158, 11, 0.55);">
+        <td style="padding: 0.45rem 0.4rem; text-align: center;">
+          <input
+            type="checkbox"
+            ${isRowChecked ? 'checked' : ''}
+            onchange="window.handleToggleInlineRowSelect('${rid}', this.checked)"
+            style="width: 15px; height: 15px; cursor: pointer; accent-color: #f59e0b;"
+          />
+        </td>
+
+        <td style="padding: 0.45rem; text-align: center; color: #fbbf24; font-weight: 800;">${idx + 1}</td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_issueArea" list="inlineIssueAreaDatalist" value="${escapeHtmlAttrVal(dv.issueArea)}" placeholder="${escapeHtmlAttrVal(dv.stage || r.stage || '')}" ${chgInp('issueArea')} ${kdAttr} style="${inpStyle} min-width: 105px; color: #2dd4bf;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_model" value="${escapeHtmlAttrVal(dv.model)}" ${chgInp('model')} ${kdAttr} style="${inpStyle} min-width: 170px;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_qrCode" value="${escapeHtmlAttrVal(dv.qrCode)}" ${chgInp('qrCode')} ${kdAttr} style="${inpStyle} min-width: 120px; font-family: monospace; color: #38bdf8;" />
+        </td>
+
+        <td style="padding: 0.45rem; text-align: center;">
+          <span style="font-size: 0.72rem; font-weight: 800; background: ${occBg}; color: ${occColor}; border: 1px solid ${occColor}55; padding: 0.15rem 0.45rem; border-radius: 99px;">
+            ${occCount} lần
+          </span>
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_defectDesc" list="inlineDefectDatalist" value="${escapeHtmlAttrVal(dv.defectDesc)}" ${chgInp('defectDesc')} ${kdAttr} style="${inpStyle} min-width: 135px; color: #fca5a5;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_rootCause" list="inlineCauseDatalist" value="${escapeHtmlAttrVal(dv.rootCause)}" placeholder="(Chưa xác định)" ${chgInp('rootCause')} ${kdAttr} style="${inpStyle} min-width: 135px; color: #fbbf24;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_action" list="inlineActionDatalist" value="${escapeHtmlAttrVal(dv.action)}" placeholder="(Đang xử lý)" ${chgInp('action')} ${kdAttr} style="${inpStyle} min-width: 145px; color: #38bdf8;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <select id="inlineEdit_${rid}_result" ${chgSel('result')} style="${selStyle}">
+            ${resultChoices.map(opt => `<option value="${escapeHtmlAttrVal(opt)}" ${opt === dv.result ? 'selected' : ''}>${opt}</option>`).join('')}
+          </select>
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <select id="inlineEdit_${rid}_status" ${chgSel('status')} style="${selStyle}">
+            ${statusChoices.map(opt => `<option value="${escapeHtmlAttrVal(opt)}" ${opt === dv.status ? 'selected' : ''}>${opt}</option>`).join('')}
+          </select>
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <select id="inlineEdit_${rid}_stage" ${chgSel('stage')} style="${selStyle}">
+            ${stageValues.map(opt => `<option value="${escapeHtmlAttrVal(opt)}" ${opt === dv.stage ? 'selected' : ''}>${opt}</option>`).join('')}
+          </select>
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <select id="inlineEdit_${rid}_workcell" ${chgSel('workcell')} style="${selStyle} min-width: 68px;">
+            <option value="WCA" ${dv.workcell === 'WCA' ? 'selected' : ''}>WCA</option>
+            <option value="WCB" ${dv.workcell === 'WCB' ? 'selected' : ''}>WCB</option>
+          </select>
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_line" list="inlineLineDatalist" value="${escapeHtmlAttrVal(dv.line)}" ${chgInp('line')} ${kdAttr} style="${inpStyle} min-width: 85px;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.25rem; min-width: 112px;">
+            <input type="date" id="inlineEdit_${rid}_date" value="${escapeHtmlAttrVal(dv.date)}" ${chgInp('date')} style="${inpStyle} padding: 0.22rem 0.35rem;" />
+            <select id="inlineEdit_${rid}_shift" ${chgSel('shift')} style="${selStyle} padding: 0.2rem 0.35rem;">
+              <option value="DAY" ${dv.shift === 'DAY' ? 'selected' : ''}>Ca Ngày</option>
+              <option value="NIGHT" ${dv.shift === 'NIGHT' ? 'selected' : ''}>Ca Đêm</option>
+            </select>
+          </div>
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_scanTime" value="${escapeHtmlAttrVal(dv.scanTime)}" placeholder="YYYY-MM-DD HH:mm:ss" ${chgInp('scanTime')} ${kdAttr} style="${inpStyle} min-width: 145px; font-family: monospace; font-size: 0.72rem;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_completedTime" value="${escapeHtmlAttrVal(dv.completedTime)}" placeholder="YYYY-MM-DD HH:mm:ss" ${chgInp('completedTime')} ${kdAttr} style="${inpStyle} min-width: 145px; font-family: monospace; font-size: 0.72rem;" />
+        </td>
+
+        <td style="padding: 0.45rem;">
+          <input type="text" id="inlineEdit_${rid}_repairer" list="inlineRepairerDatalist" value="${escapeHtmlAttrVal(dv.repairer)}" ${chgInp('repairer')} ${kdAttr} style="${inpStyle} min-width: 115px;" />
+        </td>
+
+        <td style="padding: 0.45rem; text-align: center;">
+          <div style="display: inline-flex; flex-direction: column; gap: 0.25rem;">
+            <button
+              type="button"
+              onclick="window.handleSaveInlineEditRow('${rid}')"
+              style="padding: 0.28rem 0.55rem; background: #10b981; color: #000; font-weight: 900; font-size: 0.74rem; border: none; border-radius: 4px; cursor: pointer; white-space: nowrap;"
+              title="Lưu riêng dòng này"
+            >
+              💾 Lưu
+            </button>
+            <button
+              type="button"
+              onclick="window.handleCancelInlineEditRow('${rid}')"
+              style="padding: 0.22rem 0.55rem; background: rgba(148, 163, 184, 0.2); color: #cbd5e1; font-weight: 700; font-size: 0.72rem; border: 1px solid rgba(148, 163, 184, 0.4); border-radius: 4px; cursor: pointer; white-space: nowrap;"
+              title="Đóng sửa dòng này"
+            >
+              ✕ Hủy
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }
+
+  window.handleInlineFieldDraftChange = function(recordId, field, value) {
+    const s = window.ProductHistoryState;
+    if (!s.inlineEditDraftMap) s.inlineEditDraftMap = {};
+    if (!s.inlineEditDraftMap[recordId]) {
+      const rec = s.records.find(x => x.id === recordId);
+      s.inlineEditDraftMap[recordId] = rec ? createInitialInlineDraftForRecord(rec) : {};
+    }
+    s.inlineEditDraftMap[recordId][field] = value;
+  };
+
+  window.handleToggleInlineRowSelect = function(recordId, checked) {
+    if (getCurrentUserRole() !== 'admin') return;
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const cur = new Set(s.selectedInlineRowIds || []);
+    if (checked) cur.add(recordId);
+    else cur.delete(recordId);
+    s.selectedInlineRowIds = Array.from(cur);
+    window.renderProductHistoryView();
+  };
+
+  window.handleToggleAllFilteredInlineSelect = function(checked) {
+    if (getCurrentUserRole() !== 'admin') return;
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const filteredIds = getFilteredRecords().map(r => r.id);
+    const cur = new Set(s.selectedInlineRowIds || []);
+    filteredIds.forEach(id => {
+      if (checked) cur.add(id);
+      else cur.delete(id);
+    });
+    s.selectedInlineRowIds = Array.from(cur);
+    window.renderProductHistoryView();
+  };
+
+  window.handleInlineBulkControlChange = function(key, val) {
+    window.ProductHistoryState[key] = val;
+  };
+
+  window.handleInlineBulkFieldSelectChange = function(field) {
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    s.inlineBulkField = field;
+    const defaults = { result: 'OK', status: 'Input Line', stage: 'ASSEMBLY', workcell: 'WCA', shift: 'DAY', date: getTodayDateString() };
+    s.inlineBulkValue = defaults[field] || '';
+    window.renderProductHistoryView();
+  };
+
+  window.handleOpenBatchInlineEdit = function(mode = 'SELECTED') {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Admin mới có quyền sửa hàng loạt trên bảng!');
+      return;
+    }
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const targetIds = mode === 'ALL_FILTERED'
+      ? getFilteredRecords().map(r => r.id)
+      : (s.selectedInlineRowIds || []);
+
+    if (targetIds.length === 0) {
+      if (window.showToast) window.showToast('warning', '⚠️ Vui lòng tích chọn ít nhất 1 sản phẩm trên bảng!');
+      return;
+    }
+
+    const editSet = new Set(s.inlineEditingRowIds || []);
+    targetIds.forEach(id => {
+      editSet.add(id);
+      if (!s.inlineEditDraftMap[id]) {
+        const rec = s.records.find(x => x.id === id);
+        if (rec) s.inlineEditDraftMap[id] = createInitialInlineDraftForRecord(rec);
+      }
+    });
+    s.inlineEditingRowIds = Array.from(editSet);
+    window.renderProductHistoryView();
+    if (window.showToast) {
+      window.showToast('info', `📝 Đã mở sửa trực tiếp ${targetIds.length} dòng. Sửa xong bấm "💾 LƯU HÀNG LOẠT"!`);
+    }
+  };
+
+  window.handleApplyInlineBulkField = function() {
+    if (getCurrentUserRole() !== 'admin') return;
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const bulkField = s.inlineBulkField || 'issueArea';
+    const inpEl = document.getElementById('inlineBulkValueInput');
+    const val = inpEl ? String(inpEl.value || '') : String(s.inlineBulkValue || '');
+    s.inlineBulkValue = val;
+
+    const targetIds = Array.from(new Set([...(s.inlineEditingRowIds || []), ...(s.selectedInlineRowIds || [])]));
+    if (targetIds.length === 0) {
+      if (window.showToast) window.showToast('warning', '⚠️ Hãy chọn hoặc mở sửa ít nhất 1 dòng trước!');
+      return;
+    }
+
+    const editSet = new Set(s.inlineEditingRowIds || []);
+    targetIds.forEach(id => {
+      editSet.add(id);
+      if (!s.inlineEditDraftMap[id]) {
+        const rec = s.records.find(x => x.id === id);
+        if (rec) s.inlineEditDraftMap[id] = createInitialInlineDraftForRecord(rec);
+      }
+      s.inlineEditDraftMap[id][bulkField] = bulkField === 'workcell' ? val.trim().toUpperCase() : val;
+    });
+    s.inlineEditingRowIds = Array.from(editSet);
+    window.renderProductHistoryView();
+    if (window.showToast) {
+      window.showToast('success', `⚡ Đã điền nhanh vào ${targetIds.length} dòng. Bấm "💾 LƯU HÀNG LOẠT" để xác nhận lưu!`);
+    }
+  };
+
+  window.handleStartInlineEditRow = function(recordId, focusField = 'defectDesc') {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Admin mới có quyền sửa trực tiếp ngay trên bảng!');
+      return;
+    }
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const editSet = new Set(s.inlineEditingRowIds || []);
+    editSet.add(recordId);
+    s.inlineEditingRowIds = Array.from(editSet);
+    if (!s.inlineEditDraftMap[recordId]) {
+      const rec = s.records.find(x => x.id === recordId);
+      if (rec) s.inlineEditDraftMap[recordId] = createInitialInlineDraftForRecord(rec);
+    }
+    s.inlineEditFocusField = focusField || 'defectDesc';
+    window.renderProductHistoryView();
+    setTimeout(() => {
+      const targetEl = document.getElementById(`inlineEdit_${recordId}_${s.inlineEditFocusField}`);
+      if (targetEl) {
+        targetEl.focus();
+        if (typeof targetEl.select === 'function' && targetEl.tagName === 'INPUT' && targetEl.type === 'text') {
+          targetEl.select();
+        }
+      }
+    }, 30);
+  };
+
+  window.handleCancelInlineEditRow = function(recordId = null) {
+    const s = window.ProductHistoryState;
+    if (recordId) {
+      syncCurrentInlineDomIntoDraftMap();
+      s.inlineEditingRowIds = (s.inlineEditingRowIds || []).filter(id => id !== recordId);
+      if (s.inlineEditDraftMap) delete s.inlineEditDraftMap[recordId];
+    } else {
+      s.inlineEditingRowIds = [];
+      s.selectedInlineRowIds = [];
+      s.inlineEditDraftMap = {};
+      s.inlineEditFocusField = '';
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.handleInlineEditKeyDown = function(ev, recordId) {
+    if (!ev) return;
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      const s = window.ProductHistoryState;
+      if ((s.inlineEditingRowIds || []).length > 1) {
+        window.handleSaveBatchInlineEditRows();
+      } else {
+        window.handleSaveInlineEditRow(recordId);
+      }
+    } else if (ev.key === 'Escape') {
+      ev.preventDefault();
+      window.handleCancelInlineEditRow(recordId);
+    }
+  };
+
+  window.handleSaveInlineEditRow = async function(recordId) {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('warning', '⚠️ Chỉ Admin mới có quyền lưu chỉnh sửa trực tiếp trên bảng!');
+      return;
+    }
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const existing = s.records.find(item => item.id === recordId);
+    if (!existing) return;
+
+    const draftVals = s.inlineEditDraftMap[recordId] || createInitialInlineDraftForRecord(existing);
+    if (!String(draftVals.qrCode || '').trim()) {
+      if (window.showToast) window.showToast('warning', '⚠️ Mã QR Code không được để trống!');
+      return;
+    }
+
+    const updatedRecord = buildUpdatedRecordFromInlineDraft(existing, draftVals, formatLocalDateTime(new Date()));
+    s.inlineEditingRowIds = (s.inlineEditingRowIds || []).filter(id => id !== recordId);
+    s.selectedInlineRowIds = (s.selectedInlineRowIds || []).filter(id => id !== recordId);
+    if (s.inlineEditDraftMap) delete s.inlineEditDraftMap[recordId];
+
+    const saved = await saveProductRepairRecord(updatedRecord);
+    window.renderProductHistoryView();
+    if (window.showToast) {
+      window.showToast(saved && saved._synced ? 'success' : 'info', `✅ Đã cập nhật trực tiếp bản ghi [${updatedRecord.qrCode}] trên bảng!`);
+    }
+  };
+
+  window.handleSaveBatchInlineEditRows = async function() {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('warning', '⚠️ Chỉ Admin mới có quyền lưu chỉnh sửa hàng loạt!');
+      return;
+    }
+    syncCurrentInlineDomIntoDraftMap();
+    const s = window.ProductHistoryState;
+    const editIds = (s.inlineEditingRowIds || []).slice();
+    if (editIds.length === 0) {
+      if (window.showToast) window.showToast('warning', '⚠️ Chưa có dòng nào đang mở chỉnh sửa để lưu!');
+      return;
+    }
+
+    const nowTs = formatLocalDateTime(new Date());
+    const updates = [];
+    for (let i = 0; i < editIds.length; i++) {
+      const rid = editIds[i];
+      const existing = s.records.find(x => x.id === rid);
+      if (!existing) continue;
+      const draftVals = s.inlineEditDraftMap[rid] || createInitialInlineDraftForRecord(existing);
+      if (!String(draftVals.qrCode || '').trim()) {
+        if (window.showToast) window.showToast('warning', `⚠️ Dòng #${i + 1} (${existing.qrCode || 'chưa rõ'}) đang bị để trống Mã QR Code!`);
+        return;
+      }
+      updates.push(buildUpdatedRecordFromInlineDraft(existing, draftVals, nowTs));
+    }
+
+    if (updates.length === 0) return;
+    s.inlineEditingRowIds = [];
+    s.selectedInlineRowIds = [];
+    s.inlineEditDraftMap = {};
+    s.inlineEditFocusField = '';
+
+    const savedList = await saveProductRepairRecordsBatch(updates);
+    window.renderProductHistoryView();
+    if (window.showToast) {
+      const synced = savedList.length > 0 && savedList[0]._synced;
+      window.showToast(synced ? 'success' : 'info', `💾✅ Đã lưu hàng loạt ${updates.length} bản ghi chỉnh sửa thành công!`);
+    }
+  };
 
   // ==========================================
   // XỬ LÝ FORM NHẬP DATA TRÊN MOBILE (HANDLERS)
@@ -2830,6 +3729,8 @@
       } else {
         window.ProductHistoryState.mobileDraft.scanTime = '';
         window.ProductHistoryState.mobileDraft.scannedAt = '';
+        window.ProductHistoryState.mobileDraft.confirmedRecurringMap = {};
+        window.ProductHistoryState.mobileDraft.note = stripRecurringNoteText(window.ProductHistoryState.mobileDraft.note || '');
         const scanBadgeEl = document.getElementById('mobileScanTimeBadge');
         if (scanBadgeEl) {
           scanBadgeEl.textContent = '';
@@ -2951,28 +3852,321 @@
     window.renderProductHistoryView();
   };
 
+  const RECURRING_DEFECT_NOTE = 'Lỗi phát sinh lại';
+
+  function isInProgressRecord(r) {
+    return Boolean(r && (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa'));
+  }
+
+  function findPriorCompletedRecordsForQr(qrCode, excludeRecordId = '') {
+    const cleanLower = String(qrCode || '').trim().toLowerCase();
+    if (!cleanLower) return [];
+    const s = window.ProductHistoryState;
+    return (s.records || [])
+      .filter(r =>
+        (r.qrCode || '').trim().toLowerCase() === cleanLower &&
+        r.id !== excludeRecordId &&
+        !isInProgressRecord(r)
+      )
+      .sort((a, b) => (b.timestamp || b.createdAt || '').localeCompare(a.timestamp || a.createdAt || ''));
+  }
+
+  function isQrRecurringConfirmed(d, qrCode) {
+    const cleanLower = String(qrCode || '').trim().toLowerCase();
+    if (!cleanLower || !d) return false;
+    return Boolean(d.confirmedRecurringMap && d.confirmedRecurringMap[cleanLower]);
+  }
+
+  function ensureRecurringNoteText(noteText) {
+    const raw = String(noteText || '').trim();
+    if (raw.toLowerCase().includes(RECURRING_DEFECT_NOTE.toLowerCase())) return raw;
+    return raw ? `${raw} • ${RECURRING_DEFECT_NOTE}` : RECURRING_DEFECT_NOTE;
+  }
+
+  function stripRecurringNoteText(noteText) {
+    const raw = String(noteText || '').trim();
+    if (!raw) return '';
+    const cleaned = raw
+      .split(/\s*•\s*|\s*,\s*|\s*\|\s*/)
+      .map(p => p.trim())
+      .filter(p => p && p.toLowerCase() !== RECURRING_DEFECT_NOTE.toLowerCase())
+      .join(' • ');
+    return cleaned;
+  }
+
+  function getUnconfirmedDuplicateItems(d, targets) {
+    if (!Array.isArray(targets) || targets.length === 0) return [];
+    return targets.filter(item => {
+      if (!item || !item.qrCode || item.inProgressId) return false;
+      const priors = findPriorCompletedRecordsForQr(item.qrCode, (d && d.recordId) || '');
+      return priors.length > 0 && !isQrRecurringConfirmed(d, item.qrCode);
+    });
+  }
+
+  window.openDuplicateQrConfirmForTargets = function(qrList, sourceMode = 'single', pendingSaveAction = null) {
+    const s = window.ProductHistoryState;
+    const uniqueQrs = [];
+    const seen = new Set();
+    (Array.isArray(qrList) ? qrList : [qrList]).forEach(q => {
+      const clean = String(q || '').trim();
+      const low = clean.toLowerCase();
+      if (clean && !seen.has(low)) {
+        seen.add(low);
+        uniqueQrs.push(clean);
+      }
+    });
+    if (uniqueQrs.length === 0) return false;
+
+    const entries = uniqueQrs
+      .map(q => ({
+        qrCode: q,
+        priorRecords: findPriorCompletedRecordsForQr(q, (s.mobileDraft && s.mobileDraft.recordId) || '')
+      }))
+      .filter(ent => ent.priorRecords.length > 0);
+
+    if (entries.length === 0) return false;
+
+    const modalEl = document.getElementById('qrDuplicateConfirmModal');
+    if (s.duplicateQrConfirm && modalEl && modalEl.style && modalEl.style.display === 'flex' && !pendingSaveAction) {
+      const existingKeys = s.duplicateQrConfirm.entries.map(e => String(e.qrCode || '').trim().toLowerCase()).join('|');
+      const incomingKeys = entries.map(e => String(e.qrCode || '').trim().toLowerCase()).join('|');
+      if (existingKeys === incomingKeys) {
+        return true;
+      }
+    }
+
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      try { document.activeElement.blur(); } catch (e) {}
+    }
+
+    s.duplicateQrConfirm = {
+      entries,
+      sourceMode,
+      pendingSaveAction
+    };
+    window.renderDuplicateQrConfirmModal();
+    return true;
+  };
+
+  window.handlePromptDuplicateQrConfirm = function(encodedQr, sourceMode = 'single') {
+    const qrCode = decodeURIComponent(encodedQr || '');
+    return window.openDuplicateQrConfirmForTargets([qrCode], sourceMode, null);
+  };
+
+  window.renderDuplicateQrConfirmModal = function() {
+    const s = window.ProductHistoryState;
+    const dup = s.duplicateQrConfirm;
+    const modal = document.getElementById('qrDuplicateConfirmModal');
+    const content = document.getElementById('qrDuplicateConfirmContent');
+    if (!modal || !content || !dup || !Array.isArray(dup.entries) || dup.entries.length === 0) {
+      if (modal) modal.style.display = 'none';
+      return;
+    }
+
+    if (modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+
+    const totalDupCount = dup.entries.length;
+    const firstEnt = dup.entries[0];
+    const hasPendingSave = Boolean(dup.pendingSaveAction);
+
+    content.innerHTML = `
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid rgba(245, 158, 11, 0.55); border-radius: 8px; padding: 0.75rem 0.9rem; color: #fde68a; font-size: 0.85rem; line-height: 1.5;">
+          ${totalDupCount === 1
+            ? `Mã QR <strong class="font-mono" style="color: #fff; background: #0f172a; padding: 0.12rem 0.45rem; border-radius: 4px; border: 1px solid rgba(245,158,11,0.45);">${firstEnt.qrCode}</strong> đã được input vào hệ thống <strong>${firstEnt.priorRecords.length} lần</strong> trước đây.`
+            : `Phát hiện <strong>${totalDupCount} mã QR</strong> đã từng được input vào hệ thống trước đây.`
+          }
+          <div style="margin-top: 0.35rem; color: #f8fafc; font-weight: 700;">
+            Vui lòng kiểm tra và xác nhận đây là <span style="color: #fbbf24;">"Lỗi phát sinh lại"</span> để hệ thống tự động ghi vào phần <strong>Ghi chú</strong>.
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 230px; overflow-y: auto;">
+          ${dup.entries.map(ent => {
+            const latest = ent.priorRecords[0] || {};
+            return `
+              <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 0.65rem 0.8rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
+                  <span class="font-mono" style="font-weight: 900; color: #38bdf8; font-size: 0.9rem;">${ent.qrCode}</span>
+                  <span style="font-size: 0.72rem; font-weight: 800; color: #fbbf24; background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.4); padding: 0.12rem 0.45rem; border-radius: 99px;">
+                    Đã phát sinh ${ent.priorRecords.length} lần
+                  </span>
+                </div>
+                <div style="font-size: 0.76rem; color: #cbd5e1; margin-top: 0.25rem; line-height: 1.45;">
+                  <div>• Lần gần nhất: <strong>${latest.timestamp || latest.date || '--'}</strong> (${latest.shiftName || (latest.shift === 'NIGHT' ? 'Ca Đêm' : 'Ca Ngày')})</div>
+                  <div>• Công đoạn / Nơi PS: <strong>${latest.stage || '--'}</strong> / <strong>${resolveRecordIssueArea(latest)}</strong> • Line: <strong>${latest.line || '--'}</strong></div>
+                  <div>• Lỗi cũ: <span style="color: #f87171; font-weight: 700;">${latest.defectDesc || '--'}</span> • KQ: <strong style="color: #34d399;">${latest.status || latest.result || '--'}</strong></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(16, 185, 129, 0.45); border-radius: 7px; padding: 0.55rem 0.8rem; font-size: 0.78rem; color: #a7f3d0;">
+          📝 Nội dung tự động ghi vào <strong>Ghi chú</strong>: <strong style="color: #34d399;">"${RECURRING_DEFECT_NOTE}"</strong>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.2rem;">
+          ${totalDupCount === 1 ? `
+            <button
+              type="button"
+              onclick="window.handleOpenQrLifecycleModal('${encodeURIComponent(firstEnt.qrCode)}')"
+              style="padding: 0.55rem 0.85rem; border-radius: 7px; background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+            >
+              🕒 Xem Lịch Sử Cũ
+            </button>
+          ` : ''}
+          <button
+            type="button"
+            onclick="window.handleCancelDuplicateRecurringQr()"
+            style="padding: 0.55rem 0.9rem; border-radius: 7px; background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+          >
+            ✕ ${hasPendingSave ? 'Quay lại kiểm tra' : 'Hủy / Bỏ mã trùng'}
+          </button>
+          <button
+            type="button"
+            id="confirmDuplicateRecurringQrBtn"
+            onclick="window.handleConfirmDuplicateRecurringQr()"
+            style="padding: 0.58rem 1.05rem; border-radius: 7px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: 1px solid #fbbf24; font-weight: 900; font-size: 0.82rem; cursor: pointer; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.4);"
+          >
+            ✅ Xác nhận "Lỗi phát sinh lại"${hasPendingSave ? ' & Lưu' : ''}
+          </button>
+        </div>
+      </div>
+    `;
+
+    modal.style.display = 'flex';
+  };
+
+  window.handleConfirmDuplicateRecurringQr = async function() {
+    const s = window.ProductHistoryState;
+    const dup = s.duplicateQrConfirm;
+    const d = s.mobileDraft;
+    if (!dup || !d) return;
+
+    if (!d.confirmedRecurringMap) d.confirmedRecurringMap = {};
+    dup.entries.forEach(ent => {
+      const low = String(ent.qrCode || '').trim().toLowerCase();
+      if (low) d.confirmedRecurringMap[low] = true;
+    });
+
+    d.note = ensureRecurringNoteText(d.note);
+    const noteEl = document.getElementById('mobileInputNote');
+    if (noteEl) noteEl.value = d.note;
+
+    const pendingAction = dup.pendingSaveAction;
+    s.duplicateQrConfirm = null;
+    const modal = document.getElementById('qrDuplicateConfirmModal');
+    if (modal) modal.style.display = 'none';
+
+    if (window.showToast) {
+      window.showToast('warning', `✅ Đã xác nhận "${RECURRING_DEFECT_NOTE}" và tự động ghi vào phần Ghi chú`);
+    }
+
+    if (pendingAction && pendingAction.type === 'RECEIPT') {
+      await window.handleSaveReceiptInProgress(!!pendingAction.scanNext);
+      return;
+    }
+    if (pendingAction && pendingAction.type === 'COMPLETE') {
+      await window.handleSaveCompletedRepair(pendingAction.statusType || 'OK');
+      return;
+    }
+
+    window.renderProductHistoryView();
+  };
+
+  window.handleCancelDuplicateRecurringQr = function() {
+    const s = window.ProductHistoryState;
+    const dup = s.duplicateQrConfirm;
+    const d = s.mobileDraft;
+    s.duplicateQrConfirm = null;
+
+    const modal = document.getElementById('qrDuplicateConfirmModal');
+    if (modal) modal.style.display = 'none';
+
+    if (dup && d && !dup.pendingSaveAction) {
+      const dupLowers = new Set(dup.entries.map(e => String(e.qrCode || '').trim().toLowerCase()));
+      if (dup.sourceMode === 'batch' && Array.isArray(d.batchQrItems)) {
+        d.batchQrItems = d.batchQrItems.filter(it => !dupLowers.has(String(it.qrCode || '').trim().toLowerCase()));
+      } else if (dup.sourceMode === 'single') {
+        if (dupLowers.has(String(d.qrCode || '').trim().toLowerCase())) {
+          d.qrCode = '';
+          d.scanTime = '';
+          d.scannedAt = '';
+        }
+      }
+      if (!d.confirmedRecurringMap || Object.keys(d.confirmedRecurringMap).length === 0) {
+        d.note = stripRecurringNoteText(d.note);
+      }
+      if (window.showToast) {
+        window.showToast('info', 'Đã bỏ qua mã QR trùng lặp chưa xác nhận');
+      }
+    }
+
+    window.renderProductHistoryView();
+  };
+
+  window.handleCheckQrDuplicatePrompt = function(shouldToastNew = false) {
+    const s = window.ProductHistoryState;
+    if (s.duplicateQrConfirm) return true;
+    const d = s.mobileDraft;
+    if (!d || d.batchMode || d.recordId) return false;
+    const qrVal = (d.qrCode || '').trim();
+    if (!qrVal) return false;
+
+    const inProgress = s.records.find(r =>
+      (r.qrCode || '').trim().toLowerCase() === qrVal.toLowerCase() &&
+      isInProgressRecord(r)
+    );
+    if (inProgress) return false;
+
+    const priorRecords = findPriorCompletedRecordsForQr(qrVal);
+    if (priorRecords.length > 0 && !isQrRecurringConfirmed(d, qrVal)) {
+      window.openDuplicateQrConfirmForTargets([qrVal], 'single', null);
+      return true;
+    }
+    if (shouldToastNew && priorRecords.length === 0 && window.showToast) {
+      window.showToast('info', `Mã QR mới: ${qrVal}`);
+    }
+    return false;
+  };
+
   window.handleClearMobileQr = function() {
-    window.ProductHistoryState.mobileDraft.qrCode = '';
-    window.ProductHistoryState.mobileDraft.scanTime = '';
-    window.ProductHistoryState.mobileDraft.scannedAt = '';
+    const d = window.ProductHistoryState.mobileDraft;
+    const oldLow = (d.qrCode || '').trim().toLowerCase();
+    d.qrCode = '';
+    d.scanTime = '';
+    d.scannedAt = '';
+    if (oldLow && d.confirmedRecurringMap) {
+      delete d.confirmedRecurringMap[oldLow];
+    }
+    if (!d.confirmedRecurringMap || Object.keys(d.confirmedRecurringMap).length === 0) {
+      d.note = stripRecurringNoteText(d.note);
+    }
     const inp = document.getElementById('mobileInputQrCode');
     if (inp) inp.value = '';
     window.renderProductHistoryView();
   };
 
   window.handleCheckQrInputHistory = function() {
-    const qrVal = (window.ProductHistoryState.mobileDraft.qrCode || '').trim();
+    const d = window.ProductHistoryState.mobileDraft;
+    const qrVal = (d.qrCode || '').trim();
     if (!qrVal) return;
 
     // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
     const inProgress = window.ProductHistoryState.records.find(r => 
       (r.qrCode || '').trim().toLowerCase() === qrVal.toLowerCase() &&
-      (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+      isInProgressRecord(r)
     );
     if (inProgress) {
       window.handleEditInMobileDraft(inProgress.id);
       return;
     }
+
+    const prompted = window.handleCheckQrDuplicatePrompt(false);
+    if (prompted) return;
 
     const matches = window.ProductHistoryState.records.filter(r => (r.qrCode || '').toLowerCase().includes(qrVal.toLowerCase()));
     if (matches.length > 0) {
@@ -2986,6 +4180,8 @@
   function resetMobileDraftPreservingContext(d, keepBatchMode = false) {
     const userInfo = getCurrentUserInfo();
     const prev = d || {};
+    const curShiftInfo = getCurrentProductionShiftInfo();
+    window.ProductHistoryState.duplicateQrConfirm = null;
     window.ProductHistoryState.mobileDraft = {
       recordId: '',
       qrCode: '',
@@ -2993,13 +4189,14 @@
       scannedAt: '',
       batchMode: keepBatchMode,
       batchQrItems: [],
+      confirmedRecurringMap: {},
       model: '',
       stage: prev.stage || 'ASSEMBLY',
       workcell: prev.workcell || 'WCA',
       line: prev.line || 'Line 1C',
       issueArea: prev.issueArea || '',
-      date: getTodayDateString(),
-      shift: prev.shift || 'DAY',
+      date: curShiftInfo.prodDate,
+      shift: curShiftInfo.shift,
       repairer: userInfo.fullName,
       repairerUsername: userInfo.username || '',
       receivedBy: '',
@@ -3045,9 +4242,10 @@
 
     const inProgress = s.records.find(r =>
       (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase() &&
-      (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+      isInProgressRecord(r)
     );
-    const existing = inProgress || s.records.find(r => (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase());
+    const priorRecords = findPriorCompletedRecordsForQr(cleaned, inProgress ? inProgress.id : '');
+    const existing = inProgress || priorRecords[0] || s.records.find(r => (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase());
     if (existing) {
       if (!d.model && existing.model) d.model = existing.model;
       if (!d.defectDesc && existing.defectDesc) d.defectDesc = existing.defectDesc;
@@ -3060,7 +4258,14 @@
       inProgressId: inProgress ? inProgress.id : '',
       receivedBy: inProgress ? (inProgress.receivedBy || inProgress.repairer || '') : ''
     });
-    return { added: true, qrCode: cleaned, total: d.batchQrItems.length };
+    return {
+      added: true,
+      qrCode: cleaned,
+      total: d.batchQrItems.length,
+      inProgress,
+      priorRecords,
+      needsRecurringConfirm: !inProgress && priorRecords.length > 0 && !isQrRecurringConfirmed(d, cleaned)
+    };
   }
 
   window.handleToggleBatchQrMode = function(enableBatch) {
@@ -3100,16 +4305,23 @@
     const scannedAtIso = now.toISOString();
     let addedCount = 0;
     let dupCount = 0;
+    const recurringQrsToConfirm = [];
 
     parts.forEach(part => {
       const res = addQrToBatchQueue(part, scanTimeStr, scannedAtIso);
-      if (res.added) addedCount++;
-      else if (res.reason === 'duplicate') dupCount++;
+      if (res.added) {
+        addedCount++;
+        if (res.needsRecurringConfirm) recurringQrsToConfirm.push(res.qrCode);
+      } else if (res.reason === 'duplicate') {
+        dupCount++;
+      }
     });
 
     inp.value = '';
     window.renderProductHistoryView();
-    if (window.showToast) {
+    if (recurringQrsToConfirm.length > 0) {
+      window.openDuplicateQrConfirmForTargets(recurringQrsToConfirm, 'batch', null);
+    } else if (window.showToast) {
       if (addedCount > 0) {
         window.showToast('success', `📦 Đã thêm ${addedCount} mã QR vào danh sách loạt${dupCount > 0 ? ` (bỏ qua ${dupCount} mã trùng)` : ''}`);
       } else if (dupCount > 0) {
@@ -3252,14 +4464,23 @@
   function buildRepairRecordForTarget(d, item, index, now, mode, statusType) {
     const timestamp = formatLocalDateTime(now);
     const nowIso = now.toISOString();
-    const shiftName = d.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
     const targetId = item.inProgressId || (!d.batchMode && d.recordId) || '';
     const existingRec = targetId ? window.ProductHistoryState.records.find(r => r.id === targetId) : null;
     const scanTime = item.scanTime || (existingRec && (existingRec.scanTime || existingRec.timestamp)) || timestamp;
     const scannedAt = item.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || nowIso;
+    const scanDt = parseDateTimeLoose(scanTime) || now;
+    const derivedShift = computeProductionDateAndShiftFromDateObj(scanDt);
+    const effectiveDate = (existingRec && existingRec._manualDateOverride && existingRec.date) ? existingRec.date : derivedShift.prodDate;
+    const effectiveShift = (existingRec && existingRec._manualDateOverride && existingRec.shift) ? existingRec.shift : derivedShift.shift;
+    const shiftName = effectiveShift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm';
     const repInfo = resolveEffectiveRepairerForSave(d);
     const receivedBy = item.receivedBy || d.receivedBy || (existingRec && (existingRec.receivedBy || existingRec.repairer)) || repInfo.repairer;
     const issueAreaVal = (d.issueArea || '').trim() || (existingRec && existingRec.issueArea) || '';
+    const isItemRecurring = !targetId && isQrRecurringConfirmed(d, item.qrCode);
+    const hasBatchRecurringOthers = Boolean(d.confirmedRecurringMap && Object.keys(d.confirmedRecurringMap).length > 0);
+    const noteVal = isItemRecurring
+      ? ensureRecurringNoteText(d.note || '')
+      : (hasBatchRecurringOthers ? stripRecurringNoteText(d.note || '') : (d.note || ''));
 
     if (mode === 'RECEIPT') {
       return {
@@ -3276,9 +4497,10 @@
         workcell: d.workcell || 'WCA',
         line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
         issueArea: issueAreaVal,
-        date: d.date || getTodayDateString(),
-        shift: d.shift || 'DAY',
+        date: effectiveDate,
+        shift: effectiveShift,
         shiftName,
+        ...(existingRec && existingRec._manualDateOverride ? { _manualDateOverride: true } : {}),
         repairer: repInfo.repairer,
         repairerUsername: repInfo.repairerUsername,
         receivedBy,
@@ -3287,7 +4509,7 @@
         action: d.action || '',
         result: 'Đang sửa',
         status: 'Đang sửa',
-        note: d.note || '',
+        note: noteVal,
         timestamp,
         createdAt: (existingRec && existingRec.createdAt) || nowIso
       };
@@ -3328,9 +4550,10 @@
       workcell: d.workcell || 'WCA',
       line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
       issueArea: issueAreaVal,
-      date: d.date || getTodayDateString(),
-      shift: d.shift || 'DAY',
+      date: effectiveDate,
+      shift: effectiveShift,
       shiftName,
+      ...(existingRec && existingRec._manualDateOverride ? { _manualDateOverride: true } : {}),
       repairer: repInfo.repairer,
       repairerUsername: repInfo.repairerUsername,
       receivedBy,
@@ -3339,7 +4562,7 @@
       action: d.action || (statusType === 'SCRAP' ? 'Báo hủy phế phẩm (Scrap)' : 'Đã sửa chữa và kiểm tra lại'),
       result: resultVal,
       status: statusVal,
-      note: d.note || '',
+      note: noteVal,
       timestamp,
       createdAt: (existingRec && existingRec.createdAt) || nowIso
     };
@@ -3369,6 +4592,16 @@
       alert('Vui lòng nhập Nội Dung Lỗi phát sinh của sản phẩm!');
       const inp = document.getElementById('mobileInputDefectDesc');
       if (inp) inp.focus();
+      return;
+    }
+
+    const unconfirmedDup = getUnconfirmedDuplicateItems(d, targets);
+    if (unconfirmedDup.length > 0) {
+      window.openDuplicateQrConfirmForTargets(
+        unconfirmedDup.map(it => it.qrCode),
+        d.batchMode ? 'batch' : 'single',
+        { type: 'RECEIPT', scanNext }
+      );
       return;
     }
 
@@ -3439,7 +4672,19 @@
         if (inp) inp.focus();
         return;
       }
-    } else if (statusType === 'SCRAP') {
+    }
+
+    const unconfirmedDup = getUnconfirmedDuplicateItems(d, targets);
+    if (unconfirmedDup.length > 0) {
+      window.openDuplicateQrConfirmForTargets(
+        unconfirmedDup.map(it => it.qrCode),
+        d.batchMode ? 'batch' : 'single',
+        { type: 'COMPLETE', statusType }
+      );
+      return;
+    }
+
+    if (statusType === 'SCRAP') {
       const label = targets.length > 1
         ? `${targets.length} sản phẩm trong danh sách Quét Loạt`
         : `sản phẩm QR [${targets[0].qrCode}]`;
@@ -3507,6 +4752,11 @@
       if (addedRes.added) {
         playBeepSound();
         triggerVibrate();
+        if (addedRes.needsRecurringConfirm) {
+          window.handleStopCameraScanner();
+          window.openDuplicateQrConfirmForTargets([cleaned], 'batch', null);
+          return true;
+        }
         updateBatchCameraLiveBannerUI();
         if (window.showToast) {
           window.showToast('success', `📦 +1 QR [${cleaned}] ➔ Tổng loạt: ${addedRes.total} mã`);
@@ -3527,7 +4777,7 @@
     // Kiểm tra xem có sản phẩm nào đang sửa dở với mã QR này không
     const inProgress = s.records.find(r =>
       (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase() &&
-      (r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa')
+      isInProgressRecord(r)
     );
     if (inProgress) {
       window.handleEditInMobileDraft(inProgress.id);
@@ -3547,7 +4797,11 @@
       if (existing.line) s.mobileDraft.line = existing.line;
     }
 
+    const priorCompleted = findPriorCompletedRecordsForQr(cleaned);
     window.renderProductHistoryView();
+    if (priorCompleted.length > 0 && !isQrRecurringConfirmed(s.mobileDraft, cleaned)) {
+      window.openDuplicateQrConfirmForTargets([cleaned], 'single', null);
+    }
     return true;
   }
 
@@ -3563,11 +4817,69 @@
     video.setAttribute('autoplay', 'true');
   }
 
-  function updateCameraStatusUI(statusText, showTapBtn = false) {
-    const statusEl = document.getElementById('mobileCameraStatusText');
+  function getCameraTargetConfig(target = 'mobile') {
+    const s = window.ProductHistoryState;
+    if (target === 'summary') {
+      const lk = s.summaryLookup || (s.summaryLookup = {
+        isOpen: false,
+        query: '',
+        isScanning: false,
+        mediaStream: null,
+        cameraZoom: 1,
+        cameraDeviceId: ''
+      });
+      return {
+        target: 'summary',
+        isScanning: () => !!lk.isScanning,
+        setScanning: (v) => { lk.isScanning = !!v; },
+        getStream: () => lk.mediaStream,
+        setStream: (st) => { lk.mediaStream = st; },
+        getZoom: () => lk.cameraZoom || 1,
+        setZoom: (z) => { lk.cameraZoom = z; },
+        getDeviceId: () => lk.cameraDeviceId || '',
+        setDeviceId: (id) => { lk.cameraDeviceId = id || ''; },
+        videoId: 'summaryCameraVideo',
+        statusId: 'summaryCameraStatusText',
+        tapBtnId: 'summaryCameraTapPlayBtn',
+        zoomBtnSelector: '#summaryQrLookupModal button[data-camera-zoom="summary"]',
+        rerender: () => {
+          if (typeof window.renderSummaryQrLookupModalContent === 'function') {
+            window.renderSummaryQrLookupModalContent();
+          }
+        },
+        onDecoded: (rawVal, srcLabel) => handleSummaryQrLookupDecoded(rawVal, srcLabel)
+      };
+    }
+
+    return {
+      target: 'mobile',
+      isScanning: () => !!s.isCameraScanning,
+      setScanning: (v) => { s.isCameraScanning = !!v; },
+      getStream: () => s.mediaStream,
+      setStream: (st) => { s.mediaStream = st; },
+      getZoom: () => s.cameraZoom || 1,
+      setZoom: (z) => { s.cameraZoom = z; },
+      getDeviceId: () => s.cameraDeviceId || '',
+      setDeviceId: (id) => { s.cameraDeviceId = id || ''; },
+      videoId: 'mobileCameraVideo',
+      statusId: 'mobileCameraStatusText',
+      tapBtnId: 'mobileCameraTapPlayBtn',
+      zoomBtnSelector: 'button[onclick="window.handleToggleCameraZoom()"]',
+      rerender: () => { window.renderProductHistoryView(); },
+      onDecoded: (rawVal, srcLabel) => handleQrDecodedSuccess(rawVal, srcLabel)
+    };
+  }
+
+  function updateCameraStatusUIForTarget(target, statusText, showTapBtn = false) {
+    const cfg = getCameraTargetConfig(target);
+    const statusEl = document.getElementById(cfg.statusId);
     if (statusEl && statusText) statusEl.textContent = statusText;
-    const tapBtn = document.getElementById('mobileCameraTapPlayBtn');
+    const tapBtn = document.getElementById(cfg.tapBtnId);
     if (tapBtn) tapBtn.style.display = showTapBtn ? 'flex' : 'none';
+  }
+
+  function updateCameraStatusUI(statusText, showTapBtn = false) {
+    updateCameraStatusUIForTarget('mobile', statusText, showTapBtn);
   }
 
   function buildZXingReader() {
@@ -3631,50 +4943,77 @@
     return null;
   }
 
-  window.handleRetryCameraPlay = async function() {
-    const s = window.ProductHistoryState;
-    const video = document.getElementById('mobileCameraVideo');
+  function stopCameraStreamForTarget(target = 'mobile', skipRerender = false) {
+    const cfg = getCameraTargetConfig(target);
+    cfg.setScanning(false);
+    const stream = cfg.getStream();
+    if (stream) {
+      try {
+        stream.getTracks().forEach(track => track.stop());
+      } catch (e) {}
+      cfg.setStream(null);
+    }
+    if (!skipRerender) {
+      cfg.rerender();
+    }
+  }
+
+  window.handleRetryCameraPlayForTarget = async function(target = 'mobile') {
+    const cfg = getCameraTargetConfig(target);
+    const video = document.getElementById(cfg.videoId);
     if (!video) return;
     prepareVideoElementForIOS(video);
-    if (s.mediaStream && video.srcObject !== s.mediaStream) {
-      video.srcObject = s.mediaStream;
+    const stream = cfg.getStream();
+    if (stream && video.srcObject !== stream) {
+      video.srcObject = stream;
     }
     try {
       await video.play();
-      updateCameraStatusUI(`🎥 Camera đã bật (${video.videoWidth || '?'}×${video.videoHeight || '?'}) — Đưa mã QR vào khung`, false);
+      updateCameraStatusUIForTarget(target, `🎥 Camera đã bật (${video.videoWidth || '?'}×${video.videoHeight || '?'}) — Đưa mã QR vào khung`, false);
     } catch (err) {
-      updateCameraStatusUI('⚠️ Safari chặn tự phát — hãy kiểm tra quyền Camera', true);
+      updateCameraStatusUIForTarget(target, '⚠️ Safari chặn tự phát — hãy kiểm tra quyền Camera', true);
     }
   };
 
-  window.handleToggleCameraZoom = function() {
-    const s = window.ProductHistoryState;
-    s.cameraZoom = s.cameraZoom === 2 ? 1 : 2;
-    const video = document.getElementById('mobileCameraVideo');
+  window.handleRetryCameraPlay = async function() {
+    return window.handleRetryCameraPlayForTarget('mobile');
+  };
+
+  window.handleToggleCameraZoomForTarget = function(target = 'mobile') {
+    const cfg = getCameraTargetConfig(target);
+    const nextZoom = cfg.getZoom() === 2 ? 1 : 2;
+    cfg.setZoom(nextZoom);
+    const video = document.getElementById(cfg.videoId);
     if (video) {
-      video.style.transform = `scale(${s.cameraZoom === 2 ? 1.85 : 1})`;
+      video.style.transform = `scale(${nextZoom === 2 ? 1.85 : 1})`;
     }
     try {
-      if (s.mediaStream) {
-        const track = s.mediaStream.getVideoTracks()[0];
+      const stream = cfg.getStream();
+      if (stream) {
+        const track = stream.getVideoTracks()[0];
         if (track && typeof track.getCapabilities === 'function' && typeof track.applyConstraints === 'function') {
           const caps = track.getCapabilities();
           if (caps && caps.zoom) {
-            const targetZoom = s.cameraZoom === 2 ? Math.min(caps.zoom.max || 2, 2) : (caps.zoom.min || 1);
+            const targetZoom = nextZoom === 2 ? Math.min(caps.zoom.max || 2, 2) : (caps.zoom.min || 1);
             track.applyConstraints({ advanced: [{ zoom: targetZoom }] }).catch(() => {});
           }
         }
       }
     } catch (e) {}
-    const zoomBtns = document.querySelectorAll('button[onclick="window.handleToggleCameraZoom()"]');
-    zoomBtns.forEach(btn => { btn.textContent = `🔍 Zoom ${s.cameraZoom === 2 ? '1x' : '2x'}`; });
+    const zoomBtns = document.querySelectorAll(cfg.zoomBtnSelector);
+    zoomBtns.forEach(btn => { btn.textContent = `🔍 Zoom ${nextZoom === 2 ? '1x' : '2x'}`; });
     if (window.showToast) {
-      window.showToast('info', s.cameraZoom === 2 ? '🔍 Đã bật Zoom 2x để quét tem QR nhỏ' : '🔍 Đã chuyển về Zoom 1x');
+      window.showToast('info', nextZoom === 2 ? '🔍 Đã bật Zoom 2x để quét tem QR nhỏ' : '🔍 Đã chuyển về Zoom 1x');
     }
   };
 
-  window.handleSwitchCameraDevice = async function() {
+  window.handleToggleCameraZoom = function() {
+    window.handleToggleCameraZoomForTarget('mobile');
+  };
+
+  window.handleSwitchCameraDeviceForTarget = async function(target = 'mobile') {
     const s = window.ProductHistoryState;
+    const cfg = getCameraTargetConfig(target);
     try {
       if (navigator.mediaDevices && typeof navigator.mediaDevices.enumerateDevices === 'function') {
         const devs = await navigator.mediaDevices.enumerateDevices();
@@ -3689,25 +5028,35 @@
       return;
     }
 
-    const curIdx = cams.findIndex(c => c.deviceId === s.cameraDeviceId);
+    const curIdx = cams.findIndex(c => c.deviceId === cfg.getDeviceId());
     const nextCam = cams[(curIdx + 1) % cams.length];
-    s.cameraDeviceId = nextCam.deviceId;
-    s.isCameraScanning = false;
-    await window.handleStartCameraForMobileInput(nextCam.deviceId);
+    cfg.setDeviceId(nextCam.deviceId);
+    cfg.setScanning(false);
+    await window.handleStartCameraForTarget(target, nextCam.deviceId);
   };
 
-  window.handleStartCameraForMobileInput = async function(overrideDeviceId = null) {
+  window.handleSwitchCameraDevice = async function() {
+    return window.handleSwitchCameraDeviceForTarget('mobile');
+  };
+
+  window.handleStartCameraForTarget = async function(target = 'mobile', overrideDeviceId = null) {
     const s = window.ProductHistoryState;
-    if (s.isCameraScanning && !overrideDeviceId) return;
+    const cfg = getCameraTargetConfig(target);
+    if (cfg.isScanning() && !overrideDeviceId) return;
+
+    // Đảm bảo chỉ mở 1 luồng camera tại một thời điểm để tránh tranh chấp phần cứng trên Mobile
+    const otherTarget = target === 'mobile' ? 'summary' : 'mobile';
+    stopCameraStreamForTarget(otherTarget, true);
 
     // Kích hoạt AudioContext & render trước khung <video> đồng bộ ngay trong cú chạm để giữ quyền phát của iPhone Safari
     unlockAudioContextForIOS();
 
-    if (s.mediaStream) {
+    const prevStream = cfg.getStream();
+    if (prevStream) {
       try {
-        s.mediaStream.getTracks().forEach(track => track.stop());
+        prevStream.getTracks().forEach(track => track.stop());
       } catch (e) {}
-      s.mediaStream = null;
+      cfg.setStream(null);
     }
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -3719,19 +5068,19 @@
     }
 
     // Dựng trước DOM <video> và kích hoạt gesture đồng bộ cho iOS WebKit trước khi await getUserMedia
-    s.isCameraScanning = true;
-    const existingVid = document.getElementById('mobileCameraVideo');
+    cfg.setScanning(true);
+    const existingVid = document.getElementById(cfg.videoId);
     if (existingVid) existingVid.srcObject = null;
-    window.renderProductHistoryView();
+    cfg.rerender();
 
-    const syncVideo = document.getElementById('mobileCameraVideo');
+    const syncVideo = document.getElementById(cfg.videoId);
     if (syncVideo) {
       prepareVideoElementForIOS(syncVideo);
       try { syncVideo.play().catch(() => {}); } catch (e) {}
     }
 
     try {
-      const targetDeviceId = typeof overrideDeviceId === 'string' && overrideDeviceId ? overrideDeviceId : (s.cameraDeviceId || '');
+      const targetDeviceId = typeof overrideDeviceId === 'string' && overrideDeviceId ? overrideDeviceId : (cfg.getDeviceId() || '');
       const constraintsCandidates = [];
 
       if (targetDeviceId) {
@@ -3765,7 +5114,7 @@
         throw lastErr || new Error('Không mở được Camera');
       }
 
-      if (!s.isCameraScanning) {
+      if (!cfg.isScanning()) {
         try { stream.getTracks().forEach(track => track.stop()); } catch (e) {}
         return;
       }
@@ -3775,7 +5124,7 @@
         const videoTrack = stream.getVideoTracks()[0];
         if (videoTrack) {
           const settings = typeof videoTrack.getSettings === 'function' ? videoTrack.getSettings() : null;
-          if (settings && settings.deviceId) s.cameraDeviceId = settings.deviceId;
+          if (settings && settings.deviceId) cfg.setDeviceId(settings.deviceId);
           if (typeof videoTrack.getCapabilities === 'function' && typeof videoTrack.applyConstraints === 'function') {
             const caps = videoTrack.getCapabilities();
             if (caps && Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
@@ -3790,49 +5139,48 @@
         }
       } catch (e) {}
 
-      s.mediaStream = stream;
+      cfg.setStream(stream);
 
-      let video = document.getElementById('mobileCameraVideo');
+      let video = document.getElementById(cfg.videoId);
       if (!video) {
-        window.renderProductHistoryView();
-        video = document.getElementById('mobileCameraVideo');
+        cfg.rerender();
+        video = document.getElementById(cfg.videoId);
       }
 
-      if (video && s.isCameraScanning) {
+      if (video && cfg.isScanning()) {
         prepareVideoElementForIOS(video);
         video.srcObject = stream;
         try {
           await video.play();
-          updateCameraStatusUI('🎥 Đang quét mã QR / DataMatrix...', false);
+          updateCameraStatusUIForTarget(target, '🎥 Đang quét mã QR / DataMatrix...', false);
         } catch (playErr) {
           console.warn('Video play error on iOS:', playErr);
-          updateCameraStatusUI('⚠️ Chạm vào khung video bên dưới để bật hình ảnh Camera', true);
+          updateCameraStatusUIForTarget(target, '⚠️ Chạm vào khung video bên dưới để bật hình ảnh Camera', true);
         }
-        startScanningLoop(video);
+        startScanningLoop(video, target);
       }
-
     } catch (err) {
       console.error('Lỗi mở camera:', err);
-      s.isCameraScanning = false;
-      window.renderProductHistoryView();
+      cfg.setScanning(false);
+      cfg.rerender();
       alert('Không thể mở Camera: ' + (err && err.message ? err.message : err) + '. Hãy vào Cài đặt Safari/Trình duyệt -> Cấp quyền Camera cho trang web.');
     }
   };
 
-  window.handleStopCameraScanner = function() {
-    const s = window.ProductHistoryState;
-    s.isCameraScanning = false;
-    if (s.mediaStream) {
-      try {
-        s.mediaStream.getTracks().forEach(track => track.stop());
-      } catch (e) {}
-      s.mediaStream = null;
-    }
-    window.renderProductHistoryView();
+  window.handleStartCameraForMobileInput = async function(overrideDeviceId = null) {
+    return window.handleStartCameraForTarget('mobile', overrideDeviceId);
   };
 
-  function startScanningLoop(video) {
-    const s = window.ProductHistoryState;
+  window.handleStopCameraForTarget = function(target = 'mobile', skipRerender = false) {
+    stopCameraStreamForTarget(target, skipRerender);
+  };
+
+  window.handleStopCameraScanner = function(skipRerender = false) {
+    stopCameraStreamForTarget('mobile', !!skipRerender);
+  };
+
+  function startScanningLoop(video, target = 'mobile') {
+    const cfg = getCameraTargetConfig(target);
     let detector = null;
     if (window.BarcodeDetector) {
       try {
@@ -3854,10 +5202,11 @@
       const vw = video.videoWidth;
       const vh = video.videoHeight;
       tickCount++;
+      const curZoom = cfg.getZoom();
 
       // Nếu bật Zoom 2x hoặc tick chẵn: quét vùng trung tâm phóng đại để bắt tem QR nhỏ / bo mạch
-      if (s.cameraZoom === 2 || tickCount % 2 === 0) {
-        const cropRatio = s.cameraZoom === 2 ? 0.5 : 0.65;
+      if (curZoom === 2 || tickCount % 2 === 0) {
+        const cropRatio = curZoom === 2 ? 0.5 : 0.65;
         const cropW = Math.max(1, Math.round(vw * cropRatio));
         const cropH = Math.max(1, Math.round(vh * cropRatio));
         const sx = Math.round((vw - cropW) / 2);
@@ -3881,38 +5230,38 @@
     }
 
     async function scanLoop() {
-      if (!s.isCameraScanning || !video || video.ended) return;
+      if (!cfg.isScanning() || !video || video.ended) return;
 
       try {
         if (video.paused && video.srcObject) {
-          updateCameraStatusUI('⚠️ Chạm vào khung bên dưới để tiếp tục Camera', true);
+          updateCameraStatusUIForTarget(target, '⚠️ Chạm vào khung bên dưới để tiếp tục Camera', true);
         } else if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
           const engines = [
             detector ? 'Native' : '',
             typeof window.jsQR === 'function' ? 'jsQR' : '',
             zxingReader ? 'ZXing' : ''
           ].filter(Boolean).join('+');
-          updateCameraStatusUI(`🎥 ${video.videoWidth}×${video.videoHeight} • Đang quét (${engines || 'Canvas'})`, false);
+          updateCameraStatusUIForTarget(target, `🎥 ${video.videoWidth}×${video.videoHeight} • Đang quét (${engines || 'Canvas'})`, false);
 
           // Engine 1: Native BarcodeDetector (Android Chrome / Desktop Chromium)
           if (detector) {
             const codes = await detector.detect(video);
             if (codes && codes.length > 0 && codes[0].rawValue) {
-              if (handleQrDecodedSuccess(codes[0].rawValue, 'QR')) return;
+              if (cfg.onDecoded(codes[0].rawValue, 'QR')) return;
             }
           }
 
           // Engine 2 & 3: jsQR + ZXing MultiFormatReader (iPhone iOS Safari & Cross-browser)
           const decoded = scanVideoCanvasFrame();
           if (decoded && decoded.data) {
-            if (handleQrDecodedSuccess(decoded.data, decoded.format || 'QR')) return;
+            if (cfg.onDecoded(decoded.data, decoded.format || 'QR')) return;
           }
         }
       } catch (err) {}
 
-      if (s.isCameraScanning) {
+      if (cfg.isScanning()) {
         setTimeout(() => {
-          if (s.isCameraScanning) {
+          if (cfg.isScanning()) {
             requestAnimationFrame(scanLoop);
           }
         }, 90);
@@ -3922,9 +5271,10 @@
     requestAnimationFrame(scanLoop);
   }
 
-  window.handleUploadQrImageForMobile = async function(e) {
-    const file = e.target.files && e.target.files[0];
+  window.handleUploadQrImageForTarget = async function(e, target = 'mobile') {
+    const file = e && e.target && e.target.files && e.target.files[0];
     if (!file) return;
+    const cfg = getCameraTargetConfig(target);
 
     try {
       const img = new Image();
@@ -3937,7 +5287,7 @@
               const detector = new window.BarcodeDetector({ formats: ['qr_code', 'data_matrix', 'code_128', 'ean_13'] });
               const codes = await detector.detect(img);
               if (codes && codes.length > 0 && codes[0].rawValue) {
-                handleQrDecodedSuccess(codes[0].rawValue, 'ảnh QR');
+                cfg.onDecoded(codes[0].rawValue, 'ảnh QR');
                 return;
               }
             } catch (eDet) {}
@@ -3952,7 +5302,7 @@
 
           const decoded = decodeCanvasWithEngines(canvas, ctx, buildZXingReader());
           if (decoded && decoded.data) {
-            handleQrDecodedSuccess(decoded.data, 'ảnh QR');
+            cfg.onDecoded(decoded.data, 'ảnh QR');
             return;
           }
 
@@ -3966,6 +5316,390 @@
     } catch (err) {
       alert('Không thể đọc ảnh: ' + err.message);
     }
+  };
+
+  window.handleUploadQrImageForMobile = async function(e) {
+    return window.handleUploadQrImageForTarget(e, 'mobile');
+  };
+
+  // ==========================================
+  // SCAN QR TRA CỨU TRONG TAB TỔNG HỢP DATA (ADMIN & VIEWER)
+  // ==========================================
+  function handleSummaryQrLookupDecoded(rawValue, sourceLabel = 'QR') {
+    const cleaned = String(rawValue || '').trim();
+    if (!cleaned) return false;
+
+    const s = window.ProductHistoryState;
+    if (!s.summaryLookup) s.summaryLookup = {};
+    s.summaryLookup.query = cleaned;
+    stopCameraStreamForTarget('summary', true);
+    playBeepSound();
+    triggerVibrate();
+
+    const exactCount = (s.records || []).filter(r =>
+      (r.qrCode || '').trim().toLowerCase() === cleaned.toLowerCase()
+    ).length;
+
+    if (window.showToast) {
+      window.showToast(
+        exactCount > 0 ? 'success' : 'warning',
+        exactCount > 0
+          ? `✅ QR [${cleaned}] (${sourceLabel}): ĐÃ ĐƯỢC INPUT (${exactCount} lần)`
+          : `⚠️ QR [${cleaned}] (${sourceLabel}): CHƯA TỪNG ĐƯỢC INPUT trong tab Tổng hợp`
+      );
+    }
+
+    window.renderSummaryQrLookupModalContent();
+    return true;
+  }
+
+  function buildSummaryLookupResultHtml(queryRaw) {
+    const s = window.ProductHistoryState;
+    const allRecords = s.records || [];
+    const q = String(queryRaw || '').trim();
+
+    if (!q) {
+      return `
+        <div style="background: rgba(15, 23, 42, 0.72); border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 8px; padding: 1rem; text-align: center; color: #94a3b8; font-size: 0.84rem; line-height: 1.5;">
+          Quét Camera trực tiếp, chọn ảnh QR, dùng súng bắn mã vạch hoặc nhập mã QR vào ô trên để kiểm tra xem mã này <strong>đã từng được input</strong> trong Tab Tổng hợp hay chưa.
+          <div style="margin-top: 0.35rem; font-size: 0.75rem; color: #64748b;">
+            Hiện có <strong style="color: #38bdf8;">${allRecords.length}</strong> bản ghi lịch sử sửa chữa đang được đồng bộ.
+          </div>
+        </div>
+      `;
+    }
+
+    const qLower = q.toLowerCase();
+    const exactMatches = allRecords
+      .filter(r => (r.qrCode || '').trim().toLowerCase() === qLower)
+      .sort((a, b) => (b.timestamp || b.createdAt || '').localeCompare(a.timestamp || a.createdAt || ''));
+
+    if (exactMatches.length > 0) {
+      const latest = exactMatches[0];
+      const matchedQr = (latest.qrCode || q).trim();
+      const latestStatus = latest.status || latest.result || 'Input Line';
+      const isPending = isInProgressRecord(latest);
+      const isScrap = latestStatus === 'Hủy (Scrap)' || latest.result === 'Hủy (Scrap)';
+      const stColor = isPending ? '#fbbf24' : (isScrap ? '#f87171' : '#34d399');
+      const qrBoxHtml = renderLifecycleQrBoxHtml(matchedQr, 96);
+
+      return `
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div style="background: rgba(16, 185, 129, 0.14); border: 1.5px solid rgba(16, 185, 129, 0.55); border-radius: 9px; padding: 0.8rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 220px;">
+              <div style="font-weight: 900; font-size: 0.95rem; color: #34d399; display: flex; align-items: center; gap: 0.35rem;">
+                <span>✅ ĐÃ ĐƯỢC INPUT TRONG TAB TỔNG HỢP</span>
+                <span style="background: rgba(16, 185, 129, 0.25); border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7; padding: 0.1rem 0.45rem; border-radius: 99px; font-size: 0.75rem;">
+                  ${exactMatches.length} lần
+                </span>
+              </div>
+              <div style="margin-top: 0.35rem; font-size: 0.8rem; color: #e2e8f0; line-height: 1.5;">
+                <div>• Mã QR: <strong class="font-mono" style="color: #38bdf8;">${matchedQr}</strong> • Model: <strong>${latest.model || '--'}</strong></div>
+                <div>• Hiện trạng mới nhất: <strong style="color: ${stColor};">${latestStatus}</strong> (${latest.result || '--'})</div>
+                <div>• Công đoạn / Nơi PS: <strong>${latest.stage || '--'}</strong> / <strong>${resolveRecordIssueArea(latest)}</strong> • ${latest.workcell || 'WCA'} - <strong>${latest.line || '--'}</strong></div>
+                <div>• Ngày / Ca: <strong>${latest.date || '--'}</strong> (${latest.shiftName || (latest.shift === 'NIGHT' ? 'Ca Đêm' : 'Ca Ngày')}) • Lần cuối: <strong>${latest.timestamp || '--'}</strong></div>
+                <div>• KTV: <strong>${latest.repairer || '--'}</strong> • Lỗi: <span style="color: #f87171; font-weight: 700;">${latest.defectDesc || '--'}</span></div>
+                ${(latest.note || '').trim() ? `<div>• Ghi chú: <span style="color: #fbbf24; font-weight: 800;">📌 ${(latest.note || '').trim()}</span></div>` : ''}
+              </div>
+            </div>
+            ${qrBoxHtml}
+          </div>
+
+          <div style="max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem;">
+            ${exactMatches.slice(0, 5).map((m, idx) => `
+              <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 0.5rem 0.7rem; font-size: 0.75rem; color: #cbd5e1; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                <div>
+                  <strong style="color: #38bdf8;">Lần ${exactMatches.length - idx}:</strong>
+                  <span>${m.stage || '--'} (${resolveRecordIssueArea(m)}) • ${m.line || '--'}</span> —
+                  <span style="color: #f87171;">${m.defectDesc || '--'}</span>
+                  ${(m.note || '').trim() ? `<span style="color: #fbbf24; font-weight: 700;"> [📌 ${m.note.trim()}]</span>` : ''}
+                </div>
+                <div style="text-align: right; color: #94a3b8;">
+                  <strong style="color: ${isInProgressRecord(m) ? '#fbbf24' : '#34d399'};">${m.result || m.status || 'OK'}</strong> • ${m.timestamp || m.date || ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;">
+            <button
+              type="button"
+              onclick="window.handleCloseSummaryQrLookupModal(); window.handleOpenQrLifecycleModal('${encodeURIComponent(matchedQr)}');"
+              style="padding: 0.5rem 0.9rem; border-radius: 7px; background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.55); font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+            >
+              🕒 Xem Dòng Thời Gian Chi Tiết
+            </button>
+            <button
+              type="button"
+              onclick="window.handleFilterSummaryByScannedQr('${encodeURIComponent(matchedQr)}')"
+              style="padding: 0.5rem 0.95rem; border-radius: 7px; background: #0284c7; color: #fff; border: none; font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+            >
+              🎯 Lọc Bảng Theo QR Này
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Không khớp chính xác: kiểm tra gợi ý khớp gần đúng (contains) nếu có
+    const partialQrs = Array.from(new Set(
+      allRecords
+        .filter(r => (r.qrCode || '').toLowerCase().includes(qLower))
+        .map(r => (r.qrCode || '').trim())
+        .filter(Boolean)
+    )).slice(0, 6);
+
+    return `
+      <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+        <div style="background: rgba(239, 68, 68, 0.12); border: 1.5px solid rgba(239, 68, 68, 0.5); border-radius: 9px; padding: 0.85rem 0.95rem;">
+          <div style="font-weight: 900; font-size: 0.95rem; color: #f87171;">
+            ❌ CHƯA TỪNG ĐƯỢC INPUT TRONG TAB TỔNG HỢP DATA
+          </div>
+          <div style="margin-top: 0.3rem; font-size: 0.82rem; color: #e2e8f0; line-height: 1.5;">
+            Mã QR <strong class="font-mono" style="color: #fff; background: #0f172a; padding: 0.12rem 0.45rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);">${q}</strong> chưa có bản ghi nào trong <strong>${allRecords.length} bản ghi</strong> hiện tại của hệ thống.
+          </div>
+        </div>
+
+        ${partialQrs.length > 0 ? `
+          <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 7px; padding: 0.65rem 0.8rem;">
+            <div style="font-size: 0.76rem; font-weight: 800; color: #fbbf24; margin-bottom: 0.35rem;">💡 Gợi ý mã QR gần giống đã từng input:</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+              ${partialQrs.map(pq => `
+                <button
+                  type="button"
+                  onclick="window.handlePickPartialLookupQr('${encodeURIComponent(pq)}')"
+                  style="font-family: monospace; font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 5px; background: #0f172a; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); cursor: pointer;"
+                >
+                  ${pq}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="display: flex; justify-content: flex-end;">
+          <button
+            type="button"
+            onclick="window.handleStartNewInputFromLookup('${encodeURIComponent(q)}')"
+            style="padding: 0.5rem 0.9rem; border-radius: 7px; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+          >
+            📱 Chuyển sang Nhập Lỗi Mới cho QR này
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.renderSummaryQrLookupModalContent = function() {
+    const s = window.ProductHistoryState;
+    const lk = s.summaryLookup || (s.summaryLookup = {
+      isOpen: false, query: '', isScanning: false, mediaStream: null, cameraZoom: 1, cameraDeviceId: ''
+    });
+    const modal = document.getElementById('summaryQrLookupModal');
+    const content = document.getElementById('summaryQrLookupContent');
+    if (!modal || !content) return;
+
+    if (modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+
+    const activeVideo = document.getElementById('summaryCameraVideo');
+    const keepVideoAlive = Boolean(lk.isScanning && lk.mediaStream && activeVideo && activeVideo.srcObject === lk.mediaStream);
+    if (keepVideoAlive) {
+      const box = document.getElementById('summaryLookupResultBox');
+      if (box) box.innerHTML = buildSummaryLookupResultHtml(lk.query);
+      return;
+    }
+
+    const escQ = (lk.query || '').replace(/"/g, '&quot;');
+    content.innerHTML = `
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+          ${!lk.isScanning ? `
+            <button
+              type="button"
+              onclick="window.handleStartCameraForTarget('summary')"
+              style="flex: 2; min-width: 190px; padding: 0.6rem 0.85rem; border-radius: 8px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border: 1px solid #38bdf8; font-weight: 900; font-size: 0.85rem; cursor: pointer;"
+            >
+              📷 BẬT CAMERA QUÉT QR TRA CỨU
+            </button>
+          ` : `
+            <button
+              type="button"
+              onclick="window.handleStopCameraForTarget('summary')"
+              style="flex: 2; min-width: 180px; padding: 0.6rem 0.85rem; border-radius: 8px; background: #dc2626; color: #fff; border: none; font-weight: 900; font-size: 0.85rem; cursor: pointer;"
+            >
+              ⏹️ DỪNG CAMERA
+            </button>
+            <button
+              type="button"
+              data-camera-zoom="summary"
+              onclick="window.handleToggleCameraZoomForTarget('summary')"
+              style="padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.5); font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+            >
+              🔍 Zoom ${lk.cameraZoom === 2 ? '1x' : '2x'}
+            </button>
+            <button
+              type="button"
+              onclick="window.handleSwitchCameraDeviceForTarget('summary')"
+              style="padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.5); font-weight: 800; font-size: 0.8rem; cursor: pointer;"
+            >
+              🔄 Đổi Cam
+            </button>
+          `}
+
+          <label style="flex: 1; min-width: 150px; padding: 0.6rem 0.75rem; border-radius: 8px; background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2); font-weight: 800; font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; margin: 0;">
+            <span>🖼️ Chọn Ảnh QR</span>
+            <input type="file" accept="image/*" style="display: none;" onchange="window.handleUploadQrImageForTarget(event, 'summary')" />
+          </label>
+        </div>
+
+        ${lk.isScanning ? `
+          <div id="summaryCameraContainer" style="background: #000; border-radius: 10px; padding: 0.5rem; border: 2px solid #38bdf8; text-align: center;">
+            <div style="position: relative; width: 100%; max-height: 250px; overflow: hidden; border-radius: 8px; background: #0f172a;">
+              <video id="summaryCameraVideo" autoplay playsinline webkit-playsinline muted style="width: 100%; height: 240px; object-fit: cover; display: block; transition: transform 0.2s ease; transform: scale(${lk.cameraZoom === 2 ? 1.85 : 1});"></video>
+              <button
+                type="button"
+                id="summaryCameraTapPlayBtn"
+                onclick="window.handleRetryCameraPlayForTarget('summary')"
+                style="display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.78); border: none; color: #38bdf8; font-weight: 900; font-size: 0.9rem; cursor: pointer; align-items: center; justify-content: center; flex-direction: column; gap: 0.35rem; z-index: 3;"
+              >
+                <span style="font-size: 1.6rem;">▶️</span>
+                <span>Chạm để bật Camera</span>
+              </button>
+            </div>
+            <div id="summaryCameraStatusText" style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; margin-top: 0.35rem;">
+              🎥 Đang khởi tạo Camera tra cứu...
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+          <input
+            type="text"
+            id="summaryLookupManualInput"
+            class="font-mono"
+            placeholder="Quét súng barcode hoặc nhập mã QR để kiểm tra lịch sử..."
+            value="${escQ}"
+            oninput="window.handleSummaryLookupInputChange(this.value)"
+            onkeydown="if(event.key === 'Enter') { event.preventDefault(); window.handleSubmitSummaryLookup(); }"
+            style="flex: 1; min-width: 210px; padding: 0.55rem 0.8rem; font-size: 0.9rem; font-weight: 700; background: #0b1329; color: #38bdf8; border: 1.5px solid #38bdf8; border-radius: 8px; outline: none;"
+          />
+          ${lk.query ? `
+            <button
+              type="button"
+              onclick="window.handleSummaryLookupInputChange('', true)"
+              style="padding: 0 0.7rem; border-radius: 8px; background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.4); font-weight: 800; cursor: pointer;"
+              title="Xóa mã đang tra cứu"
+            >
+              ✕
+            </button>
+          ` : ''}
+          <button
+            type="button"
+            onclick="window.handleSubmitSummaryLookup()"
+            style="padding: 0.55rem 0.95rem; border-radius: 8px; background: #0284c7; color: #fff; border: none; font-weight: 800; font-size: 0.82rem; cursor: pointer;"
+          >
+            🔍 Tra Cứu
+          </button>
+        </div>
+
+        <div id="summaryLookupResultBox">
+          ${buildSummaryLookupResultHtml(lk.query)}
+        </div>
+      </div>
+    `;
+  };
+
+  window.handleOpenSummaryQrLookupModal = function(resetQuery = false) {
+    const s = window.ProductHistoryState;
+    if (!s.summaryLookup) {
+      s.summaryLookup = { isOpen: false, query: '', isScanning: false, mediaStream: null, cameraZoom: 1, cameraDeviceId: '' };
+    }
+    s.summaryLookup.isOpen = true;
+    if (resetQuery) s.summaryLookup.query = '';
+    const modal = document.getElementById('summaryQrLookupModal');
+    if (!modal) return;
+    if (modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+    window.renderSummaryQrLookupModalContent();
+    modal.style.display = 'flex';
+    setTimeout(() => {
+      const inp = document.getElementById('summaryLookupManualInput');
+      if (inp && !s.summaryLookup.isScanning) inp.focus();
+    }, 80);
+  };
+
+  window.handleCloseSummaryQrLookupModal = function() {
+    const s = window.ProductHistoryState;
+    if (s.summaryLookup) {
+      s.summaryLookup.isOpen = false;
+    }
+    stopCameraStreamForTarget('summary', true);
+    const modal = document.getElementById('summaryQrLookupModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.handleSummaryLookupInputChange = function(value, resetInputDom = false) {
+    const s = window.ProductHistoryState;
+    if (!s.summaryLookup) s.summaryLookup = {};
+    s.summaryLookup.query = String(value || '');
+    if (resetInputDom) {
+      window.renderSummaryQrLookupModalContent();
+      return;
+    }
+    const resultBox = document.getElementById('summaryLookupResultBox');
+    if (resultBox) {
+      resultBox.innerHTML = buildSummaryLookupResultHtml(s.summaryLookup.query);
+    }
+  };
+
+  window.handleSubmitSummaryLookup = function() {
+    const inp = document.getElementById('summaryLookupManualInput');
+    const val = inp ? inp.value : ((window.ProductHistoryState.summaryLookup && window.ProductHistoryState.summaryLookup.query) || '');
+    handleSummaryQrLookupDecoded(val, 'nhập/quét QR');
+  };
+
+  window.handlePickPartialLookupQr = function(encodedQr) {
+    const qrCode = decodeURIComponent(encodedQr || '');
+    const s = window.ProductHistoryState;
+    if (!s.summaryLookup) s.summaryLookup = {};
+    s.summaryLookup.query = qrCode;
+    window.renderSummaryQrLookupModalContent();
+  };
+
+  window.handleFilterSummaryByScannedQr = function(encodedQr) {
+    const qrCode = decodeURIComponent(encodedQr || '').trim();
+    window.handleCloseSummaryQrLookupModal();
+    window.ProductHistoryState.scannedQrFilter = qrCode;
+    window.ProductHistoryState.activeSubView = 'summary';
+    window.renderProductHistoryView();
+    if (window.showToast && qrCode) {
+      window.showToast('info', `🎯 Đang lọc bảng theo mã QR: ${qrCode}`);
+    }
+  };
+
+  window.handleClearScannedQrFilter = function() {
+    window.ProductHistoryState.scannedQrFilter = '';
+    window.renderProductHistoryView();
+  };
+
+  window.handleStartNewInputFromLookup = function(encodedQr) {
+    const qrCode = decodeURIComponent(encodedQr || '').trim();
+    window.handleCloseSummaryQrLookupModal();
+    if (!canUserInputData()) {
+      showRequireAuthModal();
+      return;
+    }
+    const s = window.ProductHistoryState;
+    const now = new Date();
+    resetMobileDraftPreservingContext(s.mobileDraft, false);
+    s.mobileDraft.qrCode = qrCode;
+    s.mobileDraft.scanTime = formatLocalDateTime(now);
+    s.mobileDraft.scannedAt = now.toISOString();
+    s.activeSubView = 'input';
+    window.renderProductHistoryView();
   };
 
   // ==========================================
@@ -3990,6 +5724,10 @@
     s.selectedStatus = 'ALL';
     s.searchKeyword = '';
     s.scannedQrFilter = '';
+    s.selectedInlineRowIds = [];
+    s.inlineEditingRowIds = [];
+    s.inlineEditDraftMap = {};
+    s.inlineEditFocusField = '';
     window.renderProductHistoryView();
     if (window.showToast) window.showToast('info', 'Đã đặt lại toàn bộ bộ lọc');
   };
@@ -4760,26 +6498,29 @@
   ];
 
   function buildRepairExportMatrix(rows) {
-    return (rows || []).map((r, idx) => [
-      String(idx + 1),
-      r.model || '',
-      r.qrCode || '',
-      r.defectDesc || '',
-      r.rootCause || '',
-      r.action || '',
-      r.result || '',
-      r.status || '',
-      r.stage || '',
-      r.workcell || 'WCA',
-      r.line || '',
-      r.date || '',
-      r.shiftName || (r.shift === 'DAY' ? 'Ca Ngày' : 'Ca Đêm'),
-      r.repairer || '',
-      r.note || '',
-      r.scanTime || r.timestamp || '',
-      r.completedTime || r.statusUpdatedAt || '',
-      r.timestamp || ''
-    ]);
+    return (rows || []).map((r, idx) => {
+      const prodMeta = resolveRecordProductionDateShift(r);
+      return [
+        String(idx + 1),
+        r.model || '',
+        r.qrCode || '',
+        r.defectDesc || '',
+        r.rootCause || '',
+        r.action || '',
+        r.result || '',
+        r.status || '',
+        r.stage || '',
+        r.workcell || 'WCA',
+        r.line || '',
+        prodMeta.prodDate !== '--' ? prodMeta.prodDate : (r.date || ''),
+        prodMeta.shiftName,
+        r.repairer || '',
+        r.note || '',
+        r.scanTime || r.timestamp || '',
+        r.completedTime || r.statusUpdatedAt || '',
+        r.timestamp || ''
+      ];
+    });
   }
 
   window.handleExportRepairCsv = function() {

@@ -16,6 +16,7 @@ import sys
 import threading
 import time
 
+from datetime import datetime, timedelta
 from sync_service import sync_datamass
 
 PORT = 8088
@@ -575,6 +576,23 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             err_data = {'success': False, 'error': str(e)}
             self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
 
+    @staticmethod
+    def _resolve_repair_prod_date_shift(r):
+        if r.get('_manualDateOverride') and r.get('date'):
+            sh = 'NIGHT' if str(r.get('shift', 'DAY')).upper() == 'NIGHT' else 'DAY'
+            return str(r.get('date', '')), str(r.get('shiftName') or ('Ca Đêm' if sh == 'NIGHT' else 'Ca Ngày'))
+        ts_str = str(r.get('scanTime') or r.get('timestamp') or r.get('completedTime') or '').strip()
+        if ts_str:
+            for fmt in ('%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M', '%Y-%m-%dT%H:%M:%S'):
+                try:
+                    dt = datetime.strptime(ts_str[:19], fmt)
+                    prod_dt = dt - timedelta(days=1) if dt.hour < 8 else dt
+                    shift_name = 'Ca Ngày' if 8 <= dt.hour < 20 else 'Ca Đêm'
+                    return prod_dt.strftime('%Y-%m-%d'), shift_name
+                except Exception:
+                    pass
+        return str(r.get('date', '')), str(r.get('shiftName', r.get('shift', '')))
+
     def handle_api_export_repair_history_sheet(self):
         file_path = os.path.join(WORKSPACE_DIR, 'product_repair_history.json')
         records = []
@@ -597,6 +615,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
         for idx, r in enumerate(records):
             scan_time = str(r.get('scanTime') or r.get('timestamp') or '')
             ok_or_status_time = str(r.get('completedTime') or r.get('statusUpdatedAt') or '')
+            eff_date, eff_shift_name = self._resolve_repair_prod_date_shift(r)
             row = [
                 str(idx + 1),
                 str(r.get('model', '')).replace('"', '""'),
@@ -609,8 +628,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 str(r.get('stage', '')).replace('"', '""'),
                 str(r.get('workcell', 'WCA')).replace('"', '""'),
                 str(r.get('line', '')).replace('"', '""'),
-                str(r.get('date', '')).replace('"', '""'),
-                str(r.get('shiftName', r.get('shift', ''))).replace('"', '""'),
+                eff_date.replace('"', '""'),
+                eff_shift_name.replace('"', '""'),
                 str(r.get('repairer', '')).replace('"', '""'),
                 str(r.get('note', '')).replace('"', '""'),
                 scan_time.replace('"', '""'),
