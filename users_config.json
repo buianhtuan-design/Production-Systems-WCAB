@@ -99,11 +99,16 @@
     "employeeId": "11627",
     "position": "Line leader",
     "team": "Team Assembly",
-    "role": "viewer",
+    "role": "ktv",
     "password": "Anh270498",
     "status": "active",
     "description": "Line leader - Team Assembly",
-    "createdAt": "2026-12-01T06:55:15.634Z"
+    "createdAt": "2026-12-01T06:55:15.634Z",
+    "roles": [
+      "ktv",
+      "viewer"
+    ],
+    "updatedAt": "2026-12-02T08:33:26.244Z"
   },
   {
     "username": "Vantrang",
