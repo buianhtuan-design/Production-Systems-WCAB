@@ -138,6 +138,7 @@
       stage: 'ASSEMBLY',
       workcell: 'WCA',
       line: 'Line 1C',
+      issueArea: '',
       date: getTodayDateString(),
       shift: 'DAY',
       repairer: '',
@@ -153,6 +154,7 @@
 
     // Bộ lọc cho chế độ Tổng hợp (Admin & Viewer)
     selectedStage: 'ALL',
+    selectedIssueArea: 'ALL',
     selectedWorkcell: 'ALL',
     selectedDate: '',
     selectedShift: 'ALL',
@@ -201,11 +203,32 @@
     'Line Support'
   ];
 
-  // Danh sách tất cả các Line đầy đủ (dùng cho filter & select)
+  // Danh sách các Line đầy đủ (dùng cho filter & select)
   const LINE_OPTIONS = [
     ...HARD_TEST_LINES,
     ...ASSEMBLY_LINES
   ];
+
+  // Danh sách Khu vực / Nơi phát sinh (kèm hỗ trợ nhập tự do)
+  const ISSUE_AREA_OPTIONS = [
+    'SMD',
+    'DIP',
+    'Assembly',
+    'Hard Test',
+    'Long Test',
+    'Test Room',
+    'QC',
+    'PKG',
+    'MB',
+    'Kho'
+  ];
+
+  function resolveRecordIssueArea(r) {
+    if (!r) return '--';
+    const explicit = (r.issueArea || '').trim();
+    if (explicit) return explicit;
+    return (r.stage || '').trim() || '--';
+  }
 
   // Gợi ý nhanh các lỗi phổ biến (Quick Touch Chips 1 chạm cho điện thoại)
   const COMMON_DEFECTS = [
@@ -880,6 +903,10 @@
     const s = window.ProductHistoryState;
     return s.records.filter(r => {
       if (s.selectedStage !== 'ALL' && (r.stage || '') !== s.selectedStage) return false;
+      if (s.selectedIssueArea && s.selectedIssueArea !== 'ALL') {
+        const recArea = resolveRecordIssueArea(r).toLowerCase();
+        if (recArea !== String(s.selectedIssueArea).trim().toLowerCase()) return false;
+      }
       if (s.selectedWorkcell !== 'ALL' && (r.workcell || '').toUpperCase() !== s.selectedWorkcell.toUpperCase()) return false;
       if (s.selectedDate && (r.date || '') !== s.selectedDate) return false;
       if (s.selectedShift !== 'ALL' && (r.shift || '') !== s.selectedShift) return false;
@@ -898,6 +925,7 @@
         const kw = s.searchKeyword.toLowerCase();
         const match = (r.model || '').toLowerCase().includes(kw)
           || (r.qrCode || '').toLowerCase().includes(kw)
+          || (r.issueArea || '').toLowerCase().includes(kw)
           || (r.defectDesc || '').toLowerCase().includes(kw)
           || (r.rootCause || '').toLowerCase().includes(kw)
           || (r.action || '').toLowerCase().includes(kw)
@@ -908,32 +936,66 @@
     });
   }
 
+  function isPendingRepairRecord(r) {
+    if (!r) return false;
+    return r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa' || r.status === 'Chờ test lại';
+  }
+
+  function buildQrOccurrenceCountMap(records) {
+    const map = {};
+    (records || []).forEach(r => {
+      const qr = (r.qrCode || '').trim().toLowerCase();
+      if (!qr) return;
+      map[qr] = (map[qr] || 0) + 1;
+    });
+    return map;
+  }
+
   function computeSummaryKpis(records) {
     const total = records.length;
     const uniqueQrs = new Set(records.map(r => (r.qrCode || '').trim()).filter(Boolean)).size;
-    const okCount = records.filter(r => (r.result === 'OK' || r.status === 'Input Line') && r.result !== 'Đang sửa' && r.status !== 'Đang sửa' && r.result !== 'Hủy (Scrap)').length;
-    const pendingCount = records.filter(r => r.result === 'Đang sửa' || r.result === 'Chờ linh kiện' || r.status === 'Đang sửa' || r.status === 'Chờ test lại').length;
+    const okCount = records.filter(r => (r.result === 'OK' || r.status === 'Input Line') && !isPendingRepairRecord(r) && r.result !== 'Hủy (Scrap)').length;
+    const pendingRecords = records
+      .filter(isPendingRepairRecord)
+      .slice()
+      .sort((a, b) => (b.scanTime || b.timestamp || '').localeCompare(a.scanTime || a.timestamp || ''));
+    const pendingCount = pendingRecords.length;
     const ngCount = records.filter(r => r.result === 'NG' || r.result === 'Hủy (Scrap)' || r.result === 'Hủy' || r.status === 'Hủy (Scrap)').length;
     const passRate = total > 0 ? Math.round((okCount / total) * 100) : 100;
-    return { total, uniqueQrs, okCount, pendingCount, ngCount, passRate };
+    return { total, uniqueQrs, okCount, pendingCount, pendingRecords, ngCount, passRate };
   }
 
   function computeAnalyticsData(records) {
-    const stageMap = {};
-    records.forEach(r => {
-      const st = r.stage || 'Chưa gán';
-      stageMap[st] = (stageMap[st] || 0) + 1;
-    });
+    const aggregateBy = (getKey) => {
+      const map = {};
+      records.forEach(r => {
+        const key = getKey(r);
+        if (!map[key]) {
+          map[key] = { name: key, count: 0, qrSet: new Set(), pendingCount: 0 };
+        }
+        map[key].count += 1;
+        const qr = (r.qrCode || '').trim().toLowerCase();
+        if (qr) map[key].qrSet.add(qr);
+        if (isPendingRepairRecord(r)) map[key].pendingCount += 1;
+      });
+      return Object.values(map)
+        .map(item => ({
+          name: item.name,
+          count: item.count,
+          uniqueQrs: item.qrSet.size,
+          pendingCount: item.pendingCount
+        }))
+        .sort((a, b) => b.count - a.count || b.uniqueQrs - a.uniqueQrs || a.name.localeCompare(b.name));
+    };
 
-    const defectMap = {};
-    records.forEach(r => {
-      const d = (r.defectDesc || 'Khác').trim();
-      defectMap[d] = (defectMap[d] || 0) + 1;
+    const stageList = aggregateBy(r => (r.stage || 'Chưa gán').trim() || 'Chưa gán');
+    const lineList = aggregateBy(r => (r.line || 'Chưa gán').trim() || 'Chưa gán');
+    const modelList = aggregateBy(r => (r.model || 'Chưa chọn Model').trim() || 'Chưa chọn Model');
+    const causeList = aggregateBy(r => {
+      const rc = (r.rootCause || '').trim();
+      return rc || 'Chưa xác định';
     });
-    const topDefects = Object.entries(defectMap)
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 5);
+    const defectList = aggregateBy(r => (r.defectDesc || 'Khác').trim() || 'Khác');
 
     const wcaCount = records.filter(r => (r.workcell || '').toUpperCase() === 'WCA').length;
     const wcbCount = records.filter(r => (r.workcell || '').toUpperCase() === 'WCB').length;
@@ -944,7 +1006,17 @@
       repairerMap[rep] = (repairerMap[rep] || 0) + 1;
     });
 
-    return { stageMap, topDefects, wcaCount, wcbCount, repairerMap };
+    return {
+      stageList,
+      lineList,
+      modelList,
+      causeList,
+      defectList,
+      topDefects: defectList.slice(0, 5),
+      wcaCount,
+      wcbCount,
+      repairerMap
+    };
   }
 
   // Chuyển đổi giữa 2 chức năng (Chế độ Người nhập data vs Admin & Viewer)
@@ -1001,10 +1073,18 @@
       s._lastAuthIdentityKey = authIdentityKey;
     }
 
-    // Đảm bảo không trùng modal timeline khi render lại container
+    // Bảo toàn modal timeline đang mở nếu có sự kiện re-render đồng bộ ngầm và tránh trùng ID trên body
     const staleLifecycleModal = document.getElementById('qrLifecycleModal');
+    const openLifecycleQr = (staleLifecycleModal && staleLifecycleModal.style && staleLifecycleModal.style.display === 'flex')
+      ? (document.getElementById('lifecycleQrCodeText')?.textContent || '').trim()
+      : '';
     if (staleLifecycleModal && staleLifecycleModal.parentNode === document.body) {
       staleLifecycleModal.remove();
+    }
+    const stalePickerModal = document.getElementById('pendingQrPickerModal');
+    const wasPickerOpen = Boolean(stalePickerModal && stalePickerModal.style && stalePickerModal.style.display === 'flex');
+    if (stalePickerModal && stalePickerModal.parentNode === document.body) {
+      stalePickerModal.remove();
     }
 
     container.innerHTML = `
@@ -1098,11 +1178,11 @@
 
       </div>
 
-      <!-- MODAL XEM DÒNG THỜI GIAN VÒNG ĐỜI (TIMELINE LIFECYCLE) -->
+      <!-- MODAL XEM DÒNG THỜI GIAN VÒNG ĐỜI (TIMELINE LIFECYCLE) + MÃ QR TRA CỨU -->
       <div id="qrLifecycleModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; align-items: center; justify-content: center; padding: 0.75rem;">
-        <div class="modal-card" style="background: #1e293b; border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px; width: 100%; max-width: 600px; max-height: 85vh; overflow-y: auto; box-shadow: 0 15px 35px rgba(0,0,0,0.6); padding: 1.25rem;">
+        <div class="modal-card" style="background: #1e293b; border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 12px; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; box-shadow: 0 15px 35px rgba(0,0,0,0.6); padding: 1.25rem;">
           <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem; margin-bottom: 1rem;">
-            <div style="font-weight: 800; font-size: 1rem; color: #38bdf8; display: flex; align-items: center; gap: 0.4rem;">
+            <div style="font-weight: 800; font-size: 1rem; color: #38bdf8; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
               <span>🕒 DÒNG THỜI GIAN SỬA CHỮA:</span>
               <span id="lifecycleQrCodeText" class="font-mono" style="color: #f8fafc; background: #0f172a; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.3);"></span>
             </div>
@@ -1112,6 +1192,19 @@
           <div style="margin-top: 1rem; text-align: right;">
             <button type="button" class="btn btn-secondary" onclick="window.handleCloseQrLifecycleModal()" style="padding: 0.45rem 1rem; border-radius: 6px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;">Đóng</button>
           </div>
+        </div>
+      </div>
+
+      <!-- MODAL CHỌN NHANH SẢN PHẨM ĐANG SỬA / CHỜ LINH KIỆN -->
+      <div id="pendingQrPickerModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; align-items: center; justify-content: center; padding: 0.75rem;">
+        <div class="modal-card" style="background: #1e293b; border: 1.5px solid rgba(251, 191, 36, 0.55); border-radius: 12px; width: 100%; max-width: 640px; max-height: 85vh; overflow-y: auto; box-shadow: 0 15px 35px rgba(0,0,0,0.6); padding: 1.25rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem; margin-bottom: 0.85rem;">
+            <div style="font-weight: 800; font-size: 1rem; color: #fbbf24; display: flex; align-items: center; gap: 0.4rem;">
+              <span>⏳ DANH SÁCH MÃ QR ĐANG SỬA / CHỜ LINH KIỆN</span>
+            </div>
+            <button type="button" onclick="window.handleClosePendingQrPickerModal()" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer; padding: 0.2rem 0.5rem;">✕</button>
+          </div>
+          <div id="pendingQrPickerContent"></div>
         </div>
       </div>
 
@@ -1134,6 +1227,13 @@
 
     // Khởi tạo các event sau khi HTML mount
     setupMobileInputEvents();
+
+    // Khôi phục modal tra cứu QR nếu người dùng đang mở trước khi đồng bộ nền
+    if (openLifecycleQr && typeof window.handleOpenQrLifecycleModal === 'function') {
+      window.handleOpenQrLifecycleModal(encodeURIComponent(openLifecycleQr));
+    } else if (wasPickerOpen && typeof window.handleClickPendingKpiCard === 'function') {
+      window.handleClickPendingKpiCard();
+    }
   };
 
   // =========================================================================
@@ -1721,6 +1821,53 @@
             </div>
           </div>
 
+          <!-- 4B. KHU VỰC PHÁT SINH (NƠI PHÁT SINH LỖI - CHỌN CHIP HOẶC NHẬP TỰ DO) -->
+          ${(() => {
+            const customAreas = s.records.map(r => (r.issueArea || '').trim()).filter(Boolean);
+            const allAreaChoices = Array.from(new Set([...ISSUE_AREA_OPTIONS, ...customAreas]));
+            const curArea = (draft.issueArea || '').trim();
+            return `
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; gap: 0.4rem; flex-wrap: wrap;">
+                  <label style="font-size: 0.78rem; font-weight: 800; color: #2dd4bf;">
+                    📍 KHU VỰC PHÁT SINH:
+                  </label>
+                  <span id="mobileIssueAreaLabel" style="font-size: 0.72rem; color: #2dd4bf; font-weight: 800;">
+                    ${curArea ? `Đang chọn: ${curArea}` : '(Chọn nhanh hoặc nhập tự do)'}
+                  </span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.45rem;">
+                  ${allAreaChoices.map(area => {
+                    const isAreaActive = curArea.toLowerCase() === area.toLowerCase();
+                    const escArea = area.replace(/'/g, "\\'");
+                    return `
+                      <button
+                        type="button"
+                        class="prh-quick-chip ${isAreaActive ? 'active' : ''}"
+                        onclick="window.handleMobileDraftChange('issueArea', ${isAreaActive ? "''" : `'${escArea}'`}, true)"
+                        style="font-size: 0.76rem; padding: 0.32rem 0.6rem; font-weight: 700; ${isAreaActive ? 'background: rgba(45, 212, 191, 0.22); border-color: #2dd4bf; color: #2dd4bf;' : ''}"
+                      >
+                        ${area}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <input
+                  type="text"
+                  id="mobileInputIssueArea"
+                  list="mobileIssueAreaDatalist"
+                  placeholder="Hoặc gõ nhập tự do Khu vực phát sinh (VD: SMD, DIP, Kho, IQC...)"
+                  value="${(draft.issueArea || '').replace(/"/g, '&quot;')}"
+                  oninput="window.handleMobileDraftChange('issueArea', this.value)"
+                  style="width: 100%; padding: 0.52rem 0.75rem; font-size: 0.85rem; font-weight: 600; background: #0f172a; color: #2dd4bf; border: 1.5px solid rgba(45, 212, 191, 0.4); border-radius: 6px; box-sizing: border-box;"
+                />
+                <datalist id="mobileIssueAreaDatalist">
+                  ${allAreaChoices.map(a => `<option value="${a.replace(/"/g, '&quot;')}">`).join('')}
+                </datalist>
+              </div>
+            `;
+          })()}
+
           <!-- 5. NỘI DUNG LỖI PHÁT SINH -->
           <div>
             <label style="display: block; font-size: 0.78rem; font-weight: 800; color: #f87171; margin-bottom: 0.35rem;">
@@ -2001,11 +2148,66 @@
   // =========================================================================
   // CHỨC NĂNG 2: DÀNH CHO ADMIN & VIEWER (CHỈ SHOW DATA TỔNG HỢP & BÁO CÁO)
   // =========================================================================
+  function renderAnalyticsBreakdownCard({ title, accentColor, items, totalCount, filterField, currentFilterVal, unitLabel = 'lượt', showUniqueCount = false, maxItems = 10, emptyText = 'Chưa có dữ liệu', extraFooterHtml = '' }) {
+    const safeItems = Array.isArray(items) ? items : [];
+    const visibleItems = safeItems.slice(0, maxItems);
+    return `
+      <div style="background: #0f172a; padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column;">
+        <div style="font-size: 0.78rem; font-weight: 800; color: ${accentColor}; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;">
+          <span>${title}</span>
+          <span style="font-size: 0.68rem; color: #94a3b8; font-weight: 600;">${safeItems.length} nhóm</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.48rem; max-height: 230px; overflow-y: auto; padding-right: 0.15rem;">
+          ${visibleItems.length === 0 ? `<div style="font-size: 0.75rem; color: #64748b; font-style: italic;">${emptyText}</div>` : visibleItems.map((item, idx) => {
+            const pct = totalCount > 0 ? Math.round((item.count / totalCount) * 100) : 0;
+            const isSelected = filterField && currentFilterVal && currentFilterVal !== 'ALL' && currentFilterVal.toLowerCase() === item.name.toLowerCase();
+            const canFilter = Boolean(filterField && item.name && item.name !== 'Chưa gán' && item.name !== 'Chưa chọn Model');
+            const clickAttr = canFilter
+              ? `onclick="window.handleFilterChange('${filterField}', ${isSelected ? `'ALL'` : `'${String(item.name).replace(/'/g, "\\'")}'`})"`
+              : '';
+            return `
+              <div ${clickAttr} style="${canFilter ? 'cursor: pointer;' : ''} padding: 0.25rem 0.35rem; border-radius: 5px; background: ${isSelected ? 'rgba(56, 189, 248, 0.12)' : 'transparent'}; border: 1px solid ${isSelected ? 'rgba(56, 189, 248, 0.45)' : 'transparent'};" title="${canFilter ? 'Bấm để lọc nhanh theo mục này' : ''}">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.4rem; font-size: 0.74rem; margin-bottom: 0.18rem;">
+                  <span style="color: #e2e8f0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${item.name}">
+                    <span style="color: #64748b; font-size: 0.68rem; margin-right: 0.2rem;">#${idx + 1}</span>${item.name}
+                  </span>
+                  <span style="color: ${accentColor}; font-weight: 800; white-space: nowrap;">
+                    ${item.count} ${unitLabel}${showUniqueCount && item.uniqueQrs ? ` <span style="color: #94a3b8; font-weight: 600;">(${item.uniqueQrs} mã QR)</span>` : ''} <span style="color: #94a3b8; font-weight: 600;">(${pct}%)</span>
+                  </span>
+                </div>
+                <div style="height: 6px; background: rgba(255,255,255,0.09); border-radius: 3px; overflow: hidden;">
+                  <div style="height: 100%; width: ${pct}%; background: ${accentColor}; border-radius: 3px;"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${extraFooterHtml}
+      </div>
+    `;
+  }
+
   function renderAggregatedSummaryView(s, activeVer, isAuthorized, currentUserName, currentUserRole) {
     const filtered = getFilteredRecords();
     const kpi = computeSummaryKpis(filtered);
     const analytics = computeAnalyticsData(filtered);
+    const qrOccMap = buildQrOccurrenceCountMap(s.records);
     const repairersList = Array.from(new Set(s.records.map(r => r.repairer).filter(Boolean))).sort();
+    const lineFilterOptions = Array.from(new Set([
+      ...LINE_OPTIONS,
+      ...s.records.map(r => (r.line || '').trim()).filter(Boolean)
+    ]));
+    const issueAreaSeenLower = new Set();
+    const issueAreaFilterOptions = [];
+    [
+      ...ISSUE_AREA_OPTIONS,
+      ...s.records.map(r => resolveRecordIssueArea(r)).filter(v => v && v !== '--')
+    ].forEach(area => {
+      const lower = String(area).trim().toLowerCase();
+      if (!lower || issueAreaSeenLower.has(lower)) return;
+      issueAreaSeenLower.add(lower);
+      issueAreaFilterOptions.push(String(area).trim());
+    });
 
     return `
       <div style="display: flex; flex-direction: column; gap: 0.85rem;">
@@ -2075,123 +2277,9 @@
           </div>
         </div>
 
-        <!-- THẺ KPI TỔNG QUAN -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.65rem;">
-          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
-            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TỔNG LƯỢT SỬA CHỮA</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: #38bdf8; margin-top: 0.2rem;">
-              ${kpi.total} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">lượt</span>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
-            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">MÃ QR SẢN PHẨM DUY NHẤT</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: #a78bfa; margin-top: 0.2rem;">
-              ${kpi.uniqueQrs} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">mã</span>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
-            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">SỬA THÀNH CÔNG (OK / INPUT LINE)</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: #34d399; margin-top: 0.2rem;">
-              ${kpi.okCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">sản phẩm</span>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
-            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">ĐANG SỬA / CHỜ LINH KIỆN</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: #fbbf24; margin-top: 0.2rem;">
-              ${kpi.pendingCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">sản phẩm</span>
-            </div>
-          </div>
-
-          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
-            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TỈ LỆ SỬA THÀNH CÔNG</div>
-            <div style="font-size: 1.65rem; font-weight: 900; color: ${kpi.passRate >= 90 ? '#34d399' : '#fbbf24'}; margin-top: 0.2rem;">
-              ${kpi.passRate}%
-            </div>
-          </div>
-        </div>
-
-        <!-- KHỐI TỔNG HỢP & PHÂN TÍCH DATA (ANALYTICS & PARETO) -->
-        <div style="background: var(--bg-surface, #1e293b); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px; padding: 1rem 1.15rem;">
-          <div style="font-size: 0.825rem; font-weight: 800; color: #a78bfa; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
-            <span>📊 PHÂN TÍCH PHÂN BỔ DỮ LIỆU SỬA CHỮA (ANALYTICS &amp; SUMMARY)</span>
-            <span style="font-size: 0.725rem; color: #94a3b8; font-weight: 500;">Dành cho Admin &amp; Quản lý chất lượng</span>
-          </div>
-
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
-            <!-- 1. Phân bổ theo Công Đoạn -->
-            <div style="background: #0f172a; padding: 0.85rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
-              <div style="font-size: 0.78rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.6rem;">🔬 Phân Bổ Theo Công Đoạn:</div>
-              <div style="display: flex; flex-direction: column; gap: 0.45rem;">
-                ${Object.entries(analytics.stageMap).map(([st, cnt]) => {
-                  const pct = kpi.total > 0 ? Math.round((cnt / kpi.total) * 100) : 0;
-                  return `
-                    <div>
-                      <div style="display: flex; justify-content: space-between; font-size: 0.74rem; margin-bottom: 0.15rem;">
-                        <span style="color: #cbd5e1; font-weight: 600;">${st}</span>
-                        <span style="color: #38bdf8; font-weight: 700;">${cnt} sản phẩm (${pct}%)</span>
-                      </div>
-                      <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
-                        <div style="height: 100%; width: ${pct}%; background: #38bdf8; border-radius: 3px;"></div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- 2. Top 5 Lỗi Phổ Biến (Pareto) -->
-            <div style="background: #0f172a; padding: 0.85rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
-              <div style="font-size: 0.78rem; font-weight: 700; color: #f87171; margin-bottom: 0.6rem;">⚠️ Top 5 Lỗi Xuất Hiện Nhiều Nhất:</div>
-              <div style="display: flex; flex-direction: column; gap: 0.45rem;">
-                ${analytics.topDefects.map((td, idx) => {
-                  const pct = kpi.total > 0 ? Math.round((td.count / kpi.total) * 100) : 0;
-                  return `
-                    <div>
-                      <div style="display: flex; justify-content: space-between; font-size: 0.74rem; margin-bottom: 0.15rem;">
-                        <span style="color: #cbd5e1; font-weight: 600;">#${idx+1} ${td.name}</span>
-                        <span style="color: #f87171; font-weight: 700;">${td.count} lượt (${pct}%)</span>
-                      </div>
-                      <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
-                        <div style="height: 100%; width: ${pct}%; background: #f87171; border-radius: 3px;"></div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- 3. Phân bổ theo Workcell & KTV -->
-            <div style="background: #0f172a; padding: 0.85rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06);">
-              <div style="font-size: 0.78rem; font-weight: 700; color: #fbbf24; margin-bottom: 0.6rem;">🏢 So Sánh Workcell (V01) &amp; KTV:</div>
-              <div style="display: flex; gap: 0.75rem; margin-bottom: 0.75rem;">
-                <div style="flex: 1; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 4px; text-align: center; border: 1px solid rgba(255,255,255,0.08);">
-                  <div style="font-size: 0.7rem; color: #94a3b8;">XƯỞNG WCA</div>
-                  <div style="font-size: 1.15rem; font-weight: 800; color: #38bdf8;">${analytics.wcaCount} <span style="font-size: 0.75rem;">sản phẩm</span></div>
-                </div>
-                <div style="flex: 1; background: rgba(255,255,255,0.03); padding: 0.5rem; border-radius: 4px; text-align: center; border: 1px solid rgba(255,255,255,0.08);">
-                  <div style="font-size: 0.7rem; color: #94a3b8;">XƯỞNG WCB</div>
-                  <div style="font-size: 1.15rem; font-weight: 800; color: #fbbf24;">${analytics.wcbCount} <span style="font-size: 0.75rem;">sản phẩm</span></div>
-                </div>
-              </div>
-
-              <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; margin-bottom: 0.3rem;">KTV Sửa Chữa Đang Tham Gia:</div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-                ${Object.entries(analytics.repairerMap).map(([rep, cnt]) => `
-                  <span style="font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.15rem 0.45rem; border-radius: 4px;">
-                    👤 ${rep}: <strong>${cnt}</strong>
-                  </span>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BỘ LỌC DỮ LIỆU ĐA CHIỀU (FILTERS) -->
-        <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
-          <div style="font-size: 0.8rem; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin-bottom: 0.65rem; display: flex; align-items: center; justify-content: space-between;">
+        <!-- BỘ LỌC DỮ LIỆU ĐA CHIỀU (ĐƯA LÊN TRÊN CÙNG) -->
+        <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.28);">
+          <div style="font-size: 0.8rem; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin-bottom: 0.65rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;">
             <span>🔍 Bộ Lọc Dữ Liệu Tổng Hợp (Công Đoạn / Ngày / Ca / Line / Model / KTV)</span>
             <button type="button" class="btn btn-xs" onclick="window.handleResetProductHistoryFilters()" style="padding: 0.2rem 0.6rem; font-size: 0.725rem; background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 4px; cursor: pointer;">
               🔄 Xóa bộ lọc
@@ -2205,6 +2293,15 @@
               <select class="select-filter" onchange="window.handleFilterChange('selectedStage', this.value)" style="width: 100%; padding: 0.4rem 0.5rem; font-size: 0.8rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
                 <option value="ALL" ${s.selectedStage === 'ALL' ? 'selected' : ''}>-- Tất cả công đoạn --</option>
                 ${STAGE_OPTIONS.map(opt => `<option value="${opt.value}" ${s.selectedStage === opt.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Nơi Phát Sinh -->
+            <div>
+              <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #2dd4bf; margin-bottom: 0.25rem;">Nơi Phát Sinh :</label>
+              <select class="select-filter" onchange="window.handleFilterChange('selectedIssueArea', this.value)" style="width: 100%; padding: 0.4rem 0.5rem; font-size: 0.8rem; background: #0f172a; color: #2dd4bf; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 6px;">
+                <option value="ALL" ${!s.selectedIssueArea || s.selectedIssueArea === 'ALL' ? 'selected' : ''}>-- Tất cả khu vực --</option>
+                ${issueAreaFilterOptions.map(a => `<option value="${a.replace(/"/g, '&quot;')}" ${(s.selectedIssueArea || '').toLowerCase() === a.toLowerCase() ? 'selected' : ''}>${a}</option>`).join('')}
               </select>
             </div>
 
@@ -2239,7 +2336,7 @@
               <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">Line :</label>
               <select class="select-filter" onchange="window.handleFilterChange('selectedLine', this.value)" style="width: 100%; padding: 0.4rem 0.5rem; font-size: 0.8rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
                 <option value="ALL" ${s.selectedLine === 'ALL' ? 'selected' : ''}>-- Tất cả các Line --</option>
-                ${LINE_OPTIONS.map(l => `<option value="${l}" ${s.selectedLine === l ? 'selected' : ''}>${l}</option>`).join('')}
+                ${lineFilterOptions.map(l => `<option value="${l}" ${s.selectedLine === l ? 'selected' : ''}>${l}</option>`).join('')}
               </select>
             </div>
 
@@ -2269,6 +2366,148 @@
                 <option value="Hủy (Scrap)" ${s.selectedResult === 'Hủy (Scrap)' ? 'selected' : ''}>🗑️ Hủy (Scrap)</option>
                 <option value="NG" ${s.selectedResult === 'NG' ? 'selected' : ''}>❌ NG</option>
               </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- THẺ KPI TỔNG QUAN -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.65rem;">
+          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TỔNG LƯỢT SỬA CHỮA</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: #38bdf8; margin-top: 0.2rem;">
+              ${kpi.total} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">lượt</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">MÃ QR SẢN PHẨM DUY NHẤT</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: #a78bfa; margin-top: 0.2rem;">
+              ${kpi.uniqueQrs} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">mã</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">SỬA THÀNH CÔNG (OK / INPUT LINE)</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: #34d399; margin-top: 0.2rem;">
+              ${kpi.okCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">sản phẩm</span>
+            </div>
+          </div>
+
+          <div
+            id="kpiPendingRepairsCard"
+            role="button"
+            tabindex="0"
+            onclick="window.handleClickPendingKpiCard()"
+            onmouseover="this.style.transform='translateY(-1px)'; this.style.borderColor='rgba(251, 191, 36, 0.85)';"
+            onmouseout="this.style.transform='none'; this.style.borderColor='${kpi.pendingCount > 0 ? 'rgba(251, 191, 36, 0.5)' : 'rgba(255, 255, 255, 0.08)'}';"
+            title="${kpi.pendingCount > 0 ? 'Bấm để mở ngay chi tiết & mã QR sản phẩm đang sửa' : 'Hiện không có sản phẩm đang sửa'}"
+            style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1.5px solid ${kpi.pendingCount > 0 ? 'rgba(251, 191, 36, 0.5)' : 'rgba(255, 255, 255, 0.08)'}; cursor: ${kpi.pendingCount > 0 ? 'pointer' : 'default'}; transition: all 0.15s;"
+          >
+            <div style="font-size: 0.72rem; color: #fbbf24; font-weight: 800; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;">
+              <span>ĐANG SỬA / CHỜ LINH KIỆN</span>
+              ${kpi.pendingCount > 0 ? `<span style="font-size: 0.65rem; background: rgba(251, 191, 36, 0.18); color: #fbbf24; padding: 0.08rem 0.38rem; border-radius: 99px; border: 1px solid rgba(251, 191, 36, 0.4);">👆 Xem QR</span>` : ''}
+            </div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: #fbbf24; margin-top: 0.2rem;">
+              ${kpi.pendingCount} <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">sản phẩm</span>
+            </div>
+            ${kpi.pendingCount > 0 ? `
+              <div style="margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.25rem;">
+                ${kpi.pendingRecords.slice(0, 3).map(pr => `
+                  <span style="font-family: monospace; font-size: 0.68rem; font-weight: 800; color: #fde68a; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.08rem 0.38rem; border-radius: 4px;">
+                    🔍 ${pr.qrCode || '--'}
+                  </span>
+                `).join('')}
+                ${kpi.pendingRecords.length > 3 ? `<span style="font-size: 0.68rem; color: #94a3b8;">+${kpi.pendingRecords.length - 3} mã khác</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <div style="background: var(--bg-surface, #1e293b); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700; text-transform: uppercase;">TỈ LỆ SỬA THÀNH CÔNG</div>
+            <div style="font-size: 1.65rem; font-weight: 900; color: ${kpi.passRate >= 90 ? '#34d399' : '#fbbf24'}; margin-top: 0.2rem;">
+              ${kpi.passRate}%
+            </div>
+          </div>
+        </div>
+
+        <!-- KHỐI TỔNG HỢP & PHÂN TÍCH DATA THEO 4 CHIỀU: CÔNG ĐOẠN / LINE / SỐ LƯỢNG SP LỖI / NGUYÊN NHÂN PHÁT SINH -->
+        <div style="background: var(--bg-surface, #1e293b); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px; padding: 1rem 1.15rem;">
+          <div style="font-size: 0.825rem; font-weight: 800; color: #a78bfa; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <span>📊 PHÂN TÍCH PHÂN BỐ DỮ LIỆU SỬA CHỮA (THEO CÔNG ĐOẠN / LINE / SẢN PHẨM LỖI / NGUYÊN NHÂN)</span>
+            <span style="font-size: 0.725rem; color: #94a3b8; font-weight: 500;">Dành cho Admin &amp; Quản lý chất lượng • Bấm vào dòng để lọc nhanh</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem;">
+            ${renderAnalyticsBreakdownCard({
+              title: '🔬 1. Theo Công Đoạn',
+              accentColor: '#38bdf8',
+              items: analytics.stageList,
+              totalCount: kpi.total,
+              filterField: 'selectedStage',
+              currentFilterVal: s.selectedStage,
+              unitLabel: 'SP',
+              showUniqueCount: false
+            })}
+
+            ${renderAnalyticsBreakdownCard({
+              title: '🏭 2. Theo Line',
+              accentColor: '#34d399',
+              items: analytics.lineList,
+              totalCount: kpi.total,
+              filterField: 'selectedLine',
+              currentFilterVal: s.selectedLine,
+              unitLabel: 'SP',
+              showUniqueCount: false
+            })}
+
+            ${renderAnalyticsBreakdownCard({
+              title: '📦 3. Theo Số Lượng Sản Phẩm Lỗi',
+              accentColor: '#fbbf24',
+              items: analytics.modelList,
+              totalCount: kpi.total,
+              filterField: 'selectedModel',
+              currentFilterVal: s.selectedModel,
+              unitLabel: 'lượt',
+              showUniqueCount: true,
+              maxItems: 12
+            })}
+
+            ${renderAnalyticsBreakdownCard({
+              title: '🧩 4. Theo Nguyên Nhân Phát Sinh',
+              accentColor: '#f87171',
+              items: analytics.causeList,
+              totalCount: kpi.total,
+              filterField: null,
+              unitLabel: 'lượt',
+              showUniqueCount: false,
+              extraFooterHtml: analytics.topDefects.length > 0 ? `
+                <div style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px dashed rgba(255,255,255,0.1);">
+                  <div style="font-size: 0.68rem; color: #94a3b8; font-weight: 700; margin-bottom: 0.35rem;">⚠️ Top Lỗi Phát Sinh Nhiều Nhất:</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                    ${analytics.topDefects.slice(0, 5).map(td => `
+                      <span style="font-size: 0.68rem; background: rgba(248, 113, 113, 0.12); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.3); padding: 0.1rem 0.4rem; border-radius: 4px;">
+                        ${td.name}: <strong>${td.count}</strong>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''
+            })}
+          </div>
+
+          <div style="margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">🏢 Workcell (V01):</span>
+              <span style="font-size: 0.72rem; background: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.12rem 0.5rem; border-radius: 4px; font-weight: 800;">WCA: ${analytics.wcaCount} SP</span>
+              <span style="font-size: 0.72rem; background: rgba(251, 191, 36, 0.14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); padding: 0.12rem 0.5rem; border-radius: 4px; font-weight: 800;">WCB: ${analytics.wcbCount} SP</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
+              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">👤 KTV Tham Gia:</span>
+              ${Object.entries(analytics.repairerMap).map(([rep, cnt]) => `
+                <span style="font-size: 0.72rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.12rem 0.45rem; border-radius: 4px;">
+                  ${rep}: <strong>${cnt}</strong>
+                </span>
+              `).join('')}
             </div>
           </div>
         </div>
@@ -2303,8 +2542,10 @@
               <thead style="background: #0f172a; position: sticky; top: 0; z-index: 10; border-bottom: 1.5px solid rgba(255,255,255,0.15);">
                 <tr>
                   <th style="padding: 0.6rem 0.45rem; text-align: center; width: 45px; color: #94a3b8;">STT</th>
+                  <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 120px; color: #2dd4bf;">Nơi Phát Sinh</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 190px; color: #f8fafc;">Model</th>
-                  <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 175px; color: #38bdf8;">QR Code</th>
+                  <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 165px; color: #38bdf8;">QR Code</th>
+                  <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 110px; color: #c084fc;">Số Lần Phát Sinh</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 155px; color: #f87171;">Nội Dung Lỗi</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 155px; color: #fbbf24;">Nguyên Nhân</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: left; min-width: 165px; color: #38bdf8;">Cách Xử Lý</th>
@@ -2323,7 +2564,7 @@
               <tbody>
                 ${filtered.length === 0 ? `
                   <tr>
-                    <td colspan="16" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                    <td colspan="18" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
                       <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</div>
                       <div>Không tìm thấy bản ghi sửa chữa nào phù hợp</div>
                       <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Thử điều chỉnh lại bộ lọc hoặc chuyển sang tab "Người Nhập Data" để ghi nhận mới</div>
@@ -2352,10 +2593,27 @@
                   const durLabel = (scanRaw && okRaw) ? formatRepairDuration(scanRaw, okRaw) : '';
                   const transitionText = r.statusTransition || (isOk ? 'Đang sửa ➔ Input Line' : (r.status || ''));
 
+                  const qrNorm = (r.qrCode || '').trim().toLowerCase();
+                  const occCount = qrNorm ? (qrOccMap[qrNorm] || 1) : 1;
+                  const occBg = occCount >= 3 ? 'rgba(239, 68, 68, 0.18)' : (occCount === 2 ? 'rgba(245, 158, 11, 0.18)' : 'rgba(192, 132, 252, 0.14)');
+                  const occColor = occCount >= 3 ? '#f87171' : (occCount === 2 ? '#fbbf24' : '#c084fc');
+
+                  const explicitArea = (r.issueArea || '').trim();
+                  const issueAreaLabel = resolveRecordIssueArea(r);
+                  const areaBg = explicitArea ? 'rgba(45, 212, 191, 0.16)' : 'rgba(148, 163, 184, 0.12)';
+                  const areaColor = explicitArea ? '#2dd4bf' : '#cbd5e1';
+                  const areaBorder = explicitArea ? 'rgba(45, 212, 191, 0.4)' : 'rgba(148, 163, 184, 0.28)';
+
                   return `
                     <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.15s;" onmouseover="this.style.background='rgba(255,255,255,0.03)'" onmouseout="this.style.background='transparent'">
                       <td style="padding: 0.55rem 0.45rem; text-align: center; color: #94a3b8; font-weight: 700;">${idx + 1}</td>
-                      
+
+                      <td style="padding: 0.55rem 0.55rem; text-align: center;">
+                        <span style="display: inline-block; padding: 0.16rem 0.5rem; border-radius: 5px; font-size: 0.725rem; font-weight: 800; background: ${areaBg}; color: ${areaColor}; border: 1px solid ${areaBorder};" title="${explicitArea ? 'Khu vực phát sinh được KTV chọn/nhập' : 'Mặc định theo công đoạn bản ghi'}">
+                          ${explicitArea ? `📍 ${issueAreaLabel}` : issueAreaLabel}
+                        </span>
+                      </td>
+
                       <td style="padding: 0.55rem 0.55rem; color: #f8fafc; font-weight: 600;">
                         <div>${r.model || 'Chưa chọn Model'}</div>
                         ${r.modelGroup ? `<div style="font-size: 0.7rem; color: #94a3b8;">Nhóm: ${r.modelGroup}</div>` : ''}
@@ -2367,10 +2625,22 @@
                           class="btn btn-xs"
                           onclick="window.handleOpenQrLifecycleModal('${encodeURIComponent(r.qrCode || '')}')"
                           style="font-family: monospace; font-size: 0.775rem; background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.2rem 0.45rem; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;"
-                          title="Bấm để xem toàn bộ lịch sử các lần sửa của mã QR này"
+                          title="Bấm để xem mã QR quét tra cứu &amp; toàn bộ lịch sử các lần sửa"
                         >
                           <span>${r.qrCode || '--'}</span>
-                          <span style="font-size: 0.7rem; opacity: 0.8;">🕒</span>
+                          <span style="font-size: 0.7rem; opacity: 0.85;">📱</span>
+                        </button>
+                      </td>
+
+                      <td style="padding: 0.55rem 0.55rem; text-align: center;">
+                        <button
+                          type="button"
+                          class="btn btn-xs"
+                          onclick="window.handleOpenQrLifecycleModal('${encodeURIComponent(r.qrCode || '')}')"
+                          style="font-size: 0.75rem; font-weight: 800; background: ${occBg}; color: ${occColor}; border: 1px solid ${occColor}55; padding: 0.18rem 0.55rem; border-radius: 99px; cursor: pointer;"
+                          title="Mã QR này đã phát sinh ${occCount} lần (bấm để xem chi tiết)"
+                        >
+                          ${occCount} lần
                         </button>
                       </td>
 
@@ -2518,6 +2788,13 @@
 
   window.handleMobileDraftChange = function(field, value, shouldRerender = false) {
     window.ProductHistoryState.mobileDraft[field] = value;
+    if (field === 'issueArea' && !shouldRerender) {
+      const areaLbl = document.getElementById('mobileIssueAreaLabel');
+      if (areaLbl) {
+        const cleanVal = String(value || '').trim();
+        areaLbl.textContent = cleanVal ? `Đang chọn: ${cleanVal}` : '(Chọn nhanh hoặc nhập tự do)';
+      }
+    }
     // Nếu thay đổi mã QR, ghi nhận thời gian scan/nhập QR nếu chưa có & kiểm tra sản phẩm đang sửa hoặc model tương ứng
     if (field === 'qrCode') {
       const qrTrim = (value || '').trim().toLowerCase();
@@ -2720,6 +2997,7 @@
       stage: prev.stage || 'ASSEMBLY',
       workcell: prev.workcell || 'WCA',
       line: prev.line || 'Line 1C',
+      issueArea: prev.issueArea || '',
       date: getTodayDateString(),
       shift: prev.shift || 'DAY',
       repairer: userInfo.fullName,
@@ -2893,6 +3171,7 @@
       stage: r.stage || 'ASSEMBLY',
       workcell: (r.workcell || 'WCA').toUpperCase(),
       line: r.line || (r.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
+      issueArea: r.issueArea || '',
       date: r.date || getTodayDateString(),
       shift: r.shift || 'DAY',
       repairer: activeRepairerName,
@@ -2980,6 +3259,7 @@
     const scannedAt = item.scannedAt || (existingRec && (existingRec.scannedAt || existingRec.createdAt)) || nowIso;
     const repInfo = resolveEffectiveRepairerForSave(d);
     const receivedBy = item.receivedBy || d.receivedBy || (existingRec && (existingRec.receivedBy || existingRec.repairer)) || repInfo.repairer;
+    const issueAreaVal = (d.issueArea || '').trim() || (existingRec && existingRec.issueArea) || '';
 
     if (mode === 'RECEIPT') {
       return {
@@ -2995,6 +3275,7 @@
         stage: d.stage || 'ASSEMBLY',
         workcell: d.workcell || 'WCA',
         line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
+        issueArea: issueAreaVal,
         date: d.date || getTodayDateString(),
         shift: d.shift || 'DAY',
         shiftName,
@@ -3046,6 +3327,7 @@
       stage: d.stage || 'ASSEMBLY',
       workcell: d.workcell || 'WCA',
       line: d.line || (d.stage === 'HARD TEST' ? 'HT A' : 'Line 1C'),
+      issueArea: issueAreaVal,
       date: d.date || getTodayDateString(),
       shift: d.shift || 'DAY',
       shiftName,
@@ -3697,6 +3979,7 @@
   window.handleResetProductHistoryFilters = function() {
     const s = window.ProductHistoryState;
     s.selectedStage = 'ALL';
+    s.selectedIssueArea = 'ALL';
     s.selectedWorkcell = 'ALL';
     s.selectedDate = '';
     s.selectedShift = 'ALL';
@@ -4223,8 +4506,74 @@
   };
 
   // ==========================================
-  // DÒNG THỜI GIAN VÒNG ĐỜI SẢN PHẨM (TIMELINE)
+  // DÒNG THỜI GIAN VÒNG ĐỜI SẢN PHẨM (TIMELINE) + SINH MÃ QR TRA CỨU OFFLINE
   // ==========================================
+  function escapeXmlAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function buildQrSvgMarkup(text, sizePx = 118) {
+    const cleanText = String(text || '').trim();
+    if (!cleanText) return '';
+    try {
+      if (typeof window !== 'undefined' && window.ZXing && window.ZXing.QRCodeWriter && window.ZXing.BarcodeFormat) {
+        const hints = new Map();
+        if (window.ZXing.EncodeHintType && window.ZXing.EncodeHintType.MARGIN !== undefined) {
+          hints.set(window.ZXing.EncodeHintType.MARGIN, 2);
+        }
+        if (window.ZXing.EncodeHintType && window.ZXing.EncodeHintType.ERROR_CORRECTION !== undefined && window.ZXing.QRCodeDecoderErrorCorrectionLevel) {
+          hints.set(window.ZXing.EncodeHintType.ERROR_CORRECTION, window.ZXing.QRCodeDecoderErrorCorrectionLevel.M);
+        }
+        const writer = new window.ZXing.QRCodeWriter();
+        const matrix = writer.encode(cleanText, window.ZXing.BarcodeFormat.QR_CODE, 0, 0, hints);
+        const w = matrix.getWidth();
+        const h = matrix.getHeight();
+        let rects = '';
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (matrix.get(x, y)) {
+              rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#000000"/>`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges" role="img" aria-label="QR ${escapeXmlAttr(cleanText)}" style="display:block; background:#ffffff;">${rects}</svg>`;
+      }
+    } catch (e) {
+      console.warn('Không thể tạo SVG QR offline:', e);
+    }
+    return `<div style="width:${sizePx}px; height:${sizePx}px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#0f172a; font-family:monospace; text-align:center; padding:6px;">QR: ${escapeXmlAttr(cleanText)}</div>`;
+  }
+
+  function renderLifecycleQrBoxHtml(qrCode, sizePx = 118) {
+    const encoded = encodeURIComponent(qrCode || '');
+    const svg = buildQrSvgMarkup(qrCode, sizePx);
+    return `
+      <div
+        id="lifecycleQrScanCard"
+        data-zoom="${sizePx > 150 ? 'large' : 'normal'}"
+        onclick="window.toggleLifecycleQrZoom('${encoded}')"
+        title="Quét mã QR này bằng camera điện thoại để tra cứu lịch sử (Bấm để phóng to / thu nhỏ)"
+        style="background: #ffffff; padding: 8px 10px 6px; border-radius: 8px; border: 2px solid #38bdf8; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25); display: inline-flex; flex-direction: column; align-items: center; cursor: pointer; flex-shrink: 0;"
+      >
+        ${svg}
+        <div style="margin-top: 4px; font-family: monospace; font-size: 0.72rem; font-weight: 900; color: #0f172a; letter-spacing: 0.3px;">${qrCode}</div>
+        <div style="font-size: 0.62rem; font-weight: 700; color: #0284c7; margin-top: 1px;">📷 Quét QR tra cứu (${sizePx > 150 ? 'Thu nhỏ' : 'Phóng to'})</div>
+      </div>
+    `;
+  }
+
+  window.toggleLifecycleQrZoom = function(encodedQr) {
+    const card = document.getElementById('lifecycleQrScanCard');
+    if (!card) return;
+    const qrCode = decodeURIComponent(encodedQr);
+    const nextSize = card.getAttribute('data-zoom') === 'large' ? 118 : 210;
+    const tempWrap = document.createElement('div');
+    tempWrap.innerHTML = renderLifecycleQrBoxHtml(qrCode, nextSize).trim();
+    if (tempWrap.firstChild && card.parentNode) {
+      card.parentNode.replaceChild(tempWrap.firstChild, card);
+    }
+  };
+
   window.handleOpenQrLifecycleModal = function(encodedQr) {
     const qrCode = decodeURIComponent(encodedQr);
     const modal = document.getElementById('qrLifecycleModal');
@@ -4241,20 +4590,41 @@
       .filter(r => (r.qrCode || '').trim().toLowerCase() === qrCode.trim().toLowerCase())
       .sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
 
+    const qrScanBox = renderLifecycleQrBoxHtml(qrCode, 118);
+
     if (matches.length === 0) {
-      content.innerHTML = `<div style="text-align: center; padding: 2rem; color: #94a3b8;">Chưa có lịch sử sửa chữa cho mã QR này.</div>`;
-    } else {
       content.innerHTML = `
-        <div style="margin-bottom: 1rem; background: rgba(15, 23, 42, 0.7); padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-          <div>
-            <div style="font-weight: 700; color: #f8fafc;">${matches[0].model || 'Model'}</div>
-            <div style="font-size: 0.75rem; color: #94a3b8;">Tổng số lần phát sinh lỗi / sửa chữa: <strong style="color: #38bdf8;">${matches.length} lần</strong></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: rgba(15, 23, 42, 0.7); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+          <div style="flex: 1; min-width: 200px; color: #94a3b8; font-size: 0.85rem;">
+            Chưa có lịch sử sửa chữa cho mã QR <strong style="color: #f8fafc; font-family: monospace;">${qrCode}</strong>.
           </div>
-          <div>
-            <span class="badge" style="font-size: 0.8rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">
-              Hiện trạng: ${matches[0].status || 'OK'}
-            </span>
+          ${qrScanBox}
+        </div>
+      `;
+    } else {
+      const latestStatus = matches[0].status || 'OK';
+      const isPendingStatus = latestStatus === 'Đang sửa' || latestStatus === 'Chờ test lại' || matches[0].result === 'Đang sửa';
+      const badgeBg = isPendingStatus ? 'rgba(245, 158, 11, 0.2)' : 'rgba(16, 185, 129, 0.2)';
+      const badgeColor = isPendingStatus ? '#fbbf24' : '#34d399';
+      const badgeBorder = isPendingStatus ? 'rgba(245, 158, 11, 0.45)' : 'rgba(16, 185, 129, 0.4)';
+
+      content.innerHTML = `
+        <div style="margin-bottom: 1rem; background: rgba(15, 23, 42, 0.78); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.25); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem;">
+          <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 0.45rem;">
+            <div style="font-weight: 800; font-size: 0.95rem; color: #f8fafc;">${matches[0].model || 'Model'}</div>
+            <div style="font-size: 0.78rem; color: #94a3b8;">
+              Tổng số lần phát sinh lỗi / sửa chữa: <strong style="color: #38bdf8; font-size: 0.85rem;">${matches.length} lần</strong>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.1rem;">
+              <span class="badge" style="font-size: 0.78rem; font-weight: 800; padding: 0.22rem 0.65rem; border-radius: 6px; background: ${badgeBg}; color: ${badgeColor}; border: 1px solid ${badgeBorder};">
+                Hiện trạng: ${latestStatus}
+              </span>
+              <span style="font-size: 0.72rem; color: #cbd5e1; background: rgba(56, 189, 248, 0.12); padding: 0.18rem 0.5rem; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.25);">
+                ${matches[0].stage || 'STAGE'} • ${matches[0].line || 'Line'} (${matches[0].workcell || 'WCA'})
+              </span>
+            </div>
           </div>
+          ${qrScanBox}
         </div>
 
         <div class="timeline-container" style="position: relative; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
@@ -4271,7 +4641,7 @@
               <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.85rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem;">
                   <span style="font-weight: 800; color: #38bdf8; font-size: 0.85rem;">
-                    Lần ${matches.length - idx}: ${m.stage || 'STAGE'} • ${m.line || 'Line'} (${m.workcell || 'WCA'})
+                    Lần ${matches.length - idx}: ${m.stage || 'STAGE'} • ${m.line || 'Line'} (${m.workcell || 'WCA'})${m.issueArea ? ` • Nơi PS: ${m.issueArea}` : ''}
                   </span>
                   <span style="font-size: 0.725rem; color: #94a3b8;">${m.timestamp || m.date} • ${m.shiftName || m.shift}</span>
                 </div>
@@ -4308,6 +4678,75 @@
   window.handleCloseQrLifecycleModal = function() {
     const modal = document.getElementById('qrLifecycleModal');
     if (modal) modal.style.display = 'none';
+  };
+
+  window.handleClickPendingKpiCard = function() {
+    const filtered = getFilteredRecords();
+    const pendingList = filtered
+      .filter(isPendingRepairRecord)
+      .slice()
+      .sort((a, b) => (b.scanTime || b.timestamp || '').localeCompare(a.scanTime || a.timestamp || ''));
+
+    if (pendingList.length === 0) {
+      if (window.showToast) window.showToast('info', 'Hiện tại không có sản phẩm nào đang sửa / chờ linh kiện.');
+      return;
+    }
+
+    // Nếu chỉ có 1 mã QR đang sửa -> load trực tiếp chi tiết & QR tra cứu của mã đó ngay lập tức
+    if (pendingList.length === 1) {
+      const targetQr = pendingList[0].qrCode || '';
+      if (targetQr) {
+        window.handleOpenQrLifecycleModal(encodeURIComponent(targetQr));
+      }
+      return;
+    }
+
+    // Nếu có nhiều mã QR đang sửa -> mở danh sách chọn nhanh, bấm bất kỳ dòng nào để load chi tiết mã QR đó
+    const pickerModal = document.getElementById('pendingQrPickerModal');
+    const pickerContent = document.getElementById('pendingQrPickerContent');
+    if (!pickerModal || !pickerContent) {
+      window.handleOpenQrLifecycleModal(encodeURIComponent(pendingList[0].qrCode || ''));
+      return;
+    }
+    if (pickerModal.parentNode !== document.body) {
+      document.body.appendChild(pickerModal);
+    }
+
+    pickerContent.innerHTML = `
+      <div style="font-size: 0.8rem; color: #cbd5e1; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;">
+        <span>Đang có <strong style="color: #fbbf24;">${pendingList.length} sản phẩm</strong> chưa hoàn tất. Bấm vào mã QR để mở chi tiết &amp; mã QR tra cứu:</span>
+        <button type="button" onclick="window.handleClosePendingQrPickerModal(); window.handleFilterChange('selectedResult', 'Đang sửa');" style="padding: 0.25rem 0.6rem; font-size: 0.72rem; font-weight: 800; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 5px; cursor: pointer;">
+          🔍 Lọc bảng theo Đang sửa
+        </button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.45rem; max-height: 55vh; overflow-y: auto;">
+        ${pendingList.map((item, i) => `
+          <div
+            onclick="window.handleClosePendingQrPickerModal(); window.handleOpenQrLifecycleModal('${encodeURIComponent(item.qrCode || '')}');"
+            style="background: #0f172a; border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 7px; padding: 0.6rem 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap;"
+            onmouseover="this.style.borderColor='#38bdf8'; this.style.background='rgba(56,189,248,0.08)';"
+            onmouseout="this.style.borderColor='rgba(251,191,36,0.35)'; this.style.background='#0f172a';"
+          >
+            <div style="flex: 1; min-width: 210px;">
+              <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <span style="color: #64748b; font-size: 0.72rem; font-weight: 700;">#${i + 1}</span>
+                <span style="font-family: monospace; font-weight: 900; font-size: 0.85rem; color: #38bdf8;">${item.qrCode || '--'}</span>
+                <span style="font-size: 0.7rem; background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.08rem 0.4rem; border-radius: 4px; font-weight: 700;">${item.status || item.result || 'Đang sửa'}</span>
+              </div>
+              <div style="font-size: 0.76rem; color: #e2e8f0; margin-top: 0.2rem; font-weight: 600;">${item.model || 'Model'} • ${item.stage || ''} • ${item.line || ''}</div>
+              <div style="font-size: 0.72rem; color: #f87171; margin-top: 0.1rem;">Lỗi: ${item.defectDesc || '--'} • <span style="color:#94a3b8;">KTV: ${item.repairer || '--'}</span></div>
+            </div>
+            <span style="font-size: 0.74rem; font-weight: 800; color: #38bdf8; white-space: nowrap;">📱 Xem chi tiết &amp; QR ➔</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    pickerModal.style.display = 'flex';
+  };
+
+  window.handleClosePendingQrPickerModal = function() {
+    const pickerModal = document.getElementById('pendingQrPickerModal');
+    if (pickerModal) pickerModal.style.display = 'none';
   };
 
   // ==========================================
