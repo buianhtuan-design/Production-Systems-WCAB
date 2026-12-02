@@ -196,11 +196,12 @@
     "employeeId": "15902",
     "position": "Finisher",
     "team": "Wc B",
-    "role": "planner",
+    "role": "ktv",
     "password": "sang12345",
     "status": "active",
     "description": "Finisher - Wc B",
-    "createdAt": "2026-12-01T13:49:41.807Z"
+    "createdAt": "2026-12-01T13:49:41.807Z",
+    "updatedAt": "2026-12-02T08:06:30.280Z"
   },
   {
     "username": "leduy",
