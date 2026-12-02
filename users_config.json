@@ -264,9 +264,10 @@
     "createdAt": "2026-12-02T01:58:07.812Z",
     "roles": [
       "planner",
-      "ktv"
+      "ktv",
+      "viewer"
     ],
-    "updatedAt": "2026-12-02T08:33:30.234Z"
+    "updatedAt": "2026-12-02T08:33:48.487Z"
   },
   {
     "username": "Long2703",
