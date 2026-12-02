@@ -279,10 +279,11 @@
     "employeeId": "15739",
     "position": "Sữa chữa",
     "team": "Assembly",
-    "role": "planner",
+    "role": "ktv",
     "password": "12345",
     "status": "active",
     "description": "Sữa chữa - Assembly",
-    "createdAt": "2026-12-02T08:06:02.260Z"
+    "createdAt": "2026-12-02T08:06:02.260Z",
+    "updatedAt": "2026-12-02T08:06:11.411Z"
   }
 ]
