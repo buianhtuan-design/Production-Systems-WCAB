@@ -62,11 +62,11 @@
     "qrCode": "31e13e54141",
     "scanTime": "2026-12-03 05:18:40",
     "scannedAt": "2026-12-02T22:18:40.898Z",
-    "statusUpdatedAt": "2026-12-03 05:19:23",
+    "statusUpdatedAt": "2026-12-03 05:26:12",
     "completedTime": "",
     "completedAt": "",
-    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
-    "model": "Ajax StreetSiren white EU (напівфабрикат)",
+    "statusTransition": "Đang sửa ➔ Đang sửa",
+    "model": "Ajax StreetSiren (9AU) white (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCB",
     "line": "Line 3C",
@@ -83,7 +83,7 @@
     "result": "Đang sửa",
     "status": "Đang sửa",
     "note": "",
-    "timestamp": "2026-12-03 05:19:23",
+    "timestamp": "2026-12-03 05:26:12",
     "createdAt": "2026-12-02T22:19:23.840Z"
   },
   {
