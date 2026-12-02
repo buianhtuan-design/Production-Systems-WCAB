@@ -272,5 +272,17 @@
     "status": "active",
     "description": "Finisher - Assembly Workcell B Team 1D",
     "createdAt": "2026-12-02T06:10:38.227Z"
+  },
+  {
+    "username": "Bùi Minh Hiếu",
+    "fullName": "Bùi Minh Hiếu",
+    "employeeId": "15739",
+    "position": "Sữa chữa",
+    "team": "Assembly",
+    "role": "planner",
+    "password": "12345",
+    "status": "active",
+    "description": "Sữa chữa - Assembly",
+    "createdAt": "2026-12-02T08:06:02.260Z"
   }
 ]
