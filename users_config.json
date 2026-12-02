@@ -236,5 +236,17 @@
     "status": "active",
     "description": "GL - Workcell B",
     "createdAt": "2026-12-02T01:58:07.812Z"
+  },
+  {
+    "username": "Long2703",
+    "fullName": "Nguyễn Thành Long",
+    "employeeId": "17153",
+    "position": "LL",
+    "team": "Team hard test",
+    "role": "ktv",
+    "password": "long2703",
+    "status": "active",
+    "description": "LL - Team hard test",
+    "createdAt": "2026-12-02T01:58:10.739Z"
   }
 ]
