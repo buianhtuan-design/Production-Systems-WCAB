@@ -4,11 +4,11 @@
     "qrCode": "31bd15411a1",
     "scanTime": "2026-12-03 01:14:21",
     "scannedAt": "2026-12-02T18:14:21.998Z",
-    "statusUpdatedAt": "2026-12-03 01:15:37",
+    "statusUpdatedAt": "2026-12-03 01:16:45",
     "completedTime": "",
     "completedAt": "",
-    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
-    "model": "Ajax StreetSiren white EU (напівфабрикат)",
+    "statusTransition": "Đang sửa ➔ Đang sửa",
+    "model": "Ajax DualCurtain Outdoor (8EU) white (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCB",
     "line": "Line 1C",
@@ -25,7 +25,7 @@
     "result": "Đang sửa",
     "status": "Đang sửa",
     "note": "",
-    "timestamp": "2026-12-03 01:15:37",
+    "timestamp": "2026-12-03 01:16:45",
     "createdAt": "2026-12-02T18:15:37.844Z"
   },
   {
