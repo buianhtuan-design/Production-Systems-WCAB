@@ -285,7 +285,12 @@
     "password": "long2703",
     "status": "active",
     "description": "LL - Team hard test",
-    "createdAt": "2026-12-02T01:58:10.739Z"
+    "createdAt": "2026-12-02T01:58:10.739Z",
+    "roles": [
+      "ktv",
+      "viewer"
+    ],
+    "updatedAt": "2026-12-02T08:42:40.710Z"
   },
   {
     "username": "ta.phuong",
