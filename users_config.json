@@ -43,11 +43,16 @@
     "employeeId": "11720",
     "position": "LD",
     "team": "Lắp ráp",
-    "role": "viewer",
+    "role": "ktv",
     "password": "28111987",
     "status": "active",
     "createdAt": "2026-11-30T17:24:14.000Z",
-    "description": "LD - Lắp ráp"
+    "description": "LD - Lắp ráp",
+    "roles": [
+      "ktv",
+      "viewer"
+    ],
+    "updatedAt": "2026-12-02T08:42:43.570Z"
   },
   {
     "username": "Nguyễn Đức Hiếu",
