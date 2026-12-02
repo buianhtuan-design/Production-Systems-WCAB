@@ -160,12 +160,16 @@
     "employeeId": "000016091",
     "position": "Line leader",
     "team": "Workcell B",
-    "role": "viewer",
+    "role": "ktv",
     "password": "290692",
     "status": "active",
     "description": "Line leader - Workcell B",
     "createdAt": "2026-12-01T13:49:31.361Z",
-    "updatedAt": "2026-12-02T08:06:17.534Z"
+    "updatedAt": "2026-12-02T08:32:46.195Z",
+    "roles": [
+      "ktv",
+      "viewer"
+    ]
   },
   {
     "username": "nguyenhaihoa",
