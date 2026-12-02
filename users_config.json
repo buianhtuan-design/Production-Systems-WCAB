@@ -349,5 +349,17 @@
     "description": "Sữa chữa - Assembly",
     "createdAt": "2026-12-02T08:06:02.260Z",
     "updatedAt": "2026-12-02T08:06:11.411Z"
+  },
+  {
+    "username": "Vũ Hiếu",
+    "fullName": "Vũ Minh Hiếu",
+    "employeeId": "000014795",
+    "position": "Finisher",
+    "team": "ASSEMBLY 2C",
+    "role": "ktv",
+    "password": "123456",
+    "status": "active",
+    "description": "Finisher - ASSEMBLY 2C",
+    "createdAt": "2026-12-02T14:11:56.245Z"
   }
 ]
