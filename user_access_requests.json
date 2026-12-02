@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796185052741",
+    "fullName": "Hoàng Kim Hưng",
+    "employeeId": "13954",
+    "position": "Finisher",
+    "team": "Assembly Workcell B Team 1D",
+    "username": "hoang.hung",
+    "password": "12345678",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "KTV sửa chữa workcell B team 1D",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-02 04:17:32"
+  },
+  {
     "id": "REQ_1796184818952",
     "fullName": "Tạ Minh Phương",
     "employeeId": "14095",
