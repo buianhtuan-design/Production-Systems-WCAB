@@ -326033,6 +326033,150 @@
       }
     ]
   },
+  "81916": {
+    "productCode": "81916",
+    "specCode": "81916",
+    "productName": "Ajax Internal battery NB (7.2V/95Ah) ST ASP (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000205358",
+        "nomenclature": "Ajax, BTM.001.MBR.001v3_[2S5P_D]_DIP",
+        "spec": "Ajax, BTM.001.MBR.001v3_[2S5P_D]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000203230",
+        "nomenclature": "Battery pack IBNB 2S5P (2x5xER34615+2xRHC1520) 7.2V/95Ah",
+        "spec": "Battery pack IBNB 2S5P (2x5xER34615+2xRHC1520) 7.2V/95Ah",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000006958",
+        "nomenclature": "PR 32 adhesive tape die-cut piece 9*30mm",
+        "spec": "PR 32 adhesive tape die-cut piece 9*30mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000199452",
+        "nomenclature": "Cable assembly with connectors SBC Cable UL1007 AWG24 KK396-2P 450mm",
+        "spec": "Cable assembly with connectors SBC Cable UL1007 AWG24 KK396-2P 450mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000199453",
+        "nomenclature": "Cable assembly with connectors SBC wire A2001H-7P, 450 mm",
+        "spec": "Cable assembly with connectors SBC wire A2001H-7P, 450 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000205901",
+        "nomenclature": "Film Material Black 190×175×0.15mm",
+        "spec": "Film Material Black 190×175×0.15mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000205902",
+        "nomenclature": "Film Material Black 175×190×0.15mm",
+        "spec": "Film Material Black 175×190×0.15mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000081916": {
+    "productCode": "81916",
+    "specCode": "81916",
+    "productName": "Ajax Internal battery NB (7.2V/95Ah) ST ASP (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000205358",
+        "nomenclature": "Ajax, BTM.001.MBR.001v3_[2S5P_D]_DIP",
+        "spec": "Ajax, BTM.001.MBR.001v3_[2S5P_D]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000203230",
+        "nomenclature": "Battery pack IBNB 2S5P (2x5xER34615+2xRHC1520) 7.2V/95Ah",
+        "spec": "Battery pack IBNB 2S5P (2x5xER34615+2xRHC1520) 7.2V/95Ah",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000006958",
+        "nomenclature": "PR 32 adhesive tape die-cut piece 9*30mm",
+        "spec": "PR 32 adhesive tape die-cut piece 9*30mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000199452",
+        "nomenclature": "Cable assembly with connectors SBC Cable UL1007 AWG24 KK396-2P 450mm",
+        "spec": "Cable assembly with connectors SBC Cable UL1007 AWG24 KK396-2P 450mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000199453",
+        "nomenclature": "Cable assembly with connectors SBC wire A2001H-7P, 450 mm",
+        "spec": "Cable assembly with connectors SBC wire A2001H-7P, 450 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000205901",
+        "nomenclature": "Film Material Black 190×175×0.15mm",
+        "spec": "Film Material Black 190×175×0.15mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000205902",
+        "nomenclature": "Film Material Black 175×190×0.15mm",
+        "spec": "Film Material Black 175×190×0.15mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
