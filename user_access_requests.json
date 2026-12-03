@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796341180304",
+    "fullName": "Ha Chanh",
+    "employeeId": "000015074",
+    "position": "Leader Hard Test",
+    "team": "Hard Test",
+    "username": "Ha Chanh",
+    "password": "12345678",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "Sửa chữa hàng tại Hard Test",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-03 23:39:40"
+  },
+  {
     "id": "REQ_1796292568367",
     "fullName": "Mai Thị Thuyên",
     "employeeId": "17503",
