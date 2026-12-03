@@ -91,9 +91,9 @@
     "qrCode": "31bd1d651a1",
     "scanTime": "2026-12-03 19:12:49",
     "scannedAt": "2026-12-03T12:12:49.386Z",
-    "statusUpdatedAt": "2026-12-03 19:22:33",
-    "completedTime": "2026-12-03 19:22:33",
-    "completedAt": "2026-12-03T12:22:33.227Z",
+    "statusUpdatedAt": "2026-12-03 19:22:31",
+    "completedTime": "2026-12-03 19:22:31",
+    "completedAt": "2026-12-03T12:22:31.604Z",
     "statusTransition": "Input Line ➔ Input Line (OK)",
     "model": "Ajax DualCurtain Outdoor (8EU) white (напівфабрикат)",
     "stage": "ASSEMBLY",
@@ -112,9 +112,9 @@
     "result": "OK",
     "status": "Input Line",
     "note": "",
-    "timestamp": "2026-12-03 19:22:33",
+    "timestamp": "2026-12-03 19:22:31",
     "createdAt": "2026-12-03T12:14:22.684Z",
-    "repairDuration": "9p 44s"
+    "repairDuration": "9p 42s"
   },
   {
     "id": "PRH_1796300062684_4",
