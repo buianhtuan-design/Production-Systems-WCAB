@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796281659263",
+    "fullName": "Văn Hữu Trung",
+    "employeeId": "17494",
+    "position": "KTV Sửa Chữa",
+    "team": "Team assembly 3D",
+    "username": "Vanhuutrung",
+    "password": "Trung@17",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "KTV trực tiếp sửa chữa line 3D assembly",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-03 07:07:39"
+  },
+  {
     "id": "REQ_1796280421626",
     "fullName": "Nguyễn Thị Trang",
     "employeeId": "11850",
