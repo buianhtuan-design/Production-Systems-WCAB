@@ -29,12 +29,15 @@
     "password": "Trung@173",
     "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
     "note": "",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "planner",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-03 06:47:47",
     "rejectReason": "",
-    "createdAt": "2026-12-03 06:41:53"
+    "createdAt": "2026-12-03 06:41:53",
+    "assignedRoles": [
+      "planner"
+    ]
   },
   {
     "id": "REQ_1796217537700",
