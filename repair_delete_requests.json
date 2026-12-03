@@ -11,9 +11,11 @@
     "result": "OK",
     "requester": "Bùi Minh Hiếu",
     "reason": "chưa chọn chương trình",
-    "status": "PENDING",
+    "status": "APPROVED",
     "createdAt": "2026-12-03T06:06:41.006Z",
-    "timestamp": "2026-12-03 13:06:41"
+    "timestamp": "2026-12-03 13:06:41",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-03 13:12:35"
   },
   {
     "id": "DEL_REQ_1796277999563",
