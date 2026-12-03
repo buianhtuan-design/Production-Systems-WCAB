@@ -400,5 +400,20 @@
     "status": "active",
     "description": "Feeder HT - HardTest 1D",
     "createdAt": "2026-12-03T06:47:47.661Z"
+  },
+  {
+    "username": "Vanhuutrung",
+    "fullName": "Văn Hữu Trung",
+    "employeeId": "17694",
+    "position": "Sửa Chữa",
+    "team": "Assembly",
+    "role": "planner",
+    "roles": [
+      "planner"
+    ],
+    "password": "Trung@173",
+    "status": "active",
+    "description": "Sửa Chữa - Assembly",
+    "createdAt": "2026-12-03T06:47:52.730Z"
   }
 ]
