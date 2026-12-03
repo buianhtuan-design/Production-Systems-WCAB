@@ -29,9 +29,11 @@
     "result": "Đang sửa",
     "requester": "Hoàng Kim Hưng",
     "reason": "Gửi nhầm 2 lần",
-    "status": "PENDING",
+    "status": "APPROVED",
     "createdAt": "2026-12-03T04:28:22.445Z",
-    "timestamp": "2026-12-03 11:28:22"
+    "timestamp": "2026-12-03 11:28:22",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-03 13:00:08"
   },
   {
     "id": "DEL_REQ_1796203871533",
