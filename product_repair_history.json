@@ -4,11 +4,11 @@
     "qrCode": "31b8481e012",
     "scanTime": "2026-12-03 06:54:29",
     "scannedAt": "2026-12-02T23:54:29.973Z",
-    "statusUpdatedAt": "2026-12-03 06:59:06",
+    "statusUpdatedAt": "2026-12-03 07:00:11",
     "completedTime": "",
     "completedAt": "",
-    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
-    "model": "Ajax MotionCam Outdoor (8EU) white (напівфабрикат)",
+    "statusTransition": "Đang sửa ➔ Đang sửa",
+    "model": "Ajax DoorProtect black EU (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCA",
     "line": "Line 2C",
@@ -25,7 +25,7 @@
     "result": "Đang sửa",
     "status": "Đang sửa",
     "note": "",
-    "timestamp": "2026-12-03 06:59:06",
+    "timestamp": "2026-12-03 07:00:11",
     "createdAt": "2026-12-02T23:59:06.946Z"
   },
   {
