@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796280421626",
+    "fullName": "Nguyễn Thị Trang",
+    "employeeId": "11850",
+    "position": "Feeder HT",
+    "team": "HardTest 1D",
+    "username": "trang11850",
+    "password": "123",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-03 06:47:01"
+  },
+  {
     "id": "REQ_1796280113198",
     "fullName": "Văn Hữu Trung",
     "employeeId": "17694",
