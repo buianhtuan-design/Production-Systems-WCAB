@@ -9,12 +9,15 @@
     "password": "123",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-03 06:47:44",
     "rejectReason": "",
-    "createdAt": "2026-12-03 06:47:01"
+    "createdAt": "2026-12-03 06:47:01",
+    "assignedRoles": [
+      "ktv"
+    ]
   },
   {
     "id": "REQ_1796280113198",
