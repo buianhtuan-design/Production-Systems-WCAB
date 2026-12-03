@@ -385,5 +385,20 @@
     "status": "active",
     "description": "Finisher - Assembly 1C",
     "createdAt": "2026-12-02T14:12:14.337Z"
+  },
+  {
+    "username": "trang11850",
+    "fullName": "Nguyễn Thị Trang",
+    "employeeId": "11850",
+    "position": "Feeder HT",
+    "team": "HardTest 1D",
+    "role": "ktv",
+    "roles": [
+      "ktv"
+    ],
+    "password": "123",
+    "status": "active",
+    "description": "Feeder HT - HardTest 1D",
+    "createdAt": "2026-12-03T06:47:47.661Z"
   }
 ]
