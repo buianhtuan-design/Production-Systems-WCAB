@@ -325907,6 +325907,132 @@
       }
     ]
   },
+  "68160": {
+    "productCode": "68160",
+    "specCode": "68160",
+    "productName": "Ajax, Монтажний комплект (NVR Vietnam white)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000054429",
+        "nomenclature": "Plastic case NVR_clip_white_v4.6",
+        "spec": "Plastic case NVR_clip_white_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015287",
+        "nomenclature": "Zip-Lock bag 40*60",
+        "spec": "Zip-Lock bag 40*60",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000042396",
+        "nomenclature": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "spec": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000068160": {
+    "productCode": "68160",
+    "specCode": "68160",
+    "productName": "Ajax, Монтажний комплект (NVR Vietnam white)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000054429",
+        "nomenclature": "Plastic case NVR_clip_white_v4.6",
+        "spec": "Plastic case NVR_clip_white_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015287",
+        "nomenclature": "Zip-Lock bag 40*60",
+        "spec": "Zip-Lock bag 40*60",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000042396",
+        "nomenclature": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "spec": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
