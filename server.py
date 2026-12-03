@@ -689,6 +689,11 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 record_id = payload.get('id')
                 if record_id:
                     records = [r for r in records if r.get('id') != record_id]
+            elif action == 'delete_batch':
+                raw_ids = payload.get('ids') or []
+                id_set = {str(x) for x in raw_ids if x}
+                if id_set:
+                    records = [r for r in records if r.get('id') not in id_set]
             elif action == 'save' or action == 'create':
                 record = payload.get('record') or payload
                 if not record.get('id'):

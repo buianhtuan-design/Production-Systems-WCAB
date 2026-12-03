@@ -3955,14 +3955,38 @@ class Store {
         };
       } else {
         // 'ALL' in V01: Tách riêng từng dòng theo WCA và WCB (không gộp thành WCAB, sắp xếp WCA trước WCB)
+        // Riêng tại FOCUS / OPTICS ASM / HARDTEST: nếu model xuất hiện trên cả 2 sheet Data_Mass WCA & Data_Mass WCB -> lấy theo Plan & Fact của WCB
+        const isWcbPrioritySharedStage = (stName) => {
+          const n = String(stName || '').trim().toUpperCase().replace(/\s+/g, '');
+          return n === 'FOCUS' || n === 'OPTICSASM' || n === 'HARDTEST' || n === 'SUMHARDTEST';
+        };
+        const normSharedStageKey = (stName) => {
+          const n = String(stName || '').trim().toUpperCase().replace(/\s+/g, '');
+          return n === 'SUMHARDTEST' ? 'HARDTEST' : n;
+        };
+
+        // Thu thập toàn bộ model đã có trên WCB ở 3 công đoạn ưu tiên WCB để tránh trùng lặp ngay cả khi nằm ở item khác nhau
+        const wcbPriorityItemKeys = new Set();
+        (baseData.items || []).forEach(it => {
+          if (!isWcbPrioritySharedStage(it.stage)) return;
+          const wcb = it.wcb || {};
+          const hasWcb = hasPos(wcb.plan) || hasPos(wcb.fact) || hasPos(wcb.planDay) || hasPos(wcb.planNight) || hasPos(wcb.factDay) || hasPos(wcb.factNight);
+          if (hasWcb) {
+            const pKey = String(it.productName1C || it.model || '').trim().toLowerCase();
+            if (pKey) wcbPriorityItemKeys.add(`${normSharedStageKey(it.stage)}|||${pKey}`);
+          }
+        });
+
         const splitItems = [];
         (baseData.items || []).forEach(it => {
           const wca = it.wca || {};
           const wcb = it.wcb || {};
           const hasWca = hasPos(wca.plan) || hasPos(wca.fact) || hasPos(wca.planDay) || hasPos(wca.planNight) || hasPos(wca.factDay) || hasPos(wca.factNight);
           const hasWcb = hasPos(wcb.plan) || hasPos(wcb.fact) || hasPos(wcb.planDay) || hasPos(wcb.planNight) || hasPos(wcb.factDay) || hasPos(wcb.factNight);
+          const itemPriorityKey = `${normSharedStageKey(it.stage)}|||${String(it.productName1C || it.model || '').trim().toLowerCase()}`;
+          const skipWcaBecauseWcbPreferred = isWcbPrioritySharedStage(it.stage) && (hasWcb || it.sharedStageUseWcbOnly || wcbPriorityItemKeys.has(itemPriorityKey));
 
-          if (hasWca) {
+          if (hasWca && !skipWcaBecauseWcbPreferred) {
             splitItems.push({
               ...it,
               workcell: 'WCA',

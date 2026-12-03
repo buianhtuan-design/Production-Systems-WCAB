@@ -932,6 +932,7 @@ window.SyncService = {
     }
 
     const SPLIT_CUTOFF_STD = '2026-11-27';
+    const ITEM_SPLIT_CUTOFF_STD = '2026-11-26';
 
     // Tự động nhận diện hàng Model đầu tiên trong Data_Mass WCA (hiện từ hàng 24)
     let firstWcaItemIdx = wcaRows.length;
@@ -1027,35 +1028,72 @@ window.SyncService = {
       }
 
       wcaDateCols.forEach(({ date: dtFmt, shift, col: colA }) => {
-        if (toStdDate(dtFmt) < SPLIT_CUTOFF_STD || colA >= r.length) return;
+        if (toStdDate(dtFmt) < ITEM_SPLIT_CUTOFF_STD || colA >= r.length) return;
         this._accumulateShiftItemValue(wcaItemsDict[kFull], meta.pkey, dtFmt, shift, r[colA]);
       });
     }
 
+    const isWcbPrioritySharedStage = (stName) => {
+      const n = String(stName || '').trim().toUpperCase().replace(/\s+/g, '');
+      return n === 'FOCUS' || n === 'OPTICSASM' || n === 'HARDTEST' || n === 'SUMHARDTEST';
+    };
+    const normSharedStage = (stName) => {
+      const n = String(stName || '').trim().toUpperCase().replace(/\s+/g, '');
+      return n === 'SUMHARDTEST' ? 'HARDTEST' : n;
+    };
+
     const wcaByFull = {};
     const wcaByPname = {};
+    const wcaByNormPname = {};
     Object.entries(wcaItemsDict).forEach(([kWca, objWca]) => {
       if (Object.keys(objWca.plan).length === 0 && Object.keys(objWca.fact).length === 0) return;
       wcaByFull[kWca] = objWca;
       const kp = `${objWca.stage}|||${objWca.productName1C}`;
-      if (!wcaByPname[kp]) wcaByPname[kp] = [kWca, objWca];
+      if (!wcaByPname[kp]) wcaByPname[kp] = [];
+      wcaByPname[kp].push([kWca, objWca]);
+      const knp = `${normSharedStage(objWca.stage)}|||${String(objWca.productName1C || '').trim().toLowerCase()}`;
+      if (!wcaByNormPname[knp]) wcaByNormPname[knp] = [];
+      wcaByNormPname[knp].push([kWca, objWca]);
+    });
+
+    const exactWcaKeys = new Set();
+    (dataV00.items || []).forEach(it => {
+      const kExact = `${it.stage}|||${it.model}|||${it.productName1C}`;
+      if (wcaByFull[kExact]) exactWcaKeys.add(kExact);
     });
 
     // 3. Kết hợp WCB + WCA độc lập cho V01 + giữ toàn bộ Model riêng của WCA
+    // Riêng tại FOCUS / OPTICS ASM / HARDTEST: nếu model xuất hiện trên cả 2 sheet Data_Mass WCA và Data_Mass WCB thì lấy theo Plan & Fact của WCB
     const itemsV01 = [];
     const matchedWcaKeys = new Set();
     (dataV00.items || []).forEach(it => {
       const kExact = `${it.stage}|||${it.model}|||${it.productName1C}`;
       let wcaMatch = wcaByFull[kExact] || null;
-      if (wcaMatch) {
+      if (wcaMatch && !matchedWcaKeys.has(kExact)) {
         matchedWcaKeys.add(kExact);
       } else {
-        const kpInfo = wcaByPname[`${it.stage}|||${it.productName1C}`];
-        if (kpInfo) {
-          matchedWcaKeys.add(kpInfo[0]);
-          wcaMatch = kpInfo[1];
+        wcaMatch = null;
+        const kpList = wcaByPname[`${it.stage}|||${it.productName1C}`] || [];
+        for (const [kc, oc] of kpList) {
+          if (!exactWcaKeys.has(kc) && !matchedWcaKeys.has(kc)) {
+            matchedWcaKeys.add(kc);
+            wcaMatch = oc;
+            break;
+          }
+        }
+        if (!wcaMatch) {
+          const knpList = wcaByNormPname[`${normSharedStage(it.stage)}|||${String(it.productName1C || '').trim().toLowerCase()}`] || [];
+          for (const [kc, oc] of knpList) {
+            if (!exactWcaKeys.has(kc) && !matchedWcaKeys.has(kc)) {
+              matchedWcaKeys.add(kc);
+              wcaMatch = oc;
+              break;
+            }
+          }
         }
       }
+
+      const useWcbOnlyForShared = Boolean(wcaMatch && isWcbPrioritySharedStage(it.stage));
 
       const wcaBranch = emptyBranch();
       const wcbBranch = emptyBranch();
@@ -1068,6 +1106,7 @@ window.SyncService = {
       ]);
 
       allDates.forEach(d => {
+        const stdD = toStdDate(d);
         const bPd = (it.planDay && it.planDay[d]) || 0;
         const bPn = (it.planNight && it.planNight[d]) || 0;
         const bP = (it.plan && it.plan[d]) || 0;
@@ -1075,7 +1114,7 @@ window.SyncService = {
         const bFn = (it.factNight && it.factNight[d]) || 0;
         const bF = (it.fact && it.fact[d]) || 0;
 
-        if (toStdDate(d) < SPLIT_CUTOFF_STD) {
+        if (stdD < ITEM_SPLIT_CUTOFF_STD) {
           if (bPd) { wcbBranch.planDay[d] = bPd; allBranch.planDay[d] = bPd; }
           if (bPn) { wcbBranch.planNight[d] = bPn; allBranch.planNight[d] = bPn; }
           if (bP)  { wcbBranch.plan[d] = bP; allBranch.plan[d] = bP; }
@@ -1104,18 +1143,35 @@ window.SyncService = {
           if (bFn > 0) wcbBranch.factNight[d] = bFn;
           if (bF > 0)  wcbBranch.fact[d] = bF;
 
-          if (bPd + aPd > 0) allBranch.planDay[d] = bPd + aPd;
-          if (bPn + aPn > 0) allBranch.planNight[d] = bPn + aPn;
-          if (bP + aP > 0)   allBranch.plan[d] = bP + aP;
-          if (bFd + aFd > 0) allBranch.factDay[d] = bFd + aFd;
-          if (bFn + aFn > 0) allBranch.factNight[d] = bFn + aFn;
-          if (bF + aF > 0)   allBranch.fact[d] = bF + aF;
+          if (useWcbOnlyForShared) {
+            if (bPd > 0) allBranch.planDay[d] = bPd;
+            if (bPn > 0) allBranch.planNight[d] = bPn;
+            if (bP > 0)  allBranch.plan[d] = bP;
+            if (bFd > 0) allBranch.factDay[d] = bFd;
+            if (bFn > 0) allBranch.factNight[d] = bFn;
+            if (bF > 0)  allBranch.fact[d] = bF;
+          } else {
+            const preSplitSharedPlan = (stdD < SPLIT_CUTOFF_STD && bP > 0 && aP > 0);
+            if (preSplitSharedPlan) {
+              if (bPd > 0) allBranch.planDay[d] = bPd;
+              if (bPn > 0) allBranch.planNight[d] = bPn;
+              if (bP > 0)  allBranch.plan[d] = bP;
+            } else {
+              if (bPd + aPd > 0) allBranch.planDay[d] = bPd + aPd;
+              if (bPn + aPn > 0) allBranch.planNight[d] = bPn + aPn;
+              if (bP + aP > 0)   allBranch.plan[d] = bP + aP;
+            }
+            if (bFd + aFd > 0) allBranch.factDay[d] = bFd + aFd;
+            if (bFn + aFn > 0) allBranch.factNight[d] = bFn + aFn;
+            if (bF + aF > 0)   allBranch.fact[d] = bF + aF;
+          }
         }
       });
 
       const refStock = stockLookup.get(kExact) || stockLookup.get(`${it.stage}|||${it.productName1C}`);
       itemsV01.push({
         ...it,
+        ...(useWcbOnlyForShared ? { sharedStageUseWcbOnly: true } : {}),
         stock1C: it.stock1C || (refStock ? (refStock.stock1C || 0) : 0),
         stock1CWarehouses: it.stock1CWarehouses || (refStock && refStock.stock1CWarehouses ? refStock.stock1CWarehouses : {}),
         ...allBranch,

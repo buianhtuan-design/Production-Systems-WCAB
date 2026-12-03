@@ -589,14 +589,19 @@
 
   async function syncProductRepairRecordsToGitHubCloud(recordsOrId, action = 'save') {
     if (typeof window.githubUpdateJsonFileWithRetry !== 'function') return false;
-    const isDelete = action === 'delete';
+    const isDelete = action === 'delete' || action === 'delete_batch';
     if (isDelete) {
-      const targetId = String(recordsOrId || '');
-      if (!targetId) return false;
+      const rawIds = Array.isArray(recordsOrId) ? recordsOrId : [recordsOrId];
+      const idSet = new Set(rawIds.map(x => String(x || '')).filter(Boolean));
+      if (idSet.size === 0) return false;
+      const idArray = Array.from(idSet);
+      const commitMsg = idArray.length === 1
+        ? `KTV Product Repair [delete]: ${idArray[0]}`
+        : `KTV Product Repair [delete_batch]: ${idArray.length} bản ghi`;
       const res = await window.githubUpdateJsonFileWithRetry(
         GH_REPAIR_HISTORY_API_URL,
-        `KTV Product Repair [delete]: ${targetId}`,
-        (list) => (Array.isArray(list) ? list : []).filter(r => r && !isLegacySeedRecord(r) && r.id !== targetId)
+        commitMsg,
+        (list) => (Array.isArray(list) ? list : []).filter(r => r && !isLegacySeedRecord(r) && !idSet.has(String(r.id || '')))
       );
       return !!(res && res.ok);
     }
@@ -957,6 +962,72 @@
     return saved[0] || record;
   }
 
+  async function deleteProductRepairRecordsBatch(recordIds, options = {}) {
+    const { isBatch = false } = options;
+    if (!canUserInputData()) {
+      showRequireAuthModal();
+      return false;
+    }
+
+    const ids = Array.from(new Set((Array.isArray(recordIds) ? recordIds : [recordIds]).map(x => String(x || '').trim()).filter(Boolean)));
+    if (ids.length === 0) return false;
+    const idSet = new Set(ids);
+
+    const state = window.ProductHistoryState;
+    if (window._sessionDeletedRepairIds instanceof Set) {
+      ids.forEach(id => window._sessionDeletedRepairIds.add(id));
+    }
+    if (window._sessionSavedRepairMap instanceof Map) {
+      ids.forEach(id => window._sessionSavedRepairMap.delete(id));
+    }
+
+    state.records = (state.records || []).filter(r => !idSet.has(String(r.id || '')));
+    state.selectedInlineRowIds = (state.selectedInlineRowIds || []).filter(id => !idSet.has(String(id || '')));
+    state.inlineEditingRowIds = (state.inlineEditingRowIds || []).filter(id => !idSet.has(String(id || '')));
+    if (state.inlineEditDraftMap) {
+      ids.forEach(id => { delete state.inlineEditDraftMap[id]; });
+    }
+
+    try {
+      localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(state.records));
+    } catch (e) {}
+
+    let apiOk = false;
+    let ghOk = false;
+
+    if (!isGitHubPagesOrigin()) {
+      try {
+        const res = await fetch('/api/product-repair-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(
+            ids.length === 1
+              ? { action: 'delete', id: ids[0] }
+              : { action: 'delete_batch', ids }
+          )
+        });
+        apiOk = !!(res && res.ok);
+      } catch (e) {}
+    }
+
+    try {
+      ghOk = await syncProductRepairRecordsToGitHubCloud(
+        ids.length === 1 ? ids[0] : ids,
+        ids.length === 1 ? 'delete' : 'delete_batch'
+      );
+    } catch (e) {}
+
+    state.lastSyncInfo = formatLocalDateTime(new Date());
+    if (window.showToast) {
+      const msg = isBatch || ids.length > 1
+        ? `🗑️ Đã xóa hàng loạt ${ids.length} bản ghi & đồng bộ${ghOk ? ' (Local + GitHub)' : ''}`
+        : '🗑️ Đã xóa bản ghi sửa chữa & đồng bộ';
+      window.showToast((apiOk || ghOk) ? 'success' : 'warning', msg);
+    }
+    window.renderProductHistoryView();
+    return apiOk || ghOk;
+  }
+
   async function deleteProductRepairRecord(recordId) {
     if (!canUserInputData()) {
       showRequireAuthModal();
@@ -964,36 +1035,7 @@
     }
 
     if (!confirm('Bạn có chắc chắn muốn xóa bản ghi lịch sử sửa chữa này không?')) return;
-
-    const state = window.ProductHistoryState;
-    if (window._sessionDeletedRepairIds instanceof Set) {
-      window._sessionDeletedRepairIds.add(recordId);
-    }
-    if (window._sessionSavedRepairMap instanceof Map) {
-      window._sessionSavedRepairMap.delete(recordId);
-    }
-    state.records = state.records.filter(r => r.id !== recordId);
-
-    try {
-      localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(state.records));
-    } catch (e) {}
-
-    if (!isGitHubPagesOrigin()) {
-      try {
-        await fetch('/api/product-repair-history', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'delete', id: recordId })
-        });
-      } catch (e) {}
-    }
-
-    try {
-      await syncProductRepairRecordToGitHubCloud(recordId, 'delete');
-    } catch (e) {}
-
-    if (window.showToast) window.showToast('success', '🗑️ Đã xóa bản ghi sửa chữa & đồng bộ');
-    window.renderProductHistoryView();
+    await deleteProductRepairRecordsBatch([recordId], { isBatch: false });
   }
 
   // ==========================================
@@ -2718,7 +2760,7 @@
               ` : ''}
               ${currentUserRole === 'admin' ? `
                 <span style="font-size: 0.7rem; color: #fbbf24; font-weight: 700; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.12rem 0.48rem; border-radius: 4px;">
-                  📝 Admin: Tích chọn nhiều dòng hoặc chạm ô bất kỳ để sửa &amp; lưu hàng loạt
+                  📝 Admin: Tích chọn nhiều dòng để sửa / xóa hàng loạt hoặc chạm ô bất kỳ để sửa trực tiếp
                 </span>
               ` : ''}
             </div>
@@ -2779,7 +2821,7 @@
                         type="checkbox"
                         ${filtered.length > 0 && filtered.every(r => (s.selectedInlineRowIds || []).includes(r.id)) ? 'checked' : ''}
                         onchange="window.handleToggleAllFilteredInlineSelect(this.checked)"
-                        title="Chọn / Bỏ chọn tất cả bản ghi đang hiển thị để sửa hàng loạt"
+                        title="Chọn / Bỏ chọn tất cả bản ghi đang hiển thị để sửa hoặc xóa hàng loạt"
                         style="width: 15px; height: 15px; cursor: pointer; accent-color: #f59e0b;"
                       />
                     </th>
@@ -3243,6 +3285,17 @@
                 📝 Mở sửa ${selIds.length} dòng đã chọn
               </button>
             ` : ''}
+            <button
+              type="button"
+              id="adminBatchDeleteBtn"
+              onclick="window.handleDeleteSelectedRepairRecords()"
+              style="${selIds.length > 0
+                ? 'padding: 0.34rem 0.8rem; font-size: 0.76rem; font-weight: 900; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; border: 1px solid rgba(248, 113, 113, 0.7); border-radius: 5px; cursor: pointer; box-shadow: 0 3px 10px rgba(239, 68, 68, 0.35);'
+                : 'padding: 0.32rem 0.7rem; font-size: 0.75rem; font-weight: 700; background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 5px; cursor: pointer;'}"
+              title="${selIds.length > 0 ? `Xóa vĩnh viễn hàng loạt ${selIds.length} bản ghi đang tích chọn` : 'Tích chọn các dòng ở cột ngoài cùng bên trái để xóa hàng loạt'}"
+            >
+              🗑️ Xóa đã chọn (${selIds.length})
+            </button>
             ${filtered.length > 0 ? `
               <button
                 type="button"
@@ -5777,6 +5830,42 @@
     // NẾU LÀ KTV HOẶC CÁC USER KHÁC: BỊ KHÓA QUYỀN XÓA TRỰC TIẾP!
     // Mở Modal yêu cầu xin phê duyệt xóa và nhập đầy đủ lý do
     window.handleOpenDeleteRequestModal(recordId);
+  };
+
+  window.handleDeleteSelectedRepairRecords = async function() {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('warning', '⚠️ Chỉ tài khoản Admin mới có quyền xóa hàng loạt!');
+      return;
+    }
+
+    const s = window.ProductHistoryState;
+    const selectedIds = Array.from(new Set((s.selectedInlineRowIds || []).map(x => String(x || '').trim()).filter(Boolean)));
+    const recordMap = new Map((s.records || []).map(r => [String(r.id || ''), r]));
+    const targets = selectedIds.map(id => recordMap.get(id)).filter(Boolean);
+
+    if (targets.length === 0) {
+      if (window.showToast) {
+        window.showToast('warning', '⚠️ Vui lòng tích chọn ít nhất 1 dòng ở cột ngoài cùng bên trái để xóa hàng loạt!');
+      }
+      return;
+    }
+
+    const previewLines = targets.slice(0, 5).map((r, idx) =>
+      `${idx + 1}. QR: ${r.qrCode || r.id} | ${r.model || ''} | ${r.defectDesc || ''}`
+    );
+    if (targets.length > 5) {
+      previewLines.push(`... và ${targets.length - 5} bản ghi khác`);
+    }
+
+    const confirmed = confirm(
+      `[ADMIN XÓA HÀNG LOẠT - TOÀN QUYỀN]\n` +
+      `Bạn có chắc chắn muốn XÓA VĨNH VIỄN ${targets.length} bản ghi lịch sử sửa chữa đã chọn không?\n` +
+      `Thao tác này sẽ xóa cả trên Local và GitHub Cloud!\n\n` +
+      previewLines.join('\n')
+    );
+    if (!confirmed) return;
+
+    await deleteProductRepairRecordsBatch(targets.map(r => r.id), { isBatch: true });
   };
 
   window.handleOpenDeleteRequestModal = function(recordId) {

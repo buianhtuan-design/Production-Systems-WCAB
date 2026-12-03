@@ -1767,6 +1767,7 @@ def sync_datamass(push_github=True):
                     weeks_v01.append({'label': lbl, 'summaryCol': -1, 'days': chunk})
 
             SPLIT_CUTOFF_STD = '2026-11-27'
+            ITEM_SPLIT_CUTOFF_STD = '2026-11-26'
 
             # Tự động nhận diện ranh giới giữa khối Nhân lực và khối Model Items trong Data_Mass WCA (hiện bắt đầu Model từ hàng 24!)
             first_wca_item_idx = len(reader_wca)
@@ -1859,7 +1860,7 @@ def sync_datamass(push_github=True):
                         wca_items_dict[k_full]['norm'] = norm
 
                 for (dt_fmt, shift), col_a in wca_date_cols.items():
-                    if _to_std_d(dt_fmt) < SPLIT_CUTOFF_STD:
+                    if _to_std_d(dt_fmt) < ITEM_SPLIT_CUTOFF_STD:
                         continue
                     if col_a < len(r):
                         raw = r[col_a].replace(',', '').strip()
@@ -1882,15 +1883,34 @@ def sync_datamass(push_github=True):
                             except Exception:
                                 pass
 
+            def _is_wcb_priority_shared_stage(stg_name):
+                norm_st = (stg_name or '').strip().upper().replace(' ', '')
+                return norm_st in ('FOCUS', 'OPTICSASM', 'HARDTEST', 'SUMHARDTEST')
+
+            def _norm_shared_stage(stg_name):
+                norm_st = (stg_name or '').strip().upper().replace(' ', '')
+                if norm_st == 'SUMHARDTEST':
+                    return 'HARDTEST'
+                return norm_st
+
             # Chỉ mục phụ theo (stage, productName1C) phòng trường hợp tên Model nhóm khác nhẹ giữa WCA & WCB
             wca_by_full = {k: v for k, v in wca_items_dict.items() if len(v['plan']) > 0 or len(v['fact']) > 0}
             wca_by_pname = {}
+            wca_by_norm_pname = {}
             for k_wca, obj_wca in wca_by_full.items():
                 kp = f"{obj_wca['stage']}|||{obj_wca['productName1C']}"
-                if kp not in wca_by_pname:
-                    wca_by_pname[kp] = (k_wca, obj_wca)
+                wca_by_pname.setdefault(kp, []).append((k_wca, obj_wca))
+                knp = f"{_norm_shared_stage(obj_wca['stage'])}|||{obj_wca['productName1C'].strip().lower()}"
+                wca_by_norm_pname.setdefault(knp, []).append((k_wca, obj_wca))
+
+            exact_wca_keys = {
+                f"{it['stage']}|||{it['model']}|||{it['productName1C']}"
+                for it in items
+                if f"{it['stage']}|||{it['model']}|||{it['productName1C']}" in wca_by_full
+            }
 
             # 3. Tạo items V01: Giữ nguyên WCB từ Data_Mass WCB, cộng chính xác WCA từ Data_Mass WCA, và thêm toàn bộ model riêng của WCA!
+            # Riêng tại FOCUS / OPTICS ASM / HARDTEST: nếu model xuất hiện trên cả 2 sheet Data_Mass WCA và Data_Mass WCB thì lấy theo Plan & Fact của WCB.
             items_v01 = []
             matched_wca_keys = set()
 
@@ -1905,13 +1925,24 @@ def sync_datamass(push_github=True):
                 stg, mdl, pnm = it['stage'], it['model'], it['productName1C']
                 k_exact = f'{stg}|||{mdl}|||{pnm}'
                 wca_match = wca_by_full.get(k_exact)
-                if wca_match is not None:
+                if wca_match is not None and k_exact not in matched_wca_keys:
                     matched_wca_keys.add(k_exact)
                 else:
-                    kp_info = wca_by_pname.get(f'{stg}|||{pnm}')
-                    if kp_info:
-                        matched_wca_keys.add(kp_info[0])
-                        wca_match = kp_info[1]
+                    wca_match = None
+                    for kc, oc in wca_by_pname.get(f'{stg}|||{pnm}', []):
+                        if kc not in exact_wca_keys and kc not in matched_wca_keys:
+                            matched_wca_keys.add(kc)
+                            wca_match = oc
+                            break
+                    if wca_match is None:
+                        knp_list = wca_by_norm_pname.get(f"{_norm_shared_stage(stg)}|||{(pnm or '').strip().lower()}", [])
+                        for kc, oc in knp_list:
+                            if kc not in exact_wca_keys and kc not in matched_wca_keys:
+                                matched_wca_keys.add(kc)
+                                wca_match = oc
+                                break
+
+                use_wcb_only_for_shared = bool(wca_match is not None and _is_wcb_priority_shared_stage(stg))
 
                 all_dates_set = set(it['plan'].keys()).union(set(it['fact'].keys()))
                 if wca_match:
@@ -1926,7 +1957,7 @@ def sync_datamass(push_github=True):
                     b_fn = it['factNight'].get(d, 0)
                     b_f = it['fact'].get(d, 0)
 
-                    if std_d < SPLIT_CUTOFF_STD:
+                    if std_d < ITEM_SPLIT_CUTOFF_STD:
                         if b_pd: wcb_branch['planDay'][d] = b_pd; all_planDay[d] = b_pd
                         if b_pn: wcb_branch['planNight'][d] = b_pn; all_planNight[d] = b_pn
                         if b_p:  wcb_branch['plan'][d] = b_p;       all_plan[d] = b_p
@@ -1955,13 +1986,30 @@ def sync_datamass(push_github=True):
                         if b_fn > 0: wcb_branch['factNight'][d] = b_fn
                         if b_f  > 0: wcb_branch['fact'][d] = b_f
 
-                        if b_pd + a_pd > 0: all_planDay[d] = b_pd + a_pd
-                        if b_pn + a_pn > 0: all_planNight[d] = b_pn + a_pn
-                        if b_p  + a_p  > 0: all_plan[d] = b_p + a_p
-                        if b_fd + a_fd > 0: all_factDay[d] = b_fd + a_fd
-                        if b_fn + a_fn > 0: all_factNight[d] = b_fn + a_fn
-                        if b_f  + a_f  > 0: all_fact[d] = b_f + a_f
+                        if use_wcb_only_for_shared:
+                            if b_pd > 0: all_planDay[d] = b_pd
+                            if b_pn > 0: all_planNight[d] = b_pn
+                            if b_p  > 0: all_plan[d] = b_p
+                            if b_fd > 0: all_factDay[d] = b_fd
+                            if b_fn > 0: all_factNight[d] = b_fn
+                            if b_f  > 0: all_fact[d] = b_f
+                        else:
+                            # Ngày 26/11 (trước mốc tách kế hoạch 27/11): tránh cộng đôi Plan nếu cùng xuất hiện trên cả 2 sheet
+                            pre_split_shared_plan = (std_d < SPLIT_CUTOFF_STD and b_p > 0 and a_p > 0)
+                            if pre_split_shared_plan:
+                                if b_pd > 0: all_planDay[d] = b_pd
+                                if b_pn > 0: all_planNight[d] = b_pn
+                                if b_p  > 0: all_plan[d] = b_p
+                            else:
+                                if b_pd + a_pd > 0: all_planDay[d] = b_pd + a_pd
+                                if b_pn + a_pn > 0: all_planNight[d] = b_pn + a_pn
+                                if b_p  + a_p  > 0: all_plan[d] = b_p + a_p
+                            if b_fd + a_fd > 0: all_factDay[d] = b_fd + a_fd
+                            if b_fn + a_fn > 0: all_factNight[d] = b_fn + a_fn
+                            if b_f  + a_f  > 0: all_fact[d] = b_f + a_f
 
+                if use_wcb_only_for_shared:
+                    it_v01['sharedStageUseWcbOnly'] = True
                 it_v01['plan'] = all_plan
                 it_v01['fact'] = all_fact
                 it_v01['planDay'] = all_planDay
