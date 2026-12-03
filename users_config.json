@@ -415,5 +415,20 @@
     "status": "active",
     "description": "Sửa Chữa - Assembly",
     "createdAt": "2026-12-03T06:47:52.730Z"
+  },
+  {
+    "username": "Mai Thuyên",
+    "fullName": "Mai Thị Thuyên",
+    "employeeId": "17503",
+    "position": "Leader",
+    "team": "2D",
+    "role": "planner",
+    "roles": [
+      "planner"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Leader - 2D",
+    "createdAt": "2026-12-03T10:19:47.618Z"
   }
 ]
