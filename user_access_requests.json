@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796280081836",
+    "fullName": "Văn Hữu Trung",
+    "employeeId": "17694",
+    "position": "Sửa Chữa",
+    "team": "Assembly",
+    "username": "Vanhuutrung",
+    "password": "Trung@173",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-03 06:41:21"
+  },
+  {
     "id": "REQ_1796217537700",
     "fullName": "Vũ Mạnh Tiến",
     "employeeId": "000016765",
