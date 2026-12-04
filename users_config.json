@@ -430,5 +430,21 @@
     "status": "active",
     "description": "Leader - 2D",
     "createdAt": "2026-12-03T10:19:47.618Z"
+  },
+  {
+    "username": "Ha Chanh",
+    "fullName": "Ha Chanh",
+    "employeeId": "000015074",
+    "position": "Leader Hard Test",
+    "team": "Hard Test",
+    "role": "ktv",
+    "roles": [
+      "ktv",
+      "viewer"
+    ],
+    "password": "12345678",
+    "status": "active",
+    "description": "Leader Hard Test - Hard Test",
+    "createdAt": "2026-12-04T12:53:11.592Z"
   }
 ]
