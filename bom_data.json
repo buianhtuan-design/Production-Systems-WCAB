@@ -329453,6 +329453,2526 @@
       }
     ]
   },
+  "84948": {
+    "productCode": "84948",
+    "specCode": "84948",
+    "productName": "Ajax SpaceControl (9NA) white брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135735",
+        "nomenclature": "[Package]_SCJ_CE_FCC_white_v1",
+        "spec": "[Package]_SCJ_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127551",
+        "nomenclature": "[Manual]_SCJ_FCC_v2",
+        "spec": "[Manual]_SCJ_FCC_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006093",
+        "nomenclature": "SpaceControl_case_backside_white",
+        "spec": "SpaceControl_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006094",
+        "nomenclature": "SpaceControl_case_frontside_white",
+        "spec": "SpaceControl_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057053",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029457",
+        "nomenclature": "SpaceControl FCC (NA) sticker",
+        "spec": "SpaceControl FCC (NA) sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084948": {
+    "productCode": "84948",
+    "specCode": "84948",
+    "productName": "Ajax SpaceControl (9NA) white брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135735",
+        "nomenclature": "[Package]_SCJ_CE_FCC_white_v1",
+        "spec": "[Package]_SCJ_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127551",
+        "nomenclature": "[Manual]_SCJ_FCC_v2",
+        "spec": "[Manual]_SCJ_FCC_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006093",
+        "nomenclature": "SpaceControl_case_backside_white",
+        "spec": "SpaceControl_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006094",
+        "nomenclature": "SpaceControl_case_frontside_white",
+        "spec": "SpaceControl_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057053",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029457",
+        "nomenclature": "SpaceControl FCC (NA) sticker",
+        "spec": "SpaceControl FCC (NA) sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "84956": {
+    "productCode": "84956",
+    "specCode": "84956",
+    "productName": "Ajax SpaceControl (9AU) black брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135732",
+        "nomenclature": "[Package]_SCJ_CE_FCC_black_v1",
+        "spec": "[Package]_SCJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125039",
+        "nomenclature": "[Manual]_SCJ_CE_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127939",
+        "nomenclature": "[Sticker]_SCJ_CE_AU_v2",
+        "spec": "[Sticker]_SCJ_CE_AU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084956": {
+    "productCode": "84956",
+    "specCode": "84956",
+    "productName": "Ajax SpaceControl (9AU) black брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135732",
+        "nomenclature": "[Package]_SCJ_CE_FCC_black_v1",
+        "spec": "[Package]_SCJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125039",
+        "nomenclature": "[Manual]_SCJ_CE_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127939",
+        "nomenclature": "[Sticker]_SCJ_CE_AU_v2",
+        "spec": "[Sticker]_SCJ_CE_AU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "84964": {
+    "productCode": "84964",
+    "specCode": "84964",
+    "productName": "Ajax SpaceControl (9SA) white брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135735",
+        "nomenclature": "[Package]_SCJ_CE_FCC_white_v1",
+        "spec": "[Package]_SCJ_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125039",
+        "nomenclature": "[Manual]_SCJ_CE_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006093",
+        "nomenclature": "SpaceControl_case_backside_white",
+        "spec": "SpaceControl_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006094",
+        "nomenclature": "SpaceControl_case_frontside_white",
+        "spec": "SpaceControl_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057053",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068691",
+        "nomenclature": "[Sticker]_SCJ_CE_SA_v1",
+        "spec": "[Sticker]_SCJ_CE_SA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084964": {
+    "productCode": "84964",
+    "specCode": "84964",
+    "productName": "Ajax SpaceControl (9SA) white брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135735",
+        "nomenclature": "[Package]_SCJ_CE_FCC_white_v1",
+        "spec": "[Package]_SCJ_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125039",
+        "nomenclature": "[Manual]_SCJ_CE_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006093",
+        "nomenclature": "SpaceControl_case_backside_white",
+        "spec": "SpaceControl_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006094",
+        "nomenclature": "SpaceControl_case_frontside_white",
+        "spec": "SpaceControl_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057053",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068691",
+        "nomenclature": "[Sticker]_SCJ_CE_SA_v1",
+        "spec": "[Sticker]_SCJ_CE_SA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82311": {
+    "productCode": "82311",
+    "specCode": "82311",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP black датчик диму та температури (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000043740",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) black (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129117",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_black_v3",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206113",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000043734",
+        "nomenclature": "Fire 2.0_Bracket_black",
+        "spec": "Fire 2.0_Bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000194307",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "spec": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082311": {
+    "productCode": "82311",
+    "specCode": "82311",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP black датчик диму та температури (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000043740",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) black (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129117",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_black_v3",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206113",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000043734",
+        "nomenclature": "Fire 2.0_Bracket_black",
+        "spec": "Fire 2.0_Bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000194307",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "spec": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82313": {
+    "productCode": "82313",
+    "specCode": "82313",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000043741",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) white (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129120",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_white_v3",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206113",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000037992",
+        "nomenclature": "Fire 2.0_Bracket_white",
+        "spec": "Fire 2.0_Bracket_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000194307",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "spec": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082313": {
+    "productCode": "82313",
+    "specCode": "82313",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000043741",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) white (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129120",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_white_v3",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206113",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000037992",
+        "nomenclature": "Fire 2.0_Bracket_white",
+        "spec": "Fire 2.0_Bracket_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000194307",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "spec": "[MiniManual]_FPJ_2_RB_(Heat/Smoke)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "83747": {
+    "productCode": "83747",
+    "specCode": "83747",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP black датчик диму та температури (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000069394",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard black (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000043734",
+        "nomenclature": "Fire 2.0_Bracket_black",
+        "spec": "Fire 2.0_Bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000207465",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000106470",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_black_v1",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000083747": {
+    "productCode": "83747",
+    "specCode": "83747",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP black датчик диму та температури (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000069394",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard black (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000043734",
+        "nomenclature": "Fire 2.0_Bracket_black",
+        "spec": "Fire 2.0_Bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000207465",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000106470",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_black_v1",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke)_CE_FCC_WL_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "79969": {
+    "productCode": "79969",
+    "specCode": "79969",
+    "productName": "Ajax, HB2.006.MBR.001v0_HB2_66A_AUX_9NA_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000050319",
+        "nomenclature": "Ajax, HB2.006.MBR.001v0[9XX-AUX-66A]_DIP",
+        "spec": "Ajax, HB2.006.MBR.001v0[9XX-AUX-66A]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000185813",
+        "nomenclature": "[Sticker]_HB2_(4G)_QR_SN_white",
+        "spec": "[Sticker]_HB2_(4G)_QR_SN_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000079969": {
+    "productCode": "79969",
+    "specCode": "79969",
+    "productName": "Ajax, HB2.006.MBR.001v0_HB2_66A_AUX_9NA_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000050319",
+        "nomenclature": "Ajax, HB2.006.MBR.001v0[9XX-AUX-66A]_DIP",
+        "spec": "Ajax, HB2.006.MBR.001v0[9XX-AUX-66A]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000185813",
+        "nomenclature": "[Sticker]_HB2_(4G)_QR_SN_white",
+        "spec": "[Sticker]_HB2_(4G)_QR_SN_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "79992": {
+    "productCode": "79992",
+    "specCode": "79992",
+    "productName": "Ajax Hub 2 Plus (9NA/AUX) white_(напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000147133",
+        "nomenclature": "Ajax, HB2.008.MBR.001v1_H2P_AUX_9NA_white_HRD",
+        "spec": "Ajax, HB2.008.MBR.001v1_H2P_AUX_9NA_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000122318",
+        "nomenclature": "Ajax, HB2.001.PWB.001v4_HRD",
+        "spec": "Ajax, HB2.001.PWB.001v4_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007254",
+        "nomenclature": "Ajax, Hub_V4_holder_board with components",
+        "spec": "Ajax, Hub_V4_holder_board with components",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000020415",
+        "nomenclature": "PCB HB2.002.ANT.002v3 WiFi",
+        "spec": "PCB HB2.002.ANT.002v3 WiFi",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000020661",
+        "nomenclature": "PCB HB2.002.ANT.001v3 LTE",
+        "spec": "PCB HB2.002.ANT.001v3 LTE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000019055",
+        "nomenclature": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "spec": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000012525",
+        "nomenclature": "MiniHUB_case_backside_WHITE (Double SIM card hole)",
+        "spec": "MiniHUB_case_backside_WHITE (Double SIM card hole)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007240",
+        "nomenclature": "MiniHUB_case_button_WHITE",
+        "spec": "MiniHUB_case_button_WHITE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000033491",
+        "nomenclature": "MiniHUB_case_frontside_WHITE_v2",
+        "spec": "MiniHUB_case_frontside_WHITE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007241",
+        "nomenclature": "MiniHUB_case_light",
+        "spec": "MiniHUB_case_light",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 9.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008330",
+        "nomenclature": "Damper_HUB_3*7 mm",
+        "spec": "Damper_HUB_3*7 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000183989",
+        "nomenclature": "Die cut part acrylic 9mm x 30mm",
+        "spec": "Die cut part acrylic 9mm x 30mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000102538",
+        "nomenclature": "[Sticker]_HP2J_FCC_NA/AUX_v2",
+        "spec": "[Sticker]_HP2J_FCC_NA/AUX_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000129738",
+        "nomenclature": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "spec": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000079992": {
+    "productCode": "79992",
+    "specCode": "79992",
+    "productName": "Ajax Hub 2 Plus (9NA/AUX) white_(напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000147133",
+        "nomenclature": "Ajax, HB2.008.MBR.001v1_H2P_AUX_9NA_white_HRD",
+        "spec": "Ajax, HB2.008.MBR.001v1_H2P_AUX_9NA_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000122318",
+        "nomenclature": "Ajax, HB2.001.PWB.001v4_HRD",
+        "spec": "Ajax, HB2.001.PWB.001v4_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007254",
+        "nomenclature": "Ajax, Hub_V4_holder_board with components",
+        "spec": "Ajax, Hub_V4_holder_board with components",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000020415",
+        "nomenclature": "PCB HB2.002.ANT.002v3 WiFi",
+        "spec": "PCB HB2.002.ANT.002v3 WiFi",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000020661",
+        "nomenclature": "PCB HB2.002.ANT.001v3 LTE",
+        "spec": "PCB HB2.002.ANT.001v3 LTE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000019055",
+        "nomenclature": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "spec": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000012525",
+        "nomenclature": "MiniHUB_case_backside_WHITE (Double SIM card hole)",
+        "spec": "MiniHUB_case_backside_WHITE (Double SIM card hole)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007240",
+        "nomenclature": "MiniHUB_case_button_WHITE",
+        "spec": "MiniHUB_case_button_WHITE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000033491",
+        "nomenclature": "MiniHUB_case_frontside_WHITE_v2",
+        "spec": "MiniHUB_case_frontside_WHITE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007241",
+        "nomenclature": "MiniHUB_case_light",
+        "spec": "MiniHUB_case_light",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 9.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008330",
+        "nomenclature": "Damper_HUB_3*7 mm",
+        "spec": "Damper_HUB_3*7 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000183989",
+        "nomenclature": "Die cut part acrylic 9mm x 30mm",
+        "spec": "Die cut part acrylic 9mm x 30mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000102538",
+        "nomenclature": "[Sticker]_HP2J_FCC_NA/AUX_v2",
+        "spec": "[Sticker]_HP2J_FCC_NA/AUX_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000129738",
+        "nomenclature": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "spec": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "85502": {
+    "productCode": "85502",
+    "specCode": "85502",
+    "productName": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_9AU_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000094148",
+        "nomenclature": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_DIP",
+        "spec": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000104683",
+        "nomenclature": "[Sticker]_NVR_8сh_CE_FCC_QR_white_v4",
+        "spec": "[Sticker]_NVR_8сh_CE_FCC_QR_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000085502": {
+    "productCode": "85502",
+    "specCode": "85502",
+    "productName": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_9AU_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000094148",
+        "nomenclature": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_DIP",
+        "spec": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000104683",
+        "nomenclature": "[Sticker]_NVR_8сh_CE_FCC_QR_white_v4",
+        "spec": "[Sticker]_NVR_8сh_CE_FCC_QR_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "85580": {
+    "productCode": "85580",
+    "specCode": "85580",
+    "productName": "Ajax NVR (8ch) (9AU) white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000123750",
+        "nomenclature": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_9AU_white_HRD",
+        "spec": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_9AU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000123735",
+        "nomenclature": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "spec": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000070378",
+        "nomenclature": "NVR_2p-ASM_FrontsideCase_AJ_white_v1",
+        "spec": "NVR_2p-ASM_FrontsideCase_AJ_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037020",
+        "nomenclature": "NVR_case_backside_v4.6_white",
+        "spec": "NVR_case_backside_v4.6_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000080588",
+        "nomenclature": "NVR_ruber_Button_MU_white_v4",
+        "spec": "NVR_ruber_Button_MU_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000054151",
+        "nomenclature": "NVR_case_jig_white_v4.6",
+        "spec": "NVR_case_jig_white_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 8.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000072221",
+        "nomenclature": "[Sticker]_HDD_Warning_v1",
+        "spec": "[Sticker]_HDD_Warning_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000085580": {
+    "productCode": "85580",
+    "specCode": "85580",
+    "productName": "Ajax NVR (8ch) (9AU) white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000123750",
+        "nomenclature": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_9AU_white_HRD",
+        "spec": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_9AU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000123735",
+        "nomenclature": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "spec": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000070378",
+        "nomenclature": "NVR_2p-ASM_FrontsideCase_AJ_white_v1",
+        "spec": "NVR_2p-ASM_FrontsideCase_AJ_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037020",
+        "nomenclature": "NVR_case_backside_v4.6_white",
+        "spec": "NVR_case_backside_v4.6_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000080588",
+        "nomenclature": "NVR_ruber_Button_MU_white_v4",
+        "spec": "NVR_ruber_Button_MU_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000054151",
+        "nomenclature": "NVR_case_jig_white_v4.6",
+        "spec": "NVR_case_jig_white_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 8.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000072221",
+        "nomenclature": "[Sticker]_HDD_Warning_v1",
+        "spec": "[Sticker]_HDD_Warning_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "85582": {
+    "productCode": "85582",
+    "specCode": "85582",
+    "productName": "Ajax NVR (8ch) (9AU) white мережевий відеореєстратор",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000080723",
+        "nomenclature": "Ajax NVR (8ch) (9AU) white (напівфабрикат)",
+        "spec": "Ajax NVR (8ch) (9AU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171000",
+        "nomenclature": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "spec": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170906",
+        "nomenclature": "Ajax, Mounting kit NVR Cables Kit Type I White",
+        "spec": "Ajax, Mounting kit NVR Cables Kit Type I White",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081296",
+        "nomenclature": "NVR_plastic_Bracket_MU_white_v5",
+        "spec": "NVR_plastic_Bracket_MU_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000023460",
+        "nomenclature": "KPC_023.001.005_Metal_plug_v14",
+        "spec": "KPC_023.001.005_Metal_plug_v14",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000054155",
+        "nomenclature": "NVR_case_rubber_damper_white_v4.6",
+        "spec": "NVR_case_rubber_damper_white_v4.6",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056415",
+        "nomenclature": "CPE Package 240*330",
+        "spec": "CPE Package 240*330",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124403",
+        "nomenclature": "[Manual]_NVR_CE_GPSR_v1",
+        "spec": "[Manual]_NVR_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129340",
+        "nomenclature": "[Package]_NVR_CE_FCC_white_v1",
+        "spec": "[Package]_NVR_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000072219",
+        "nomenclature": "[Sticker for Package]_NVR_8ch_v1",
+        "spec": "[Sticker for Package]_NVR_8ch_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000085582": {
+    "productCode": "85582",
+    "specCode": "85582",
+    "productName": "Ajax NVR (8ch) (9AU) white мережевий відеореєстратор",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000080723",
+        "nomenclature": "Ajax NVR (8ch) (9AU) white (напівфабрикат)",
+        "spec": "Ajax NVR (8ch) (9AU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171000",
+        "nomenclature": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "spec": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170906",
+        "nomenclature": "Ajax, Mounting kit NVR Cables Kit Type I White",
+        "spec": "Ajax, Mounting kit NVR Cables Kit Type I White",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081296",
+        "nomenclature": "NVR_plastic_Bracket_MU_white_v5",
+        "spec": "NVR_plastic_Bracket_MU_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000023460",
+        "nomenclature": "KPC_023.001.005_Metal_plug_v14",
+        "spec": "KPC_023.001.005_Metal_plug_v14",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000054155",
+        "nomenclature": "NVR_case_rubber_damper_white_v4.6",
+        "spec": "NVR_case_rubber_damper_white_v4.6",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056415",
+        "nomenclature": "CPE Package 240*330",
+        "spec": "CPE Package 240*330",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124403",
+        "nomenclature": "[Manual]_NVR_CE_GPSR_v1",
+        "spec": "[Manual]_NVR_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129340",
+        "nomenclature": "[Package]_NVR_CE_FCC_white_v1",
+        "spec": "[Package]_NVR_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000072219",
+        "nomenclature": "[Sticker for Package]_NVR_8ch_v1",
+        "spec": "[Sticker for Package]_NVR_8ch_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "79970": {
+    "productCode": "79970",
+    "specCode": "79970",
+    "productName": "Ajax Hub 2 4G (9NA/AUX) white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000147262",
+        "nomenclature": "Ajax, HB2.006.MBR.001v0_HB2_66A_AUX_9NA_white_HRD",
+        "spec": "Ajax, HB2.006.MBR.001v0_HB2_66A_AUX_9NA_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000122318",
+        "nomenclature": "Ajax, HB2.001.PWB.001v4_HRD",
+        "spec": "Ajax, HB2.001.PWB.001v4_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007254",
+        "nomenclature": "Ajax, Hub_V4_holder_board with components",
+        "spec": "Ajax, Hub_V4_holder_board with components",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000020661",
+        "nomenclature": "PCB HB2.002.ANT.001v3 LTE",
+        "spec": "PCB HB2.002.ANT.001v3 LTE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000019055",
+        "nomenclature": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "spec": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000130432",
+        "nomenclature": "Hub_case_frontside_white_v9",
+        "spec": "Hub_case_frontside_white_v9",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000147841",
+        "nomenclature": "Case element MiniHUB_case_backside_white_v9 (Double SIM card hole)",
+        "spec": "Case element MiniHUB_case_backside_white_v9 (Double SIM card hole)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000129738",
+        "nomenclature": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "spec": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000130436",
+        "nomenclature": "HUB_case_button_white_v9",
+        "spec": "HUB_case_button_white_v9",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000083995",
+        "nomenclature": "Die cut part acrylic 9mm x 30mm",
+        "spec": "Die cut part acrylic 9mm x 30mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105064",
+        "nomenclature": "[Sticker]_H2J_4G_FCC_NA/AUX_v3",
+        "spec": "[Sticker]_H2J_4G_FCC_NA/AUX_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000130441",
+        "nomenclature": "MiniHUB_case_light_v5",
+        "spec": "MiniHUB_case_light_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000079970": {
+    "productCode": "79970",
+    "specCode": "79970",
+    "productName": "Ajax Hub 2 4G (9NA/AUX) white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000147262",
+        "nomenclature": "Ajax, HB2.006.MBR.001v0_HB2_66A_AUX_9NA_white_HRD",
+        "spec": "Ajax, HB2.006.MBR.001v0_HB2_66A_AUX_9NA_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000122318",
+        "nomenclature": "Ajax, HB2.001.PWB.001v4_HRD",
+        "spec": "Ajax, HB2.001.PWB.001v4_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007254",
+        "nomenclature": "Ajax, Hub_V4_holder_board with components",
+        "spec": "Ajax, Hub_V4_holder_board with components",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000020661",
+        "nomenclature": "PCB HB2.002.ANT.001v3 LTE",
+        "spec": "PCB HB2.002.ANT.001v3 LTE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000019055",
+        "nomenclature": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "spec": "Li-ion XK-953580 + PCM, 3.7v 3000mAh, 9.5x35x80 mm, Xingke battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000130432",
+        "nomenclature": "Hub_case_frontside_white_v9",
+        "spec": "Hub_case_frontside_white_v9",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000147841",
+        "nomenclature": "Case element MiniHUB_case_backside_white_v9 (Double SIM card hole)",
+        "spec": "Case element MiniHUB_case_backside_white_v9 (Double SIM card hole)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000129738",
+        "nomenclature": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "spec": "MiniHUB_case_Holder_for_antennas_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000130436",
+        "nomenclature": "HUB_case_button_white_v9",
+        "spec": "HUB_case_button_white_v9",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000083995",
+        "nomenclature": "Die cut part acrylic 9mm x 30mm",
+        "spec": "Die cut part acrylic 9mm x 30mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105064",
+        "nomenclature": "[Sticker]_H2J_4G_FCC_NA/AUX_v3",
+        "spec": "[Sticker]_H2J_4G_FCC_NA/AUX_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000130441",
+        "nomenclature": "MiniHUB_case_light_v5",
+        "spec": "MiniHUB_case_light_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "68161": {
+    "productCode": "68161",
+    "specCode": "68161",
+    "productName": "Ajax, Монтажний комплект (NVR Vietnam black)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000054430",
+        "nomenclature": "NVR_clip_black_v4.6",
+        "spec": "NVR_clip_black_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015287",
+        "nomenclature": "Zip-Lock bag 40*60",
+        "spec": "Zip-Lock bag 40*60",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000042396",
+        "nomenclature": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "spec": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000068161": {
+    "productCode": "68161",
+    "specCode": "68161",
+    "productName": "Ajax, Монтажний комплект (NVR Vietnam black)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000054430",
+        "nomenclature": "NVR_clip_black_v4.6",
+        "spec": "NVR_clip_black_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015287",
+        "nomenclature": "Zip-Lock bag 40*60",
+        "spec": "Zip-Lock bag 40*60",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000042396",
+        "nomenclature": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "spec": "DIN965 Screw M3x20 pot/gl tsb PH",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "79971": {
+    "productCode": "79971",
+    "specCode": "79971",
+    "productName": "Ajax Hub 2 4G (9NA/AUX) white охоронна централь",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000036042",
+        "nomenclature": "Ajax Hub 2 4G (9NA/AUX) white (напівфабрикат)",
+        "spec": "Ajax Hub 2 4G (9NA/AUX) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170889",
+        "nomenclature": "Ajax, Монтажний комплект v.6 (MiniHub White)",
+        "spec": "Ajax, Монтажний комплект v.6 (MiniHub White)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171022",
+        "nomenclature": "Ajax, Монтажний комплект Cables Kit Type A White",
+        "spec": "Ajax, Монтажний комплект Cables Kit Type A White",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000166881",
+        "nomenclature": "[Sticker]_100x150_finger_en_v1",
+        "spec": "[Sticker]_100x150_finger_en_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000166880",
+        "nomenclature": "[Sticker]_100x150_robot_en_v1",
+        "spec": "[Sticker]_100x150_robot_en_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000143739",
+        "nomenclature": "[Package]_H2J_(4G)_CE_FCC_white_v1",
+        "spec": "[Package]_H2J_(4G)_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000019467",
+        "nomenclature": "BritishHub package liner for Controler",
+        "spec": "BritishHub package liner for Controler",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000019469",
+        "nomenclature": "BritishHub package liner Vstavka",
+        "spec": "BritishHub package liner Vstavka",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000010548",
+        "nomenclature": "EPE Package 180*250 mm",
+        "spec": "EPE Package 180*250 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127600",
+        "nomenclature": "[Manual]_H2J_(4G)_FCC_v2",
+        "spec": "[Manual]_H2J_(4G)_FCC_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007238",
+        "nomenclature": "MiniHUB_case_bracket_WHITE",
+        "spec": "MiniHUB_case_bracket_WHITE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000069688",
+        "nomenclature": "T mobile SIM card",
+        "spec": "T mobile SIM card",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169227",
+        "nomenclature": "[Leaflet]_HB2PJ_SIM-card_ENG_v1",
+        "spec": "[Leaflet]_HB2PJ_SIM-card_ENG_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000132144",
+        "nomenclature": "[Sticker]_Ajax_SIM_v1",
+        "spec": "[Sticker]_Ajax_SIM_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000079971": {
+    "productCode": "79971",
+    "specCode": "79971",
+    "productName": "Ajax Hub 2 4G (9NA/AUX) white охоронна централь",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000036042",
+        "nomenclature": "Ajax Hub 2 4G (9NA/AUX) white (напівфабрикат)",
+        "spec": "Ajax Hub 2 4G (9NA/AUX) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170889",
+        "nomenclature": "Ajax, Монтажний комплект v.6 (MiniHub White)",
+        "spec": "Ajax, Монтажний комплект v.6 (MiniHub White)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171022",
+        "nomenclature": "Ajax, Монтажний комплект Cables Kit Type A White",
+        "spec": "Ajax, Монтажний комплект Cables Kit Type A White",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000166881",
+        "nomenclature": "[Sticker]_100x150_finger_en_v1",
+        "spec": "[Sticker]_100x150_finger_en_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000166880",
+        "nomenclature": "[Sticker]_100x150_robot_en_v1",
+        "spec": "[Sticker]_100x150_robot_en_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000143739",
+        "nomenclature": "[Package]_H2J_(4G)_CE_FCC_white_v1",
+        "spec": "[Package]_H2J_(4G)_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000019467",
+        "nomenclature": "BritishHub package liner for Controler",
+        "spec": "BritishHub package liner for Controler",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000019469",
+        "nomenclature": "BritishHub package liner Vstavka",
+        "spec": "BritishHub package liner Vstavka",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000010548",
+        "nomenclature": "EPE Package 180*250 mm",
+        "spec": "EPE Package 180*250 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127600",
+        "nomenclature": "[Manual]_H2J_(4G)_FCC_v2",
+        "spec": "[Manual]_H2J_(4G)_FCC_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007238",
+        "nomenclature": "MiniHUB_case_bracket_WHITE",
+        "spec": "MiniHUB_case_bracket_WHITE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000069688",
+        "nomenclature": "T mobile SIM card",
+        "spec": "T mobile SIM card",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169227",
+        "nomenclature": "[Leaflet]_HB2PJ_SIM-card_ENG_v1",
+        "spec": "[Leaflet]_HB2PJ_SIM-card_ENG_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000132144",
+        "nomenclature": "[Sticker]_Ajax_SIM_v1",
+        "spec": "[Sticker]_Ajax_SIM_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
