@@ -486,37 +486,149 @@
     } catch (e) {}
   }
 
-  // Lấy danh sách Tên Model Mã 1C (productName1C) theo Công đoạn từ DataMass & Lịch sử
+  function normalizeStageForModelPool(stName) {
+    const u = String(stName || '').trim().toUpperCase();
+    if (!u) return '';
+    if (u === 'HARDTEST' || u === 'SUM HARD TEST' || u === 'SUM HARDTEST') return 'HARD TEST';
+    if (u === 'DIP' || u === 'THT' || u === 'SELECTIVE' || u.startsWith('DIP. SELECTIV') || u.startsWith('DIP SELECTIV')) return 'DIP';
+    if (u === 'LONGTEST' || u === 'LONG TEST') return 'LONG TEST';
+    if (u === 'OPTICSASM' || u === 'OPTICS ASM') return 'OPTICS ASM';
+    return u;
+  }
+
+  function cleanModel1CLabel(name) {
+    return String(name || '').replace(/\u00a0/g, ' ').replace(/\s*\(Vietnam\)\s*$/i, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function classifyInventory1CModelStage(name) {
+    const low = String(name || '').toLowerCase();
+    if (!low || low.includes('тест блок') || low.includes('test block') || low.includes('golden sample')) return [];
+    if (/_hrd\b/i.test(low)) return ['HARD TEST'];
+    if (/_dip\d*\b/i.test(low)) return ['DIP'];
+    if (low.includes('плата з компонентами')) return ['SMD'];
+    if (low.includes('(напівфабрикат)')) return ['ASSEMBLY', 'LONG TEST'];
+    return [];
+  }
+
+  // Lấy danh sách Tên Model Mã 1C (productName1C) đầy đủ theo Công đoạn từ DataMass, BOM, Inventory 1C, Hardtest/Assembly Capacity & Lịch sử
   function getAvailable1CModelOptions(filterStage = null) {
     const modelsSet = new Set();
-    const allItems = (window.AppStore && window.AppStore.dataMass && Array.isArray(window.AppStore.dataMass.items) ? window.AppStore.dataMass.items : null)
-      || (window.DATAMASS_DATA_V01 && Array.isArray(window.DATAMASS_DATA_V01.items) ? window.DATAMASS_DATA_V01.items : null)
-      || (window.DEFAULT_DATAMASS_DATA && Array.isArray(window.DEFAULT_DATAMASS_DATA.items) ? window.DEFAULT_DATAMASS_DATA.items : null)
-      || [];
+    const targetStage = (filterStage && filterStage !== 'ALL') ? normalizeStageForModelPool(filterStage) : null;
+    const addModel = (rawName) => {
+      const cleaned = cleanModel1CLabel(rawName);
+      if (cleaned) modelsSet.add(cleaned);
+    };
 
-    // Quét toàn bộ Model Mã 1C (productName1C) theo đúng công đoạn
-    allItems.forEach(r => {
-      if (!filterStage || filterStage === 'ALL' || r.stage === filterStage) {
-        const p1c = (r.productName1C || r.productNameEnglish || r.model || '').trim();
-        if (p1c) modelsSet.add(p1c);
-      }
+    // 1. Quét toàn bộ DataMass (V01, V00 & dữ liệu đang hiển thị) theo đúng công đoạn (không bị giới hạn bởi filter WCA/WCB)
+    const itemArrays = [
+      window.AppStore && window.AppStore.dataMass && window.AppStore.dataMass.items,
+      window.DATAMASS_DATA_V01 && window.DATAMASS_DATA_V01.items,
+      window.DATAMASS_DATA_V00 && window.DATAMASS_DATA_V00.items,
+      window.DEFAULT_DATAMASS_DATA && window.DEFAULT_DATAMASS_DATA.items
+    ];
+    itemArrays.forEach(arr => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(r => {
+        if (!r) return;
+        const st = normalizeStageForModelPool(r.stage);
+        if (!targetStage || st === targetStage) {
+          addModel(r.productName1C || r.productNameEnglish || r.model);
+        }
+      });
     });
 
-    // Bổ sung các model đã ghi nhận trong bảng lịch sử nếu cùng công đoạn
-    if (window.ProductHistoryState && Array.isArray(window.ProductHistoryState.records)) {
-      window.ProductHistoryState.records.forEach(r => {
-        if (!filterStage || filterStage === 'ALL' || r.stage === filterStage) {
-          const m = (r.model || '').trim();
-          if (m) modelsSet.add(m);
+    // 2. Bổ sung đầy đủ từ BOM_MASTER_DATA (cả cấp thành phẩm/bán thành phẩm chính & SFG con trong materials)
+    const bomSource = window.BOM_MASTER_DATA || window.BOM_DATA || (window.AppStore && window.AppStore.bomData);
+    if (bomSource && typeof bomSource === 'object') {
+      Object.values(bomSource).forEach(entry => {
+        if (!entry || typeof entry !== 'object') return;
+        const st = normalizeStageForModelPool(entry.stage || entry.process);
+        const matchesStage = !targetStage
+          || st === targetStage
+          || (targetStage === 'QC' && st === 'PKG');
+        if (matchesStage && entry.productName) {
+          addModel(entry.productName);
+        }
+        if (Array.isArray(entry.materials)) {
+          entry.materials.forEach(mat => {
+            if (!mat || mat.category !== 'SFG' || !mat.nomenclature) return;
+            const inferredStages = classifyInventory1CModelStage(mat.nomenclature);
+            if (!targetStage || inferredStages.includes(targetStage)) {
+              addModel(mat.nomenclature);
+            }
+          });
         }
       });
     }
 
-    // Nếu lọc theo stage mà không có model nào (stage mới/hiếm), fallback lấy tất cả model 1C
-    if (modelsSet.size === 0 && filterStage && filterStage !== 'ALL') {
-      allItems.forEach(r => {
-        const p1c = (r.productName1C || r.productNameEnglish || r.model || '').trim();
-        if (p1c) modelsSet.add(p1c);
+    // 3. Bổ sung mã 1C thực tế từ INVENTORY_1C_MASTER_DATA (phân loại chuẩn theo hậu tố (напівфабрикат), _HRD, _DIP, плата з компонентами)
+    const invMaster = window.INVENTORY_1C_MASTER_DATA || window.INVENTORY_1C_DATA || (window.AppStore && window.AppStore.inventory1C);
+    const invNamesList = invMaster
+      ? (Array.isArray(invMaster.allNomens) ? invMaster.allNomens : Object.keys(invMaster))
+      : [];
+    invNamesList.forEach(nomen => {
+      if (!nomen || typeof nomen !== 'string') return;
+      const inferredStages = classifyInventory1CModelStage(nomen);
+      if (inferredStages.length > 0 && (!targetStage || inferredStages.includes(targetStage))) {
+        addModel(nomen);
+      }
+    });
+
+    // 4. Bổ sung từ định mức Hardtest / Assembly Capacity
+    const htCap = window.HARDTEST_CAPACITY_DATA || (window.AppStore && window.AppStore.getHardtestCapacityData && window.AppStore.getHardtestCapacityData());
+    if (htCap && Array.isArray(htCap.items)) {
+      htCap.items.forEach(c => {
+        if (!c) return;
+        const st = normalizeStageForModelPool(c.stage);
+        if (!targetStage || st === targetStage) {
+          addModel(c.productName1C || c.board);
+        }
+      });
+    }
+    if (!targetStage || targetStage === 'ASSEMBLY') {
+      const asmCap = window.ASSEMBLY_CAPACITY_DATA || (window.AppStore && window.AppStore.getAssemblyCapacityData && window.AppStore.getAssemblyCapacityData());
+      if (asmCap && Array.isArray(asmCap.items)) {
+        asmCap.items.forEach(c => {
+          if (c && c.norm > 0 && c.board && c.productName1C) {
+            addModel(c.productName1C);
+          }
+        });
+      }
+    }
+
+    // 5. Bổ sung từ lịch sử sản xuất Mass History
+    const mhSource = window.MASS_HISTORY_DATA || (window.AppStore && window.AppStore.massHistory);
+    if (Array.isArray(mhSource)) {
+      mhSource.forEach(r => {
+        if (!r) return;
+        const st = normalizeStageForModelPool(r.process || r.stage);
+        const matchesStage = !targetStage
+          || st === targetStage
+          || (targetStage === 'QC' && (st === 'PKG' || st === 'MB'));
+        if (matchesStage) {
+          addModel(r.model || r.productName1C);
+        }
+      });
+    }
+
+    // 6. Bổ sung các model đã ghi nhận trong bảng lịch sử sửa chữa nếu cùng công đoạn
+    if (window.ProductHistoryState && Array.isArray(window.ProductHistoryState.records)) {
+      window.ProductHistoryState.records.forEach(r => {
+        if (!r) return;
+        const st = normalizeStageForModelPool(r.stage);
+        if (!targetStage || st === targetStage) {
+          addModel(r.model);
+        }
+      });
+    }
+
+    // Fallback cuối cùng nếu lọc theo stage mà hoàn toàn không có model nào
+    if (modelsSet.size === 0 && targetStage) {
+      itemArrays.forEach(arr => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(r => {
+          if (r) addModel(r.productName1C || r.productNameEnglish || r.model);
+        });
       });
     }
 
@@ -3836,7 +3948,7 @@
       return;
     }
 
-    const matches = models.filter(m => m.toLowerCase().includes(q)).slice(0, 10);
+    const matches = models.filter(m => m.toLowerCase().includes(q)).slice(0, 30);
     if (matches.length === 0) {
       box.innerHTML = `
         <div style="padding: 0.65rem 0.85rem; font-size: 0.8rem; color: #94a3b8; font-style: italic;">

@@ -542,7 +542,9 @@ def fetch_and_parse_assembly_capacity(ctx):
         group = r[1].strip() if len(r) > 1 else ''
         board = r[2].strip() if len(r) > 2 else ''
         norm_str = r[3].strip() if len(r) > 3 else ''
-        if not group and not board:
+        if not group or not board:
+            continue
+        if group.lower() in ('item', 'updated by:', 'uph design', 'line place', 'tổng', 'max capa', 'group model', 'model'):
             continue
 
         try:
@@ -555,6 +557,9 @@ def fetch_and_parse_assembly_capacity(ctx):
             group_board_key = f'{group.lower()} - {board_key}'
             norm = nor_map.get(board_key, 0.0) or nor_map.get(group_board_key, 0.0)
 
+        if norm <= 0:
+            continue
+
         uph_std = round(3600.0 / norm, 1) if norm > 0 else 0.0
         day_cap_std = round(TOTAL_DAY_SECONDS / norm) if norm > 0 else 0
         day_shift_cap_std = round(DAY_SHIFT_SECONDS / norm) if norm > 0 else 0
@@ -562,7 +567,7 @@ def fetch_and_parse_assembly_capacity(ctx):
 
         # Ánh xạ Product Name 1C
         pname1c = as_form_map.get(f'{group} - {board}', '')
-        if not pname1c:
+        if not pname1c and board:
             for ak, val in as_form_map.items():
                 if board.lower() in ak.lower():
                     pname1c = val
@@ -604,7 +609,7 @@ def fetch_and_parse_assembly_capacity(ctx):
                     pass
 
         assigned_line = as_form_lines_map.get(f'{group} - {board}', '')
-        if not assigned_line:
+        if not assigned_line and board:
             for ak, lval in as_form_lines_map.items():
                 if board.lower() in ak.lower():
                     assigned_line = lval

@@ -890,26 +890,71 @@
    * RESOLVE CAPACITY AND CAPABLE LINES FOR A SCHEDULE ITEM
    */
   function resolveModelLineCapacity(it, capData) {
-    const capItems = (capData && capData.items) ? capData.items : [];
+    const rawCapItems = (capData && capData.items) ? capData.items : [];
+    const INVALID_GROUPS = new Set(['item', 'updated by:', 'uph design', 'line place', 'tổng', 'max capa', 'group model', 'model']);
+    const capItems = rawCapItems.filter(c => {
+      if (!c || !(c.norm > 0)) return false;
+      const grp = String(c.group || '').trim().toLowerCase();
+      const brd = String(c.board || '').trim();
+      return Boolean(grp && brd && !INVALID_GROUPS.has(grp));
+    });
+
     const p1c = (it.productName1C || '').trim().toLowerCase();
     const model = (it.model || '').trim();
+    const modelLow = model.toLowerCase();
+    const normKeyLow = (it.normKey || '').trim().toLowerCase();
+    const cleanModel = modelLow
+      .replace(/\(.*?\)/g, ' ')
+      .replace(/\[.*?\]/g, ' ')
+      .replace(/\b(white|black|eu|8eu|9au|9na|8in|8ma|9sa|upc|wl|ueu|ula|8ch|16ch|jeweller|prosegur|verux)\b/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
 
-    // 1. Exact match by productName1C
+    const regStr = `${p1c} ${modelLow} ${normKeyLow}`;
+    const is9xx = /9xx|9au|9na|9sa|ula/.test(regStr);
+    const is8xx = /8xx|8eu|8in|8ma|ueu|868/.test(regStr);
+
+    // Chấm điểm khớp chính xác theo: productName1C -> board trong normKey -> group dài/khớp nhất + băng tần 8xx/9xx
     let match = null;
-    if (p1c) {
-      match = capItems.find(c => c.productName1C && c.productName1C.trim().toLowerCase() === p1c);
-    }
+    let bestScore = 0;
+    capItems.forEach(c => {
+      const cp1c = String(c.productName1C || '').trim().toLowerCase();
+      const brd = String(c.board || '').trim().toLowerCase();
+      const grp = String(c.group || '').trim().toLowerCase();
 
-    // 2. Normalized group model match
-    if (!match && model) {
-      const cleanModel = model.replace(/\(.*?\)/g, '').replace(/white|black/gi, '').trim().toLowerCase();
-      match = capItems.find(c => {
-        const grp = (c.group || '').toLowerCase();
-        return grp === cleanModel || grp.includes(cleanModel) || cleanModel.includes(grp);
-      });
-    }
+      let score = 0;
+      if (p1c && cp1c && cp1c === p1c) {
+        score = 10000;
+      } else if (normKeyLow && brd && normKeyLow.includes(brd)) {
+        score = 8000 + brd.length * 10;
+      } else if (p1c && brd && p1c.includes(brd)) {
+        score = 7500 + brd.length * 10;
+      } else if (grp) {
+        if (cleanModel && grp === cleanModel) {
+          score = 5000 + grp.length * 20;
+        } else if (modelLow === grp || modelLow.startsWith(grp + ' ') || (cleanModel && cleanModel.startsWith(grp + ' '))) {
+          score = 3000 + grp.length * 20;
+        } else if ((cleanModel && (cleanModel.includes(grp) || grp.includes(cleanModel))) || modelLow.includes(grp)) {
+          score = 1000 + grp.length * 10;
+        }
+      }
+      if (score <= 0) return;
 
-    // Standard Norm
+      const c9 = /9xx|9au|9na|9sa|ula/.test(brd);
+      const c8 = /8xx|8eu|868|ueu/.test(brd);
+      if (is9xx && c9) score += 50;
+      if (is8xx && c8) score += 50;
+      if ((is9xx && c8) || (is8xx && c9)) score -= 20;
+      if (/\b1\/2\b/.test(modelLow) && brd.includes('1/2')) score += 40;
+      if (/\b3\/4\b/.test(modelLow) && brd.includes('3/4')) score += 40;
+
+      if (score > bestScore) {
+        bestScore = score;
+        match = c;
+      }
+    });
+
+    // Standard Norm (Cycle Time TC)
     const norm = match && match.norm > 0 ? match.norm : (typeof it.norm === 'number' && it.norm > 0 ? it.norm : 15);
     const asFormLine = (match && match.asFormLine) ? match.asFormLine.trim() : '';
 
@@ -924,10 +969,14 @@
         isAsForm: asFormLine === lid
       }));
     } else if (window.PRODUCTIVITY_MATRIX) {
-      const cleanGrp = model.replace(/\(.*?\)/g, '').replace(/white|black/gi, '').trim();
+      const cleanGrp = cleanModel || model.replace(/\(.*?\)/g, '').replace(/white|black/gi, '').trim();
       let lineMap = window.PRODUCTIVITY_MATRIX[cleanGrp];
       if (!lineMap) {
-        const foundKey = Object.keys(window.PRODUCTIVITY_MATRIX).find(k => k.toLowerCase() === cleanGrp.toLowerCase() || cleanGrp.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(cleanGrp.toLowerCase()));
+        const sortedKeys = Object.keys(window.PRODUCTIVITY_MATRIX).sort((a, b) => b.length - a.length);
+        const foundKey = sortedKeys.find(k => {
+          const kl = k.toLowerCase();
+          return kl === cleanGrp.toLowerCase() || modelLow.startsWith(kl + ' ') || cleanGrp.toLowerCase().includes(kl) || kl.includes(cleanGrp.toLowerCase());
+        });
         if (foundKey) lineMap = window.PRODUCTIVITY_MATRIX[foundKey];
       }
       if (lineMap) {
