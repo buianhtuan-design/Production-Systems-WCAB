@@ -9,12 +9,16 @@
     "password": "12345678",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "Sửa chữa hàng tại Hard Test",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-04 12:53:08",
     "rejectReason": "",
-    "createdAt": "2026-12-03 23:39:40"
+    "createdAt": "2026-12-03 23:39:40",
+    "assignedRoles": [
+      "ktv",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1796292568367",
