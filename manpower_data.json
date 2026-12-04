@@ -80,8 +80,8 @@
     "htDirect": 25.0,
     "htTotal": 28.0,
     "htBreakdown": {
-      "cleanroom": 2.0,
-      "operator": 24.0,
+      "cleanroom": 3.0,
+      "operator": 23.0,
       "feeder": 1.0,
       "leader": 1.0
     }
