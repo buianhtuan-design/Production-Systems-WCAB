@@ -94,10 +94,10 @@
     "qrCode": "31b6a080131",
     "scanTime": "2026-12-06 03:23:15",
     "scannedAt": "2026-12-05T20:23:15.933Z",
-    "statusUpdatedAt": "2026-12-06 04:26:51",
-    "completedTime": "2026-12-06 04:26:51",
-    "completedAt": "2026-12-05T21:26:51.237Z",
-    "statusTransition": "Đang sửa ➔ Input Line (OK)",
+    "statusUpdatedAt": "2026-12-06 04:27:37",
+    "completedTime": "2026-12-06 04:27:37",
+    "completedAt": "2026-12-05T21:27:37.824Z",
+    "statusTransition": "Input Line ➔ Input Line (OK)",
     "model": "Ajax MotionProtect Outdoor white EU (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCA",
@@ -115,9 +115,9 @@
     "result": "OK",
     "status": "Input Line",
     "note": "",
-    "timestamp": "2026-12-06 04:26:51",
+    "timestamp": "2026-12-06 04:27:37",
     "createdAt": "2026-12-05T20:23:55.336Z",
-    "repairDuration": "1g 3p"
+    "repairDuration": "1g 4p"
   },
   {
     "id": "PRH_1796500492175_0",
