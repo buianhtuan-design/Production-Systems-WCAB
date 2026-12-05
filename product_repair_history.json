@@ -364,10 +364,10 @@
     "qrCode": "31f8a6fb011",
     "scanTime": "2026-12-05 13:30:39",
     "scannedAt": "2026-12-05T06:30:39.010Z",
-    "statusUpdatedAt": "2026-12-05 13:59:31",
-    "completedTime": "2026-12-05 13:59:31",
-    "completedAt": "2026-12-05T06:59:31.273Z",
-    "statusTransition": "Đang sửa ➔ Input Line (OK)",
+    "statusUpdatedAt": "2026-12-05 13:59:32",
+    "completedTime": "2026-12-05 13:59:32",
+    "completedAt": "2026-12-05T06:59:32.927Z",
+    "statusTransition": "Input Line ➔ Input Line (OK)",
     "model": "Ajax DoorProtect (9NA) white датчик відкриття",
     "stage": "QC",
     "workcell": "WCA",
@@ -385,9 +385,9 @@
     "result": "OK",
     "status": "Input Line",
     "note": "",
-    "timestamp": "2026-12-05 13:59:31",
+    "timestamp": "2026-12-05 13:59:32",
     "createdAt": "2026-12-05T06:37:36.981Z",
-    "repairDuration": "28p 52s"
+    "repairDuration": "28p 53s"
   },
   {
     "id": "PRH_1796452656984_13",
