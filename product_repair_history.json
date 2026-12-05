@@ -1460,10 +1460,10 @@
     "qrCode": "01:31b66494181",
     "scanTime": "2026-12-05 13:16:37",
     "scannedAt": "2026-12-05T06:16:37.612Z",
-    "statusUpdatedAt": "2026-12-05 13:45:31",
-    "completedTime": "2026-12-05 13:45:31",
-    "completedAt": "2026-12-05T06:45:31.466Z",
-    "statusTransition": "Đang sửa ➔ Input Line (OK)",
+    "statusUpdatedAt": "2026-12-05 13:46:16",
+    "completedTime": "2026-12-05 13:46:16",
+    "completedAt": "2026-12-05T06:46:16.831Z",
+    "statusTransition": "Input Line ➔ Input Line (OK)",
     "model": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) white (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCA",
@@ -1481,9 +1481,9 @@
     "result": "OK",
     "status": "Input Line",
     "note": "",
-    "timestamp": "2026-12-05 13:45:31",
+    "timestamp": "2026-12-05 13:46:16",
     "createdAt": "2026-12-05T06:21:52.178Z",
-    "repairDuration": "28p 54s"
+    "repairDuration": "29p 39s"
   },
   {
     "id": "PRH_1796438816898_0",
