@@ -1,5 +1,21 @@
 [
   {
+    "id": "DEL_REQ_1796482356727",
+    "recordId": "PRH_1796482209894_0",
+    "qrCode": "318cf097011",
+    "model": "Ajax StreetSiren white EU (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "line": "Line 3B",
+    "workcell": "WCA",
+    "defectDesc": "Cqcdt",
+    "result": "Đang sửa",
+    "requester": "Nguyễn Đức Hiếu",
+    "reason": "Ghi nhầm mode door thành ss",
+    "status": "PENDING",
+    "createdAt": "2026-12-05T14:52:36.727Z",
+    "timestamp": "2026-12-05 21:52:36"
+  },
+  {
     "id": "DEL_REQ_1796351110627",
     "recordId": "PRH_1796351089403_0",
     "qrCode": "31bd3ba91a1",
