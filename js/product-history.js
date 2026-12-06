@@ -3113,12 +3113,15 @@
               </div>
 
               <div style="overflow-x: auto; max-height: 520px;">
-                <table id="lineShiftKipMatrixTable" style="width: 100%; border-collapse: collapse; font-size: 0.75rem; min-width: ${Math.max(560, 150 + matrixDates.length * 190)}px;">
+                <table id="lineShiftKipMatrixTable" style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.75rem; min-width: ${Math.max(660, 240 + matrixDates.length * 190)}px;">
                   <thead style="position: sticky; top: 0; z-index: 4;">
-                    <!-- HÀNG 1: NGÀY + THỨ + (KÍP NGÀY / KÍP ĐÊM) -->
+                    <!-- HÀNG 1: NGÀY + TỔNG (ĐÓNG BĂNG) + THỨ (KÍP NGÀY / KÍP ĐÊM) -->
                     <tr style="background: #1e293b;">
-                      <th style="position: sticky; left: 0; z-index: 5; background: #1e293b; padding: 0.45rem 0.65rem; text-align: left; color: #f8fafc; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); min-width: 115px;">
+                      <th style="position: sticky; left: 0; z-index: 6; background: #1e293b; padding: 0.45rem 0.65rem; text-align: left; color: #f8fafc; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); width: 132px; min-width: 132px; max-width: 132px; box-sizing: border-box;">
                         Ngày
+                      </th>
+                      <th rowspan="2" data-frozen-total-col="1" style="position: sticky; left: 132px; z-index: 6; padding: 0.45rem 0.55rem; text-align: center; color: #38bdf8; font-weight: 900; border: 1px solid rgba(148, 163, 184, 0.25); border-right: 2px solid rgba(56, 189, 248, 0.45); background: #172554; width: 102px; min-width: 102px; box-sizing: border-box; box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35);">
+                        Tổng<br><span style="font-size: 0.63rem; color: #93c5fd; font-weight: 600;">Lỗi / Chưa sửa</span>
                       </th>
                       ${matrixDates.map(d => `
                         <th colspan="2" style="padding: 0.4rem 0.5rem; text-align: center; color: #f8fafc; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); background: #1e293b;">
@@ -3130,13 +3133,10 @@
                           </div>
                         </th>
                       `).join('')}
-                      <th rowspan="2" style="padding: 0.45rem 0.55rem; text-align: center; color: #38bdf8; font-weight: 900; border: 1px solid rgba(148, 163, 184, 0.25); background: #172554; min-width: 96px;">
-                        Tổng<br><span style="font-size: 0.63rem; color: #93c5fd; font-weight: 600;">Lỗi / Chưa sửa</span>
-                      </th>
                     </tr>
                     <!-- HÀNG 2: KHU VỰC + NGÀY - KÍP X / ĐÊM - KÍP Y -->
                     <tr style="background: #162033;">
-                      <th style="position: sticky; left: 0; z-index: 5; background: #162033; padding: 0.4rem 0.65rem; text-align: left; color: #cbd5e1; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25);">
+                      <th style="position: sticky; left: 0; z-index: 6; background: #162033; padding: 0.4rem 0.65rem; text-align: left; color: #cbd5e1; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); width: 132px; min-width: 132px; max-width: 132px; box-sizing: border-box;">
                         Khu Vực
                       </th>
                       ${matrixDates.map(d => {
@@ -3167,27 +3167,29 @@
                       const escapedLabel = area.label.replace(/'/g, "\\'");
                       const isRowSel = s.selectedLine === area.label;
                       const rt = rowTotals[area.normKey] || { total: 0, pending: 0 };
-                      const isRunDay = capDayLines.has(area.normKey);
-                      const isRunNight = capNightLines.has(area.normKey);
                       const kipBadgeColor = area.kip === 'A' ? '#38bdf8' : (area.kip === 'B' ? '#34d399' : (area.kip === 'C' ? '#c4b5fd' : (area.kip === 'D' ? '#fbbf24' : '#94a3b8')));
 
                       return `
                         <tr style="background: ${isRowSel ? 'rgba(56, 189, 248, 0.12)' : 'transparent'};">
                           <td
                             onclick="window.handleQuickFilterLineShift('${escapedLabel}', 'ALL', '')"
-                            style="position: sticky; left: 0; z-index: 2; background: ${isRowSel ? '#172e4a' : '#111827'}; padding: 0.4rem 0.6rem; font-weight: 800; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.22); white-space: nowrap; cursor: pointer;"
+                            style="position: sticky; left: 0; z-index: 3; background: ${isRowSel ? '#172e4a' : '#111827'}; padding: 0.42rem 0.6rem; font-weight: 800; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.22); white-space: nowrap; cursor: pointer; width: 132px; min-width: 132px; max-width: 132px; box-sizing: border-box;"
                             title="Bấm lọc toàn bộ lỗi của ${area.label}"
                           >
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;">
                               <span>${area.label}</span>
                               ${area.kip ? `<span style="font-size: 0.6rem; font-weight: 800; color: ${kipBadgeColor}; opacity: 0.85;">Kíp ${area.kip}</span>` : ''}
                             </div>
-                            ${(isRunDay || isRunNight) ? `
-                              <div style="display: flex; gap: 0.2rem; margin-top: 0.12rem;">
-                                ${isRunDay ? '<span style="font-size: 0.58rem; background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 0 0.25rem; border-radius: 3px;">KH Ngày</span>' : ''}
-                                ${isRunNight ? '<span style="font-size: 0.58rem; background: rgba(167, 139, 250, 0.2); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.4); padding: 0 0.25rem; border-radius: 3px;">KH Đêm</span>' : ''}
-                              </div>
-                            ` : ''}
+                          </td>
+                          <td
+                            onclick="window.handleQuickFilterLineShift('${escapedLabel}', 'ALL', '')"
+                            data-frozen-total-cell="1"
+                            style="position: sticky; left: 132px; z-index: 3; cursor: pointer; padding: 0.42rem 0.5rem; text-align: center; border: 1px solid ${rt.total === 0 ? 'rgba(248, 113, 113, 0.65)' : 'rgba(148, 163, 184, 0.25)'}; border-right: 2px solid rgba(56, 189, 248, 0.4); background: ${rt.total === 0 ? '#2b161d' : (isRowSel ? '#1b3556' : '#14223d')}; font-family: monospace; font-weight: 900; white-space: nowrap; width: 102px; min-width: 102px; box-sizing: border-box; box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35);"
+                            title="Tổng ${area.label}: ${rt.total} lỗi / ${rt.pending} chưa sửa"
+                          >
+                            ${rt.total > 0
+                              ? `<span style="color: #38bdf8;">${rt.total}</span> <span style="color: #64748b;">/</span> <span style="color: ${rt.pending > 0 ? '#f87171' : '#34d399'};">${rt.pending}</span>`
+                              : `<span style="color: #fca5a5; font-size: 0.72rem;" title="Khu vực này chưa có dữ liệu sửa chữa trong giai đoạn đang chọn">⚠️ 0 / 0</span>`}
                           </td>
                           ${matrixDates.map(d => {
                             const isKipOff = Boolean(area.kip && Array.isArray(d.rot.off) && d.rot.off.includes(area.kip));
@@ -3254,18 +3256,16 @@
                             };
                             return renderShiftCell('DAY') + renderShiftCell('NIGHT');
                           }).join('')}
-                          <td style="padding: 0.36rem 0.5rem; text-align: center; border: 1px solid ${rt.total === 0 ? 'rgba(248, 113, 113, 0.65)' : 'rgba(148, 163, 184, 0.25)'}; background: ${rt.total === 0 ? 'rgba(239, 68, 68, 0.18)' : 'rgba(30, 58, 138, 0.24)'}; font-family: monospace; font-weight: 900; white-space: nowrap;">
-                            ${rt.total > 0
-                              ? `<span style="color: #38bdf8;">${rt.total}</span> <span style="color: #64748b;">/</span> <span style="color: ${rt.pending > 0 ? '#f87171' : '#34d399'};">${rt.pending}</span>`
-                              : `<span style="color: #fca5a5; font-size: 0.72rem;" title="Khu vực này chưa có dữ liệu sửa chữa trong giai đoạn đang chọn">⚠️ 0 / 0</span>`}
-                          </td>
                         </tr>
                       `;
                     }).join('')}
                     <!-- HÀNG TỔNG CỘNG -->
                     <tr style="background: #172554; font-weight: 900;">
-                      <td style="position: sticky; left: 0; z-index: 2; background: #172554; padding: 0.45rem 0.6rem; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.3);">
+                      <td style="position: sticky; left: 0; z-index: 3; background: #172554; padding: 0.45rem 0.6rem; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.3); width: 132px; min-width: 132px; max-width: 132px; box-sizing: border-box;">
                         TỔNG CỘNG
+                      </td>
+                      <td style="position: sticky; left: 132px; z-index: 3; background: #172554; padding: 0.45rem 0.5rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.3); border-right: 2px solid rgba(56, 189, 248, 0.45); font-family: monospace; color: #38bdf8; width: 102px; min-width: 102px; box-sizing: border-box; box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35);">
+                        ${grandMatTotal} / <span style="color: ${grandMatPending > 0 ? '#f87171' : '#34d399'};">${grandMatPending}</span>
                       </td>
                       ${matrixDates.map(d => {
                         const td = colTotals[`${d.iso}|||DAY`] || { total: 0, pending: 0 };
@@ -3279,9 +3279,6 @@
                           </td>
                         `;
                       }).join('')}
-                      <td style="padding: 0.45rem 0.5rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.3); font-family: monospace; color: #38bdf8;">
-                        ${grandMatTotal} / <span style="color: ${grandMatPending > 0 ? '#f87171' : '#34d399'};">${grandMatPending}</span>
-                      </td>
                     </tr>
                   </tbody>
                 </table>
