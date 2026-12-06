@@ -463,5 +463,21 @@
     "description": "LEADER - WC B - HARD TEST 1B",
     "createdAt": "2026-12-06T05:10:19.430Z",
     "updatedAt": "2026-12-06T12:29:41.826Z"
+  },
+  {
+    "username": "Hachanh",
+    "fullName": "Hà Thị Chanh",
+    "employeeId": "15074",
+    "position": "Leader",
+    "team": "Hard test",
+    "role": "ktv",
+    "roles": [
+      "ktv",
+      "viewer"
+    ],
+    "password": "12345678",
+    "status": "active",
+    "description": "Leader - Hard test",
+    "createdAt": "2026-12-06T13:43:42.358Z"
   }
 ]
