@@ -394,10 +394,10 @@
     "qrCode": "31924e83021",
     "scanTime": "2026-12-06 22:03:42",
     "scannedAt": "2026-12-06T15:03:42.449Z",
-    "statusUpdatedAt": "2026-12-07 03:41:06",
-    "completedTime": "2026-12-07 03:41:06",
-    "completedAt": "2026-12-06T20:41:06.289Z",
-    "statusTransition": "Đang sửa ➔ Input Line (OK)",
+    "statusUpdatedAt": "2026-12-07 03:47:02",
+    "completedTime": "2026-12-07 03:47:02",
+    "completedAt": "2026-12-06T20:47:02.253Z",
+    "statusTransition": "Input Line ➔ Input Line (OK)",
     "model": "Motionprotect 8in white",
     "stage": "ASSEMBLY",
     "workcell": "WCA",
@@ -415,9 +415,9 @@
     "result": "OK",
     "status": "Input Line",
     "note": "",
-    "timestamp": "2026-12-07 03:41:06",
+    "timestamp": "2026-12-07 03:47:02",
     "createdAt": "2026-12-06T15:05:04.747Z",
-    "repairDuration": "5g 37p"
+    "repairDuration": "5g 43p"
   },
   {
     "id": "PRH_1796566153362_0",
