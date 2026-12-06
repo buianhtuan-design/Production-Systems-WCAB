@@ -446,5 +446,20 @@
     "status": "active",
     "description": "Leader Hard Test - Hard Test",
     "createdAt": "2026-12-04T12:53:11.592Z"
+  },
+  {
+    "username": "DO THUONG",
+    "fullName": "DO THUONG",
+    "employeeId": "12774",
+    "position": "LEADER",
+    "team": "WC B - HARD TEST 1B",
+    "role": "ktv",
+    "roles": [
+      "ktv"
+    ],
+    "password": "12345678",
+    "status": "active",
+    "description": "LEADER - WC B - HARD TEST 1B",
+    "createdAt": "2026-12-06T05:10:19.430Z"
   }
 ]
