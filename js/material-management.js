@@ -651,55 +651,146 @@
     await startMaterialCamera();
   }
 
+  async function decodeImageMultiPass(img) {
+    const iw = img.naturalWidth || img.width || 0;
+    const ih = img.naturalHeight || img.height || 0;
+    if (iw < 10 || ih < 10) return '';
+
+    let detector = null;
+    if (window.BarcodeDetector) {
+      try {
+        detector = new window.BarcodeDetector({ formats: ['qr_code', 'data_matrix', 'code_128', 'code_39', 'ean_13'] });
+      } catch (e) {
+        try {
+          detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        } catch (e2) {}
+      }
+    }
+    const zxingReader = buildZXingReader();
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    async function tryCurrentCanvas() {
+      if (detector) {
+        try {
+          const res = await detector.detect(canvas);
+          if (res && res.length > 0 && res[0].rawValue) return String(res[0].rawValue).trim();
+        } catch (e) {}
+      }
+      return decodeCanvasCode(canvas, ctx, zxingReader, true);
+    }
+
+    // Pass 1 & 2: Full image at 1600px and 900px (900px often cleans noisy smartphone gallery photos)
+    const sizes = [1600, 900];
+    for (let sIdx = 0; sIdx < sizes.length; sIdx++) {
+      const maxSide = sizes[sIdx];
+      let w = iw;
+      let h = ih;
+      if (Math.max(w, h) > maxSide) {
+        const ratio = maxSide / Math.max(w, h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      const hit = await tryCurrentCanvas();
+      if (hit) return hit;
+    }
+
+    // Pass 3: Center 65% crop (handles small QR printed on large material reel/box photos)
+    const cropW = Math.round(iw * 0.65);
+    const cropH = Math.round(ih * 0.65);
+    const sx = Math.round((iw - cropW) / 2);
+    const sy = Math.round((ih - cropH) / 2);
+    const cMax = 900;
+    const cRatio = Math.min(1, cMax / Math.max(cropW, cropH));
+    canvas.width = Math.max(10, Math.round(cropW * cRatio));
+    canvas.height = Math.max(10, Math.round(cropH * cRatio));
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
+    const hitCenter = await tryCurrentCanvas();
+    if (hitCenter) return hitCenter;
+
+    // Pass 4: 90-degree rotated full image (for vertical Code128 / sideways smartphone screenshots)
+    const rMax = 1100;
+    const rRatio = Math.min(1, rMax / Math.max(iw, ih));
+    const rw = Math.max(10, Math.round(iw * rRatio));
+    const rh = Math.max(10, Math.round(ih * rRatio));
+    canvas.width = rh;
+    canvas.height = rw;
+    ctx.save();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(img, -rw / 2, -rh / 2, rw, rh);
+    ctx.restore();
+    const hitRot = await tryCurrentCanvas();
+    if (hitRot) return hitRot;
+
+    return '';
+  }
+
   async function handleMaterialPhotoUpload(inputEl) {
     const file = inputEl && inputEl.files && inputEl.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = async () => {
-        const canvas = document.createElement('canvas');
-        const maxSide = 1400;
-        let w = img.width;
-        let h = img.height;
-        if (Math.max(w, h) > maxSide) {
-          const ratio = maxSide / Math.max(w, h);
-          w = Math.round(w * ratio);
-          h = Math.round(h * ratio);
-        }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, w, h);
+    if (window.showToast) {
+      window.showToast('info', '⏳ Đang đọc mã QR / Barcode từ ảnh...');
+    }
 
-        let found = '';
-        if (window.BarcodeDetector) {
-          try {
-            const det = new window.BarcodeDetector({ formats: ['qr_code', 'data_matrix', 'code_128', 'code_39', 'ean_13'] });
-            const res = await det.detect(canvas);
-            if (res && res.length > 0 && res[0].rawValue) found = String(res[0].rawValue).trim();
-          } catch (e) {}
-        }
-        if (!found) {
-          const zxingReader = buildZXingReader();
-          found = decodeCanvasCode(canvas, ctx, zxingReader, true);
-        }
-
-        if (found) {
-          playMatBeep();
-          handleMaterialCodeScanned(found);
-        } else {
-          if (window.showToast) {
-            window.showToast('warning', '⚠️ Không đọc được mã QR/Barcode trong ảnh. Vui lòng chụp rõ nét hơn hoặc nhập trực tiếp Mã 1C!');
-          } else {
-            alert('⚠️ Không đọc được mã QR/Barcode trong ảnh.');
-          }
-        }
-        try { inputEl.value = ''; } catch (e) {}
-      };
-      img.src = reader.result;
+    let objectUrl = '';
+    const cleanup = () => {
+      if (objectUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) {}
+      }
+      try { inputEl.value = ''; } catch (e) {}
     };
-    reader.readAsDataURL(file);
+
+    const loadImgFromUrl = (src) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = (err) => reject(err);
+      img.src = src;
+    });
+
+    try {
+      let img = null;
+      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        try {
+          objectUrl = URL.createObjectURL(file);
+          img = await loadImgFromUrl(objectUrl);
+        } catch (e) {
+          img = null;
+        }
+      }
+      if (!img) {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        img = await loadImgFromUrl(dataUrl);
+      }
+
+      const found = await decodeImageMultiPass(img);
+      if (found) {
+        playMatBeep();
+        handleMaterialCodeScanned(found);
+      } else {
+        const msg = '⚠️ Không đọc được mã QR/Barcode trong ảnh. Vui lòng chọn ảnh rõ nét hơn (không bị mờ/lóa) hoặc nhập trực tiếp Mã 1C!';
+        if (window.showToast) window.showToast('warning', msg);
+        else alert(msg);
+      }
+    } catch (err) {
+      console.warn('[MaterialMgmt] Photo upload decode error:', err);
+      const msg = '⚠️ Không thể đọc định dạng ảnh này trên thiết bị. Vui lòng thử chụp ảnh trực tiếp hoặc chọn ảnh JPG/PNG!';
+      if (window.showToast) window.showToast('error', msg);
+      else alert(msg);
+    } finally {
+      cleanup();
+    }
   }
 
   // ========================================================================
@@ -1090,9 +1181,14 @@
               ${MaterialMgmtState.isCameraScanning ? '⏹️ Tắt Camera Quét' : '📷 Mở Camera Quét Mã QR'}
             </button>
 
-            <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.45);">
-              🖼️ Chụp / Chọn Ảnh QR
+            <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.45);">
+              📸 Chụp Ảnh QR
               <input type="file" accept="image/*" capture="environment" onchange="window.handleMaterialPhotoUpload(this)" style="display: none;" />
+            </label>
+
+            <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45);">
+              🖼️ Chọn Ảnh Từ Thư Viện
+              <input type="file" accept="image/*" onchange="window.handleMaterialPhotoUpload(this)" style="display: none;" />
             </label>
 
             <div style="flex: 1; min-width: 240px; display: flex; gap: 0.45rem;">

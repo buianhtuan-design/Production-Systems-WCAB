@@ -2556,6 +2556,8 @@ function updateHeaderViewTitle(tabKey, linkElem) {
     titleElem.innerHTML = 'Quản Lý Lịch Sử Sản Phẩm <span class="badge-status-inuse" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">📱 SCAN QR &amp; SỬA CHỮA</span>';
   } else if (tabKey === 'material-mgmt') {
     titleElem.innerHTML = 'Quản Lý Nguyên Vật Liệu <span class="badge-status-inuse" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);">📦 TRA CỨU 1C &amp; BOM-PLAN</span>';
+  } else if (tabKey === 'user-guide') {
+    titleElem.innerHTML = 'Hướng Dẫn Sử Dụng Web <span class="badge-status-inuse" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35);">📖 KTV • LẬP KẾ HOẠCH • CHỈ XEM</span>';
   } else if (tabKey === 'settings') {
     titleElem.innerHTML = 'Cài Đặt Hệ Thống <span class="badge-status-inuse" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5);">⚙️ ADMIN ONLY</span>';
   } else {
@@ -2627,6 +2629,8 @@ function initNavigation() {
         window.renderProductHistoryView('productHistoryContainer');
       } else if (targetTab === 'material-mgmt' && window.renderMaterialManagementView) {
         window.renderMaterialManagementView('materialManagementContainer');
+      } else if (targetTab === 'user-guide' && window.renderUserGuideView) {
+        window.renderUserGuideView('userGuideContainer');
       } else if (targetTab === 'settings' && typeof window.handleFetchUsersList === 'function') {
         window.handleFetchUsersList();
       }
