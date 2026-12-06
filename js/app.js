@@ -167,12 +167,52 @@ window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutator
 
       const getData = await getRes.json();
       const sha = getData.sha;
-      let list = [];
+      let rawJsonText = '';
       try {
-        const decoded = decodeURIComponent(escape(atob((getData.content || '').replace(/\s/g, ''))));
-        list = JSON.parse(decoded);
-      } catch (e) {}
-      if (!Array.isArray(list)) list = [];
+        let b64Content = (getData.content || '').replace(/\s/g, '');
+        if ((!b64Content || getData.encoding === 'none') && getData.git_url) {
+          const blobRes = await fetch(getData.git_url, {
+            cache: 'no-store',
+            headers: {
+              'Authorization': `token ${token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (blobRes.ok) {
+            const blobData = await blobRes.json();
+            b64Content = (blobData && blobData.content ? String(blobData.content) : '').replace(/\s/g, '');
+          }
+        }
+        if (b64Content) {
+          const binStr = atob(b64Content);
+          if (typeof TextDecoder !== 'undefined') {
+            const bytes = new Uint8Array(binStr.length);
+            for (let bi = 0; bi < binStr.length; bi++) bytes[bi] = binStr.charCodeAt(bi);
+            rawJsonText = new TextDecoder('utf-8').decode(bytes);
+          } else {
+            rawJsonText = decodeURIComponent(escape(binStr));
+          }
+        }
+      } catch (e) {
+        console.warn(`[CloudSync] Failed to decode base64 for ${apiUrl}:`, e);
+      }
+
+      let list = null;
+      if (rawJsonText) {
+        try {
+          const parsed = JSON.parse(rawJsonText);
+          if (Array.isArray(parsed)) list = parsed;
+        } catch (e) {
+          console.warn(`[CloudSync] Failed to parse JSON for ${apiUrl}:`, e);
+        }
+      }
+      if (!Array.isArray(list)) {
+        if ((getData.size || 0) > 10) {
+          console.error(`[CloudSync] Safety abort on ${apiUrl}: remote file has size=${getData.size} bytes but could not be decoded. Refusing to overwrite.`);
+          return { ok: false, error: 'Safety abort: failed to decode existing remote JSON (>1MB guard)' };
+        }
+        list = [];
+      }
 
       const updatedList = mutatorFn(list);
       if (updatedList === null) {
@@ -2514,6 +2554,8 @@ function updateHeaderViewTitle(tabKey, linkElem) {
     titleElem.innerHTML = 'Check Tổng Thể Plan / Fact <span class="badge-status-inuse" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">🔍 TRUY VẾT NGÀY &amp; CA</span>';
   } else if (tabKey === 'product-qr-history') {
     titleElem.innerHTML = 'Quản Lý Lịch Sử Sản Phẩm <span class="badge-status-inuse" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">📱 SCAN QR &amp; SỬA CHỮA</span>';
+  } else if (tabKey === 'material-mgmt') {
+    titleElem.innerHTML = 'Quản Lý Nguyên Vật Liệu <span class="badge-status-inuse" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);">📦 TRA CỨU 1C &amp; BOM-PLAN</span>';
   } else if (tabKey === 'settings') {
     titleElem.innerHTML = 'Cài Đặt Hệ Thống <span class="badge-status-inuse" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5);">⚙️ ADMIN ONLY</span>';
   } else {
@@ -2560,6 +2602,10 @@ function initNavigation() {
         }
       });
 
+      if (targetTab !== 'material-mgmt' && typeof window.stopMaterialCamera === 'function') {
+        window.stopMaterialCamera(true);
+      }
+
       if (targetTab === 'datamass' && typeof window.renderDataMassView === 'function') {
         window.renderDataMassView();
       } else if (targetTab === 'capacity' && window.renderCapacityView) {
@@ -2579,6 +2625,8 @@ function initNavigation() {
         window.renderPlanFactCheckView('planFactCheckContainer');
       } else if (targetTab === 'product-qr-history' && window.renderProductHistoryView) {
         window.renderProductHistoryView('productHistoryContainer');
+      } else if (targetTab === 'material-mgmt' && window.renderMaterialManagementView) {
+        window.renderMaterialManagementView('materialManagementContainer');
       } else if (targetTab === 'settings' && typeof window.handleFetchUsersList === 'function') {
         window.handleFetchUsersList();
       }

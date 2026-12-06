@@ -659,9 +659,19 @@
       });
       if (!res || !res.ok) return null;
       const meta = await res.json();
-      if (!meta || !meta.content) return null;
+      if (!meta) return null;
+      let b64 = String(meta.content || '').replace(/\s+/g, '');
+      if ((!b64 || meta.encoding === 'none') && meta.git_url) {
+        const blobRes = await fetch(meta.git_url, {
+          cache: 'no-store',
+          headers: ghHeaders
+        });
+        if (!blobRes || !blobRes.ok) return null;
+        const blobData = await blobRes.json();
+        b64 = String((blobData && blobData.content) || '').replace(/\s+/g, '');
+      }
+      if (!b64) return null;
 
-      const b64 = String(meta.content).replace(/\s+/g, '');
       const binStr = atob(b64);
       const bytes = new Uint8Array(binStr.length);
       for (let i = 0; i < binStr.length; i++) {
@@ -813,7 +823,7 @@
 
   function getRecordPrimaryTimeMs(r) {
     if (!r) return 0;
-    const candidates = [r.timestamp, r.scanTime, r.createdAt, r.scannedAt];
+    const candidates = [r.createdAt, r.scannedAt, r.scanTime, r.timestamp];
     for (let i = 0; i < candidates.length; i++) {
       const dt = parseDateTimeLoose(candidates[i]);
       if (dt) return dt.getTime();
@@ -821,7 +831,12 @@
     return 0;
   }
 
-  // Tự động gộp / loại bỏ các bản ghi trùng lặp do KTV nhập double cùng 1 mã QR trong cùng 1 thời điểm
+  function getRecordKtvKey(r) {
+    if (!r) return '';
+    return String(r.repairerUsername || r.repairer || '').trim().toLowerCase();
+  }
+
+  // Tự động gộp / loại bỏ các bản ghi trùng lặp do cùng 1 KTV nhập double cùng 1 mã QR trong cùng 1 thời điểm
   function deduplicateSimultaneousRepairRecords(recordsList) {
     if (!Array.isArray(recordsList) || recordsList.length <= 1) return Array.isArray(recordsList) ? recordsList : [];
     const byQr = new Map();
@@ -846,28 +861,28 @@
       const sorted = group.slice().sort((a, b) => getRecordPrimaryTimeMs(a) - getRecordPrimaryTimeMs(b));
       const clusters = [];
       sorted.forEach(rec => {
-        const recScan = String(rec.scanTime || '').trim();
+        const recScan = String(rec.scanTime || rec.scannedAt || '').trim();
         const recMs = getRecordPrimaryTimeMs(rec);
         const recStage = String(rec.stage || '').trim().toLowerCase();
         const recDefect = String(rec.defectDesc || '').trim().toLowerCase();
-        const recRep = String(rec.repairer || '').trim().toLowerCase();
+        const recKtv = getRecordKtvKey(rec);
 
         const lastCluster = clusters.length > 0 ? clusters[clusters.length - 1] : null;
         if (lastCluster) {
           const prev = lastCluster[lastCluster.length - 1];
-          const prevScan = String(prev.scanTime || '').trim();
+          const prevScan = String(prev.scanTime || prev.scannedAt || '').trim();
           const prevMs = getRecordPrimaryTimeMs(prev);
           const prevStage = String(prev.stage || '').trim().toLowerCase();
           const prevDefect = String(prev.defectDesc || '').trim().toLowerCase();
-          const prevRep = String(prev.repairer || '').trim().toLowerCase();
+          const prevKtv = getRecordKtvKey(prev);
 
+          const sameKtv = (!recKtv || !prevKtv || recKtv === prevKtv);
           const sameScanTime = Boolean(recScan && prevScan && recScan === prevScan);
           const within60Sec = (recMs > 0 && prevMs > 0 && Math.abs(recMs - prevMs) <= 60000);
           const sameContext = (!recStage || !prevStage || recStage === prevStage) &&
-            (!recDefect || !prevDefect || recDefect === prevDefect) &&
-            (!recRep || !prevRep || recRep === prevRep);
+            (!recDefect || !prevDefect || recDefect === prevDefect);
 
-          if ((sameScanTime || within60Sec) && sameContext) {
+          if (sameKtv && (sameScanTime || (within60Sec && sameContext))) {
             lastCluster.push(rec);
             return;
           }

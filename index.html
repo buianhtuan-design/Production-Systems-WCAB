@@ -240,6 +240,18 @@
             </div>
             <span class="nav-badge-pill" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);">Mới</span>
           </a>
+          <a href="#material-mgmt" class="nav-link nav-link-primary" data-tab="material-mgmt" data-title="Quản Lý Nguyên Vật Liệu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <div class="nav-label-wrap">
+              <span class="nav-label-main">Quản Lý Nguyên Vật Liệu</span>
+              <span class="nav-label-sub">Scan QR &amp; Tra Cứu NVL 1C / BOM</span>
+            </div>
+            <span class="nav-badge-pill" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45);">Mới</span>
+          </a>
 
           <!-- ======================================================== -->
           <!-- TAB CÀI ĐẶT (CHỈ ADMIN MỚI XEM & TRUY CẬP ĐƯỢC)           -->
@@ -1321,6 +1333,15 @@
         <section id="tab-product-qr-history" class="tab-content">
           <div id="productHistoryContainer">
             <!-- Dynamically rendered by renderProductHistoryView() -->
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: QUẢN LÝ NGUYÊN VẬT LIỆU              -->
+        <!-- ========================================== -->
+        <section id="tab-material-mgmt" class="tab-content">
+          <div id="materialManagementContainer">
+            <!-- Dynamically rendered by renderMaterialManagementView() -->
           </div>
         </section>
 
@@ -2719,7 +2740,7 @@
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261203_wca_full_v2"></script>
   <script src="js/data.js?v=20261203_shared_wcb_v1"></script>
-  <script src="js/app.js?v=20261202_multi_role_v1"></script>
+  <script src="js/app.js?v=20261206_mat_mgmt_v1"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261204_ct_models_v1"></script>
@@ -2734,7 +2755,8 @@
   <script src="js/assembly-adjustment.js?v=20261202_multi_role_v1"></script>
   <script src="js/jsQR.min.js?v=20261201_v1"></script>
   <script src="js/zxing.min.js?v=20261201_v1"></script>
-  <script src="js/product-history.js?v=20261206_dedup_warn_v3"></script>
+  <script src="js/product-history.js?v=20261206_dedup_ktv_v4"></script>
+  <script src="js/material-management.js?v=20261206_mat_lookup_v1"></script>
 
   <!-- ======================================================== -->
   <!-- MODAL: ĐĂNG KÝ & XIN CẤP QUYỀN TRUY CẬP (ACCESS REQUEST) -->

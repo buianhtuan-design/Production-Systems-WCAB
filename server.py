@@ -701,28 +701,27 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             if len(grp) == 1:
                 kept.append(grp[0])
                 continue
-            grp_sorted = sorted(grp, key=lambda pair: str(pair[1].get('timestamp') or pair[1].get('scanTime') or pair[1].get('createdAt') or ''))
+            grp_sorted = sorted(grp, key=lambda pair: str(pair[1].get('createdAt') or pair[1].get('scannedAt') or pair[1].get('scanTime') or pair[1].get('timestamp') or ''))
             clusters = []
             for pair in grp_sorted:
                 rec = pair[1]
-                r_scan = str(rec.get('scanTime') or '').strip()
-                r_dt = _parse_ts(rec.get('timestamp') or rec.get('scanTime') or rec.get('createdAt'))
+                r_scan = str(rec.get('scanTime') or rec.get('scannedAt') or '').strip()
+                r_dt = _parse_ts(rec.get('createdAt') or rec.get('scannedAt') or rec.get('scanTime') or rec.get('timestamp'))
                 r_stg = str(rec.get('stage') or '').strip().lower()
                 r_def = str(rec.get('defectDesc') or '').strip().lower()
-                r_rep = str(rec.get('repairer') or '').strip().lower()
+                r_ktv = str(rec.get('repairerUsername') or rec.get('repairer') or '').strip().lower()
                 if clusters:
                     prev = clusters[-1][-1][1]
-                    p_scan = str(prev.get('scanTime') or '').strip()
-                    p_dt = _parse_ts(prev.get('timestamp') or prev.get('scanTime') or prev.get('createdAt'))
+                    p_scan = str(prev.get('scanTime') or prev.get('scannedAt') or '').strip()
+                    p_dt = _parse_ts(prev.get('createdAt') or prev.get('scannedAt') or prev.get('scanTime') or prev.get('timestamp'))
                     p_stg = str(prev.get('stage') or '').strip().lower()
                     p_def = str(prev.get('defectDesc') or '').strip().lower()
-                    p_rep = str(prev.get('repairer') or '').strip().lower()
+                    p_ktv = str(prev.get('repairerUsername') or prev.get('repairer') or '').strip().lower()
+                    same_ktv = (not r_ktv or not p_ktv or r_ktv == p_ktv)
                     same_scan = bool(r_scan and p_scan and r_scan == p_scan)
                     within_60s = bool(r_dt and p_dt and abs((r_dt - p_dt).total_seconds()) <= 60)
-                    same_ctx = (not r_stg or not p_stg or r_stg == p_stg) and (
-                        (not r_def or not p_def or r_def == p_def) and (not r_rep or not p_rep or r_rep == p_rep)
-                    )
-                    if (same_scan or within_60s) and same_ctx:
+                    same_ctx = (not r_stg or not p_stg or r_stg == p_stg) and (not r_def or not p_def or r_def == p_def)
+                    if same_ktv and (same_scan or (within_60s and same_ctx)):
                         clusters[-1].append(pair)
                         continue
                 clusters.append([pair])
