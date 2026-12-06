@@ -11,9 +11,11 @@
     "result": "Đang sửa",
     "requester": "Nguyễn Đức Hiếu",
     "reason": "Ghi nhầm mode door thành ss",
-    "status": "PENDING",
+    "status": "APPROVED",
     "createdAt": "2026-12-05T14:52:36.727Z",
-    "timestamp": "2026-12-05 21:52:36"
+    "timestamp": "2026-12-05 21:52:36",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-06 12:17:54"
   },
   {
     "id": "DEL_REQ_1796351110627",
