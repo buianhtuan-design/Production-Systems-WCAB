@@ -9,12 +9,16 @@
     "password": "12345678",
     "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
     "note": "Hard test work cell A, B",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-06 13:43:39",
     "rejectReason": "",
-    "createdAt": "2026-12-06 13:30:22"
+    "createdAt": "2026-12-06 13:30:22",
+    "assignedRoles": [
+      "ktv",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1796497810394",
