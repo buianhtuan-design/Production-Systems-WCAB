@@ -94,10 +94,10 @@
     "qrCode": "31f79c61011",
     "scanTime": "2026-12-06 12:47:16",
     "scannedAt": "2026-12-06T05:47:16.572Z",
-    "statusUpdatedAt": "2026-12-06 12:48:46",
-    "completedTime": "2026-12-06 12:48:46",
-    "completedAt": "2026-12-06T05:48:46.635Z",
-    "statusTransition": "Đang sửa ➔ Input Line (OK)",
+    "statusUpdatedAt": "2026-12-06 12:48:49",
+    "completedTime": "2026-12-06 12:48:49",
+    "completedAt": "2026-12-06T05:48:49.222Z",
+    "statusTransition": "Input Line ➔ Input Line (OK)",
     "model": "Ajax DoorProtect (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCA",
@@ -115,9 +115,9 @@
     "result": "OK",
     "status": "Input Line",
     "note": "",
-    "timestamp": "2026-12-06 12:48:46",
+    "timestamp": "2026-12-06 12:48:49",
     "createdAt": "2026-12-06T05:48:05.058Z",
-    "repairDuration": "1p 30s"
+    "repairDuration": "1p 33s"
   },
   {
     "id": "PRH_1796535931770_0",
