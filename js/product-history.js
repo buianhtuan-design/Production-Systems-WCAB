@@ -227,9 +227,12 @@
     selectedIssueArea: 'ALL',
     selectedWorkcell: 'ALL',
     selectedDate: '',
+    fromDate: '',
+    toDate: '',
     selectedShift: 'ALL',
     selectedLine: 'ALL',
     selectedModel: 'ALL',
+    selectedDefect: 'ALL',
     selectedRepairer: 'ALL',
     selectedResult: 'ALL',
     selectedStatus: 'ALL',
@@ -745,7 +748,7 @@
             cleanList.unshift(rec);
           }
         }
-        return cleanList;
+        return deduplicateSimultaneousRepairRecords(cleanList);
       }
     );
     return !!(res && res.ok);
@@ -796,6 +799,99 @@
     return !!(reqRes && reqRes.ok);
   }
 
+  function getRecordRichnessScore(r) {
+    if (!r) return 0;
+    let sc = 0;
+    if (!isPendingRepairRecord(r)) sc += 100;
+    if ((r.result || '') === 'OK' || (r.status || '') === 'Input Line') sc += 50;
+    if ((r.rootCause || '').trim()) sc += 15;
+    if ((r.action || '').trim()) sc += 15;
+    if ((r.completedTime || '').trim()) sc += 10;
+    if ((r.note || '').trim()) sc += 5;
+    return sc;
+  }
+
+  function getRecordPrimaryTimeMs(r) {
+    if (!r) return 0;
+    const candidates = [r.timestamp, r.scanTime, r.createdAt, r.scannedAt];
+    for (let i = 0; i < candidates.length; i++) {
+      const dt = parseDateTimeLoose(candidates[i]);
+      if (dt) return dt.getTime();
+    }
+    return 0;
+  }
+
+  // Tự động gộp / loại bỏ các bản ghi trùng lặp do KTV nhập double cùng 1 mã QR trong cùng 1 thời điểm
+  function deduplicateSimultaneousRepairRecords(recordsList) {
+    if (!Array.isArray(recordsList) || recordsList.length <= 1) return Array.isArray(recordsList) ? recordsList : [];
+    const byQr = new Map();
+    const noQr = [];
+    recordsList.forEach(r => {
+      if (!r) return;
+      const qr = String(r.qrCode || '').trim().toLowerCase();
+      if (!qr) {
+        noQr.push(r);
+        return;
+      }
+      if (!byQr.has(qr)) byQr.set(qr, []);
+      byQr.get(qr).push(r);
+    });
+
+    const kept = [...noQr];
+    byQr.forEach(group => {
+      if (group.length === 1) {
+        kept.push(group[0]);
+        return;
+      }
+      const sorted = group.slice().sort((a, b) => getRecordPrimaryTimeMs(a) - getRecordPrimaryTimeMs(b));
+      const clusters = [];
+      sorted.forEach(rec => {
+        const recScan = String(rec.scanTime || '').trim();
+        const recMs = getRecordPrimaryTimeMs(rec);
+        const recStage = String(rec.stage || '').trim().toLowerCase();
+        const recDefect = String(rec.defectDesc || '').trim().toLowerCase();
+        const recRep = String(rec.repairer || '').trim().toLowerCase();
+
+        const lastCluster = clusters.length > 0 ? clusters[clusters.length - 1] : null;
+        if (lastCluster) {
+          const prev = lastCluster[lastCluster.length - 1];
+          const prevScan = String(prev.scanTime || '').trim();
+          const prevMs = getRecordPrimaryTimeMs(prev);
+          const prevStage = String(prev.stage || '').trim().toLowerCase();
+          const prevDefect = String(prev.defectDesc || '').trim().toLowerCase();
+          const prevRep = String(prev.repairer || '').trim().toLowerCase();
+
+          const sameScanTime = Boolean(recScan && prevScan && recScan === prevScan);
+          const within60Sec = (recMs > 0 && prevMs > 0 && Math.abs(recMs - prevMs) <= 60000);
+          const sameContext = (!recStage || !prevStage || recStage === prevStage) &&
+            (!recDefect || !prevDefect || recDefect === prevDefect) &&
+            (!recRep || !prevRep || recRep === prevRep);
+
+          if ((sameScanTime || within60Sec) && sameContext) {
+            lastCluster.push(rec);
+            return;
+          }
+        }
+        clusters.push([rec]);
+      });
+
+      clusters.forEach(cl => {
+        if (cl.length === 1) {
+          kept.push(cl[0]);
+          return;
+        }
+        cl.sort((a, b) => {
+          const richDiff = getRecordRichnessScore(b) - getRecordRichnessScore(a);
+          if (richDiff !== 0) return richDiff;
+          return getRecordUpdateScore(b) - getRecordUpdateScore(a);
+        });
+        kept.push(cl[0]);
+      });
+    });
+
+    return kept;
+  }
+
   function mergeRepairRecordsAuthoritative(localApiRecords, ghApiRecords, deletedSet) {
     const map = new Map();
     const minCloudImportMs = Date.parse(CLOUD_IMPORT_MIN_ISO);
@@ -838,7 +934,8 @@
       window._sessionSavedRepairMap.forEach((rec) => upsert(rec));
     }
 
-    return Array.from(map.values()).sort((a, b) => getRecordUpdateScore(b) - getRecordUpdateScore(a));
+    return deduplicateSimultaneousRepairRecords(Array.from(map.values()))
+      .sort((a, b) => getRecordUpdateScore(b) - getRecordUpdateScore(a));
   }
 
   let _lastProductRepairPullAt = 0;
@@ -1031,6 +1128,8 @@
       }
     }
 
+    state.records = deduplicateSimultaneousRepairRecords(state.records);
+
     try {
       localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(state.records));
     } catch (e) {}
@@ -1162,13 +1261,20 @@
         if (recArea !== String(s.selectedIssueArea).trim().toLowerCase()) return false;
       }
       if (s.selectedWorkcell !== 'ALL' && (r.workcell || '').toUpperCase() !== s.selectedWorkcell.toUpperCase()) return false;
-      if (s.selectedDate || s.selectedShift !== 'ALL') {
+      if (s.selectedDate || s.fromDate || s.toDate || s.selectedShift !== 'ALL') {
         const prodMeta = resolveRecordProductionDateShift(r);
         if (s.selectedDate && prodMeta.prodDate !== s.selectedDate) return false;
+        if (s.fromDate && prodMeta.prodDate && prodMeta.prodDate < s.fromDate) return false;
+        if (s.toDate && prodMeta.prodDate && prodMeta.prodDate > s.toDate) return false;
+        if ((s.fromDate || s.toDate) && !prodMeta.prodDate) return false;
         if (s.selectedShift !== 'ALL' && prodMeta.shift !== s.selectedShift) return false;
       }
       if (s.selectedLine !== 'ALL' && (r.line || '') !== s.selectedLine) return false;
       if (s.selectedModel !== 'ALL' && !(r.model || '').toLowerCase().includes(s.selectedModel.toLowerCase())) return false;
+      if (s.selectedDefect && s.selectedDefect !== 'ALL') {
+        const recDefect = ((r.defectDesc || 'Khác').trim() || 'Khác').toLowerCase();
+        if (recDefect !== String(s.selectedDefect).trim().toLowerCase()) return false;
+      }
       if (s.selectedRepairer !== 'ALL' && (r.repairer || '') !== s.selectedRepairer) return false;
       if (s.selectedResult !== 'ALL' && (r.result || '') !== s.selectedResult) return false;
       if (s.selectedStatus !== 'ALL' && (r.status || '') !== s.selectedStatus) return false;
@@ -2515,6 +2621,652 @@
     `;
   }
 
+  function normalizeLineKeyForMatch(rawLine) {
+    const s = String(rawLine || '').trim();
+    if (!s) return '';
+    return s.replace(/^line\s+/i, '').trim().toUpperCase();
+  }
+
+  function toIsoDateSafe(dateVal) {
+    if (!dateVal) return '';
+    if (typeof dateVal === 'string') {
+      const t = dateVal.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+      if (window.AppStore && typeof window.AppStore.toISODate === 'function') {
+        const converted = window.AppStore.toISODate(t);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(converted || '')) return converted;
+      }
+      const m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (m) {
+        const a = parseInt(m[1], 10);
+        const b = parseInt(m[2], 10);
+        const y = m[3];
+        const mm = a > 12 ? b : a;
+        const dd = a > 12 ? a : b;
+        return `${y}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      }
+    }
+    return '';
+  }
+
+  function getMasterSchedulePeriodIso() {
+    let mFrom = '';
+    let mTo = '';
+    if (window.AppStore) {
+      mFrom = toIsoDateSafe(window.AppStore.fromDate);
+      mTo = toIsoDateSafe(window.AppStore.toDate);
+      if ((!mFrom || !mTo) && typeof window.AppStore.getFactoryWeekRange === 'function') {
+        const fw = window.AppStore.getFactoryWeekRange();
+        if (fw) {
+          if (!mFrom) mFrom = toIsoDateSafe(fw.fromDate || fw.from);
+          if (!mTo) mTo = toIsoDateSafe(fw.toDate || fw.to);
+        }
+      }
+    }
+    return { fromDate: mFrom, toDate: mTo };
+  }
+
+  function getActiveWorkingLinesFromCapacityPlan() {
+    const daySet = new Set();
+    const nightSet = new Set();
+    const addToSet = (arr, targetSet) => {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(item => {
+        const key = normalizeLineKeyForMatch(item);
+        if (key && key !== 'NONE') targetSet.add(key);
+      });
+    };
+    if (window.AppStore) {
+      addToSet(window.AppStore.simWorkingLinesDay, daySet);
+      addToSet(window.AppStore.simWorkingLinesNight, nightSet);
+      if (daySet.size === 0 && window.AppStore.completedPlanLatest) {
+        addToSet(window.AppStore.completedPlanLatest.workingLinesDay, daySet);
+      }
+      if (nightSet.size === 0 && window.AppStore.completedPlanLatest) {
+        addToSet(window.AppStore.completedPlanLatest.workingLinesNight, nightSet);
+      }
+    }
+    return { daySet, nightSet };
+  }
+
+  function computeMasterShiftProductionTotals(fromIso, toIso, selectedStage) {
+    const res = {
+      hasData: false,
+      planDay: 0,
+      factDay: 0,
+      planNight: 0,
+      factNight: 0,
+      dailyByIso: {}
+    };
+    if (!window.AppStore || typeof window.AppStore.getStageDailySummaries !== 'function') return res;
+    if (!fromIso || !toIso) return res;
+
+    try {
+      const stageArg = (selectedStage && selectedStage !== 'ALL') ? selectedStage : 'ALL';
+      const summary = window.AppStore.getStageDailySummaries({
+        fromDate: fromIso,
+        toDate: toIso,
+        shiftFilter: 'ALL',
+        stageFilter: stageArg
+      });
+      const list = (summary && Array.isArray(summary.summaries)) ? summary.summaries : [];
+      list.forEach(stObj => {
+        (stObj.daily || []).forEach(d => {
+          const iso = toIsoDateSafe(d.date);
+          const pd = Number(d.planDay || 0);
+          const fd = Number(d.factDay || 0);
+          const pn = Number(d.planNight || 0);
+          const fn = Number(d.factNight || 0);
+          res.planDay += pd;
+          res.factDay += fd;
+          res.planNight += pn;
+          res.factNight += fn;
+          if (iso) {
+            if (!res.dailyByIso[iso]) {
+              res.dailyByIso[iso] = { planDay: 0, factDay: 0, planNight: 0, factNight: 0 };
+            }
+            res.dailyByIso[iso].planDay += pd;
+            res.dailyByIso[iso].factDay += fd;
+            res.dailyByIso[iso].planNight += pn;
+            res.dailyByIso[iso].factNight += fn;
+          }
+        });
+      });
+      res.hasData = (res.planDay + res.factDay + res.planNight + res.factNight) > 0;
+    } catch (e) {}
+    return res;
+  }
+
+  function buildLineShiftManagementSection(s, filtered) {
+    const masterPeriod = getMasterSchedulePeriodIso();
+    const effFrom = s.selectedDate || s.fromDate || masterPeriod.fromDate || '';
+    const effTo = s.selectedDate || s.toDate || masterPeriod.toDate || '';
+    const isUsingCustomRange = Boolean(s.selectedDate || s.fromDate || s.toDate);
+
+    const { daySet: capDayLines, nightSet: capNightLines } = getActiveWorkingLinesFromCapacityPlan();
+    const masterProd = computeMasterShiftProductionTotals(effFrom, effTo, s.selectedStage);
+
+    // 1. Tổng hợp lỗi theo từng Line × Ca (Ngày / Đêm)
+    const lineStatsMap = new Map();
+    const ensureLineRow = (displayLine) => {
+      const cleanName = String(displayLine || '').trim() || 'Chưa gán Line';
+      const normKey = normalizeLineKeyForMatch(cleanName) || '__UNASSIGNED__';
+      if (!lineStatsMap.has(normKey)) {
+        lineStatsMap.set(normKey, {
+          key: normKey,
+          line: cleanName,
+          stages: new Set(),
+          dayTotal: 0,
+          dayPending: 0,
+          dayOk: 0,
+          dayScrap: 0,
+          nightTotal: 0,
+          nightPending: 0,
+          nightOk: 0,
+          nightScrap: 0,
+          total: 0,
+          qrSet: new Set(),
+          defectMap: {},
+          runningDay: capDayLines.has(normKey),
+          runningNight: capNightLines.has(normKey)
+        });
+      }
+      return lineStatsMap.get(normKey);
+    };
+
+    // 2. Tổng hợp lỗi theo từng Ngày × Ca sản xuất
+    const dateShiftMap = new Map();
+
+    filtered.forEach(r => {
+      const prodMeta = resolveRecordProductionDateShift(r);
+      const isNight = prodMeta.shift === 'NIGHT';
+      const isPending = isPendingRepairRecord(r);
+      const isScrap = r.result === 'NG' || r.result === 'Hủy (Scrap)' || r.result === 'Hủy' || r.status === 'Hủy (Scrap)';
+      const isOk = !isPending && !isScrap;
+      const qrNorm = (r.qrCode || '').trim().toLowerCase();
+      const defectLabel = (r.defectDesc || 'Khác').trim() || 'Khác';
+
+      const row = ensureLineRow(r.line);
+      if (r.stage) row.stages.add(r.stage);
+      row.total += 1;
+      if (qrNorm) row.qrSet.add(qrNorm);
+      row.defectMap[defectLabel] = (row.defectMap[defectLabel] || 0) + 1;
+      if (isNight) {
+        row.nightTotal += 1;
+        if (isPending) row.nightPending += 1;
+        else if (isScrap) row.nightScrap += 1;
+        else if (isOk) row.nightOk += 1;
+      } else {
+        row.dayTotal += 1;
+        if (isPending) row.dayPending += 1;
+        else if (isScrap) row.dayScrap += 1;
+        else if (isOk) row.dayOk += 1;
+      }
+
+      const dKey = prodMeta.prodDate || 'Chưa rõ ngày';
+      if (!dateShiftMap.has(dKey)) {
+        dateShiftMap.set(dKey, {
+          date: dKey,
+          dayTotal: 0,
+          dayPending: 0,
+          dayOk: 0,
+          dayScrap: 0,
+          dayLines: {},
+          nightTotal: 0,
+          nightPending: 0,
+          nightOk: 0,
+          nightScrap: 0,
+          nightLines: {}
+        });
+      }
+      const dEntry = dateShiftMap.get(dKey);
+      const lineLbl = row.line;
+      if (isNight) {
+        dEntry.nightTotal += 1;
+        if (isPending) dEntry.nightPending += 1;
+        else if (isScrap) dEntry.nightScrap += 1;
+        else if (isOk) dEntry.nightOk += 1;
+        dEntry.nightLines[lineLbl] = (dEntry.nightLines[lineLbl] || 0) + 1;
+      } else {
+        dEntry.dayTotal += 1;
+        if (isPending) dEntry.dayPending += 1;
+        else if (isScrap) dEntry.dayScrap += 1;
+        else if (isOk) dEntry.dayOk += 1;
+        dEntry.dayLines[lineLbl] = (dEntry.dayLines[lineLbl] || 0) + 1;
+      }
+    });
+
+    // Bổ sung các Line đang được bố trí chạy bên Lập Kế Hoạch Sản Xuất (dù 0 lỗi) để theo dõi tập trung
+    const allCapRunningKeys = new Set([...capDayLines, ...capNightLines]);
+    allCapRunningKeys.forEach(normKey => {
+      if (!lineStatsMap.has(normKey)) {
+        const displayName = /^(HT\s|LINE\s|SUPPORT)/i.test(normKey) ? normKey : `Line ${normKey}`;
+        ensureLineRow(displayName);
+      }
+    });
+
+    const lineRows = Array.from(lineStatsMap.values()).sort((a, b) => {
+      if (b.total !== a.total) return b.total - a.total;
+      const aActive = (a.runningDay || a.runningNight) ? 1 : 0;
+      const bActive = (b.runningDay || b.runningNight) ? 1 : 0;
+      if (bActive !== aActive) return bActive - aActive;
+      return a.line.localeCompare(b.line, 'vi', { numeric: true });
+    });
+
+    const grandDay = lineRows.reduce((acc, x) => acc + x.dayTotal, 0);
+    const grandDayPending = lineRows.reduce((acc, x) => acc + x.dayPending, 0);
+    const grandNight = lineRows.reduce((acc, x) => acc + x.nightTotal, 0);
+    const grandNightPending = lineRows.reduce((acc, x) => acc + x.nightPending, 0);
+    const grandTotal = grandDay + grandNight;
+
+    const dayRatePct = masterProd.factDay > 0 ? ((grandDay / masterProd.factDay) * 100).toFixed(2) : null;
+    const nightRatePct = masterProd.factNight > 0 ? ((grandNight / masterProd.factNight) * 100).toFixed(2) : null;
+    const totalFact = masterProd.factDay + masterProd.factNight;
+    const totalRatePct = totalFact > 0 ? ((grandTotal / totalFact) * 100).toFixed(2) : null;
+
+    const dateRows = Array.from(dateShiftMap.values()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 14);
+    const formatVnDate = (iso) => {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '--';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    };
+
+    const periodBadgeText = isUsingCustomRange
+      ? (s.selectedDate
+          ? `Ngày ${formatVnDate(s.selectedDate)}`
+          : `${s.fromDate ? formatVnDate(s.fromDate) : '...'} ➔ ${s.toDate ? formatVnDate(s.toDate) : '...'}`)
+      : (masterPeriod.fromDate && masterPeriod.toDate
+          ? `Tất cả ngày (Đối chiếu KH Tổng Thể: ${formatVnDate(masterPeriod.fromDate)} ➔ ${formatVnDate(masterPeriod.toDate)})`
+          : 'Tất cả thời gian');
+
+    return `
+      <!-- CÔNG CỤ QUẢN LÝ LỖI SỬA CHỮA THEO TỪNG LINE & TỪNG CA SẢN XUẤT (ĐỒNG BỘ KẾ HOẠCH TỔNG THỂ & LẬP KẾ HOẠCH) -->
+      <div id="lineShiftManagementPanel" style="background: var(--bg-surface, #1e293b); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 0.9rem 1.1rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0.7rem;">
+          <div>
+            <div style="font-size: 0.84rem; font-weight: 900; color: #38bdf8; text-transform: uppercase; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <span>🏭 QUẢN LÝ LỖI SỬA CHỮA THEO TỪNG LINE &amp; TỪNG CA SẢN XUẤT</span>
+              <span style="font-size: 0.7rem; font-weight: 700; text-transform: none; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); padding: 0.12rem 0.5rem; border-radius: 4px;">
+                📅 ${periodBadgeText}
+              </span>
+            </div>
+            <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 0.16rem;">
+              Đồng bộ ca/kíp trực từ Kế hoạch tổng thể &amp; Line chạy từ Lập kế hoạch sản xuất • Bấm vào từng ô để lọc bảng chi tiết • Ô cảnh báo đỏ = Line có lịch làm việc nhưng chưa có dữ liệu sửa chữa.
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+            <!-- Công cụ chọn Từ ngày -> Đến ngày ngay tại bảng ma trận -->
+            <div style="display: inline-flex; align-items: center; gap: 0.3rem; background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; padding: 0.2rem 0.45rem;">
+              <span style="font-size: 0.7rem; font-weight: 800; color: #38bdf8;">📅 Từ</span>
+              <input
+                type="date"
+                id="matrixFromDateInput"
+                value="${s.fromDate || s.selectedDate || '2026-12-01'}"
+                onchange="window.handleProductHistoryDateRangeChange('fromDate', this.value)"
+                style="padding: 0.2rem 0.35rem; font-size: 0.74rem; background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;"
+                title="Chọn ngày bắt đầu theo dõi"
+              />
+              <span style="font-size: 0.7rem; font-weight: 800; color: #94a3b8;">➔ Đến</span>
+              <input
+                type="date"
+                id="matrixToDateInput"
+                value="${s.toDate || s.selectedDate || getTodayDateString()}"
+                onchange="window.handleProductHistoryDateRangeChange('toDate', this.value)"
+                style="padding: 0.2rem 0.35rem; font-size: 0.74rem; background: #1e293b; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px;"
+                title="Chọn ngày kết thúc theo dõi"
+              />
+            </div>
+            ${masterPeriod.fromDate && masterPeriod.toDate ? `
+              <button
+                type="button"
+                onclick="window.handleProductHistoryDatePreset('MASTER')"
+                style="padding: 0.3rem 0.6rem; font-size: 0.72rem; font-weight: 800; background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 5px; cursor: pointer;"
+                title="Áp dụng ngay khoảng ngày Từ ${formatVnDate(masterPeriod.fromDate)} đến ${formatVnDate(masterPeriod.toDate)} của Kế hoạch tổng thể"
+              >
+                🔗 Đồng bộ KH Tổng (${formatVnDate(masterPeriod.fromDate)}–${formatVnDate(masterPeriod.toDate)})
+              </button>
+            ` : ''}
+            <button
+              type="button"
+              onclick="window.handleProductHistoryDatePreset('FROM_DEC1')"
+              style="padding: 0.3rem 0.6rem; font-size: 0.72rem; font-weight: 700; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 5px; cursor: pointer;"
+              title="Hiển thị bảng ma trận từ 01/12/2026 đến hôm nay"
+            >
+              📅 Từ 01/12 ➔ Nay
+            </button>
+            <button
+              type="button"
+              onclick="window.handleProductHistoryDatePreset('FACTORY_WEEK')"
+              style="padding: 0.3rem 0.6rem; font-size: 0.72rem; font-weight: 700; background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.45); border-radius: 5px; cursor: pointer;"
+            >
+              📆 Tuần Nhà Máy
+            </button>
+          </div>
+        </div>
+
+        <!-- MA TRẬN QUẢN LÝ LỖI THEO KHU VỰC × NGÀY × CA (KÍP TRỰC TỪ 01/12 TRỞ ĐI) -->
+        ${(() => {
+          const MIN_MATRIX_ISO = '2026-12-01';
+          const todayIso = getTodayDateString();
+          const latestRecIso = dateRows.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(dateRows[0].date) ? dateRows[0].date : '';
+          let matStart = MIN_MATRIX_ISO;
+          let matEnd = todayIso >= MIN_MATRIX_ISO ? todayIso : MIN_MATRIX_ISO;
+          if (masterPeriod.toDate && masterPeriod.toDate > matEnd) matEnd = masterPeriod.toDate;
+          if (latestRecIso && latestRecIso > matEnd) matEnd = latestRecIso;
+
+          if (s.selectedDate) {
+            matStart = s.selectedDate >= MIN_MATRIX_ISO ? s.selectedDate : MIN_MATRIX_ISO;
+            matEnd = matStart;
+          } else if (s.fromDate || s.toDate) {
+            matStart = (s.fromDate && s.fromDate >= MIN_MATRIX_ISO) ? s.fromDate : MIN_MATRIX_ISO;
+            const targetEnd = s.toDate || masterPeriod.toDate || todayIso;
+            matEnd = targetEnd >= matStart ? targetEnd : matStart;
+          }
+
+          // Tạo danh sách các ngày liên tiếp từ matStart -> matEnd (tối đa 62 ngày)
+          const matrixDates = [];
+          const [sy, sm, sd] = matStart.split('-').map(Number);
+          const [ey, em, ed] = matEnd.split('-').map(Number);
+          const curDt = new Date(sy, (sm || 1) - 1, sd || 1);
+          const endDt = new Date(ey, (em || 1) - 1, ed || 1);
+          const DAY_NAMES_VI = ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+          while (curDt <= endDt && matrixDates.length < 62) {
+            const yy = curDt.getFullYear();
+            const mm = curDt.getMonth() + 1;
+            const dd = curDt.getDate();
+            const iso = `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+            const rot = (typeof window.getShiftRotation === 'function')
+              ? window.getShiftRotation(iso)
+              : { day: 'A', night: 'B', off: ['C', 'D'] };
+            matrixDates.push({
+              iso,
+              shortDate: `${dd}/${mm}/${yy}`,
+              weekday: DAY_NAMES_VI[curDt.getDay()],
+              rot
+            });
+            curDt.setDate(curDt.getDate() + 1);
+          }
+
+          const STANDARD_AREAS = [
+            { label: 'HT A', kip: 'A', normKey: 'HT A' },
+            { label: 'Line 1A', kip: 'A', normKey: '1A' },
+            { label: 'Line 2A', kip: 'A', normKey: '2A' },
+            { label: 'Line 3A', kip: 'A', normKey: '3A' },
+            { label: 'HT B', kip: 'B', normKey: 'HT B' },
+            { label: 'Line 1B', kip: 'B', normKey: '1B' },
+            { label: 'Line 2B', kip: 'B', normKey: '2B' },
+            { label: 'Line 3B', kip: 'B', normKey: '3B' },
+            { label: 'HT C', kip: 'C', normKey: 'HT C' },
+            { label: 'Line 1C', kip: 'C', normKey: '1C' },
+            { label: 'Line 2C', kip: 'C', normKey: '2C' },
+            { label: 'Line 3C', kip: 'C', normKey: '3C' },
+            { label: 'HT D', kip: 'D', normKey: 'HT D' },
+            { label: 'Line 1D', kip: 'D', normKey: '1D' },
+            { label: 'Line 2D', kip: 'D', normKey: '2D' },
+            { label: 'Line 3D', kip: 'D', normKey: '3D' },
+            { label: 'Line Support', kip: null, normKey: 'SUPPORT' }
+          ];
+          const stdKeySet = new Set(STANDARD_AREAS.map(a => a.normKey));
+
+          const resolveAreaNormKey = (rawLine) => {
+            const norm = normalizeLineKeyForMatch(rawLine);
+            if (!norm) return '__UNASSIGNED__';
+            if (norm.startsWith('SUPPORT')) return 'SUPPORT';
+            const mHt = norm.match(/^(?:HT|HARD\s*TEST)\s*([ABCD])$/);
+            if (mHt) return `HT ${mHt[1]}`;
+            if (/^[123][ABCD]$/.test(norm)) return norm;
+            return norm;
+          };
+
+          // Gom dữ liệu (tổng số lỗi / số chưa sửa) theo Khu Vực × Ngày × Ca (chỉ lấy >= 01/12/2026)
+          const cellStats = {};
+          const extraAreasMap = new Map();
+          const colTotals = {};
+          const rowTotals = {};
+
+          filtered.forEach(r => {
+            const prodMeta = resolveRecordProductionDateShift(r);
+            const iso = prodMeta.prodDate || '';
+            if (!iso || iso < matStart || iso > matEnd) return;
+            const shift = prodMeta.shift === 'NIGHT' ? 'NIGHT' : 'DAY';
+            const aKey = resolveAreaNormKey(r.line);
+            const isPend = isPendingRepairRecord(r);
+
+            if (!stdKeySet.has(aKey) && !extraAreasMap.has(aKey)) {
+              extraAreasMap.set(aKey, {
+                label: (r.line || '').trim() || 'Chưa gán Line',
+                kip: null,
+                normKey: aKey
+              });
+            }
+
+            const ck = `${aKey}|||${iso}|||${shift}`;
+            if (!cellStats[ck]) cellStats[ck] = { total: 0, pending: 0 };
+            cellStats[ck].total += 1;
+            if (isPend) cellStats[ck].pending += 1;
+
+            const colK = `${iso}|||${shift}`;
+            if (!colTotals[colK]) colTotals[colK] = { total: 0, pending: 0 };
+            colTotals[colK].total += 1;
+            if (isPend) colTotals[colK].pending += 1;
+
+            if (!rowTotals[aKey]) rowTotals[aKey] = { total: 0, pending: 0 };
+            rowTotals[aKey].total += 1;
+            if (isPend) rowTotals[aKey].pending += 1;
+          });
+
+          const allMatrixAreas = [...STANDARD_AREAS, ...Array.from(extraAreasMap.values())];
+          const grandMatTotal = Object.values(rowTotals).reduce((a, x) => a + x.total, 0);
+          const grandMatPending = Object.values(rowTotals).reduce((a, x) => a + x.pending, 0);
+
+          return `
+            <div style="background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 7px; overflow: hidden;">
+              <div style="padding: 0.55rem 0.75rem; background: rgba(56, 189, 248, 0.1); border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.45rem;">
+                <span style="font-size: 0.76rem; font-weight: 800; color: #38bdf8;">
+                  📋 BẢNG THEO DÕI SỐ LỖI THEO KHU VỰC × CA / KÍP TRỰC (TỪ ${formatVnDate(matStart)} ➔ ${formatVnDate(matEnd)} • ĐỊNH DẠNG: TỔNG LỖI / CHƯA SỬA)
+                </span>
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; color: #cbd5e1; flex-wrap: wrap;">
+                  <span style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span style="width: 11px; height: 11px; border-radius: 2px; background: rgba(251, 191, 36, 0.24); border: 1px solid rgba(251, 191, 36, 0.6); display: inline-block;"></span>
+                    Ca Ngày làm việc
+                  </span>
+                  <span style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span style="width: 11px; height: 11px; border-radius: 2px; background: rgba(139, 92, 246, 0.25); border: 1px solid rgba(167, 139, 250, 0.6); display: inline-block;"></span>
+                    Ca Đêm làm việc
+                  </span>
+                  <span style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span style="width: 11px; height: 11px; border-radius: 2px; background: rgba(239, 68, 68, 0.26); border: 1.5px solid #f87171; display: inline-block;"></span>
+                    <span style="color: #fca5a5; font-weight: 700;">⚠️ Chưa có dữ liệu sửa chữa</span>
+                  </span>
+                  <span style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span style="width: 11px; height: 11px; border-radius: 2px; background: #070b14; border: 1px solid rgba(71, 85, 105, 0.6); display: inline-block;"></span>
+                    Kíp nghỉ làm
+                  </span>
+                </div>
+              </div>
+
+              <div style="overflow-x: auto; max-height: 520px;">
+                <table id="lineShiftKipMatrixTable" style="width: 100%; border-collapse: collapse; font-size: 0.75rem; min-width: ${Math.max(560, 150 + matrixDates.length * 190)}px;">
+                  <thead style="position: sticky; top: 0; z-index: 4;">
+                    <!-- HÀNG 1: NGÀY + THỨ + (KÍP NGÀY / KÍP ĐÊM) -->
+                    <tr style="background: #1e293b;">
+                      <th style="position: sticky; left: 0; z-index: 5; background: #1e293b; padding: 0.45rem 0.65rem; text-align: left; color: #f8fafc; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); min-width: 115px;">
+                        Ngày
+                      </th>
+                      ${matrixDates.map(d => `
+                        <th colspan="2" style="padding: 0.4rem 0.5rem; text-align: center; color: #f8fafc; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); background: #1e293b;">
+                          <div onclick="window.handleQuickFilterLineShift('ALL', 'ALL', '${d.iso}')" style="cursor: pointer; font-size: 0.78rem; color: #38bdf8;" title="Bấm lọc riêng ngày ${d.shortDate}">
+                            ${d.shortDate}
+                          </div>
+                          <div style="font-size: 0.69rem; color: #cbd5e1; font-weight: 700; margin-top: 0.08rem;">
+                            ${d.weekday} (${d.rot.day}/${d.rot.night})
+                          </div>
+                        </th>
+                      `).join('')}
+                      <th rowspan="2" style="padding: 0.45rem 0.55rem; text-align: center; color: #38bdf8; font-weight: 900; border: 1px solid rgba(148, 163, 184, 0.25); background: #172554; min-width: 96px;">
+                        Tổng<br><span style="font-size: 0.63rem; color: #93c5fd; font-weight: 600;">Lỗi / Chưa sửa</span>
+                      </th>
+                    </tr>
+                    <!-- HÀNG 2: KHU VỰC + NGÀY - KÍP X / ĐÊM - KÍP Y -->
+                    <tr style="background: #162033;">
+                      <th style="position: sticky; left: 0; z-index: 5; background: #162033; padding: 0.4rem 0.65rem; text-align: left; color: #cbd5e1; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25);">
+                        Khu Vực
+                      </th>
+                      ${matrixDates.map(d => {
+                        const dayProd = masterProd.dailyByIso[d.iso];
+                        return `
+                          <th
+                            onclick="window.handleQuickFilterLineShift('ALL', 'DAY', '${d.iso}')"
+                            style="cursor: pointer; padding: 0.36rem 0.4rem; text-align: center; color: #fbbf24; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); min-width: 95px; background: rgba(251, 191, 36, 0.08);"
+                            title="Bấm lọc Ca Ngày - Kíp ${d.rot.day} (${d.shortDate})"
+                          >
+                            <div>Ngày - Kíp ${d.rot.day}</div>
+                            ${dayProd && dayProd.factDay > 0 ? `<div style="font-size:0.61rem;color:#94a3b8;font-weight:600;">Fact ${dayProd.factDay.toLocaleString('vi-VN')}</div>` : ''}
+                          </th>
+                          <th
+                            onclick="window.handleQuickFilterLineShift('ALL', 'NIGHT', '${d.iso}')"
+                            style="cursor: pointer; padding: 0.36rem 0.4rem; text-align: center; color: #c4b5fd; font-weight: 800; border: 1px solid rgba(148, 163, 184, 0.25); min-width: 95px; background: rgba(139, 92, 246, 0.1);"
+                            title="Bấm lọc Ca Đêm - Kíp ${d.rot.night} (${d.shortDate})"
+                          >
+                            <div>Đêm - Kíp ${d.rot.night}</div>
+                            ${dayProd && dayProd.factNight > 0 ? `<div style="font-size:0.61rem;color:#94a3b8;font-weight:600;">Fact ${dayProd.factNight.toLocaleString('vi-VN')}</div>` : ''}
+                          </th>
+                        `;
+                      }).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${allMatrixAreas.map(area => {
+                      const escapedLabel = area.label.replace(/'/g, "\\'");
+                      const isRowSel = s.selectedLine === area.label;
+                      const rt = rowTotals[area.normKey] || { total: 0, pending: 0 };
+                      const isRunDay = capDayLines.has(area.normKey);
+                      const isRunNight = capNightLines.has(area.normKey);
+                      const kipBadgeColor = area.kip === 'A' ? '#38bdf8' : (area.kip === 'B' ? '#34d399' : (area.kip === 'C' ? '#c4b5fd' : (area.kip === 'D' ? '#fbbf24' : '#94a3b8')));
+
+                      return `
+                        <tr style="background: ${isRowSel ? 'rgba(56, 189, 248, 0.12)' : 'transparent'};">
+                          <td
+                            onclick="window.handleQuickFilterLineShift('${escapedLabel}', 'ALL', '')"
+                            style="position: sticky; left: 0; z-index: 2; background: ${isRowSel ? '#172e4a' : '#111827'}; padding: 0.4rem 0.6rem; font-weight: 800; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.22); white-space: nowrap; cursor: pointer;"
+                            title="Bấm lọc toàn bộ lỗi của ${area.label}"
+                          >
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;">
+                              <span>${area.label}</span>
+                              ${area.kip ? `<span style="font-size: 0.6rem; font-weight: 800; color: ${kipBadgeColor}; opacity: 0.85;">Kíp ${area.kip}</span>` : ''}
+                            </div>
+                            ${(isRunDay || isRunNight) ? `
+                              <div style="display: flex; gap: 0.2rem; margin-top: 0.12rem;">
+                                ${isRunDay ? '<span style="font-size: 0.58rem; background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 0 0.25rem; border-radius: 3px;">KH Ngày</span>' : ''}
+                                ${isRunNight ? '<span style="font-size: 0.58rem; background: rgba(167, 139, 250, 0.2); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.4); padding: 0 0.25rem; border-radius: 3px;">KH Đêm</span>' : ''}
+                              </div>
+                            ` : ''}
+                          </td>
+                          ${matrixDates.map(d => {
+                            const isKipOff = Boolean(area.kip && Array.isArray(d.rot.off) && d.rot.off.includes(area.kip));
+                            const renderShiftCell = (shiftKey) => {
+                              const shiftKip = shiftKey === 'DAY' ? d.rot.day : d.rot.night;
+                              const isActiveWork = !area.kip || area.kip === shiftKip;
+                              const st = cellStats[`${area.normKey}|||${d.iso}|||${shiftKey}`] || { total: 0, pending: 0 };
+
+                              if (isKipOff) {
+                                return `
+                                  <td
+                                    ${st.total > 0 ? `onclick="window.handleQuickFilterLineShift('${escapedLabel}', '${shiftKey}', '${d.iso}')"` : ''}
+                                    data-cell-state="off"
+                                    style="padding: 0.36rem 0.4rem; text-align: center; border: 1px solid rgba(71, 85, 105, 0.32); background: #070b14; color: #475569; ${st.total > 0 ? 'cursor: pointer;' : ''}"
+                                    title="${area.label} (Kíp ${area.kip}) nghỉ làm ngày ${d.shortDate}${st.total > 0 ? ` • Ghi nhận ${st.total} lỗi / ${st.pending} chưa sửa` : ''}"
+                                  >
+                                    ${st.total > 0 ? `<span style="font-size: 0.7rem; color: #94a3b8; font-weight: 700;">${st.total} / <span style="color:${st.pending > 0 ? '#f87171' : '#34d399'};">${st.pending}</span></span>` : '&nbsp;'}
+                                  </td>
+                                `;
+                              }
+
+                              if (!isActiveWork) {
+                                return `
+                                  <td
+                                    ${st.total > 0 ? `onclick="window.handleQuickFilterLineShift('${escapedLabel}', '${shiftKey}', '${d.iso}')"` : ''}
+                                    data-cell-state="other-shift"
+                                    style="padding: 0.36rem 0.4rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.18); background: rgba(15, 23, 42, 0.55); ${st.total > 0 ? 'cursor: pointer;' : ''}"
+                                    title="${area.label} làm ${area.kip === d.rot.day ? 'Ca Ngày' : 'Ca Đêm'} ngày ${d.shortDate}${st.total > 0 ? ` • Phát sinh ca này: ${st.total} / ${st.pending}` : ''}"
+                                  >
+                                    ${st.total > 0 ? `<span style="font-size: 0.73rem; font-weight: 700; color: #cbd5e1;">${st.total} / <span style="color:${st.pending > 0 ? '#f87171' : '#34d399'};">${st.pending}</span></span>` : '&nbsp;'}
+                                  </td>
+                                `;
+                              }
+
+                              if (st.total === 0) {
+                                return `
+                                  <td
+                                    onclick="window.handleQuickFilterLineShift('${escapedLabel}', '${shiftKey}', '${d.iso}')"
+                                    data-cell-state="working-empty-warn"
+                                    style="cursor: pointer; padding: 0.36rem 0.4rem; text-align: center; border: 1.5px solid rgba(248, 113, 113, 0.72); background: rgba(239, 68, 68, 0.2); font-family: monospace;"
+                                    title="⚠️ CẢNH BÁO: ${area.label} (${shiftKey === 'DAY' ? 'Ca Ngày' : 'Ca Đêm'} - Kíp ${shiftKip}, ${d.shortDate}) có lịch làm việc nhưng CHƯA CÓ dữ liệu sửa chữa!"
+                                  >
+                                    <span style="display: inline-flex; align-items: center; gap: 0.2rem; color: #fca5a5; font-weight: 900; font-size: 0.74rem; background: rgba(220, 38, 38, 0.28); border: 1px solid rgba(248, 113, 113, 0.65); padding: 0.05rem 0.32rem; border-radius: 4px;">
+                                      ⚠️ 0 / 0
+                                    </span>
+                                  </td>
+                                `;
+                              }
+
+                              const activeBg = shiftKey === 'DAY'
+                                ? 'rgba(251, 191, 36, 0.16)'
+                                : 'rgba(139, 92, 246, 0.18)';
+                              const numColor = shiftKey === 'DAY' ? '#fbbf24' : '#c4b5fd';
+                              return `
+                                <td
+                                  onclick="window.handleQuickFilterLineShift('${escapedLabel}', '${shiftKey}', '${d.iso}')"
+                                  data-cell-state="working"
+                                  style="cursor: pointer; padding: 0.36rem 0.4rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.25); background: ${activeBg}; font-family: monospace;"
+                                  title="${area.label} • ${shiftKey === 'DAY' ? 'Ca Ngày' : 'Ca Đêm'} (Kíp ${shiftKip}) ngày ${d.shortDate}: ${st.total} tổng lỗi / ${st.pending} chưa sửa (Bấm để lọc)"
+                                >
+                                  <span style="font-weight: 900; font-size: 0.8rem; color: ${numColor};">${st.total}</span> <span style="color: #64748b;">/</span> <span style="font-weight: 900; font-size: 0.8rem; color: ${st.pending > 0 ? '#f87171' : '#34d399'};">${st.pending}</span>
+                                </td>
+                              `;
+                            };
+                            return renderShiftCell('DAY') + renderShiftCell('NIGHT');
+                          }).join('')}
+                          <td style="padding: 0.36rem 0.5rem; text-align: center; border: 1px solid ${rt.total === 0 ? 'rgba(248, 113, 113, 0.65)' : 'rgba(148, 163, 184, 0.25)'}; background: ${rt.total === 0 ? 'rgba(239, 68, 68, 0.18)' : 'rgba(30, 58, 138, 0.24)'}; font-family: monospace; font-weight: 900; white-space: nowrap;">
+                            ${rt.total > 0
+                              ? `<span style="color: #38bdf8;">${rt.total}</span> <span style="color: #64748b;">/</span> <span style="color: ${rt.pending > 0 ? '#f87171' : '#34d399'};">${rt.pending}</span>`
+                              : `<span style="color: #fca5a5; font-size: 0.72rem;" title="Khu vực này chưa có dữ liệu sửa chữa trong giai đoạn đang chọn">⚠️ 0 / 0</span>`}
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                    <!-- HÀNG TỔNG CỘNG -->
+                    <tr style="background: #172554; font-weight: 900;">
+                      <td style="position: sticky; left: 0; z-index: 2; background: #172554; padding: 0.45rem 0.6rem; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.3);">
+                        TỔNG CỘNG
+                      </td>
+                      ${matrixDates.map(d => {
+                        const td = colTotals[`${d.iso}|||DAY`] || { total: 0, pending: 0 };
+                        const tn = colTotals[`${d.iso}|||NIGHT`] || { total: 0, pending: 0 };
+                        return `
+                          <td style="padding: 0.45rem 0.4rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.3); font-family: monospace; color: #fbbf24;">
+                            ${td.total} / <span style="color: ${td.pending > 0 ? '#f87171' : '#34d399'};">${td.pending}</span>
+                          </td>
+                          <td style="padding: 0.45rem 0.4rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.3); font-family: monospace; color: #c4b5fd;">
+                            ${tn.total} / <span style="color: ${tn.pending > 0 ? '#f87171' : '#34d399'};">${tn.pending}</span>
+                          </td>
+                        `;
+                      }).join('')}
+                      <td style="padding: 0.45rem 0.5rem; text-align: center; border: 1px solid rgba(148, 163, 184, 0.3); font-family: monospace; color: #38bdf8;">
+                        ${grandMatTotal} / <span style="color: ${grandMatPending > 0 ? '#f87171' : '#34d399'};">${grandMatPending}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })()}
+      </div>
+    `;
+  }
+
   function renderAggregatedSummaryView(s, activeVer, isAuthorized, currentUserName, currentUserRole) {
     const filtered = getFilteredRecords();
     const kpi = computeSummaryKpis(filtered);
@@ -2657,10 +3409,22 @@
               </select>
             </div>
 
-            <!-- Ngày -->
-            <div>
-              <label style="display: block; font-size: 0.72rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem;">Ngày :</label>
-              <input type="date" value="${s.selectedDate}" onchange="window.handleFilterChange('selectedDate', this.value)" style="width: 100%; padding: 0.38rem 0.5rem; font-size: 0.8rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+            <!-- Khoảng Thời Gian Theo Giai Đoạn (Đồng bộ Kế Hoạch Tổng Thể) -->
+            <div style="grid-column: span 2; min-width: 270px;">
+              <label style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; gap: 0.35rem;">
+                <span>📅 Giai Đoạn (Từ ngày ➔ Đến ngày):</span>
+                <span style="display: inline-flex; gap: 0.25rem;">
+                  <button type="button" onclick="window.handleProductHistoryDatePreset('MASTER')" style="padding: 0.08rem 0.35rem; font-size: 0.65rem; font-weight: 800; background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 4px; cursor: pointer;" title="Đồng bộ giai đoạn theo Kế Hoạch Tổng Thể">🔗 KH Tổng</button>
+                  <button type="button" onclick="window.handleProductHistoryDatePreset('FACTORY_WEEK')" style="padding: 0.08rem 0.35rem; font-size: 0.65rem; font-weight: 700; background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 4px; cursor: pointer;" title="Lọc theo tuần nhà máy (Thứ 5 ➔ Thứ 4)">Tuần NM</button>
+                  <button type="button" onclick="window.handleProductHistoryDatePreset('TODAY')" style="padding: 0.08rem 0.35rem; font-size: 0.65rem; font-weight: 700; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 4px; cursor: pointer;">Hôm nay</button>
+                  <button type="button" onclick="window.handleProductHistoryDatePreset('ALL')" style="padding: 0.08rem 0.35rem; font-size: 0.65rem; font-weight: 700; background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 4px; cursor: pointer;">Tất cả</button>
+                </span>
+              </label>
+              <div style="display: flex; align-items: center; gap: 0.35rem;">
+                <input type="date" id="prhFromDateInput" value="${s.fromDate || s.selectedDate || ''}" onchange="window.handleProductHistoryDateRangeChange('fromDate', this.value)" style="flex: 1; padding: 0.38rem 0.45rem; font-size: 0.78rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px;" title="Từ ngày sản xuất">
+                <span style="color: #64748b; font-size: 0.75rem; font-weight: 700;">➔</span>
+                <input type="date" id="prhToDateInput" value="${s.toDate || s.selectedDate || ''}" onchange="window.handleProductHistoryDateRangeChange('toDate', this.value)" style="flex: 1; padding: 0.38rem 0.45rem; font-size: 0.78rem; background: #0f172a; color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px;" title="Đến ngày sản xuất">
+              </div>
             </div>
 
             <!-- Ca -->
@@ -2772,14 +3536,14 @@
           </div>
         </div>
 
-        <!-- KHỐI TỔNG HỢP & PHÂN TÍCH DATA THEO 4 CHIỀU: CÔNG ĐOẠN / LINE / SỐ LƯỢNG SP LỖI / NGUYÊN NHÂN PHÁT SINH -->
+        <!-- KHỐI TỔNG HỢP & PHÂN TÍCH DATA THEO 5 CHIỀU: CÔNG ĐOẠN / LINE / SỐ LƯỢNG SP LỖI / NGUYÊN NHÂN PHÁT SINH / NỘI DUNG LỖI -->
         <div style="background: var(--bg-surface, #1e293b); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px; padding: 1rem 1.15rem;">
           <div style="font-size: 0.825rem; font-weight: 800; color: #a78bfa; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-            <span>📊 PHÂN TÍCH PHÂN BỐ DỮ LIỆU SỬA CHỮA (THEO CÔNG ĐOẠN / LINE / SẢN PHẨM LỖI / NGUYÊN NHÂN)</span>
+            <span>📊 PHÂN TÍCH PHÂN BỐ DỮ LIỆU SỬA CHỮA (THEO CÔNG ĐOẠN / LINE / SẢN PHẨM LỖI / NGUYÊN NHÂN / NỘI DUNG LỖI)</span>
             <span style="font-size: 0.725rem; color: #94a3b8; font-weight: 500;">Dành cho Admin &amp; Quản lý chất lượng • Bấm vào dòng để lọc nhanh</span>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem;">
             ${renderAnalyticsBreakdownCard({
               title: '🔬 1. Theo Công Đoạn',
               accentColor: '#38bdf8',
@@ -2821,19 +3585,19 @@
               totalCount: kpi.total,
               filterField: null,
               unitLabel: 'lượt',
-              showUniqueCount: false,
-              extraFooterHtml: analytics.topDefects.length > 0 ? `
-                <div style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px dashed rgba(255,255,255,0.1);">
-                  <div style="font-size: 0.68rem; color: #94a3b8; font-weight: 700; margin-bottom: 0.35rem;">⚠️ Top Lỗi Phát Sinh Nhiều Nhất:</div>
-                  <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
-                    ${analytics.topDefects.slice(0, 5).map(td => `
-                      <span style="font-size: 0.68rem; background: rgba(248, 113, 113, 0.12); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.3); padding: 0.1rem 0.4rem; border-radius: 4px;">
-                        ${td.name}: <strong>${td.count}</strong>
-                      </span>
-                    `).join('')}
-                  </div>
-                </div>
-              ` : ''
+              showUniqueCount: false
+            })}
+
+            ${renderAnalyticsBreakdownCard({
+              title: '⚠️ 5. Theo Nội Dung Lỗi',
+              accentColor: '#fb923c',
+              items: analytics.defectList,
+              totalCount: kpi.total,
+              filterField: 'selectedDefect',
+              currentFilterVal: s.selectedDefect,
+              unitLabel: 'lượt',
+              showUniqueCount: true,
+              maxItems: 15
             })}
           </div>
 
@@ -2853,6 +3617,8 @@
             </div>
           </div>
         </div>
+
+        ${buildLineShiftManagementSection(s, filtered)}
 
         <!-- BẢNG LỊCH SỬ SỬA CHỮA CHI TIẾT (TỔNG HỢP) -->
         <div style="background: var(--bg-surface, #1e293b); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden;">
@@ -4746,10 +5512,63 @@
     };
   }
 
+  // Kiểm tra trùng thời điểm nhập (KTV bấm lưu double cùng 1 mã QR trong cùng thời điểm / trong vòng 3 phút)
+  function findSimultaneousDuplicateTargets(draft, targets) {
+    const records = (window.ProductHistoryState && Array.isArray(window.ProductHistoryState.records))
+      ? window.ProductHistoryState.records
+      : [];
+    const nowMs = Date.now();
+    const hits = [];
+
+    (targets || []).forEach(item => {
+      const targetId = item.inProgressId || (!draft.batchMode && draft.recordId) || '';
+      if (targetId) return; // Đang cập nhật bản ghi Đang sửa sẵn có -> không phải nhập lặp mới
+      const qrNorm = String(item.qrCode || '').trim().toLowerCase();
+      if (!qrNorm) return;
+      const itemScan = String(item.scanTime || draft.scanTime || '').trim();
+
+      const matched = records.find(rec => {
+        if (!rec) return false;
+        if (String(rec.qrCode || '').trim().toLowerCase() !== qrNorm) return false;
+        if (draft.confirmedRecurringMap && draft.confirmedRecurringMap[qrNorm]) return false;
+        const recScan = String(rec.scanTime || '').trim();
+        if (itemScan && recScan && itemScan === recScan) return true;
+        const recMs = getRecordPrimaryTimeMs(rec);
+        return recMs > 0 && Math.abs(nowMs - recMs) <= 180000; // Trong vòng 3 phút
+      });
+
+      if (matched) {
+        hits.push({ qrCode: item.qrCode, existing: matched });
+      }
+    });
+    return hits;
+  }
+
+  function alertSimultaneousDuplicateWarning(hits) {
+    const lines = hits.slice(0, 6).map((h, i) => {
+      const ex = h.existing || {};
+      return `${i + 1}. QR: ${h.qrCode} (Đã nhập lúc ${ex.timestamp || ex.scanTime || '--'} • KTV: ${ex.repairer || '--'} • Lỗi: ${ex.defectDesc || '--'})`;
+    });
+    if (hits.length > 6) lines.push(`... và ${hits.length - 6} mã QR khác`);
+    alert(
+      `⚠️ CẢNH BÁO TRÙNG THỜI ĐIỂM NHẬP!\n\n` +
+      `Hệ thống phát hiện ${hits.length} mã QR vừa được nhập trong cùng thời điểm:\n` +
+      lines.join('\n') +
+      `\n\nVui lòng kiểm tra lại xem bạn đã nhập mã này chưa để tránh bị nhập lặp (double)!`
+    );
+    if (window.showToast) {
+      window.showToast('warning', `⚠️ Phát hiện ${hits.length} mã QR nhập trùng cùng thời điểm — vui lòng kiểm tra lại đã nhập chưa!`);
+    }
+  }
+
   // BƯỚC 1: LƯU TIẾP NHẬN SẢN PHẨM LỖI (HỖ TRỢ ĐƠN LẺ & QUÉT LOẠT NHIỀU QR - TRẠNG THÁI: ĐANG SỬA)
   window.handleSaveReceiptInProgress = async function(scanNext = false) {
     if (!canUserInputData()) {
       showRequireAuthModal();
+      return;
+    }
+    if (window._prhMobileSaveInFlight) {
+      if (window.showToast) window.showToast('warning', '⏳ Đang lưu dữ liệu, vui lòng chờ giây lát để tránh nhập lặp (double)!');
       return;
     }
 
@@ -4773,6 +5592,12 @@
       return;
     }
 
+    const simDups = findSimultaneousDuplicateTargets(d, targets);
+    if (simDups.length > 0) {
+      alertSimultaneousDuplicateWarning(simDups);
+      return;
+    }
+
     const unconfirmedDup = getUnconfirmedDuplicateItems(d, targets);
     if (unconfirmedDup.length > 0) {
       window.openDuplicateQrConfirmForTargets(
@@ -4783,28 +5608,33 @@
       return;
     }
 
-    const now = new Date();
-    const recordsToSave = targets.map((item, idx) => buildRepairRecordForTarget(d, item, idx, now, 'RECEIPT', 'Đang sửa'));
-    const savedList = await saveProductRepairRecordsBatch(recordsToSave);
-    const synced = savedList.length > 0 && savedList[0]._synced;
+    window._prhMobileSaveInFlight = true;
+    try {
+      const now = new Date();
+      const recordsToSave = targets.map((item, idx) => buildRepairRecordForTarget(d, item, idx, now, 'RECEIPT', 'Đang sửa'));
+      const savedList = await saveProductRepairRecordsBatch(recordsToSave);
+      const synced = savedList.length > 0 && savedList[0]._synced;
 
-    if (window.showToast && synced) {
-      if (recordsToSave.length > 1) {
-        window.showToast('warning', `📦🔧 ĐÃ LƯU LOẠT ${recordsToSave.length} MÃ QR ➔ ĐANG SỬA (KTV: ${recordsToSave[0].repairer})`);
-      } else {
-        window.showToast('warning', `🔧 ĐÃ LƯU & ĐỒNG BỘ TIẾP NHẬN: QR [${recordsToSave[0].qrCode}] ➔ ĐANG SỬA (Scan lúc ${recordsToSave[0].scanTime})`);
+      if (window.showToast && synced) {
+        if (recordsToSave.length > 1) {
+          window.showToast('warning', `📦🔧 ĐÃ LƯU LOẠT ${recordsToSave.length} MÃ QR ➔ ĐANG SỬA (KTV: ${recordsToSave[0].repairer})`);
+        } else {
+          window.showToast('warning', `🔧 ĐÃ LƯU & ĐỒNG BỘ TIẾP NHẬN: QR [${recordsToSave[0].qrCode}] ➔ ĐANG SỬA (Scan lúc ${recordsToSave[0].scanTime})`);
+        }
       }
-    }
 
-    resetMobileDraftPreservingContext(d, !!d.batchMode);
+      resetMobileDraftPreservingContext(d, !!d.batchMode);
 
-    if (scanNext) {
-      window.renderProductHistoryView();
-      setTimeout(() => {
-        window.handleStartCameraForMobileInput();
-      }, 350);
-    } else {
-      window.renderProductHistoryView();
+      if (scanNext) {
+        window.renderProductHistoryView();
+        setTimeout(() => {
+          window.handleStartCameraForMobileInput();
+        }, 350);
+      } else {
+        window.renderProductHistoryView();
+      }
+    } finally {
+      window._prhMobileSaveInFlight = false;
     }
   };
 
@@ -4812,6 +5642,10 @@
   window.handleSaveCompletedRepair = async function(statusType = 'OK') {
     if (!canUserInputData()) {
       showRequireAuthModal();
+      return;
+    }
+    if (window._prhMobileSaveInFlight) {
+      if (window.showToast) window.showToast('warning', '⏳ Đang lưu dữ liệu, vui lòng chờ giây lát để tránh nhập lặp (double)!');
       return;
     }
 
@@ -4852,6 +5686,12 @@
       }
     }
 
+    const simDups = findSimultaneousDuplicateTargets(d, targets);
+    if (simDups.length > 0) {
+      alertSimultaneousDuplicateWarning(simDups);
+      return;
+    }
+
     const unconfirmedDup = getUnconfirmedDuplicateItems(d, targets);
     if (unconfirmedDup.length > 0) {
       window.openDuplicateQrConfirmForTargets(
@@ -4870,26 +5710,31 @@
       if (!confirmed) return;
     }
 
-    const now = new Date();
-    const timestamp = formatLocalDateTime(now);
-    const recordsToSave = targets.map((item, idx) => buildRepairRecordForTarget(d, item, idx, now, 'COMPLETE', statusType));
-    const savedList = await saveProductRepairRecordsBatch(recordsToSave);
-    const synced = savedList.length > 0 && savedList[0]._synced;
+    window._prhMobileSaveInFlight = true;
+    try {
+      const now = new Date();
+      const timestamp = formatLocalDateTime(now);
+      const recordsToSave = targets.map((item, idx) => buildRepairRecordForTarget(d, item, idx, now, 'COMPLETE', statusType));
+      const savedList = await saveProductRepairRecordsBatch(recordsToSave);
+      const synced = savedList.length > 0 && savedList[0]._synced;
 
-    if (window.showToast && synced) {
-      const isBatch = recordsToSave.length > 1;
-      const targetDesc = isBatch ? `LOẠT ${recordsToSave.length} MÃ QR` : `QR [${recordsToSave[0].qrCode}]`;
-      if (statusType === 'OK') {
-        window.showToast('success', `✅ ĐÃ HOÀN TẤT & ĐỒNG BỘ: ${targetDesc} ➔ OK (Input Line) lúc ${timestamp}`);
-      } else if (statusType === 'SCRAP') {
-        window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): ${targetDesc} lúc ${timestamp}`);
-      } else {
-        window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: ${targetDesc} lúc ${timestamp}`);
+      if (window.showToast && synced) {
+        const isBatch = recordsToSave.length > 1;
+        const targetDesc = isBatch ? `LOẠT ${recordsToSave.length} MÃ QR` : `QR [${recordsToSave[0].qrCode}]`;
+        if (statusType === 'OK') {
+          window.showToast('success', `✅ ĐÃ HOÀN TẤT & ĐỒNG BỘ: ${targetDesc} ➔ OK (Input Line) lúc ${timestamp}`);
+        } else if (statusType === 'SCRAP') {
+          window.showToast('error', `🗑️ ĐÃ GHI NHẬN HỦY (SCRAP): ${targetDesc} lúc ${timestamp}`);
+        } else {
+          window.showToast('info', `⏳ ĐÃ LƯU CHỜ LINH KIỆN: ${targetDesc} lúc ${timestamp}`);
+        }
       }
-    }
 
-    resetMobileDraftPreservingContext(d, !!d.batchMode);
-    window.renderProductHistoryView();
+      resetMobileDraftPreservingContext(d, !!d.batchMode);
+      window.renderProductHistoryView();
+    } finally {
+      window._prhMobileSaveInFlight = false;
+    }
   };
 
   // Hàm tương thích ngược handleSaveMobileDraft
@@ -5888,15 +6733,91 @@
     window.renderProductHistoryView();
   };
 
+  window.handleProductHistoryDateRangeChange = function(field, value) {
+    const s = window.ProductHistoryState;
+    s.selectedDate = '';
+    s[field] = String(value || '').trim();
+    if (s.fromDate && s.toDate && s.fromDate > s.toDate) {
+      if (field === 'fromDate') s.toDate = s.fromDate;
+      else s.fromDate = s.toDate;
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.handleProductHistoryDatePreset = function(preset) {
+    const s = window.ProductHistoryState;
+    s.selectedDate = '';
+    if (preset === 'MASTER') {
+      const mp = getMasterSchedulePeriodIso();
+      if (mp.fromDate || mp.toDate) {
+        s.fromDate = mp.fromDate;
+        s.toDate = mp.toDate;
+        if (window.showToast) window.showToast('success', `🔗 Đã đồng bộ giai đoạn theo Kế Hoạch Tổng Thể (${s.fromDate} ➔ ${s.toDate})`);
+      } else if (window.showToast) {
+        window.showToast('warning', '⚠️ Chưa có giai đoạn đang chọn ở Kế Hoạch Tổng Thể!');
+      }
+    } else if (preset === 'FACTORY_WEEK') {
+      const fw = (window.AppStore && typeof window.AppStore.getFactoryWeekRange === 'function')
+        ? window.AppStore.getFactoryWeekRange()
+        : null;
+      if (fw) {
+        s.fromDate = toIsoDateSafe(fw.fromDate || fw.from);
+        s.toDate = toIsoDateSafe(fw.toDate || fw.to);
+        if (window.showToast) window.showToast('info', `📆 Đã chọn Tuần Nhà Máy (${s.fromDate} ➔ ${s.toDate})`);
+      }
+    } else if (preset === 'FROM_DEC1') {
+      s.fromDate = '2026-12-01';
+      s.toDate = getTodayDateString();
+      if (window.showToast) window.showToast('info', `📅 Đã chọn giai đoạn từ 01/12/2026 ➔ ${s.toDate}`);
+    } else if (preset === 'TODAY') {
+      const todayIso = getTodayDateString();
+      s.fromDate = todayIso;
+      s.toDate = todayIso;
+    } else if (preset === 'ALL') {
+      s.fromDate = '';
+      s.toDate = '';
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.handleQuickFilterLineShift = function(lineVal, shiftVal, dateIso) {
+    const s = window.ProductHistoryState;
+    const nextLine = (lineVal && lineVal !== 'Chưa gán Line') ? lineVal : 'ALL';
+    const nextShift = shiftVal || 'ALL';
+    const nextDate = (dateIso && /^\d{4}-\d{2}-\d{2}$/.test(dateIso)) ? dateIso : '';
+
+    const sameLine = s.selectedLine === nextLine;
+    const sameShift = s.selectedShift === nextShift;
+    const sameDate = !nextDate || (s.fromDate === nextDate && s.toDate === nextDate);
+
+    if (sameLine && sameShift && sameDate && (nextLine !== 'ALL' || nextShift !== 'ALL' || nextDate)) {
+      if (nextLine !== 'ALL') s.selectedLine = 'ALL';
+      if (nextShift !== 'ALL') s.selectedShift = 'ALL';
+      if (nextDate) { s.fromDate = ''; s.toDate = ''; s.selectedDate = ''; }
+    } else {
+      if (lineVal !== undefined && lineVal !== null) s.selectedLine = nextLine;
+      if (shiftVal !== undefined && shiftVal !== null) s.selectedShift = nextShift;
+      if (nextDate) {
+        s.selectedDate = '';
+        s.fromDate = nextDate;
+        s.toDate = nextDate;
+      }
+    }
+    window.renderProductHistoryView();
+  };
+
   window.handleResetProductHistoryFilters = function() {
     const s = window.ProductHistoryState;
     s.selectedStage = 'ALL';
     s.selectedIssueArea = 'ALL';
     s.selectedWorkcell = 'ALL';
     s.selectedDate = '';
+    s.fromDate = '';
+    s.toDate = '';
     s.selectedShift = 'ALL';
     s.selectedLine = 'ALL';
     s.selectedModel = 'ALL';
+    s.selectedDefect = 'ALL';
     s.selectedRepairer = 'ALL';
     s.selectedResult = 'ALL';
     s.selectedStatus = 'ALL';

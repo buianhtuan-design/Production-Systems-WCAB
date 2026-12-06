@@ -649,6 +649,90 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(csv_bytes)
 
+    @staticmethod
+    def _dedup_simultaneous_repair_records(records):
+        if not isinstance(records, list) or len(records) <= 1:
+            return records if isinstance(records, list) else []
+        from datetime import datetime as _dt
+
+        def _parse_ts(val):
+            if not val:
+                return None
+            s = str(val).strip()
+            for fmt in ('%Y-%m-%d %H:%M:%S', '%Y-%m-%dT%H:%M:%S.%fZ', '%Y-%m-%dT%H:%M:%S+07:00', '%Y-%m-%dT%H:%M:%S'):
+                try:
+                    return _dt.strptime(s[:26], fmt)
+                except Exception:
+                    pass
+            try:
+                return _dt.fromisoformat(s.replace('Z', '+00:00')).replace(tzinfo=None)
+            except Exception:
+                return None
+
+        def _richness(r):
+            sc = 0
+            res = str(r.get('result') or '')
+            st = str(r.get('status') or '')
+            if res not in ('Đang sửa', 'Chờ linh kiện') and st not in ('Đang sửa', 'Chờ test lại'):
+                sc += 100
+            if res == 'OK' or st == 'Input Line':
+                sc += 50
+            if str(r.get('rootCause') or '').strip():
+                sc += 15
+            if str(r.get('action') or '').strip():
+                sc += 15
+            if str(r.get('completedTime') or '').strip():
+                sc += 10
+            return sc
+
+        by_qr = {}
+        no_qr = []
+        for idx, r in enumerate(records):
+            if not isinstance(r, dict):
+                continue
+            qr = str(r.get('qrCode') or '').strip().lower()
+            if not qr:
+                no_qr.append((idx, r))
+            else:
+                by_qr.setdefault(qr, []).append((idx, r))
+
+        kept = list(no_qr)
+        for grp in by_qr.values():
+            if len(grp) == 1:
+                kept.append(grp[0])
+                continue
+            grp_sorted = sorted(grp, key=lambda pair: str(pair[1].get('timestamp') or pair[1].get('scanTime') or pair[1].get('createdAt') or ''))
+            clusters = []
+            for pair in grp_sorted:
+                rec = pair[1]
+                r_scan = str(rec.get('scanTime') or '').strip()
+                r_dt = _parse_ts(rec.get('timestamp') or rec.get('scanTime') or rec.get('createdAt'))
+                r_stg = str(rec.get('stage') or '').strip().lower()
+                r_def = str(rec.get('defectDesc') or '').strip().lower()
+                r_rep = str(rec.get('repairer') or '').strip().lower()
+                if clusters:
+                    prev = clusters[-1][-1][1]
+                    p_scan = str(prev.get('scanTime') or '').strip()
+                    p_dt = _parse_ts(prev.get('timestamp') or prev.get('scanTime') or prev.get('createdAt'))
+                    p_stg = str(prev.get('stage') or '').strip().lower()
+                    p_def = str(prev.get('defectDesc') or '').strip().lower()
+                    p_rep = str(prev.get('repairer') or '').strip().lower()
+                    same_scan = bool(r_scan and p_scan and r_scan == p_scan)
+                    within_60s = bool(r_dt and p_dt and abs((r_dt - p_dt).total_seconds()) <= 60)
+                    same_ctx = (not r_stg or not p_stg or r_stg == p_stg) and (
+                        (not r_def or not p_def or r_def == p_def) and (not r_rep or not p_rep or r_rep == p_rep)
+                    )
+                    if (same_scan or within_60s) and same_ctx:
+                        clusters[-1].append(pair)
+                        continue
+                clusters.append([pair])
+            for cl in clusters:
+                best = max(cl, key=lambda pair: (_richness(pair[1]), str(pair[1].get('timestamp') or pair[1].get('createdAt') or '')))
+                kept.append(best)
+
+        kept.sort(key=lambda pair: pair[0])
+        return [pair[1] for pair in kept]
+
     def handle_api_get_product_repair_history(self):
         file_path = os.path.join(WORKSPACE_DIR, 'product_repair_history.json')
         records = []
@@ -660,6 +744,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     records = []
             except Exception as e:
                 print(f"[Error reading product_repair_history.json]: {e}")
+        records = self._dedup_simultaneous_repair_records(records)
         self.send_response(200)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Access-Control-Allow-Origin', '*')
@@ -728,6 +813,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             elif action == 'bulk_replace':
                 if isinstance(payload.get('records'), list):
                     records = payload.get('records')
+
+            records = self._dedup_simultaneous_repair_records(records)
 
             tmp_file = file_path + '.tmp'
             with open(tmp_file, 'w', encoding='utf-8') as f:
