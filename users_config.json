@@ -455,11 +455,13 @@
     "team": "WC B - HARD TEST 1B",
     "role": "ktv",
     "roles": [
-      "ktv"
+      "ktv",
+      "viewer"
     ],
     "password": "12345678",
     "status": "active",
     "description": "LEADER - WC B - HARD TEST 1B",
-    "createdAt": "2026-12-06T05:10:19.430Z"
+    "createdAt": "2026-12-06T05:10:19.430Z",
+    "updatedAt": "2026-12-06T12:29:41.826Z"
   }
 ]
