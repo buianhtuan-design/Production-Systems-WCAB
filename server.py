@@ -690,6 +690,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
         for idx, r in enumerate(records):
             if not isinstance(r, dict):
                 continue
+            if str(r.get('line') or '').strip().lower() == 'line support':
+                r['line'] = 'Line Common'
             qr = str(r.get('qrCode') or '').strip().lower()
             if not qr:
                 no_qr.append((idx, r))

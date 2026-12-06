@@ -265,16 +265,23 @@
   ];
 
   // Danh sách các Line của Hard Test
-  const HARD_TEST_LINES = ['HT A', 'HT B', 'HT C', 'HT D'];
+  const HARD_TEST_LINES = ['HT A', 'HT B', 'HT C', 'HT D', 'HT Common'];
 
-  // Danh sách các Line của Assembly (theo phần lập kế hoạch + Line Support)
+  // Danh sách các Line của Assembly (theo phần lập kế hoạch + Line Common)
   const ASSEMBLY_LINES = [
     'Line 1A', 'Line 2A', 'Line 3A',
     'Line 1B', 'Line 2B', 'Line 3B',
     'Line 1C', 'Line 2C', 'Line 3C',
     'Line 1D', 'Line 2D', 'Line 3D',
-    'Line Support'
+    'Line Common'
   ];
+
+  function normalizeLegacyLineName(rawLine) {
+    const s = String(rawLine == null ? '' : rawLine).trim();
+    if (!s) return s;
+    if (s.toLowerCase() === 'line support') return 'Line Common';
+    return s;
+  }
 
   // Danh sách các Line đầy đủ (dùng cho filter & select)
   const LINE_OPTIONS = [
@@ -915,15 +922,17 @@
       if (!r || !r.id) return;
       if (isLegacySeedRecord(r)) return;
       if (deletedSet && deletedSet.has(r.id)) return;
-      const existing = map.get(r.id);
+      const normLine = normalizeLegacyLineName(r.line);
+      const cleanRec = (normLine !== r.line) ? { ...r, line: normLine } : r;
+      const existing = map.get(cleanRec.id);
       if (!existing) {
-        map.set(r.id, r);
-      } else if (getRecordUpdateScore(r) >= getRecordUpdateScore(existing)) {
-        map.set(r.id, {
+        map.set(cleanRec.id, cleanRec);
+      } else if (getRecordUpdateScore(cleanRec) >= getRecordUpdateScore(existing)) {
+        map.set(cleanRec.id, {
           ...existing,
-          ...r,
-          scanTime: r.scanTime || existing.scanTime || existing.timestamp || '',
-          scannedAt: r.scannedAt || existing.scannedAt || existing.createdAt || ''
+          ...cleanRec,
+          scanTime: cleanRec.scanTime || existing.scanTime || existing.timestamp || '',
+          scannedAt: cleanRec.scannedAt || existing.scannedAt || existing.createdAt || ''
         });
       }
     }
@@ -2239,17 +2248,17 @@
               </span>
             </div>
 
-            <!-- Dropdown chọn đầy đủ các Line (HT A-D, Assembly 1A-3D, Line Support) -->
+            <!-- Dropdown chọn đầy đủ các Line (HT A-D, HT Common, Assembly 1A-3D, Line Common) -->
             <select
               id="mobileInputLineSelect"
               onchange="window.handleMobileDraftChange('line', this.value, true)"
               style="width: 100%; padding: 0.5rem 0.75rem; font-size: 0.85rem; font-weight: 700; background: #0f172a; color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.4); border-radius: 6px; box-sizing: border-box; margin-bottom: 0.45rem;"
             >
               <option value="">-- Chọn Line sản xuất --</option>
-              <optgroup label="Hard Test Lines (HT A, HT B, HT C, HT D)">
+              <optgroup label="Hard Test Lines (HT A, HT B, HT C, HT D, HT Common)">
                 ${HARD_TEST_LINES.map(l => `<option value="${l}" ${draft.line === l ? 'selected' : ''}>${l}</option>`).join('')}
               </optgroup>
-              <optgroup label="Assembly Lines (12 Line Kế Hoạch + Line Support)">
+              <optgroup label="Assembly Lines (12 Line Kế Hoạch + Line Common)">
                 ${ASSEMBLY_LINES.map(l => `<option value="${l}" ${draft.line === l ? 'selected' : ''}>${l}</option>`).join('')}
               </optgroup>
             </select>
@@ -3020,14 +3029,16 @@
             { label: 'Line 1D', kip: 'D', normKey: '1D' },
             { label: 'Line 2D', kip: 'D', normKey: '2D' },
             { label: 'Line 3D', kip: 'D', normKey: '3D' },
-            { label: 'Line Support', kip: null, normKey: 'SUPPORT' }
+            { label: 'HT Common', kip: null, normKey: 'HT COMMON' },
+            { label: 'Line Common', kip: null, normKey: 'COMMON' }
           ];
           const stdKeySet = new Set(STANDARD_AREAS.map(a => a.normKey));
 
           const resolveAreaNormKey = (rawLine) => {
             const norm = normalizeLineKeyForMatch(rawLine);
             if (!norm) return '__UNASSIGNED__';
-            if (norm.startsWith('SUPPORT')) return 'SUPPORT';
+            if (norm === 'HT COMMON' || norm === 'HARD TEST COMMON') return 'HT COMMON';
+            if (norm.startsWith('SUPPORT') || norm.startsWith('COMMON')) return 'COMMON';
             const mHt = norm.match(/^(?:HT|HARD\s*TEST)\s*([ABCD])$/);
             if (mHt) return `HT ${mHt[1]}`;
             if (/^[123][ABCD]$/.test(norm)) return norm;
