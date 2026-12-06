@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796563822758",
+    "fullName": "Hà Thị Chanh",
+    "employeeId": "15074",
+    "position": "Leader",
+    "team": "Hard test",
+    "username": "Hachanh",
+    "password": "12345678",
+    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
+    "note": "Hard test work cell A, B",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-06 13:30:22"
+  },
+  {
     "id": "REQ_1796497810394",
     "fullName": "DO THUONG",
     "employeeId": "12774",
