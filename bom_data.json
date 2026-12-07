@@ -339443,6 +339443,150 @@
       }
     ]
   },
+  "84676": {
+    "productCode": "84676",
+    "specCode": "84676",
+    "productName": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000019902",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056996",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000084676": {
+    "productCode": "84676",
+    "specCode": "84676",
+    "productName": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000019902",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056996",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "84697": {
+    "productCode": "84697",
+    "specCode": "84697",
+    "productName": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8IN_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000019902",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056996",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000084697": {
+    "productCode": "84697",
+    "specCode": "84697",
+    "productName": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8IN_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000019902",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056996",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "84713": {
+    "productCode": "84713",
+    "specCode": "84713",
+    "productName": "Ajax, LeaksProtect_v8_LPJ_9NA_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029470",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000084713": {
+    "productCode": "84713",
+    "specCode": "84713",
+    "productName": "Ajax, LeaksProtect_v8_LPJ_9NA_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029470",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
