@@ -334673,6 +334673,186 @@
       }
     ]
   },
+  "85511": {
+    "productCode": "85511",
+    "specCode": "85511",
+    "productName": "Ajax NVR (16ch) (8EU) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000123737",
+        "nomenclature": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_16сh_8EU_black_HRD",
+        "spec": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_16сh_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000123735",
+        "nomenclature": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "spec": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000070381",
+        "nomenclature": "NVR_2p-ASM_FrontsideCase_AJ_black_v1",
+        "spec": "NVR_2p-ASM_FrontsideCase_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037019",
+        "nomenclature": "NVR_case_backside_v4.6_black",
+        "spec": "NVR_case_backside_v4.6_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000080589",
+        "nomenclature": "NVR_ruber_Button_MU_black_v4",
+        "spec": "NVR_ruber_Button_MU_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000054147",
+        "nomenclature": "NVR_case_jig_black_v4.6",
+        "spec": "NVR_case_jig_black_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 8.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000072221",
+        "nomenclature": "[Sticker]_HDD_Warning_v1",
+        "spec": "[Sticker]_HDD_Warning_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000101744",
+        "nomenclature": "[Sticker]_BIS_Logo",
+        "spec": "[Sticker]_BIS_Logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000085511": {
+    "productCode": "85511",
+    "specCode": "85511",
+    "productName": "Ajax NVR (16ch) (8EU) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000123737",
+        "nomenclature": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_16сh_8EU_black_HRD",
+        "spec": "Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_16сh_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000123735",
+        "nomenclature": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "spec": "Ajax, NVR.003.PWB.001v3_NVR_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000070381",
+        "nomenclature": "NVR_2p-ASM_FrontsideCase_AJ_black_v1",
+        "spec": "NVR_2p-ASM_FrontsideCase_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037019",
+        "nomenclature": "NVR_case_backside_v4.6_black",
+        "spec": "NVR_case_backside_v4.6_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000080589",
+        "nomenclature": "NVR_ruber_Button_MU_black_v4",
+        "spec": "NVR_ruber_Button_MU_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000054147",
+        "nomenclature": "NVR_case_jig_black_v4.6",
+        "spec": "NVR_case_jig_black_v4.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007338",
+        "nomenclature": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*10 nickel-plated SUS304",
+        "quantity": 8.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000072221",
+        "nomenclature": "[Sticker]_HDD_Warning_v1",
+        "spec": "[Sticker]_HDD_Warning_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000101744",
+        "nomenclature": "[Sticker]_BIS_Logo",
+        "spec": "[Sticker]_BIS_Logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
