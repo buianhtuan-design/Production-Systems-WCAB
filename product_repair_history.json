@@ -64,10 +64,10 @@
     "qrCode": "3192b71c021",
     "scanTime": "2026-12-07 12:01:11",
     "scannedAt": "2026-12-07T05:01:11.385Z",
-    "statusUpdatedAt": "2026-12-07 12:10:25",
+    "statusUpdatedAt": "2026-12-07 12:13:35",
     "completedTime": "",
     "completedAt": "",
-    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
+    "statusTransition": "Đang sửa ➔ Đang sửa",
     "model": "Ajax MotionProtect (8MA) white (напівфабрикат)",
     "stage": "ASSEMBLY",
     "workcell": "WCA",
@@ -85,7 +85,7 @@
     "result": "Đang sửa",
     "status": "Đang sửa",
     "note": "",
-    "timestamp": "2026-12-07 12:10:25",
+    "timestamp": "2026-12-07 12:13:35",
     "createdAt": "2026-12-07T05:10:25.676Z"
   },
   {
