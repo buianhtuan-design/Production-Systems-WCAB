@@ -340793,6 +340793,240 @@
       }
     ]
   },
+  "80169": {
+    "productCode": "80169",
+    "specCode": "80169",
+    "productName": "Ajax MotionProtect U Jeweller (8EU) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000122769",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_U_black_HRD",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_U_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059491",
+        "nomenclature": "MPS_2p-ASM_Backside_black_v2",
+        "spec": "MPS_2p-ASM_Backside_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059494",
+        "nomenclature": "MPS_plastic_Frontside_AJ_black_v3",
+        "spec": "MPS_plastic_Frontside_AJ_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024141",
+        "nomenclature": "MotionProtect_WL_case_optical fiber",
+        "spec": "MotionProtect_WL_case_optical fiber",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005318",
+        "nomenclature": "MotionProtect_case_switch_black",
+        "spec": "MotionProtect_case_switch_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059498",
+        "nomenclature": "MPS_plastic_CaseMirror_black_v2",
+        "spec": "MPS_plastic_CaseMirror_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005953",
+        "nomenclature": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "spec": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000133553",
+        "nomenclature": "[Sticker]_MPJ_U_CE_EU_v1",
+        "spec": "[Sticker]_MPJ_U_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000056277",
+        "nomenclature": "[Sticker]_UKCA_v1",
+        "spec": "[Sticker]_UKCA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000023716",
+        "nomenclature": "QR code PD sticker",
+        "spec": "QR code PD sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000080169": {
+    "productCode": "80169",
+    "specCode": "80169",
+    "productName": "Ajax MotionProtect U Jeweller (8EU) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000122769",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_U_black_HRD",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_U_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059491",
+        "nomenclature": "MPS_2p-ASM_Backside_black_v2",
+        "spec": "MPS_2p-ASM_Backside_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059494",
+        "nomenclature": "MPS_plastic_Frontside_AJ_black_v3",
+        "spec": "MPS_plastic_Frontside_AJ_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024141",
+        "nomenclature": "MotionProtect_WL_case_optical fiber",
+        "spec": "MotionProtect_WL_case_optical fiber",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005318",
+        "nomenclature": "MotionProtect_case_switch_black",
+        "spec": "MotionProtect_case_switch_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059498",
+        "nomenclature": "MPS_plastic_CaseMirror_black_v2",
+        "spec": "MPS_plastic_CaseMirror_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005953",
+        "nomenclature": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "spec": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000133553",
+        "nomenclature": "[Sticker]_MPJ_U_CE_EU_v1",
+        "spec": "[Sticker]_MPJ_U_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000056277",
+        "nomenclature": "[Sticker]_UKCA_v1",
+        "spec": "[Sticker]_UKCA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000023716",
+        "nomenclature": "QR code PD sticker",
+        "spec": "QR code PD sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
