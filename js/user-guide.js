@@ -148,20 +148,21 @@
           tabKey: 'product-qr-history',
           title: '1. Tab "Quản Lý Lịch Sử Sản Phẩm" — Tiếp nhận & Cập nhật sửa chữa',
           steps: [
-            '<strong>Bước 1 — Chọn thông tin đầu ca:</strong> Mở tab <strong>Quản Lý Lịch Sử Sản Phẩm</strong> (trên điện thoại tự động vào giao diện Nhập liệu KTV). Chọn <strong>Công đoạn phát sinh lỗi</strong> (HARD TEST, ASSEMBLY, SMD, DIP, OPTICS ASM, FOCUS, LONG TEST, QC), chọn <strong>Model sản phẩm (Mã 1C)</strong> (có ô tìm kiếm nhanh), <strong>Line</strong> và <strong>Khu vực phát sinh</strong>.',
+            '<strong>Bước 1 — Chọn thông tin đầu ca:</strong> Mở tab <strong>Quản Lý Lịch Sử Sản Phẩm</strong> (trên điện thoại tự động vào giao diện Nhập liệu KTV). Chọn <strong>Công đoạn phát sinh lỗi</strong> (HARD TEST, ASSEMBLY, SMD, DIP, OPTICS ASM, FOCUS, LONG TEST, QC), chọn <strong>Model sản phẩm (Mã 1C)</strong> (có ô tìm kiếm nhanh), <strong>Line</strong> (<code>HT A–D</code>, <code>HT Common</code> cho Hard Test; <code>Line 1A–3D</code>, <code>Line Common</code> cho Assembly) và <strong>Khu vực phát sinh</strong>.',
             '<strong>Bước 2 — Quét mã QR sản phẩm:</strong> Bấm <strong>📷 Quét QR</strong> để mở camera (có thể chọn zoom 1x–3x hoặc <strong>🖼️ Chọn Ảnh QR</strong>). Nếu có nhiều sản phẩm cùng lỗi, bật chế độ <strong>📦 Quét Hàng Loạt (Batch)</strong> để quét liên tiếp nhiều mã QR cùng lúc.',
-            '<strong>Bước 3 — Nhập nội dung lỗi & Lưu tiếp nhận:</strong> Chọn nhanh chip lỗi phổ biến hoặc nhập mô tả lỗi ➔ Bấm <strong>💾 Lưu Đang Sửa (Tiếp Nhận)</strong>. Hệ thống tự động khóa nút chống bấm đúp và cảnh báo nếu mã QR vừa được nhập trong cùng thời điểm.',
+            '<strong>Bước 3 — Nhập nội dung lỗi & Lưu tiếp nhận:</strong> Chọn nhanh chip lỗi phổ biến hoặc nhập mô tả lỗi ➔ Bấm <strong>💾 Lưu Đang Sửa (Tiếp Nhận)</strong>. Hệ thống tự động khóa nút chống bấm đúp, cảnh báo nếu mã QR vừa được nhập trong cùng thời điểm, và có <strong>hàng đợi đồng bộ bền vững (Outbox)</strong> tự động đẩy lại lên Cloud nếu mạng điện thoại chập chờn.',
             '<strong>Bước 4 — Cập nhật khi sửa xong:</strong> Mở danh sách <strong>⏳ Sản phẩm đang chờ sửa</strong> ngay bên dưới (hoặc quét lại chính mã QR đó) ➔ Điền <strong>Nguyên nhân</strong>, <strong>Cách xử lý</strong>, chọn <strong>Kết quả</strong> (<code>OK / Input Line</code>, <code>Hủy (Scrap)</code>, <code>Chờ linh kiện</code>...) ➔ Bấm <strong>✅ Lưu Hoàn Thành</strong>.',
             '<strong>Bước 5 — Lưu ý lỗi lặp lại & Xin xóa:</strong> Nếu mã QR từng sửa trước đó ở thời điểm khác, hệ thống sẽ hiện popup hỏi xác nhận <strong>"Lỗi phát sinh lại"</strong> để ghi nhận lần sửa mới. Nếu nhập nhầm bản ghi, bấm nút <strong>🗑️ Xin xóa</strong> và nhập lý do để Admin phê duyệt.'
           ]
         },
         {
           tabKey: 'material-mgmt',
-          title: '2. Tab "Quản Lý Nguyên Vật Liệu" — Tra cứu nhanh NVL bằng QR',
+          title: '2. Tab "Quản Lý Nguyên Vật Liệu" — Tra cứu nhanh 1 mã hoặc nhiều mã NVL',
           steps: [
             'Mở tab <strong>Quản Lý Nguyên Vật Liệu</strong> ➔ chọn <strong>1. Tra cứu Nguyên Vật Liệu</strong>.',
-            'Trên điện thoại có 3 cách quét: <strong>📷 Mở Camera Quét Mã QR</strong> (quét trực tiếp), <strong>📸 Chụp Ảnh QR</strong> (mở camera chụp ảnh tem NVL), hoặc <strong>🖼️ Chọn Ảnh Từ Thư Viện</strong> (chọn ảnh chụp màn hình / ảnh lưu sẵn trong máy). Ngoài ra có thể gõ trực tiếp <strong>Mã 1C</strong> (VD: <code>000003659</code>) hoặc <strong>Tên nguyên liệu</strong>.',
-            'Hệ thống lập tức trả về: <strong>Mã 1C Code</strong>, <strong>Tên nguyên liệu (Nomenclature)</strong>, <strong>Tổng tồn kho 1C & chi tiết từng kho</strong>, và bảng <strong>Dùng cho Model nào? Công đoạn nào? Định mức bao nhiêu?</strong>'
+            '<strong>Tra cứu 1 mã:</strong> Bấm <strong>📷 Mở Camera Quét Mã QR</strong> (quét trực tiếp), <strong>📸 Chụp Ảnh QR</strong> (mở camera chụp ảnh tem NVL), <strong>🖼️ Chọn Ảnh Từ Thư Viện</strong> (chọn ảnh lưu sẵn), hoặc gõ trực tiếp <strong>Mã 1C</strong> (VD: <code>000129738</code>) / <strong>Tên nguyên liệu</strong>.',
+            '<strong>Tra cứu nhiều mã cùng lúc (Batch):</strong> Bật nút <strong>📦 Quét Nhiều Mã</strong> để camera tự giữ mở quét liên tiếp nhiều mã QR; hoặc chọn nhiều ảnh cùng lúc trong <strong>🖼️ Chọn Ảnh Từ Thư Viện</strong>; hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> để dán nguyên danh sách mã 1C (mỗi dòng 1 mã hoặc cách nhau dấu phẩy/khoảng trắng) ➔ bấm <strong>🔎 Tra Cứu Tất Cả</strong>.',
+            '<strong>Đọc kết quả nhanh:</strong> Hệ thống tự động đưa <strong>⭐ Kho của Công đoạn đang dùng</strong> lên đầu danh sách và làm nổi bật kèm thẻ <strong>⭐ Tồn Kho Công Đoạn</strong>, đồng thời liệt kê đầy đủ <strong>Mã 1C Code</strong>, <strong>Tên NVL (Nomenclature)</strong>, <strong>Tổng tồn 1C</strong> và bảng <strong>Dùng cho Model nào? Công đoạn nào?</strong> (có nút <strong>📋 Copy Bảng</strong> sang Excel/Sheet).'
           ]
         },
         {
@@ -203,7 +204,7 @@
           title: '3. Tab "Kiểm Soát Tồn Chuyền (WIP Control)" & "Quản Lý Nguyên Vật Liệu"',
           steps: [
             '<strong>WIP Control:</strong> Đối chiếu tồn kho 1C theo ngày với BOM-Plan, lọc theo kho làm việc, xem nhanh linh kiện thiếu hụt hoặc tồn SFG (highlight vàng).',
-            '<strong>Quản Lý Nguyên Vật Liệu:</strong> Quét QR hoặc nhập Mã 1C bất kỳ để xem ngay NVL đó đang dùng cho bao nhiêu Model, ở những Công đoạn nào, và lọc riêng các Model <strong>📌 Đang có trong KH SX</strong>.'
+            '<strong>Quản Lý Nguyên Vật Liệu (1 mã & Hàng loạt):</strong> Quét QR đơn lẻ, bật <strong>📦 Quét Nhiều Mã</strong>, chọn nhiều ảnh cùng lúc, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán nguyên cột mã 1C từ Excel/Sheet để tra cứu đồng loạt. Kho của Công đoạn được ưu tiên nổi bật đầu tiên (<code>⭐ Tồn Kho Công Đoạn</code>), hỗ trợ lọc riêng Model <strong>📌 Đang có trong KH SX</strong> và <strong>📋 Copy Bảng</strong> sang Excel/Sheet.'
           ]
         },
         {
@@ -218,7 +219,7 @@
           tabKey: 'product-qr-history',
           title: '5. Quản trị "Quản Lý Lịch Sử Sản Phẩm" & "Cài Đặt" (Admin)',
           steps: [
-            'Theo dõi <strong>Bảng Theo Dõi Số Lỗi Theo Khu Vực × Ca / Kíp Trực</strong> (từ 01/12 trở đi): chọn giai đoạn <strong>Từ ngày ➔ Đến ngày</strong>, kíp nghỉ hiển thị nền tối, các Line đang làm việc nhưng chưa nhập dữ liệu sửa chữa sẽ <strong>cảnh báo nổi bật ⚠️ 0 / 0</strong>. Bấm trực tiếp vào ô số lỗi để lọc nhanh bảng chi tiết.',
+            'Theo dõi <strong>Bảng Theo Dõi Số Lỗi Theo Khu Vực × Ca / Kíp Trực</strong> (từ 01/12 trở đi, gồm đầy đủ <code>HT A–D</code>, <code>HT Common</code>, <code>Line 1A–3D</code>, <code>Line Common</code>): cột <strong>Tổng (Lỗi / Chưa sửa)</strong> được đóng băng ngay cạnh cột <strong>Khu Vực</strong> để dễ đối chiếu khi cuộn ngang; các Line đang làm việc chưa có dữ liệu sửa chữa sẽ <strong>cảnh báo nổi bật ⚠️ 0 / 0</strong>. Bấm trực tiếp vào ô số lỗi để lọc nhanh bảng chi tiết.',
             'Xem <strong>5 thẻ phân bố lỗi</strong> (Công đoạn, Line, Model, Nguyên nhân, Nội dung lỗi).',
             'Trong <strong>Bảng Lịch Sử Sửa Chữa Chi Tiết</strong>: Admin có quyền <strong>✏️ Sửa trực tiếp / Sửa hàng loạt</strong>, <strong>🗑️ Xóa hàng loạt</strong> các dòng đã tích chọn, và <strong>✅ Duyệt / ❌ Từ chối</strong> các yêu cầu xin xóa từ KTV.',
             'Tab <strong>Cài Đặt (Admin Only)</strong>: Thêm/sửa/xóa tài khoản User, phân quyền (Admin / KTV / Viewer), duyệt yêu cầu truy cập mới và kiểm tra trạng thái đồng bộ Google Sheets.'
@@ -245,16 +246,16 @@
           tabKey: 'product-qr-history',
           title: '2. Tra cứu chất lượng & Lịch sử sửa chữa sản phẩm',
           steps: [
-            'Mở tab <strong>Quản Lý Lịch Sử Sản Phẩm</strong> (tài khoản Viewer vào thẳng màn hình <strong>📊 Tổng Hợp & Phân Tích</strong>).',
+            'Mở tab <strong>Quản Lý Lịch Sử Sản Phẩm</strong> (tài khoản Viewer vào thẳng màn hình <strong>📊 Tổng Hợp & Phân Tích</strong>, tự động đồng bộ dữ liệu KTV mới nhất từ Cloud mỗi 6 giây).',
             'Dùng bộ lọc <strong>Từ ngày ➔ Đến ngày</strong>, Công đoạn, Line, KTV, Trạng thái, hoặc bấm <strong>🔍 Tra Cứu Mã QR</strong> (có thể quét camera / chọn ảnh QR) để xem toàn bộ <strong>Dòng thời gian sửa chữa</strong> của 1 sản phẩm cụ thể.',
-            'Theo dõi bảng <strong>Khu Vực × Ca / Kíp trực</strong> (xem nhanh tỷ lệ <code>Tổng lỗi / Chưa sửa</code> và phát hiện Line chưa nhập liệu) cùng <strong>5 biểu đồ phân bố lỗi</strong>.'
+            'Theo dõi bảng <strong>Khu Vực × Ca / Kíp trực</strong> (cột <strong>Tổng</strong> đóng băng ngay cạnh <strong>Khu Vực</strong>, xem nhanh tỷ lệ <code>Tổng lỗi / Chưa sửa</code> và cảnh báo Line chưa nhập liệu) cùng <strong>5 biểu đồ phân bố lỗi</strong>.'
           ]
         },
         {
           tabKey: 'material-mgmt',
           title: '3. Tra cứu Nguyên Vật Liệu (1C & BOM-Plan)',
           steps: [
-            'Mở tab <strong>Quản Lý Nguyên Vật Liệu</strong> ➔ nhập Mã 1C, tên NVL hoặc quét/chọn ảnh QR để xem ngay tên chuẩn 1C, tồn kho các kho và danh sách Model + Công đoạn sử dụng nguyên vật liệu đó.'
+            'Mở tab <strong>Quản Lý Nguyên Vật Liệu</strong> ➔ quét QR (đơn lẻ hoặc <strong>📦 Quét Nhiều Mã</strong>), chụp/chọn nhiều ảnh QR, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán danh sách mã 1C từ Excel để xem ngay tên chuẩn 1C, <strong>⭐ Tồn Kho Công Đoạn</strong> (ưu tiên nổi bật lên đầu) và danh sách Model + Công đoạn sử dụng nguyên vật liệu đó.'
           ]
         },
         {

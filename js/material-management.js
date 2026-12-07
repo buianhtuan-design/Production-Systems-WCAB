@@ -21,6 +21,14 @@
     onlyActivePlanModels: false,
     showWarehousesExpanded: true,
     showChildBom: false,
+    // Batch multi-code QR scan state
+    batchMode: false,
+    batchCodes: [], // array of normCode strings in scan order
+    batchLastBanner: '',
+    _batchCooldownMap: {},
+    showMultiInputBox: false,
+    multiInputText: '',
+    multiNotFoundCodes: [],
     // Camera scanner state
     isCameraScanning: false,
     mediaStream: null,
@@ -119,6 +127,74 @@
     if (up === 'PKG' || up === 'COM PKG') return 'background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);';
     if (up === 'OPTICS ASM' || up === 'FOCUS') return 'background: rgba(6, 182, 212, 0.18); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.4);';
     return 'background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35);';
+  }
+
+  // Kiểm tra tên kho 1C có thuộc công đoạn mục tiêu hay không (ưu tiên hiển thị nổi bật lên đầu)
+  function isWarehouseMatchingStages(whName, targetStages) {
+    const w = String(whName || '').trim();
+    if (!w || !Array.isArray(targetStages) || targetStages.length === 0) return false;
+    // Loại trừ các kho lỗi / phế phẩm / kiểm kê thiếu / chuyển kho
+    if (/defect|disposal|shortage|surplus|rtv|lost|blocking|clarification|transit|samples/i.test(w)) {
+      return false;
+    }
+    for (let i = 0; i < targetStages.length; i++) {
+      const up = String(targetStages[i] || '').toUpperCase();
+      if (up === 'ASSEMBLY' && /assembly/i.test(w)) return true;
+      if (up === 'HARD TEST' && /hard\s*test/i.test(w)) return true;
+      if (up === 'LONG TEST' && /long\s*test/i.test(w)) return true;
+      if (up === 'SMD' && /\bsmt\b|\bsmd\b/i.test(w)) return true;
+      if ((up === 'DIP' || up.startsWith('DIP')) && /\btht\b|\bdip\b/i.test(w)) return true;
+      if ((up === 'PKG' || up === 'COM PKG') && /\bpkg\b|pack/i.test(w)) return true;
+      if ((up === 'OPTICS ASM' || up === 'FOCUS') && /optics|focus|assembly|hard\s*test/i.test(w)) return true;
+    }
+    return false;
+  }
+
+  function getStageWarehouseBreakdown(entry, stageFilter = 'ALL') {
+    const inv = entry && entry.inv1c;
+    const totalStock = inv ? (Number(inv.total) || 0) : 0;
+    const rawWhs = inv && inv.warehouses
+      ? Object.entries(inv.warehouses)
+          .map(([name, qty]) => ({ name, qty: Number(qty) || 0 }))
+          .filter(w => w.qty !== 0)
+      : [];
+
+    // Xác định danh sách công đoạn liên quan tới NVL này
+    let targetStages = [];
+    if (stageFilter && stageFilter !== 'ALL') {
+      targetStages = [stageFilter];
+    } else if (entry && Array.isArray(entry.usages) && entry.usages.length > 0) {
+      const stgCounts = {};
+      entry.usages.forEach(u => {
+        stgCounts[u.stage] = (stgCounts[u.stage] || 0) + 1;
+      });
+      targetStages = Object.entries(stgCounts).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    } else if (entry && entry.parentBom && entry.parentBom.stage) {
+      targetStages = [entry.parentBom.stage];
+    }
+
+    const stageWhs = [];
+    const otherWhs = [];
+    rawWhs.forEach(w => {
+      if (isWarehouseMatchingStages(w.name, targetStages)) {
+        stageWhs.push({ ...w, isStageWh: true });
+      } else {
+        otherWhs.push({ ...w, isStageWh: false });
+      }
+    });
+
+    stageWhs.sort((a, b) => b.qty - a.qty);
+    otherWhs.sort((a, b) => b.qty - a.qty);
+
+    const stageStockTotal = stageWhs.reduce((acc, w) => acc + (w.qty > 0 ? w.qty : 0), 0);
+    return {
+      targetStages,
+      stageWhs,
+      otherWhs,
+      orderedWhs: [...stageWhs, ...otherWhs],
+      stageStockTotal,
+      totalStock
+    };
   }
 
   // Xây dựng chỉ mục tra cứu ngược từ INVENTORY_1C_MASTER_DATA + BOM_MASTER_DATA + Data_Mass
@@ -569,10 +645,29 @@
           }
 
           if (foundCode) {
-            playMatBeep();
-            stopMaterialCamera(true);
-            handleMaterialCodeScanned(foundCode);
-            return;
+            if (MaterialMgmtState.batchMode) {
+              const nowMs = Date.now();
+              const cooldownKey = String(foundCode).trim().toLowerCase();
+              const lastHit = MaterialMgmtState._batchCooldownMap[cooldownKey] || 0;
+              if (nowMs - lastHit >= 2000) {
+                MaterialMgmtState._batchCooldownMap[cooldownKey] = nowMs;
+                playMatBeep();
+                const added = addScannedToBatch(foundCode, true);
+                const bannerEl = document.getElementById('matCameraBatchBanner');
+                if (bannerEl) {
+                  bannerEl.textContent = added
+                    ? `✅ Đã thêm ${added.code9} — ${added.nomenclature} (Tổng ${MaterialMgmtState.batchCodes.length} mã)`
+                    : `⚠️ Không tìm thấy mã 1C cho QR: ${foundCode}`;
+                  bannerEl.style.display = 'block';
+                }
+                updateBatchLiveSummaryStrip();
+              }
+            } else {
+              playMatBeep();
+              stopMaterialCamera(true);
+              handleMaterialCodeScanned(foundCode);
+              return;
+            }
           }
         }
       } catch (e) {}
@@ -732,28 +827,14 @@
     return '';
   }
 
-  async function handleMaterialPhotoUpload(inputEl) {
-    const file = inputEl && inputEl.files && inputEl.files[0];
-    if (!file) return;
-    if (window.showToast) {
-      window.showToast('info', '⏳ Đang đọc mã QR / Barcode từ ảnh...');
-    }
-
+  async function decodeSinglePhotoFile(file) {
     let objectUrl = '';
-    const cleanup = () => {
-      if (objectUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
-        try { URL.revokeObjectURL(objectUrl); } catch (e) {}
-      }
-      try { inputEl.value = ''; } catch (e) {}
-    };
-
     const loadImgFromUrl = (src) => new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
       img.onerror = (err) => reject(err);
       img.src = src;
     });
-
     try {
       let img = null;
       if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
@@ -773,15 +854,59 @@
         });
         img = await loadImgFromUrl(dataUrl);
       }
+      return await decodeImageMultiPass(img);
+    } finally {
+      if (objectUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        try { URL.revokeObjectURL(objectUrl); } catch (e) {}
+      }
+    }
+  }
 
-      const found = await decodeImageMultiPass(img);
-      if (found) {
-        playMatBeep();
-        handleMaterialCodeScanned(found);
+  async function handleMaterialPhotoUpload(inputEl) {
+    const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+    if (files.length === 0) return;
+
+    const isMulti = files.length > 1 || MaterialMgmtState.batchMode;
+    if (window.showToast) {
+      window.showToast('info', files.length > 1 ? `⏳ Đang đọc mã QR từ ${files.length} ảnh...` : '⏳ Đang đọc mã QR / Barcode từ ảnh...');
+    }
+
+    try {
+      if (isMulti) {
+        if (!MaterialMgmtState.batchMode && files.length > 1) {
+          MaterialMgmtState.batchMode = true;
+        }
+        let okCount = 0;
+        for (let i = 0; i < files.length; i++) {
+          try {
+            const found = await decodeSinglePhotoFile(files[i]);
+            if (found) {
+              const entry = addScannedToBatch(found, true);
+              if (entry) okCount++;
+            }
+          } catch (e) {}
+        }
+        if (okCount > 0) {
+          playMatBeep();
+          if (window.showToast) {
+            window.showToast('success', `✅ Đã quét thành công ${okCount}/${files.length} ảnh vào danh sách tra cứu (${MaterialMgmtState.batchCodes.length} mã)!`);
+          }
+          renderMaterialManagementView();
+        } else {
+          const msg = '⚠️ Không đọc được mã QR/Barcode trong ảnh đã chọn. Vui lòng chọn ảnh rõ nét hơn hoặc nhập trực tiếp Mã 1C!';
+          if (window.showToast) window.showToast('warning', msg);
+          else alert(msg);
+        }
       } else {
-        const msg = '⚠️ Không đọc được mã QR/Barcode trong ảnh. Vui lòng chọn ảnh rõ nét hơn (không bị mờ/lóa) hoặc nhập trực tiếp Mã 1C!';
-        if (window.showToast) window.showToast('warning', msg);
-        else alert(msg);
+        const found = await decodeSinglePhotoFile(files[0]);
+        if (found) {
+          playMatBeep();
+          handleMaterialCodeScanned(found);
+        } else {
+          const msg = '⚠️ Không đọc được mã QR/Barcode trong ảnh. Vui lòng chọn ảnh rõ nét hơn (không bị mờ/lóa) hoặc nhập trực tiếp Mã 1C!';
+          if (window.showToast) window.showToast('warning', msg);
+          else alert(msg);
+        }
       }
     } catch (err) {
       console.warn('[MaterialMgmt] Photo upload decode error:', err);
@@ -789,15 +914,72 @@
       if (window.showToast) window.showToast('error', msg);
       else alert(msg);
     } finally {
-      cleanup();
+      try { inputEl.value = ''; } catch (e) {}
     }
   }
 
   // ========================================================================
-  // XỬ LÝ TRA CỨU NGUYÊN VẬT LIỆU
+  // XỬ LÝ TRA CỨU NGUYÊN VẬT LIỆU (ĐƠN LẺ & HÀNG LOẠT NHIỀU MÃ)
   // ========================================================================
+  function addScannedToBatch(rawText, skipRender = false) {
+    const match = extractMaterialFromScan(rawText);
+    if (!match) return null;
+    if (!MaterialMgmtState.batchCodes.includes(match.normCode)) {
+      MaterialMgmtState.batchCodes.unshift(match.normCode);
+    }
+    MaterialMgmtState.selectedCode = match.normCode;
+    MaterialMgmtState.rawScannedText = String(rawText || '').trim();
+    MaterialMgmtState.batchLastBanner = `✅ Đã thêm ${match.code9} — ${match.nomenclature} (Tổng ${MaterialMgmtState.batchCodes.length} mã)`;
+    saveRecentScan(match.code9, match.nomenclature);
+    if (!skipRender) {
+      renderMaterialManagementView();
+    }
+    return match;
+  }
+
+  function updateBatchLiveSummaryStrip() {
+    const el = document.getElementById('matLiveBatchCount');
+    if (el) el.textContent = String(MaterialMgmtState.batchCodes.length);
+  }
+
   function handleMaterialCodeScanned(rawText) {
     const raw = String(rawText || '').trim();
+    if (!raw) return;
+
+    // Kiểm tra xem người dùng có dán / nhập nhiều mã cùng lúc (cách nhau bằng xuống dòng, dấu phẩy, chấm phẩy hoặc khoảng trắng)
+    const parts = raw.split(/[\r\n,;\t]+/).map(x => x.trim()).filter(Boolean);
+    const spaceParts = parts.length === 1 ? raw.split(/\s+/).map(x => x.trim()).filter(Boolean) : parts;
+    const candidateTokens = parts.length > 1 ? parts : (spaceParts.length > 1 && spaceParts.every(t => /^\d{4,10}$/.test(t)) ? spaceParts : [raw]);
+
+    if (candidateTokens.length > 1) {
+      MaterialMgmtState.batchMode = true;
+      let addedCount = 0;
+      candidateTokens.forEach(tok => {
+        if (addScannedToBatch(tok, true)) addedCount++;
+      });
+      MaterialMgmtState.query = '';
+      if (window.showToast) {
+        window.showToast(addedCount > 0 ? 'success' : 'warning',
+          addedCount > 0
+            ? `✅ Đã tra cứu hàng loạt ${addedCount} mã NVL (Tổng ${MaterialMgmtState.batchCodes.length} mã)`
+            : `🔍 Không tìm thấy mã 1C hợp lệ trong chuỗi vừa nhập.`);
+      }
+      renderMaterialManagementView();
+      return;
+    }
+
+    if (MaterialMgmtState.batchMode) {
+      const added = addScannedToBatch(raw, true);
+      if (added) {
+        MaterialMgmtState.query = '';
+        if (window.showToast) {
+          window.showToast('success', `✅ Đã thêm vào danh sách Batch: ${added.code9} (${MaterialMgmtState.batchCodes.length} mã)`);
+        }
+        renderMaterialManagementView();
+        return;
+      }
+    }
+
     MaterialMgmtState.rawScannedText = raw;
     MaterialMgmtState.query = raw;
     MaterialMgmtState.stageFilter = 'ALL';
@@ -869,17 +1051,103 @@
     const showSuggestions = !selectedEntry && MaterialMgmtState.query.trim().length >= 2;
     const suggestions = showSuggestions ? searchMaterialSuggestions(MaterialMgmtState.query, 15) : [];
 
-    // Xây dựng phần kết quả tra cứu nếu đã chọn được NVL
+    // Xây dựng bảng KẾT QUẢ TRA CỨU HÀNG LOẠT (nhiều mã) nếu có >= 1 mã trong batchCodes
+    const batchEntries = (MaterialMgmtState.batchCodes || [])
+      .map(code => matMap.get(code))
+      .filter(Boolean);
+
+    let batchTableHtml = '';
+    if (batchEntries.length > 0) {
+      batchTableHtml = `
+        <div id="matBatchResultsPanel" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92)); border: 1.5px solid rgba(245, 158, 11, 0.55); border-radius: 14px; padding: 1rem 1.15rem; margin-bottom: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,0.28);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.75rem;">
+            <div>
+              <div style="font-size: 0.95rem; font-weight: 800; color: #fbbf24;">
+                📦 KẾT QUẢ TRA CỨU HÀNG LOẠT (${batchEntries.length} MÃ NGUYÊN VẬT LIỆU)
+              </div>
+              <div style="font-size: 0.74rem; color: #94a3b8; margin-top: 0.12rem;">
+                Bấm vào bất kỳ dòng nào để xem chi tiết danh sách đầy đủ Model &amp; Kho 1C bên dưới.
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+              <button type="button" onclick="window.copyMatBatchTable()" style="padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.45);">
+                📋 Copy Bảng (Excel / Sheet)
+              </button>
+              <button type="button" onclick="window.clearMatBatchList()" style="padding: 0.38rem 0.75rem; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.4);">
+                🗑️ Xóa danh sách (${batchEntries.length})
+              </button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto; max-height: 400px; border: 1px solid rgba(71, 85, 105, 0.65); border-radius: 10px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
+              <thead>
+                <tr style="background: rgba(30, 41, 59, 0.98); position: sticky; top: 0; z-index: 2;">
+                  <th style="padding: 0.55rem 0.5rem; text-align: center; color: #94a3b8; border-bottom: 1px solid rgba(71,85,105,0.6); width: 42px;">STT</th>
+                  <th style="padding: 0.55rem 0.65rem; text-align: left; color: #38bdf8; border-bottom: 1px solid rgba(71,85,105,0.6); width: 115px;">Mã 1C Code</th>
+                  <th style="padding: 0.55rem 0.7rem; text-align: left; color: #f8fafc; border-bottom: 1px solid rgba(71,85,105,0.6); min-width: 210px;">Tên Nguyên Liệu (Nomenclature)</th>
+                  <th style="padding: 0.55rem 0.6rem; text-align: left; color: #fbbf24; border-bottom: 1px solid rgba(71,85,105,0.6); min-width: 120px;">Công Đoạn</th>
+                  <th style="padding: 0.55rem 0.65rem; text-align: right; color: #fde047; border-bottom: 1px solid rgba(71,85,105,0.6); min-width: 155px; background: rgba(245, 158, 11, 0.14);">⭐ Tồn Kho Công Đoạn</th>
+                  <th style="padding: 0.55rem 0.6rem; text-align: right; color: #34d399; border-bottom: 1px solid rgba(71,85,105,0.6); width: 110px;">Tổng Tồn 1C</th>
+                  <th style="padding: 0.55rem 0.65rem; text-align: left; color: #93c5fd; border-bottom: 1px solid rgba(71,85,105,0.6); min-width: 190px;">Model Sử Dụng</th>
+                  <th style="padding: 0.55rem 0.45rem; text-align: center; color: #94a3b8; border-bottom: 1px solid rgba(71,85,105,0.6); width: 48px;">Xóa</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${batchEntries.map((ent, idx) => {
+                  const whInfo = getStageWarehouseBreakdown(ent, 'ALL');
+                  const isSel = MaterialMgmtState.selectedCode === ent.normCode;
+                  const topModels = ent.usages.slice(0, 2).map(u => u.modelName).join('; ');
+                  const stageWhBrief = whInfo.stageWhs.slice(0, 2).map(w => `${w.name}: ${formatNumber(w.qty)}`).join(' • ');
+                  return `
+                    <tr onclick="window.selectMaterialByCode('${escapeHtml(ent.normCode)}')" style="cursor: pointer; border-bottom: 1px solid rgba(51,65,85,0.45); background: ${isSel ? 'rgba(56, 189, 248, 0.16)' : (idx % 2 === 0 ? 'rgba(15,23,42,0.55)' : 'rgba(30,41,59,0.35)')};">
+                      <td style="padding: 0.52rem 0.5rem; text-align: center; color: #94a3b8;">${idx + 1}</td>
+                      <td style="padding: 0.52rem 0.65rem; font-family: 'JetBrains Mono', monospace; font-weight: 800; white-space: nowrap;">
+                        <span style="padding: 0.15rem 0.45rem; border-radius: 5px; ${ent.isSfg ? 'background: #facc15; color: #0f172a;' : 'background: rgba(59,130,246,0.2); color: #60a5fa;'}">${escapeHtml(ent.code9)}</span>
+                      </td>
+                      <td style="padding: 0.52rem 0.7rem; color: #f8fafc; font-weight: 600;">${escapeHtml(ent.nomenclature || '(Chưa có tên)')}</td>
+                      <td style="padding: 0.52rem 0.6rem;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
+                          ${whInfo.targetStages.length > 0
+                            ? whInfo.targetStages.map(st => `<span style="padding: 0.12rem 0.42rem; border-radius: 5px; font-size: 0.7rem; font-weight: 800; ${getStageBadgeStyle(st)}">${escapeHtml(st)}</span>`).join('')
+                            : '<span style="color:#64748b;">—</span>'}
+                        </div>
+                      </td>
+                      <td style="padding: 0.52rem 0.65rem; text-align: right; background: rgba(245, 158, 11, 0.08);" title="${escapeHtml(stageWhBrief)}">
+                        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: 0.88rem; color: ${whInfo.stageStockTotal > 0 ? '#fde047' : '#f87171'};">
+                          ${formatNumber(whInfo.stageStockTotal)}
+                        </div>
+                        ${whInfo.stageWhs.length > 0 ? `<div style="font-size: 0.66rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 185px; margin-left: auto;">${escapeHtml(stageWhBrief)}</div>` : '<div style="font-size:0.66rem;color:#64748b;">Chưa có tồn kho CĐ</div>'}
+                      </td>
+                      <td style="padding: 0.52rem 0.6rem; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #34d399;">
+                        ${formatNumber(whInfo.totalStock)}
+                      </td>
+                      <td style="padding: 0.52rem 0.65rem; color: #cbd5e1; font-size: 0.74rem;">
+                        <strong style="color: #60a5fa;">${ent.usages.length} Model</strong>
+                        ${topModels ? `<div style="color: #94a3b8; font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;">${escapeHtml(topModels)}</div>` : ''}
+                      </td>
+                      <td style="padding: 0.52rem 0.45rem; text-align: center;" onclick="event.stopPropagation()">
+                        <button type="button" onclick="window.removeMatFromBatch('${escapeHtml(ent.normCode)}')" title="Xóa mã này khỏi danh sách" style="background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); border-radius: 5px; padding: 0.18rem 0.45rem; cursor: pointer; font-size: 0.72rem; font-weight: 700;">✕</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // Xây dựng phần kết quả tra cứu chi tiết nếu đã chọn được NVL
     let resultHtml = '';
     if (selectedEntry) {
-      const inv = selectedEntry.inv1c;
-      const totalStock = inv ? (Number(inv.total) || 0) : 0;
-      const whEntries = inv && inv.warehouses
-        ? Object.entries(inv.warehouses)
-            .map(([name, qty]) => ({ name, qty: Number(qty) || 0 }))
-            .filter(w => w.qty !== 0)
-            .sort((a, b) => b.qty - a.qty)
-        : [];
+      const whInfo = getStageWarehouseBreakdown(selectedEntry, MaterialMgmtState.stageFilter);
+      const totalStock = whInfo.totalStock;
+      const whEntries = whInfo.orderedWhs;
+      const stageWhs = whInfo.stageWhs;
+      const stageStockTotal = whInfo.stageStockTotal;
+      const stageLabelShort = whInfo.targetStages.slice(0, 2).join(' / ') || 'Công Đoạn';
 
       // Đếm số Model theo từng Công Đoạn
       const stageCounts = {};
@@ -934,10 +1202,15 @@
               ` : ''}
             </div>
 
-            <!-- KPI TỒN KHO 1C & SỐ MODEL -->
+            <!-- KPI TỒN KHO CÔNG ĐOẠN (NỔI BẬT) + TỔNG TỒN KHO 1C & SỐ MODEL -->
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <div data-stage-stock-kpi="1" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(16, 185, 129, 0.14)); border: 1.5px solid rgba(251, 191, 36, 0.75); border-radius: 10px; padding: 0.65rem 0.95rem; min-width: 165px; box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);">
+                <div style="font-size: 0.7rem; font-weight: 800; color: #fde047; text-transform: uppercase;">⭐ Tồn Kho ${escapeHtml(stageLabelShort)}</div>
+                <div style="font-size: 1.4rem; font-weight: 900; color: ${stageStockTotal > 0 ? '#fde047' : '#f87171'}; margin-top: 0.15rem;">${formatNumber(stageStockTotal)}</div>
+                <div style="font-size: 0.7rem; color: #fef08a;">${stageWhs.length} kho công đoạn có tồn</div>
+              </div>
               <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 0.65rem 0.95rem; min-width: 145px;">
-                <div style="font-size: 0.7rem; font-weight: 700; color: #6ee7b7; text-transform: uppercase;">📦 Tồn Kho 1C</div>
+                <div style="font-size: 0.7rem; font-weight: 700; color: #6ee7b7; text-transform: uppercase;">📦 Tổng Tồn 1C</div>
                 <div style="font-size: 1.35rem; font-weight: 800; color: #34d399; margin-top: 0.15rem;">${formatNumber(totalStock)}</div>
                 <div style="font-size: 0.7rem; color: #94a3b8;">${whEntries.length} kho đang có tồn</div>
               </div>
@@ -949,19 +1222,27 @@
             </div>
           </div>
 
-          <!-- CHI TIẾT TỒN KHO THEO TỪNG KHO 1C -->
+          <!-- CHI TIẾT TỒN KHO THEO TỪNG KHO 1C (ƯU TIÊN KHO CÔNG ĐOẠN LÊN ĐẦU & LÀM NỔI BẬT) -->
           ${whEntries.length > 0 ? `
             <div style="margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed rgba(148, 163, 184, 0.25);">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
-                <span style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1;">🏭 Phân bố tồn kho 1C theo kho (${whEntries.length} kho):</span>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1;">
+                  🏭 Phân bố tồn kho 1C theo kho (${whEntries.length} kho)${stageWhs.length > 0 ? ` • <span style="color: #fde047;">⭐ Ưu tiên ${stageWhs.length} kho công đoạn ${escapeHtml(stageLabelShort)} lên đầu</span>` : ''}:
+                </span>
                 <button type="button" onclick="window.toggleMatWarehouses()" style="background: transparent; border: none; color: #38bdf8; font-size: 0.75rem; font-weight: 700; cursor: pointer;">
                   ${MaterialMgmtState.showWarehousesExpanded ? '▲ Thu gọn' : '▼ Xem chi tiết'}
                 </button>
               </div>
               ${MaterialMgmtState.showWarehousesExpanded ? `
-                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
-                  ${whEntries.map(w => `
-                    <div style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; padding: 0.32rem 0.65rem; font-size: 0.76rem; display: inline-flex; align-items: center; gap: 0.45rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.48rem;">
+                  ${whEntries.map(w => w.isStageWh ? `
+                    <div data-stage-wh="1" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(16, 185, 129, 0.18)); border: 1.5px solid #fbbf24; border-radius: 9px; padding: 0.38rem 0.78rem; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.48rem; box-shadow: 0 0 12px rgba(251, 191, 36, 0.24);">
+                      <span style="font-size: 0.82rem;">⭐</span>
+                      <span style="color: #fef08a; font-weight: 800;">${escapeHtml(w.name)}</span>
+                      <strong style="color: #fde047; background: rgba(15,23,42,0.75); padding: 0.08rem 0.42rem; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.86rem;">${formatNumber(w.qty)}</strong>
+                    </div>
+                  ` : `
+                    <div data-stage-wh="0" style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 8px; padding: 0.32rem 0.65rem; font-size: 0.76rem; display: inline-flex; align-items: center; gap: 0.45rem;">
                       <span style="color: #cbd5e1;">${escapeHtml(w.name)}</span>
                       <strong style="color: ${w.qty > 0 ? '#34d399' : '#f87171'}; font-family: 'JetBrains Mono', monospace;">${formatNumber(w.qty)}</strong>
                     </div>
@@ -1181,6 +1462,14 @@
               ${MaterialMgmtState.isCameraScanning ? '⏹️ Tắt Camera Quét' : '📷 Mở Camera Quét Mã QR'}
             </button>
 
+            <button type="button" id="matBatchModeBtn" onclick="window.toggleMatBatchMode()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; ${MaterialMgmtState.batchMode ? 'background: linear-gradient(135deg, #d97706, #f59e0b); color: #0f172a; border: 1.5px solid #fde047; box-shadow: 0 4px 14px rgba(245,158,11,0.35);' : 'background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);'}" title="Bật để quét liên tiếp nhiều mã QR (camera tự giữ mở) hoặc dán nhiều mã 1C cùng lúc">
+              📦 Quét Nhiều Mã: ${MaterialMgmtState.batchMode ? `ĐANG BẬT (<span id="matLiveBatchCount">${MaterialMgmtState.batchCodes.length}</span>)` : 'TẮT'}
+            </button>
+
+            <button type="button" id="matMultiInputToggleBtn" onclick="window.toggleMatMultiInputBox()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; ${MaterialMgmtState.showMultiInputBox ? 'background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1.5px solid #38bdf8;' : 'background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.45);'}" title="Mở ô dán nhiều mã 1C cùng lúc (copy nguyên cột từ Excel / Google Sheet)">
+              📋 Nhập Nhiều Mã
+            </button>
+
             <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.45);">
               📸 Chụp Ảnh QR
               <input type="file" accept="image/*" capture="environment" onchange="window.handleMaterialPhotoUpload(this)" style="display: none;" />
@@ -1188,7 +1477,7 @@
 
             <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer; background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.45);">
               🖼️ Chọn Ảnh Từ Thư Viện
-              <input type="file" accept="image/*" onchange="window.handleMaterialPhotoUpload(this)" style="display: none;" />
+              <input type="file" accept="image/*" multiple onchange="window.handleMaterialPhotoUpload(this)" style="display: none;" />
             </label>
 
             <div style="flex: 1; min-width: 240px; display: flex; gap: 0.45rem;">
@@ -1198,7 +1487,7 @@
                 value="${escapeHtml(MaterialMgmtState.query)}"
                 oninput="window.handleMatQueryInput(this.value)"
                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); window.handleMaterialCodeScanned(this.value); }"
-                placeholder="Quét mã QR hoặc nhập Mã 1C (VD: 000003659) / Tên NVL..."
+                placeholder="Nhập 1 hoặc nhiều Mã 1C (cách nhau dấu phẩy/khoảng trắng) / Tên NVL..."
                 style="flex: 1; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 10px; padding: 0.64rem 0.9rem; color: #f8fafc; font-size: 0.88rem; font-weight: 600;"
               />
               <button type="button" onclick="window.handleMaterialCodeScanned(document.getElementById('matSearchInput')?.value || '')" style="padding: 0.64rem 1rem; border-radius: 10px; font-size: 0.85rem; font-weight: 800; cursor: pointer; background: #0284c7; color: #fff; border: 1px solid #38bdf8; white-space: nowrap;">
@@ -1212,12 +1501,54 @@
             </div>
           </div>
 
+          <!-- Ô DÁN / NHẬP NHIỀU MÃ NVL CÙNG LÚC (COPY TỪ EXCEL / GOOGLE SHEET) -->
+          ${MaterialMgmtState.showMultiInputBox ? `
+            <div id="matMultiInputPanel" style="margin-bottom: 0.85rem; background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(6, 182, 212, 0.5); border-radius: 12px; padding: 0.85rem 1rem;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.8rem; font-weight: 800; color: #22d3ee;">
+                  📋 Nhập / Dán nhiều Mã 1C NVL cùng lúc (mỗi mã 1 dòng, hoặc cách nhau bằng dấu phẩy / dấu chấm phẩy / khoảng trắng):
+                </span>
+                <button type="button" onclick="window.toggleMatMultiInputBox()" style="background: transparent; border: none; color: #94a3b8; font-size: 0.76rem; cursor: pointer;">✕ Đóng</button>
+              </div>
+              <textarea
+                id="matMultiTextarea"
+                rows="4"
+                oninput="window.MaterialMgmtState.multiInputText = this.value"
+                placeholder="Ví dụ dán trực tiếp 1 cột mã từ Excel:&#10;000129738&#10;000003659&#10;000005279&#10;000034547"
+                style="width: 100%; box-sizing: border-box; background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 8px; padding: 0.65rem 0.8rem; color: #f8fafc; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; resize: vertical; margin-bottom: 0.6rem;"
+              >${escapeHtml(MaterialMgmtState.multiInputText)}</textarea>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                  <button type="button" onclick="window.handleMatMultiInputSubmit(false)" style="padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.82rem; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8;">
+                    🔎 Tra Cứu Tất Cả Mã Vừa Nhập
+                  </button>
+                  <button type="button" onclick="window.handleMatMultiInputSubmit(true)" style="padding: 0.5rem 0.9rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);">
+                    ➕ Thêm Vào Danh Sách Hiện Tại
+                  </button>
+                  <button type="button" onclick="window.clearMatMultiTextarea()" style="padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.3);">
+                    Xóa ô nhập
+                  </button>
+                </div>
+                ${MaterialMgmtState.multiNotFoundCodes && MaterialMgmtState.multiNotFoundCodes.length > 0 ? `
+                  <div style="font-size: 0.74rem; color: #fca5a5;">
+                    ⚠️ Không tìm thấy ${MaterialMgmtState.multiNotFoundCodes.length} mã: <code>${escapeHtml(MaterialMgmtState.multiNotFoundCodes.slice(0, 8).join(', '))}${MaterialMgmtState.multiNotFoundCodes.length > 8 ? '...' : ''}</code>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
           <!-- KHUNG CAMERA LIVE KHI ĐANG BẬT -->
           ${MaterialMgmtState.isCameraScanning ? `
-            <div style="margin-bottom: 0.85rem; background: #020617; border: 2px solid #10b981; border-radius: 12px; overflow: hidden; max-width: 520px; margin-left: auto; margin-right: auto;">
+            <div style="margin-bottom: 0.85rem; background: #020617; border: 2px solid ${MaterialMgmtState.batchMode ? '#f59e0b' : '#10b981'}; border-radius: 12px; overflow: hidden; max-width: 520px; margin-left: auto; margin-right: auto;">
               <div style="position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #000;">
                 <video id="matQrVideo" playsinline muted autoplay style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s;"></video>
-                <div style="position: absolute; inset: 18%; border: 2.5px solid #34d399; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.45); pointer-events: none;"></div>
+                <div style="position: absolute; inset: 18%; border: 2.5px solid ${MaterialMgmtState.batchMode ? '#fbbf24' : '#34d399'}; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.45); pointer-events: none;"></div>
+                ${MaterialMgmtState.batchMode ? `
+                  <div id="matCameraBatchBanner" style="position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(15, 23, 42, 0.9); border: 1px solid #fbbf24; color: #fde047; font-size: 0.76rem; font-weight: 800; padding: 0.35rem 0.6rem; border-radius: 8px; text-align: center;">
+                    ${escapeHtml(MaterialMgmtState.batchLastBanner || `📦 Chế độ Quét Nhiều Mã đang bật (${MaterialMgmtState.batchCodes.length} mã) — Đưa lần lượt từng mã QR vào khung`)}
+                  </div>
+                ` : ''}
               </div>
               <div style="padding: 0.6rem 0.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; background: rgba(15, 23, 42, 0.95);">
                 <div id="matCameraStatusText" style="font-size: 0.75rem; color: #34d399; font-weight: 600;">📷 Đang khởi động camera...</div>
@@ -1226,6 +1557,9 @@
                     <button type="button" class="mat-zoom-btn" data-zoom="${z}" onclick="window.applyMatCameraZoom(${z})" style="padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: ${MaterialMgmtState.cameraZoom === z ? '#0284c7' : 'rgba(15,23,42,0.75)'}; color: ${MaterialMgmtState.cameraZoom === z ? '#fff' : '#cbd5e1'}; border: 1px solid ${MaterialMgmtState.cameraZoom === z ? '#38bdf8' : 'rgba(148,163,184,0.35)'};">${z}x</button>
                   `).join('')}
                   <button type="button" onclick="window.switchMaterialCamera()" style="padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.4);">🔄 Đổi Cam</button>
+                  ${MaterialMgmtState.batchMode ? `
+                    <button type="button" onclick="window.stopMaterialCamera(false)" style="padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: #10b981; color: #0f172a; border: none;">✅ Xong (${MaterialMgmtState.batchCodes.length})</button>
+                  ` : ''}
                 </div>
               </div>
             </div>
@@ -1245,7 +1579,10 @@
           ` : ''}
         </div>
 
-        <!-- KẾT QUẢ TRA CỨU -->
+        <!-- BẢNG KẾT QUẢ HÀNG LOẠT (NHIỀU MÃ) -->
+        ${batchTableHtml}
+
+        <!-- KẾT QUẢ TRA CỨU CHI TIẾT -->
         ${resultHtml}
       </div>
     `;
@@ -1326,11 +1663,140 @@
     renderMaterialManagementView();
   };
 
+  window.toggleMatBatchMode = function () {
+    MaterialMgmtState.batchMode = !MaterialMgmtState.batchMode;
+    MaterialMgmtState.batchLastBanner = '';
+    if (MaterialMgmtState.batchMode && MaterialMgmtState.selectedCode && !MaterialMgmtState.batchCodes.includes(MaterialMgmtState.selectedCode)) {
+      MaterialMgmtState.batchCodes.unshift(MaterialMgmtState.selectedCode);
+    }
+    if (window.showToast) {
+      window.showToast('info', MaterialMgmtState.batchMode
+        ? '📦 Đã bật chế độ Quét Nhiều Mã (Batch) — Camera sẽ giữ mở liên tục sau mỗi lần quét!'
+        : 'Đã tắt chế độ Quét Nhiều Mã.');
+    }
+    renderMaterialManagementView();
+  };
+
+  window.removeMatFromBatch = function (normCode) {
+    const target = normalize1CCode(normCode);
+    MaterialMgmtState.batchCodes = (MaterialMgmtState.batchCodes || []).filter(c => c !== target);
+    if (MaterialMgmtState.selectedCode === target) {
+      MaterialMgmtState.selectedCode = MaterialMgmtState.batchCodes[0] || '';
+    }
+    renderMaterialManagementView();
+  };
+
+  window.clearMatBatchList = function () {
+    MaterialMgmtState.batchCodes = [];
+    MaterialMgmtState.batchLastBanner = '';
+    MaterialMgmtState.multiNotFoundCodes = [];
+    renderMaterialManagementView();
+  };
+
+  window.toggleMatMultiInputBox = function () {
+    MaterialMgmtState.showMultiInputBox = !MaterialMgmtState.showMultiInputBox;
+    renderMaterialManagementView();
+    if (MaterialMgmtState.showMultiInputBox) {
+      const ta = document.getElementById('matMultiTextarea');
+      if (ta) ta.focus();
+    }
+  };
+
+  window.clearMatMultiTextarea = function () {
+    MaterialMgmtState.multiInputText = '';
+    MaterialMgmtState.multiNotFoundCodes = [];
+    renderMaterialManagementView();
+    const ta = document.getElementById('matMultiTextarea');
+    if (ta) ta.focus();
+  };
+
+  window.handleMatMultiInputSubmit = function (appendMode = false) {
+    const ta = document.getElementById('matMultiTextarea');
+    const raw = String((ta ? ta.value : MaterialMgmtState.multiInputText) || '').trim();
+    MaterialMgmtState.multiInputText = raw;
+    if (!raw) {
+      if (window.showToast) window.showToast('warning', '⚠️ Vui lòng nhập hoặc dán ít nhất 1 mã 1C NVL!');
+      return;
+    }
+
+    const tokens = raw
+      .split(/[\r\n,;\t\s]+/)
+      .map(x => x.trim())
+      .filter(Boolean);
+
+    if (!appendMode) {
+      MaterialMgmtState.batchCodes = [];
+    }
+    MaterialMgmtState.batchMode = true;
+
+    const foundList = [];
+    const notFound = [];
+    const seenNotFound = new Set();
+
+    tokens.forEach(tok => {
+      const match = extractMaterialFromScan(tok);
+      if (match) {
+        if (!MaterialMgmtState.batchCodes.includes(match.normCode)) {
+          MaterialMgmtState.batchCodes.push(match.normCode);
+        }
+        foundList.push(match);
+        saveRecentScan(match.code9, match.nomenclature);
+      } else {
+        const key = tok.toLowerCase();
+        if (!seenNotFound.has(key)) {
+          seenNotFound.add(key);
+          notFound.push(tok);
+        }
+      }
+    });
+
+    MaterialMgmtState.multiNotFoundCodes = notFound;
+    if (foundList.length > 0) {
+      MaterialMgmtState.selectedCode = foundList[0].normCode;
+      MaterialMgmtState.rawScannedText = foundList[0].code9;
+      if (window.showToast) {
+        window.showToast('success', `✅ Đã tra cứu ${foundList.length} mã NVL${notFound.length > 0 ? ` (${notFound.length} mã không khớp)` : ''}!`);
+      }
+    } else if (window.showToast) {
+      window.showToast('warning', `🔍 Không tìm thấy mã 1C hợp lệ nào trong ${tokens.length} mục đã nhập.`);
+    }
+
+    renderMaterialManagementView();
+  };
+
+  window.copyMatBatchTable = function () {
+    const matMap = ensureMaterialIndex();
+    const entries = (MaterialMgmtState.batchCodes || []).map(c => matMap.get(c)).filter(Boolean);
+    if (entries.length === 0) return;
+    const header = ['STT', 'Mã 1C Code', 'Tên Nguyên Liệu (Nomenclature)', 'Công Đoạn', 'Tồn Kho Công Đoạn', 'Chi Tiết Kho Công Đoạn', 'Tổng Tồn 1C', 'Số Model Sử Dụng'].join('\t');
+    const rows = entries.map((ent, idx) => {
+      const whInfo = getStageWarehouseBreakdown(ent, 'ALL');
+      const whDetail = whInfo.stageWhs.map(w => `${w.name}: ${w.qty}`).join('; ');
+      return [
+        idx + 1,
+        ent.code9,
+        ent.nomenclature || '',
+        whInfo.targetStages.join(', '),
+        whInfo.stageStockTotal,
+        whDetail,
+        whInfo.totalStock,
+        ent.usages.length
+      ].join('\t');
+    });
+    const tsv = [header, ...rows].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tsv).then(() => {
+        if (window.showToast) window.showToast('success', `📋 Đã copy bảng ${entries.length} mã NVL (dán trực tiếp vào Excel / Google Sheet)!`);
+      }).catch(() => {});
+    }
+  };
+
   // Export helpers for automated verification
   window._MaterialMgmtHelpers = {
     ensureMaterialIndex,
     extractMaterialFromScan,
     searchMaterialSuggestions,
+    getStageWarehouseBreakdown,
     normalize1CCode,
     pad1CCode9
   };

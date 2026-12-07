@@ -142,7 +142,7 @@ window.getGhSyncToken = function() {
 };
 
 // Helper: Đọc và ghi file JSON trên GitHub Contents API kèm cơ chế Retry khi đụng độ SHA (409/422)
-window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutatorFn, maxRetries = 4) {
+window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutatorFn, maxRetries = 8) {
   const token = window.getGhSyncToken();
   if (!token) return { ok: false, error: 'Missing GitHub token' };
 
@@ -243,8 +243,9 @@ window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutator
       }
 
       if (putRes.status === 409 || putRes.status === 422) {
+        const jitterMs = Math.floor(Math.random() * 280);
         console.warn(`[CloudSync] SHA conflict (${putRes.status}) on ${apiUrl}, retrying attempt ${attempt + 1}/${maxRetries}...`);
-        await new Promise(r => setTimeout(r, 400 * attempt));
+        await new Promise(r => setTimeout(r, 350 * attempt + jitterMs));
         continue;
       }
 

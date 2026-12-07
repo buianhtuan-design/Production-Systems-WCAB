@@ -914,6 +914,64 @@
     return kept;
   }
 
+  const PENDING_OUTBOX_STORAGE_KEY = 'AJAX_PRODUCT_REPAIR_OUTBOX_V1';
+  let _flushOutboxInFlight = false;
+
+  function readPendingRepairOutbox() {
+    try {
+      const raw = localStorage.getItem(PENDING_OUTBOX_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(r => r && r.id) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writePendingRepairOutbox(list) {
+    try {
+      const clean = Array.isArray(list) ? list.filter(r => r && r.id) : [];
+      if (clean.length === 0) {
+        localStorage.removeItem(PENDING_OUTBOX_STORAGE_KEY);
+      } else {
+        localStorage.setItem(PENDING_OUTBOX_STORAGE_KEY, JSON.stringify(clean));
+      }
+    } catch (e) {}
+  }
+
+  function addRecordsToPendingOutbox(records) {
+    const incoming = (Array.isArray(records) ? records : [records]).filter(r => r && r.id);
+    if (incoming.length === 0) return;
+    const map = new Map();
+    readPendingRepairOutbox().forEach(r => map.set(r.id, r));
+    incoming.forEach(r => map.set(r.id, r));
+    writePendingRepairOutbox(Array.from(map.values()));
+  }
+
+  function removeIdsFromPendingOutbox(ids) {
+    const idSet = new Set((Array.isArray(ids) ? ids : [ids]).map(x => String(x || '')).filter(Boolean));
+    if (idSet.size === 0) return;
+    const next = readPendingRepairOutbox().filter(r => !idSet.has(String(r.id || '')));
+    writePendingRepairOutbox(next);
+  }
+
+  async function flushPendingRepairOutbox() {
+    if (_flushOutboxInFlight) return false;
+    const pending = readPendingRepairOutbox();
+    if (pending.length === 0) return true;
+    _flushOutboxInFlight = true;
+    try {
+      const ok = await syncProductRepairRecordsToGitHubCloud(pending, 'save');
+      if (ok) {
+        removeIdsFromPendingOutbox(pending.map(r => r.id));
+      }
+      return ok;
+    } catch (e) {
+      return false;
+    } finally {
+      _flushOutboxInFlight = false;
+    }
+  }
+
   function mergeRepairRecordsAuthoritative(localApiRecords, ghApiRecords, deletedSet) {
     const map = new Map();
     const minCloudImportMs = Date.parse(CLOUD_IMPORT_MIN_ISO);
@@ -954,6 +1012,9 @@
       });
     }
 
+    // Luôn bảo toàn các bản ghi KTV chưa kịp đẩy lên Cloud (Pending Outbox)
+    readPendingRepairOutbox().forEach(upsert);
+
     if (window._sessionSavedRepairMap instanceof Map) {
       window._sessionSavedRepairMap.forEach((rec) => upsert(rec));
     }
@@ -967,6 +1028,8 @@
 
   async function loadProductRepairHistory(silent = false) {
     _lastProductRepairPullAt = Date.now();
+    // Tự động đẩy lại các bản ghi KTV còn tồn trong Outbox lên Cloud trước khi kéo bản mới nhất
+    await flushPendingRepairOutbox();
     await loadRepairDeleteRequests();
 
     const isGh = isGitHubPagesOrigin();
@@ -1109,12 +1172,19 @@
       loadProductRepairHistory(true);
     }, 6000);
 
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('online', () => {
+        loadProductRepairHistory(true);
+      });
+    }
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           const tabEl = document.getElementById('tab-product-qr-history');
           if (tabEl && tabEl.classList.contains('active')) {
             loadProductRepairHistory(true);
+          } else {
+            flushPendingRepairOutbox();
           }
         }
       });
@@ -1158,6 +1228,9 @@
       localStorage.setItem('AJAX_PRODUCT_REPAIR_HISTORY', JSON.stringify(state.records));
     } catch (e) {}
 
+    // Đưa vào hàng đợi đồng bộ bền vững trước khi gửi lên Cloud (đảm bảo không mất dữ liệu KTV khi mạng yếu hoặc xung đột SHA)
+    addRecordsToPendingOutbox(cleanRecords);
+
     let apiOk = false;
     if (!isGitHubPagesOrigin()) {
       try {
@@ -1178,12 +1251,16 @@
       ghOk = await syncProductRepairRecordsToGitHubCloud(cleanRecords, 'save');
     } catch (e) {}
 
+    if (ghOk) {
+      removeIdsFromPendingOutbox(cleanRecords.map(r => r.id));
+    }
+
     const synced = apiOk || ghOk;
-    cleanRecords.forEach(r => { r._synced = synced; });
+    cleanRecords.forEach(r => { r._synced = ghOk || (!isGitHubPagesOrigin() && apiOk); });
     window.ProductHistoryState.lastSyncInfo = formatLocalDateTime(new Date());
 
-    if (!synced && window.showToast) {
-      window.showToast('warning', '⚠️ Đã lưu tạm trên máy nhưng chưa thể đồng bộ lên máy chủ / GitHub Cloud. Hãy kiểm tra kết nối mạng!');
+    if (!ghOk && window.showToast) {
+      window.showToast('warning', '⚠️ Đã lưu vào hàng đợi đồng bộ — hệ thống sẽ tự động đẩy lên GitHub Cloud sau vài giây để Admin & Viewer nhận đủ dữ liệu!');
     }
 
     if (document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
@@ -3037,11 +3114,12 @@
           const resolveAreaNormKey = (rawLine) => {
             const norm = normalizeLineKeyForMatch(rawLine);
             if (!norm) return '__UNASSIGNED__';
-            if (norm === 'HT COMMON' || norm === 'HARD TEST COMMON') return 'HT COMMON';
+            if (/^(?:HT|HARD\s*TEST)[\s\-_]*COMMON$/.test(norm)) return 'HT COMMON';
             if (norm.startsWith('SUPPORT') || norm.startsWith('COMMON')) return 'COMMON';
-            const mHt = norm.match(/^(?:HT|HARD\s*TEST)\s*([ABCD])$/);
+            const mHt = norm.match(/^(?:HT|HARD\s*TEST)[\s\-_]*([ABCD])$/);
             if (mHt) return `HT ${mHt[1]}`;
-            if (/^[123][ABCD]$/.test(norm)) return norm;
+            const mAsm = norm.match(/^([123])[\s\-_]*([ABCD])$/);
+            if (mAsm) return `${mAsm[1]}${mAsm[2]}`;
             return norm;
           };
 
