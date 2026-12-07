@@ -1865,12 +1865,7 @@
                   ${activeWhList.map((w, wIdx) => {
                     let whTotal = 0;
                     if (stats.totalWhStock) {
-                      if (w.id === 'all') whTotal = stats.totalWhStock.all;
-                      else if (w.id === 'whAssembly') whTotal = stats.totalWhStock.whAssembly;
-                      else if (w.id === 'whPkg') whTotal = stats.totalWhStock.whPkg;
-                      else if (w.id === 'whRepairSemi') whTotal = stats.totalWhStock.whRepairSemi;
-                      else if (w.id === 'whRepairBoard') whTotal = stats.totalWhStock.whRepairBoard;
-                      else if (w.id === 'whHardTest') whTotal = stats.totalWhStock.whHardTest;
+                      whTotal = Number(stats.totalWhStock[w.id]) || 0;
                     }
                     const minW = w.id === 'all' ? '105px' : (w.id === 'whHardTest' ? '115px' : '95px');
                     return `
@@ -1987,16 +1982,10 @@
                     };
 
                     const stockCellsHtml = activeWhList.map((w, wIdx) => {
-                      let val = 0;
-                      if (w.id === 'all') val = st.all;
-                      else if (w.id === 'whAssembly') val = st.whAssembly;
-                      else if (w.id === 'whPkg') val = st.whPkg;
-                      else if (w.id === 'whRepairSemi') val = st.whRepairSemi;
-                      else if (w.id === 'whRepairBoard') val = st.whRepairBoard;
-                      else if (w.id === 'whHardTest') val = st.whHardTest;
+                      const val = Number(st[w.id]) || 0;
 
                       const borderStyle = wIdx === 0 ? 'border-left: 2px solid rgba(16, 185, 129, 0.4);' : '';
-                      const minW = w.id === 'all' ? '105px' : (w.id === 'whHardTest' ? '115px' : '95px');
+                      const minW = w.id === 'all' ? '105px' : '95px';
                       return `
                         <td style="${sfgStockStyle} white-space: nowrap; width: ${minW}; min-width: ${minW}; ${borderStyle}" title="${w.label}: ${Number(val).toLocaleString('vi-VN')} pcs">
                           ${renderStockVal(val)}
@@ -2195,17 +2184,11 @@
                           <td style="text-align: right; color: var(--text-muted); font-size: 0.775rem;">—</td>
                         ` : ''}
                         ${activeWhList.map((w, wIdx) => {
-                          let val = 0;
-                          if (w.id === 'all') val = fgStocks.all;
-                          else if (w.id === 'whAssembly') val = fgStocks.whAssembly;
-                          else if (w.id === 'whPkg') val = fgStocks.whPkg;
-                          else if (w.id === 'whRepairSemi') val = fgStocks.whRepairSemi;
-                          else if (w.id === 'whRepairBoard') val = fgStocks.whRepairBoard;
-                          else if (w.id === 'whHardTest') val = fgStocks.whHardTest;
+                          const val = Number(fgStocks[w.id]) || 0;
 
                           const borderStyle = wIdx === 0 ? 'border-left: 2px solid rgba(16, 185, 129, 0.35);' : '';
-                          const col = w.id === 'whHardTest' ? '#fde047' : '#34d399';
-                          const minW = w.id === 'all' ? '105px' : (w.id === 'whHardTest' ? '115px' : '95px');
+                          const col = w.group === 'WCA' ? '#38bdf8' : (w.group === 'WCB' ? '#fbbf24' : '#34d399');
+                          const minW = w.id === 'all' ? '105px' : '95px';
                           return `
                             <td style="text-align: right; background: rgba(16, 185, 129, 0.05); white-space: nowrap; width: ${minW}; min-width: ${minW}; ${borderStyle}">
                               <span class="font-mono font-bold" style="color: ${col};">${val > 0 ? val.toLocaleString('vi-VN') : '—'}</span>
@@ -2991,12 +2974,7 @@
 
           const stockVals = activeWhList.map(w => {
             let v = 0;
-            if (w.id === 'all') v = st.all;
-            else if (w.id === 'whAssembly') v = st.whAssembly;
-            else if (w.id === 'whPkg') v = st.whPkg;
-            else if (w.id === 'whRepairSemi') v = st.whRepairSemi;
-            else if (w.id === 'whRepairBoard') v = st.whRepairBoard;
-            else if (w.id === 'whHardTest') v = st.whHardTest;
+            v = Number(st[w.id]) || 0;
             return v > 0 ? v : 0;
           });
 
@@ -3032,11 +3010,7 @@
         const fgStockVals = activeWhList.map(w => {
           let v = 0;
           if (w.id === 'all') v = fgSt.all > 0 ? fgSt.all : (it.stock1C || 0);
-          else if (w.id === 'whAssembly') v = fgSt.whAssembly;
-          else if (w.id === 'whPkg') v = fgSt.whPkg;
-          else if (w.id === 'whRepairSemi') v = fgSt.whRepairSemi;
-          else if (w.id === 'whRepairBoard') v = fgSt.whRepairBoard;
-          else if (w.id === 'whHardTest') v = fgSt.whHardTest;
+          else v = Number(fgSt[w.id]) || 0;
           return v > 0 ? v : 0;
         });
 
@@ -3192,12 +3166,7 @@
 
           const stockVals = activeWhList.map(w => {
             let v = 0;
-            if (w.id === 'all') v = st.all;
-            else if (w.id === 'whAssembly') v = st.whAssembly;
-            else if (w.id === 'whPkg') v = st.whPkg;
-            else if (w.id === 'whRepairSemi') v = st.whRepairSemi;
-            else if (w.id === 'whRepairBoard') v = st.whRepairBoard;
-            else if (w.id === 'whHardTest') v = st.whHardTest;
+            v = Number(st[w.id]) || 0;
             return v > 0 ? v : 0;
           });
 
@@ -3231,11 +3200,7 @@
         const fgStockVals = activeWhList.map(w => {
           let v = 0;
           if (w.id === 'all') v = fgSt.all > 0 ? fgSt.all : (it.stock1C || 0);
-          else if (w.id === 'whAssembly') v = fgSt.whAssembly;
-          else if (w.id === 'whPkg') v = fgSt.whPkg;
-          else if (w.id === 'whRepairSemi') v = fgSt.whRepairSemi;
-          else if (w.id === 'whRepairBoard') v = fgSt.whRepairBoard;
-          else if (w.id === 'whHardTest') v = fgSt.whHardTest;
+          else v = Number(fgSt[w.id]) || 0;
           return v > 0 ? v : 0;
         });
 

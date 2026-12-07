@@ -4657,22 +4657,41 @@ class Store {
     const deficitCount = filtered.filter(x => x.planQty > 0 && x.stock1C < x.planQty).length;
     const inStockCount = filtered.filter(x => x.stock1C > 0).length;
 
-    // Tổng hợp tồn kho 1C theo từng nhóm kho của toàn bộ danh sách khớp lọc
+    // Tổng hợp tồn kho 1C theo từng nhóm kho WCA / WCB / Chung của toàn bộ danh sách khớp lọc
     const totalWhStock = {
       all: totalStock1C,
-      whAssembly: 0,
-      whPkg: 0,
-      whRepairSemi: 0,
-      whRepairBoard: 0,
-      whHardTest: 0
+      whAsmA: 0, whHardTestA: 0, whPkgA: 0, whLongTestA: 0, whTotalA: 0,
+      whAsmB: 0, whHardTestB: 0, whPkgB: 0, whRepairSemiB: 0, whTotalB: 0,
+      whRepairBoard: 0, whComponents: 0,
+      whAssembly: 0, whPkg: 0, whRepairSemi: 0, whHardTest: 0
     };
     filtered.forEach(cur => {
       const whs = cur.stockWarehouses || {};
-      totalWhStock.whAssembly += (whs['WH ASSEMBLY_VTP'] || 0);
-      totalWhStock.whPkg += (whs['PKG_VTP'] || 0);
-      totalWhStock.whRepairSemi += (whs['Repair of semi-finished products_VTP'] || 0);
-      totalWhStock.whRepairBoard += (whs['Repair of board_VTP'] || 0);
-      totalWhStock.whHardTest += (whs['WH of Hard Test_VTP'] || 0);
+      for (const [wn, wq] of Object.entries(whs)) {
+        const wl = String(wn || '').toLowerCase();
+        const q = Number(wq) || 0;
+        if (wl.startsWith('a workcell')) {
+          totalWhStock.whTotalA += q;
+          if (wl.includes('assembly')) totalWhStock.whAsmA += q;
+          else if (wl.includes('hard test')) totalWhStock.whHardTestA += q;
+          else if (wl.includes('pkg')) totalWhStock.whPkgA += q;
+          else if (wl.includes('long test')) totalWhStock.whLongTestA += q;
+        } else if (wl.startsWith('b workcell')) {
+          totalWhStock.whTotalB += q;
+          if (wl.includes('assembly')) totalWhStock.whAsmB += q;
+          else if (wl.includes('hard test')) totalWhStock.whHardTestB += q;
+          else if (wl.includes('pkg')) totalWhStock.whPkgB += q;
+          else if (wl.includes('repair') && wl.includes('semi')) totalWhStock.whRepairSemiB += q;
+        } else if (wl.includes('repair of board')) {
+          totalWhStock.whRepairBoard += q;
+        } else if (wl === 'wh of components vtp') {
+          totalWhStock.whComponents += q;
+        }
+      }
+      totalWhStock.whAssembly = totalWhStock.whAsmA + totalWhStock.whAsmB;
+      totalWhStock.whPkg = totalWhStock.whPkgA + totalWhStock.whPkgB;
+      totalWhStock.whHardTest = totalWhStock.whHardTestA + totalWhStock.whHardTestB;
+      totalWhStock.whRepairSemi = totalWhStock.whRepairSemiB;
     });
 
     // 5. Pagination
