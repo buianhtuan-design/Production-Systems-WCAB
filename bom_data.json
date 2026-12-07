@@ -340397,6 +340397,402 @@
       }
     ]
   },
+  "85662": {
+    "productCode": "85662",
+    "specCode": "85662",
+    "productName": "Ajax LeaksProtect (9AU) BR white датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000031179",
+        "nomenclature": "Ajax LeaksProtect (9AU) white (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (9AU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074351",
+        "nomenclature": "[Package]_LPJ_CE_white_v3",
+        "spec": "[Package]_LPJ_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124384",
+        "nomenclature": "[Manual]_LPJ_CE_GPSR_v1",
+        "spec": "[Manual]_LPJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000132978",
+        "nomenclature": "[Sticker]_LPJ_Anatel_v1",
+        "spec": "[Sticker]_LPJ_Anatel_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000085662": {
+    "productCode": "85662",
+    "specCode": "85662",
+    "productName": "Ajax LeaksProtect (9AU) BR white датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000031179",
+        "nomenclature": "Ajax LeaksProtect (9AU) white (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (9AU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074351",
+        "nomenclature": "[Package]_LPJ_CE_white_v3",
+        "spec": "[Package]_LPJ_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124384",
+        "nomenclature": "[Manual]_LPJ_CE_GPSR_v1",
+        "spec": "[Manual]_LPJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000132978",
+        "nomenclature": "[Sticker]_LPJ_Anatel_v1",
+        "spec": "[Sticker]_LPJ_Anatel_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "80362": {
+    "productCode": "80362",
+    "specCode": "80362",
+    "productName": "Ajax CombiProtect U Jeweller (8EU) white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000130487",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_U_8EU_white_HRD",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_U_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000019125",
+        "nomenclature": "Ajax, CP_001.601.000v3_DIP (24.01.2020)",
+        "spec": "Ajax, CP_001.601.000v3_DIP (24.01.2020)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059490",
+        "nomenclature": "MPS_2p-ASM_Backside_white_v2",
+        "spec": "MPS_2p-ASM_Backside_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059493",
+        "nomenclature": "MPS_plastic_Frontside_AJ_white_v3",
+        "spec": "MPS_plastic_Frontside_AJ_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024141",
+        "nomenclature": "MotionProtect_WL_case_optical fiber",
+        "spec": "MotionProtect_WL_case_optical fiber",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005327",
+        "nomenclature": "MotionProtect_case_switch_white",
+        "spec": "MotionProtect_case_switch_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059497",
+        "nomenclature": "MPS_plastic_CaseMirror_white_v2",
+        "spec": "MPS_plastic_CaseMirror_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007221",
+        "nomenclature": "Signal loop for CP_G",
+        "spec": "Signal loop for CP_G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005953",
+        "nomenclature": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "spec": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000001367",
+        "nomenclature": "Heat shrink d=10mm",
+        "spec": "Heat shrink d=10mm",
+        "quantity": 0.01,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000133559",
+        "nomenclature": "[Sticker]_CPJ_U_CE_EU_v1",
+        "spec": "[Sticker]_CPJ_U_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000023716",
+        "nomenclature": "QR code PD sticker",
+        "spec": "QR code PD sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000056277",
+        "nomenclature": "[Sticker]_UKCA_v1",
+        "spec": "[Sticker]_UKCA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000080362": {
+    "productCode": "80362",
+    "specCode": "80362",
+    "productName": "Ajax CombiProtect U Jeweller (8EU) white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000130487",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_U_8EU_white_HRD",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_U_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000019125",
+        "nomenclature": "Ajax, CP_001.601.000v3_DIP (24.01.2020)",
+        "spec": "Ajax, CP_001.601.000v3_DIP (24.01.2020)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059490",
+        "nomenclature": "MPS_2p-ASM_Backside_white_v2",
+        "spec": "MPS_2p-ASM_Backside_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059493",
+        "nomenclature": "MPS_plastic_Frontside_AJ_white_v3",
+        "spec": "MPS_plastic_Frontside_AJ_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024141",
+        "nomenclature": "MotionProtect_WL_case_optical fiber",
+        "spec": "MotionProtect_WL_case_optical fiber",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005327",
+        "nomenclature": "MotionProtect_case_switch_white",
+        "spec": "MotionProtect_case_switch_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059497",
+        "nomenclature": "MPS_plastic_CaseMirror_white_v2",
+        "spec": "MPS_plastic_CaseMirror_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007221",
+        "nomenclature": "Signal loop for CP_G",
+        "spec": "Signal loop for CP_G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005953",
+        "nomenclature": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "spec": "Plastic Lens WP1.2GI12V1-JB Poly IR®4-0.015",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000001367",
+        "nomenclature": "Heat shrink d=10mm",
+        "spec": "Heat shrink d=10mm",
+        "quantity": 0.01,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000133559",
+        "nomenclature": "[Sticker]_CPJ_U_CE_EU_v1",
+        "spec": "[Sticker]_CPJ_U_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000023716",
+        "nomenclature": "QR code PD sticker",
+        "spec": "QR code PD sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000056277",
+        "nomenclature": "[Sticker]_UKCA_v1",
+        "spec": "[Sticker]_UKCA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
