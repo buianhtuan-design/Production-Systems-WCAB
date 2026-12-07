@@ -341027,6 +341027,294 @@
       }
     ]
   },
+  "84720": {
+    "productCode": "84720",
+    "specCode": "84720",
+    "productName": "Ajax LeaksProtect (9NA) UPC black датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000029471",
+        "nomenclature": "Ajax LeaksProtect (9NA) black (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (9NA) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056574",
+        "nomenclature": "[Package]_LPJ_FCC_black_v1",
+        "spec": "[Package]_LPJ_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127550",
+        "nomenclature": "[Manual]_LPJ_FCC_v1",
+        "spec": "[Manual]_LPJ_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084720": {
+    "productCode": "84720",
+    "specCode": "84720",
+    "productName": "Ajax LeaksProtect (9NA) UPC black датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000029471",
+        "nomenclature": "Ajax LeaksProtect (9NA) black (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (9NA) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056574",
+        "nomenclature": "[Package]_LPJ_FCC_black_v1",
+        "spec": "[Package]_LPJ_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127550",
+        "nomenclature": "[Manual]_LPJ_FCC_v1",
+        "spec": "[Manual]_LPJ_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "84930": {
+    "productCode": "84930",
+    "specCode": "84930",
+    "productName": "Ajax SpaceControl (8IN) black брелок",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000010280",
+        "nomenclature": "Ajax, SpaceControl v8_868 Mhz_DIP",
+        "spec": "Ajax, SpaceControl v8_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135732",
+        "nomenclature": "[Package]_SCJ_CE_FCC_black_v1",
+        "spec": "[Package]_SCJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125039",
+        "nomenclature": "[Manual]_SCJ_CE_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025861",
+        "nomenclature": "SC CE sticker 201801",
+        "spec": "SC CE sticker 201801",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084930": {
+    "productCode": "84930",
+    "specCode": "84930",
+    "productName": "Ajax SpaceControl (8IN) black брелок",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000010280",
+        "nomenclature": "Ajax, SpaceControl v8_868 Mhz_DIP",
+        "spec": "Ajax, SpaceControl v8_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135732",
+        "nomenclature": "[Package]_SCJ_CE_FCC_black_v1",
+        "spec": "[Package]_SCJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125039",
+        "nomenclature": "[Manual]_SCJ_CE_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025861",
+        "nomenclature": "SC CE sticker 201801",
+        "spec": "SC CE sticker 201801",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
