@@ -339566,6 +339566,15 @@
         "category": "SFG",
         "process": "HARD TEST",
         "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056996",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
       }
     ]
   },
@@ -339582,6 +339591,15 @@
         "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
         "quantity": 1.0,
         "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056996",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
         "process": "HARD TEST",
         "stage": "HARD TEST"
       }
