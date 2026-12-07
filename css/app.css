@@ -11144,3 +11144,178 @@ body[data-user-role="viewer"] .sim-line-input {
 [data-theme="light"] .factory-filter-pill-label {
   color: #0284c7;
 }
+
+
+/* ==========================================================================
+ * SMARTPHONE UI/UX OPTIMIZATION (<= 768px)
+ * Không ảnh hưởng giao diện Desktop (> 768px)
+ * ========================================================================== */
+.mobile-bottom-nav,
+.mobile-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Sidebar chuyển thành ngăn kéo trượt (Off-Canvas Drawer) */
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(84vw, 310px) !important;
+    max-width: 310px !important;
+    height: 100dvh !important;
+    z-index: 10020 !important;
+    transform: translateX(-105%) !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.65) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 10010;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .mobile-sidebar-backdrop.mobile-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Vùng nội dung chính full màn hình + chừa khoảng cho thanh điều hướng dưới */
+  .app-layout,
+  .main-wrapper,
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+  }
+
+  .content-area,
+  .tab-content {
+    padding: 0.55rem 0.55rem calc(76px + env(safe-area-inset-bottom, 0px)) 0.55rem !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Header gọn gàng, không chiếm quá nhiều chiều cao */
+  .top-header,
+  .main-header {
+    padding: 0.45rem 0.65rem !important;
+    gap: 0.4rem !important;
+    flex-wrap: wrap !important;
+    min-height: 50px !important;
+  }
+
+  .top-header h1,
+  #pageTitle {
+    font-size: 0.94rem !important;
+    line-height: 1.25 !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  #pageTitle .badge-status-inuse {
+    font-size: 0.64rem !important;
+    padding: 0.12rem 0.4rem !important;
+  }
+
+  /* Tránh iOS Safari tự động phóng to khi bấm vào ô nhập liệu */
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="date"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Nút thao tác đủ lớn để chạm dễ dàng bằng ngón tay */
+  .btn,
+  button.btn,
+  .nav-link {
+    min-height: 38px;
+    touch-action: manipulation;
+  }
+
+  /* Các bảng dữ liệu cuộn ngang mượt bằng tay */
+  .table-responsive,
+  [style*="overflow-x: auto"] {
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain;
+  }
+
+  .card-glass {
+    padding: 0.7rem 0.75rem !important;
+    border-radius: 10px !important;
+  }
+
+  /* Thanh điều hướng nhanh cố định phía dưới cho Smartphone */
+  .mobile-bottom-nav {
+    display: flex !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9990;
+    background: rgba(10, 15, 30, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.32rem 0.25rem calc(0.32rem + env(safe-area-inset-bottom, 0px)) 0.25rem;
+    justify-content: space-around;
+    align-items: stretch;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .mobile-bottom-nav .mbn-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.14rem;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.25rem 0.15rem;
+    border-radius: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.18s ease;
+  }
+
+  .mobile-bottom-nav .mbn-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .mobile-bottom-nav .mbn-item.active {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+  }
+}

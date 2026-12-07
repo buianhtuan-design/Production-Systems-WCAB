@@ -1970,7 +1970,35 @@ window.isSidebarCollapsed = localStorage.getItem('ajax_sidebar_collapsed') === '
 window.isFilterCollapsed = localStorage.getItem('ajax_filter_collapsed') === 'true';
 window.isMacBookCompactMode = localStorage.getItem('ajax_macbook_compact') !== 'false'; // default true for MacBook!
 
+window.toggleMobileSidebar = function(forceState) {
+  const sidebar = document.querySelector('.sidebar');
+  const backdrop = document.getElementById('mobileSidebarBackdrop');
+  if (!sidebar) return;
+  const shouldOpen = typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('mobile-open');
+  if (shouldOpen) {
+    sidebar.classList.add('mobile-open');
+    if (backdrop) backdrop.classList.add('mobile-open');
+  } else {
+    sidebar.classList.remove('mobile-open');
+    if (backdrop) backdrop.classList.remove('mobile-open');
+  }
+};
+
+window.handleMobileBottomNav = function(tabKey) {
+  window.toggleMobileSidebar(false);
+  const link = document.querySelector(`.nav-link[data-tab="${tabKey}"]`);
+  if (link) {
+    link.click();
+  } else if (typeof window.switchToTab === 'function') {
+    window.switchToTab(tabKey);
+  }
+};
+
 window.toggleSidebarCollapse = function() {
+  if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+    window.toggleMobileSidebar();
+    return;
+  }
   const sidebar = document.querySelector('.sidebar');
   const wrapper = document.querySelector('.content-wrapper');
   const icon = document.getElementById('sidebarToggleIcon');
@@ -2647,6 +2675,14 @@ function initNavigation() {
       } catch (e) {}
 
       updateHeaderViewTitle(targetTab, link);
+
+      // Đồng bộ trạng thái active trên thanh điều hướng dưới Smartphone & tự động đóng drawer
+      if (typeof window.toggleMobileSidebar === 'function') {
+        window.toggleMobileSidebar(false);
+      }
+      document.querySelectorAll('#mobileBottomNav .mbn-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === targetTab);
+      });
     });
   });
 

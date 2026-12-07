@@ -309,15 +309,77 @@ def fetch_and_parse_inventory_1c(ctx):
 
         total_stock_all += val
 
-    # Bổ sung trường tiện ích cho 4 kho chính: WH ASSEMBLY_VTP, PKG_VTP, Repair of semi-finished products_VTP, Repair of board_VTP
+    # Bổ sung trường tiện ích phân tách rõ theo WCA (A workcell), WCB (B workcell) và kho chung
     for m in [inv_by_nomen, inv_by_code]:
         for k, v in m.items():
             whs = v.get('warehouses', {})
-            v['whAssembly'] = whs.get('WH ASSEMBLY_VTP', 0.0)
-            v['whPkg'] = whs.get('PKG_VTP', 0.0)
-            v['whRepairSemi'] = whs.get('Repair of semi-finished products_VTP', 0.0)
-            v['whRepairBoard'] = whs.get('Repair of board_VTP', 0.0)
-            v['whHardTest'] = whs.get('WH of Hard Test_VTP', 0.0)
+            wh_asm_a = 0.0
+            wh_ht_a = 0.0
+            wh_pkg_a = 0.0
+            wh_lt_a = 0.0
+            wh_rep_semi_a = 0.0
+            wh_total_a = 0.0
+
+            wh_asm_b = 0.0
+            wh_ht_b = 0.0
+            wh_pkg_b = 0.0
+            wh_rep_semi_b = 0.0
+            wh_total_b = 0.0
+
+            wh_rep_board_uea = 0.0
+            wh_components = 0.0
+
+            for wn, wq in whs.items():
+                wl = wn.lower()
+                qf = float(wq or 0.0)
+                if wl.startswith('a workcell'):
+                    wh_total_a += qf
+                    if 'assembly' in wl:
+                        wh_asm_a += qf
+                    elif 'hard test' in wl:
+                        wh_ht_a += qf
+                    elif 'pkg' in wl:
+                        wh_pkg_a += qf
+                    elif 'long test' in wl:
+                        wh_lt_a += qf
+                    elif 'repair' in wl and 'semi' in wl:
+                        wh_rep_semi_a += qf
+                elif wl.startswith('b workcell'):
+                    wh_total_b += qf
+                    if 'assembly' in wl:
+                        wh_asm_b += qf
+                    elif 'hard test' in wl:
+                        wh_ht_b += qf
+                    elif 'pkg' in wl:
+                        wh_pkg_b += qf
+                    elif 'repair' in wl and 'semi' in wl:
+                        wh_rep_semi_b += qf
+                elif 'repair of board' in wl:
+                    wh_rep_board_uea += qf
+                elif wl == 'wh of components vtp':
+                    wh_components += qf
+
+            v['whAsmA'] = round(wh_asm_a, 2)
+            v['whHardTestA'] = round(wh_ht_a, 2)
+            v['whPkgA'] = round(wh_pkg_a, 2)
+            v['whLongTestA'] = round(wh_lt_a, 2)
+            v['whRepairSemiA'] = round(wh_rep_semi_a, 2)
+            v['whTotalA'] = round(wh_total_a, 2)
+
+            v['whAsmB'] = round(wh_asm_b, 2)
+            v['whHardTestB'] = round(wh_ht_b, 2)
+            v['whPkgB'] = round(wh_pkg_b, 2)
+            v['whRepairSemiB'] = round(wh_rep_semi_b, 2)
+            v['whTotalB'] = round(wh_total_b, 2)
+
+            v['whComponents'] = round(wh_components, 2)
+
+            # Giữ tương thích ngược với các trường tổng hợp cũ (cộng cả WCA + WCB + tên kho cũ nếu có)
+            v['whAssembly'] = round(wh_asm_a + wh_asm_b + float(whs.get('WH ASSEMBLY_VTP', 0.0) or 0.0), 2)
+            v['whPkg'] = round(wh_pkg_a + wh_pkg_b + float(whs.get('PKG_VTP', 0.0) or 0.0), 2)
+            v['whHardTest'] = round(wh_ht_a + wh_ht_b + float(whs.get('WH of Hard Test_VTP', 0.0) or 0.0), 2)
+            v['whRepairSemi'] = round(wh_rep_semi_a + wh_rep_semi_b + float(whs.get('Repair of semi-finished products_VTP', 0.0) or 0.0), 2)
+            v['whRepairBoard'] = round(wh_rep_board_uea, 2)
 
     # Kết hợp mapping để tra cứu nhanh bằng cả Code và Nomen
     combined_master_map = dict(inv_by_nomen)

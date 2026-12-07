@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet (Dark Theme Gốc 100% - Bảo Toàn Chuẩn Web Render) -->
-  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261201_wc_v1">
+  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261207_mobile_ux_v1">
   <script>
     (function() {
       try {
@@ -2756,17 +2756,17 @@
   <script src="js/datamass-data.js?v=20261203_wca_full_v2"></script>
   <script src="js/assembly-capacity-data.js?v=20261204_ct_models_v1"></script>
   <script src="js/hardtest-capacity-data.js?v=20261112_ht_v11"></script>
-  <script src="js/inventory-1c-data.js?v=20261104_final_bal_v3"></script>
+  <script src="js/inventory-1c-data.js?v=20261207_wca_wcb_v1"></script>
   <script src="js/bom-data.js?v=20261116_bom_v6"></script>
   <script src="js/mass-history-data.js?v=20261201_wc_v1"></script>
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261203_wca_full_v2"></script>
   <script src="js/data.js?v=20261203_shared_wcb_v1"></script>
-  <script src="js/app.js?v=20261207_outbox_retry_v3"></script>
+  <script src="js/app.js?v=20261207_mobile_nav_v4"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261204_ct_models_v1"></script>
-  <script src="js/wip-control.js?v=20261116_wip_v4"></script>
+  <script src="js/wip-control.js?v=20261207_wca_wcb_v5"></script>
   <script src="js/clips-all-plan.js?v=20261103_clips_nov_v1"></script>
   <script src="js/kpi-data.js?v=20261116_kpi_v7"></script>
   <script src="js/kpi-result.js?v=20261116_prod_adj_v1"></script>
@@ -2863,6 +2863,31 @@
       </form>
     </div>
   </div>
+
+  <!-- Smartphone Off-Canvas Drawer Backdrop & Bottom Quick Navigation Bar -->
+  <div id="mobileSidebarBackdrop" class="mobile-sidebar-backdrop" onclick="window.toggleMobileSidebar(false)"></div>
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Điều hướng nhanh điện thoại">
+    <button type="button" class="mbn-item" data-tab="datamass" onclick="window.handleMobileBottomNav('datamass')">
+      <span class="mbn-icon">📊</span>
+      <span>KH Tổng</span>
+    </button>
+    <button type="button" class="mbn-item" data-tab="wip" onclick="window.handleMobileBottomNav('wip')">
+      <span class="mbn-icon">📦</span>
+      <span>Tồn 1C</span>
+    </button>
+    <button type="button" class="mbn-item" data-tab="product-qr-history" onclick="window.handleMobileBottomNav('product-qr-history')">
+      <span class="mbn-icon">📱</span>
+      <span>Lịch Sử SP</span>
+    </button>
+    <button type="button" class="mbn-item" data-tab="material-mgmt" onclick="window.handleMobileBottomNav('material-mgmt')">
+      <span class="mbn-icon">🧱</span>
+      <span>NVL 1C</span>
+    </button>
+    <button type="button" class="mbn-item" data-tab="__menu__" onclick="window.toggleMobileSidebar()">
+      <span class="mbn-icon">☰</span>
+      <span>Tất cả Tab</span>
+    </button>
+  </nav>
 
 </body>
 </html>

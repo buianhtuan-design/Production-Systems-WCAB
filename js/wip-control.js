@@ -80,26 +80,80 @@
 
   const defaultWipRange = getDefaultWipDateRange();
 
-  // Định nghĩa danh mục kho Stock 1C hỗ trợ mở rộng cột linh hoạt
+  // Định nghĩa danh mục kho Stock 1C tách rõ theo Xưởng WCA (A workcell), WCB (B workcell) và Kho Chung
   const STOCK_WAREHOUSES_DEF = [
-    { id: 'all', key: 'ALL', label: 'Tổng Kho', icon: '🌐', shortName: '🌐 Tổng Kho', title: 'Tổng tồn cuối tất cả kho trong sheet Inventory 1C', color: '#6ee7b7' },
-    { id: 'whAssembly', key: 'WH ASSEMBLY_VTP', label: 'WH ASSEMBLY_VTP', icon: '🏭', shortName: '🏭 WH ASM', title: 'Kho WH ASSEMBLY_VTP', color: '#a7f3d0' },
-    { id: 'whPkg', key: 'PKG_VTP', label: 'PKG_VTP', icon: '📦', shortName: '📦 PKG', title: 'Kho PKG_VTP', color: '#a7f3d0' },
-    { id: 'whRepairSemi', key: 'Repair of semi-finished products_VTP', label: 'Repair Semi-FG', icon: '🔧', shortName: '🔧 Repair Semi', title: 'Kho Repair of semi-finished products_VTP (Bán thành phẩm sửa chữa)', color: '#a7f3d0' },
-    { id: 'whRepairBoard', key: 'Repair of board_VTP', label: 'Repair Board', icon: '📟', shortName: '📟 Repair Board', title: 'Kho Repair of board_VTP (Bo mạch sửa chữa)', color: '#a7f3d0' },
-    { id: 'whHardTest', key: 'WH of Hard Test_VTP', label: 'WH of Hard Test_VTP', icon: '⚡', shortName: '⚡ Hard Test', title: 'Kho WH of Hard Test_VTP (Khu vực Hard Test)', color: '#fde047' }
+    { id: 'all', key: 'ALL', group: 'ALL', label: 'Tổng Kho', icon: '🌐', shortName: '🌐 Tổng Kho', title: 'Tổng tồn cuối tất cả kho trong sheet Inventory 1C', color: '#6ee7b7' },
+    // Xưởng WCA (A workcell)
+    { id: 'whAsmA', key: 'A workcell ASSEMBLY VTP', group: 'WCA', label: 'WCA ASM', icon: '🏢', shortName: '🏢 WCA ASM', title: 'Kho A workcell ASSEMBLY VTP (Xưởng WCA)', color: '#38bdf8' },
+    { id: 'whHardTestA', key: 'A workcell Hard Test VTP', group: 'WCA', label: 'WCA Hard Test', icon: '⚡', shortName: '⚡ WCA HT', title: 'Kho A workcell Hard Test VTP (Xưởng WCA)', color: '#7dd3fc' },
+    { id: 'whPkgA', key: 'A workcell PKG VTP', group: 'WCA', label: 'WCA PKG', icon: '📦', shortName: '📦 WCA PKG', title: 'Kho A workcell PKG VTP (Xưởng WCA)', color: '#38bdf8' },
+    { id: 'whLongTestA', key: 'A workcell Long Test VTP', group: 'WCA', label: 'WCA Long Test', icon: '⏱️', shortName: '⏱️ WCA LT', title: 'Kho A workcell Long Test VTP (Xưởng WCA)', color: '#7dd3fc' },
+    // Xưởng WCB (B workcell)
+    { id: 'whAsmB', key: 'B workcell ASSEMBLY VTP', group: 'WCB', label: 'WCB ASM', icon: '🏭', shortName: '🏭 WCB ASM', title: 'Kho B workcell ASSEMBLY VTP (Xưởng WCB)', color: '#fbbf24' },
+    { id: 'whHardTestB', key: 'B workcell Hard Test VTP', group: 'WCB', label: 'WCB Hard Test', icon: '⚡', shortName: '⚡ WCB HT', title: 'Kho B workcell Hard Test VTP (Xưởng WCB)', color: '#fde047' },
+    { id: 'whPkgB', key: 'B workcell PKG VTP', group: 'WCB', label: 'WCB PKG', icon: '📦', shortName: '📦 WCB PKG', title: 'Kho B workcell PKG VTP (Xưởng WCB)', color: '#fbbf24' },
+    { id: 'whRepairSemiB', key: 'B workcell workcell Repair of semiFG VTP', group: 'WCB', label: 'WCB Repair Semi', icon: '🔧', shortName: '🔧 WCB Rep Semi', title: 'Kho B workcell workcell Repair of semiFG VTP (Xưởng WCB)', color: '#fcd34d' },
+    // Kho Chung / UEA
+    { id: 'whRepairBoard', key: 'UEA workcell Repair of board VTP', group: 'COMMON', label: 'UEA Repair Board', icon: '📟', shortName: '📟 UEA Rep Board', title: 'Kho UEA workcell Repair of board VTP (Bo mạch sửa chữa)', color: '#a7f3d0' },
+    { id: 'whComponents', key: 'WH of components VTP', group: 'COMMON', label: 'WH Components', icon: '🧱', shortName: '🧱 WH Comp', title: 'Kho WH of components VTP (Kho linh kiện tổng)', color: '#cbd5e1' }
   ];
+
+  const DEFAULT_ACTIVE_STOCK_WHS = ['all', 'whAsmA', 'whAsmB', 'whHardTestA', 'whHardTestB', 'whPkgA', 'whPkgB', 'whRepairSemiB', 'whRepairBoard'];
+
+  function extractWorkcellStocks(rec) {
+    const whs = (rec && rec.warehouses) || {};
+    let whAsmA = 0, whHardTestA = 0, whPkgA = 0, whLongTestA = 0, whRepairSemiA = 0, whTotalA = 0;
+    let whAsmB = 0, whHardTestB = 0, whPkgB = 0, whRepairSemiB = 0, whTotalB = 0;
+    let whRepairBoard = 0, whComponents = 0;
+
+    for (const [wn, wq] of Object.entries(whs)) {
+      const wl = String(wn || '').toLowerCase();
+      const q = Number(wq) || 0;
+      if (wl.startsWith('a workcell')) {
+        whTotalA += q;
+        if (wl.includes('assembly')) whAsmA += q;
+        else if (wl.includes('hard test')) whHardTestA += q;
+        else if (wl.includes('pkg')) whPkgA += q;
+        else if (wl.includes('long test')) whLongTestA += q;
+        else if (wl.includes('repair') && wl.includes('semi')) whRepairSemiA += q;
+      } else if (wl.startsWith('b workcell')) {
+        whTotalB += q;
+        if (wl.includes('assembly')) whAsmB += q;
+        else if (wl.includes('hard test')) whHardTestB += q;
+        else if (wl.includes('pkg')) whPkgB += q;
+        else if (wl.includes('repair') && wl.includes('semi')) whRepairSemiB += q;
+      } else if (wl.includes('repair of board')) {
+        whRepairBoard += q;
+      } else if (wl === 'wh of components vtp') {
+        whComponents += q;
+      }
+    }
+
+    const all = rec && typeof rec.total === 'number' ? rec.total : 0;
+    const whAssembly = whAsmA + whAsmB + (Number(whs['WH ASSEMBLY_VTP']) || 0);
+    const whPkg = whPkgA + whPkgB + (Number(whs['PKG_VTP']) || 0);
+    const whHardTest = whHardTestA + whHardTestB + (Number(whs['WH of Hard Test_VTP']) || 0);
+    const whRepairSemi = whRepairSemiA + whRepairSemiB + (Number(whs['Repair of semi-finished products_VTP']) || 0);
+
+    return {
+      all,
+      whAsmA, whHardTestA, whPkgA, whLongTestA, whRepairSemiA, whTotalA,
+      whAsmB, whHardTestB, whPkgB, whRepairSemiB, whTotalB,
+      whRepairBoard, whComponents,
+      whAssembly, whPkg, whHardTest, whRepairSemi,
+      warehouses: whs
+    };
+  }
 
   function getInitialActiveStockWarehouses() {
     try {
-      const saved = localStorage.getItem('AJAX_WIP_ACTIVE_STOCK_WHS');
+      const saved = localStorage.getItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch(e) {}
-    // Mặc định ban đầu hiển thị 5 kho cơ bản
-    return ['all', 'whAssembly', 'whPkg', 'whRepairSemi', 'whRepairBoard'];
+    return [...DEFAULT_ACTIVE_STOCK_WHS];
   }
 
   const WIP_STORAGE_KEY = 'AJAX_WIP_STORE_STATE';
@@ -251,27 +305,47 @@
     }
 
     if (rec) {
+      const st = extractWorkcellStocks(rec);
       const whMode = selectedWarehouse || (window.WipStore && window.WipStore.warehouseFilter) || 'ALL';
       let val = 0;
       let whTitle = 'Tất cả kho (Tổng hợp)';
 
-      if (whMode === 'WH ASSEMBLY_VTP') {
-        val = rec.whAssembly !== undefined ? rec.whAssembly : ((rec.warehouses && rec.warehouses['WH ASSEMBLY_VTP']) || 0);
-        whTitle = 'Kho WH ASSEMBLY_VTP';
+      if (whMode === 'WCA_ALL') {
+        val = st.whTotalA; whTitle = 'Tổng Xưởng WCA (A workcell)';
+      } else if (whMode === 'A workcell ASSEMBLY VTP') {
+        val = st.whAsmA; whTitle = 'Kho A workcell ASSEMBLY VTP (WCA)';
+      } else if (whMode === 'A workcell Hard Test VTP') {
+        val = st.whHardTestA; whTitle = 'Kho A workcell Hard Test VTP (WCA)';
+      } else if (whMode === 'A workcell PKG VTP') {
+        val = st.whPkgA; whTitle = 'Kho A workcell PKG VTP (WCA)';
+      } else if (whMode === 'A workcell Long Test VTP') {
+        val = st.whLongTestA; whTitle = 'Kho A workcell Long Test VTP (WCA)';
+      } else if (whMode === 'WCB_ALL') {
+        val = st.whTotalB; whTitle = 'Tổng Xưởng WCB (B workcell)';
+      } else if (whMode === 'B workcell ASSEMBLY VTP') {
+        val = st.whAsmB; whTitle = 'Kho B workcell ASSEMBLY VTP (WCB)';
+      } else if (whMode === 'B workcell Hard Test VTP') {
+        val = st.whHardTestB; whTitle = 'Kho B workcell Hard Test VTP (WCB)';
+      } else if (whMode === 'B workcell PKG VTP') {
+        val = st.whPkgB; whTitle = 'Kho B workcell PKG VTP (WCB)';
+      } else if (whMode === 'B workcell workcell Repair of semiFG VTP') {
+        val = st.whRepairSemiB; whTitle = 'Kho B workcell Repair of semiFG VTP (WCB)';
+      } else if (whMode === 'UEA workcell Repair of board VTP' || whMode === 'Repair of board_VTP') {
+        val = st.whRepairBoard; whTitle = 'Kho UEA workcell Repair of board VTP';
+      } else if (whMode === 'WH of components VTP') {
+        val = st.whComponents; whTitle = 'Kho WH of components VTP';
+      } else if (whMode === 'WH ASSEMBLY_VTP') {
+        val = st.whAssembly; whTitle = 'Tổng Assembly (WCA + WCB)';
       } else if (whMode === 'PKG_VTP') {
-        val = rec.whPkg !== undefined ? rec.whPkg : ((rec.warehouses && rec.warehouses['PKG_VTP']) || 0);
-        whTitle = 'Kho PKG_VTP';
+        val = st.whPkg; whTitle = 'Tổng PKG (WCA + WCB)';
       } else if (whMode === 'Repair of semi-finished products_VTP') {
-        val = rec.whRepairSemi !== undefined ? rec.whRepairSemi : ((rec.warehouses && rec.warehouses['Repair of semi-finished products_VTP']) || 0);
-        whTitle = 'Kho Repair semi-finished (Bán thành phẩm sửa chữa)';
-      } else if (whMode === 'Repair of board_VTP') {
-        val = rec.whRepairBoard !== undefined ? rec.whRepairBoard : ((rec.warehouses && rec.warehouses['Repair of board_VTP']) || 0);
-        whTitle = 'Kho Repair of board (Bo mạch sửa chữa)';
+        val = st.whRepairSemi; whTitle = 'Tổng Repair Semi-FG';
       } else if (whMode === 'WH of Hard Test_VTP') {
-        val = rec.whHardTest !== undefined ? rec.whHardTest : ((rec.warehouses && rec.warehouses['WH of Hard Test_VTP']) || 0);
-        whTitle = 'Kho WH of Hard Test_VTP (Hard Test)';
+        val = st.whHardTest; whTitle = 'Tổng Hard Test (WCA + WCB)';
+      } else if (whMode !== 'ALL' && st.warehouses && st.warehouses[whMode] !== undefined) {
+        val = Number(st.warehouses[whMode]) || 0; whTitle = `Kho ${whMode}`;
       } else {
-        val = typeof rec.total === 'number' ? rec.total : 0;
+        val = st.all;
         whTitle = 'Tất cả kho (Tổng hợp)';
       }
 
@@ -324,11 +398,10 @@
   function getMaterialStocksGroup(nomenclature, materialCode) {
     const emptyResult = {
       all: 0,
-      whAssembly: 0,
-      whPkg: 0,
-      whRepairSemi: 0,
-      whRepairBoard: 0,
-      whHardTest: 0,
+      whAsmA: 0, whHardTestA: 0, whPkgA: 0, whLongTestA: 0, whRepairSemiA: 0, whTotalA: 0,
+      whAsmB: 0, whHardTestB: 0, whPkgB: 0, whRepairSemiB: 0, whTotalB: 0,
+      whRepairBoard: 0, whComponents: 0,
+      whAssembly: 0, whPkg: 0, whRepairSemi: 0, whHardTest: 0,
       warehouses: {},
       hasStock: false
     };
@@ -372,25 +445,11 @@
     }
 
     if (rec) {
-      const whs = rec.warehouses || {};
-      const allVal = typeof rec.total === 'number' ? rec.total : 0;
-      const whAsmVal = rec.whAssembly !== undefined ? rec.whAssembly : (whs['WH ASSEMBLY_VTP'] || 0);
-      const whPkgVal = rec.whPkg !== undefined ? rec.whPkg : (whs['PKG_VTP'] || 0);
-      const whRepairSemiVal = rec.whRepairSemi !== undefined ? rec.whRepairSemi : (whs['Repair of semi-finished products_VTP'] || 0);
-      const whRepairBoardVal = rec.whRepairBoard !== undefined ? rec.whRepairBoard : (whs['Repair of board_VTP'] || 0);
-      const whHardTestVal = rec.whHardTest !== undefined ? rec.whHardTest : (whs['WH of Hard Test_VTP'] || 0);
-
-      const hasStock = allVal > 0 || whAsmVal > 0 || whPkgVal > 0 || whRepairSemiVal > 0 || whRepairBoardVal > 0 || whHardTestVal > 0;
-
+      const st = extractWorkcellStocks(rec);
+      const hasStock = st.all > 0 || st.whTotalA > 0 || st.whTotalB > 0 || st.whRepairBoard > 0 || st.whComponents > 0;
       return {
-        all: allVal,
-        whAssembly: whAsmVal,
-        whPkg: whPkgVal,
-        whRepairSemi: whRepairSemiVal,
-        whRepairBoard: whRepairBoardVal,
-        whHardTest: whHardTestVal,
-        warehouses: whs,
-        hasStock: hasStock
+        ...st,
+        hasStock
       };
     }
 
@@ -699,7 +758,7 @@
    */
   window.toggleWipStockWarehouse = function(whId) {
     if (!window.WipStore.activeStockWarehouses) {
-      window.WipStore.activeStockWarehouses = ['all', 'whAssembly', 'whPkg', 'whRepairSemi', 'whRepairBoard'];
+      window.WipStore.activeStockWarehouses = [...DEFAULT_ACTIVE_STOCK_WHS];
     }
     const idx = window.WipStore.activeStockWarehouses.indexOf(whId);
     if (idx !== -1) {
@@ -712,7 +771,7 @@
       window.WipStore.activeStockWarehouses.push(whId);
     }
     try {
-      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS', JSON.stringify(window.WipStore.activeStockWarehouses));
+      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2', JSON.stringify(window.WipStore.activeStockWarehouses));
     } catch(e) {}
     if (window.renderWipControlView) window.renderWipControlView('wipContainer');
   };
@@ -727,7 +786,7 @@
       window.WipStore.activeStockWarehouses = ['all'];
     }
     try {
-      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS', JSON.stringify(window.WipStore.activeStockWarehouses));
+      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2', JSON.stringify(window.WipStore.activeStockWarehouses));
     } catch(e) {}
     if (window.renderWipControlView) window.renderWipControlView('wipContainer');
   };
@@ -1215,7 +1274,7 @@
       pageSize: window.WipStore.pageSize
     });
 
-    const activeWhKeys = window.WipStore.activeStockWarehouses || ['all', 'whAssembly', 'whPkg', 'whRepairSemi', 'whRepairBoard'];
+    const activeWhKeys = window.WipStore.activeStockWarehouses || [...DEFAULT_ACTIVE_STOCK_WHS];
     const activeWhList = STOCK_WAREHOUSES_DEF.filter(w => activeWhKeys.includes(w.id));
     const totalCols = 9 + 4 + (showSfgCols ? 4 : 0) + activeWhList.length;
 
@@ -1369,51 +1428,30 @@
                 <span>↺ Đặt lại bộ lọc</span>
               </button>
 
-              <!-- Phân Nhóm Nút Lọc Nhanh Kho 1C (Tất cả kho / WH ASSEMBLY_VTP / PKG_VTP / Repair semi-finished / Repair of board) -->
-              <div style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.45rem; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: var(--radius-sm); margin-left: 0.35rem; flex-wrap: wrap;">
-                <span style="font-size: 0.725rem; font-weight: 800; color: #34d399; margin-right: 0.2rem;">📦 Kho 1C:</span>
-                <button type="button" 
-                  onclick="window.handleWipWarehouseChange('ALL')" 
-                  class="btn btn-xs" 
-                  title="Xem tổng tồn cuối của tất cả các kho"
-                  style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === 'ALL' ? 'background: #059669; color: #fff; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);' : 'background: rgba(30, 41, 59, 0.6); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);'}">
-                  Tất cả kho
-                </button>
-                <button type="button" 
-                  onclick="window.handleWipWarehouseChange('WH ASSEMBLY_VTP')" 
-                  class="btn btn-xs" 
-                  title="Chỉ xem tồn cuối của kho WH ASSEMBLY_VTP"
-                  style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === 'WH ASSEMBLY_VTP' ? 'background: #059669; color: #fff; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);' : 'background: rgba(30, 41, 59, 0.6); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);'}">
-                  🏭 WH ASSEMBLY_VTP
-                </button>
-                <button type="button" 
-                  onclick="window.handleWipWarehouseChange('PKG_VTP')" 
-                  class="btn btn-xs" 
-                  title="Chỉ xem tồn cuối của kho PKG_VTP"
-                  style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === 'PKG_VTP' ? 'background: #059669; color: #fff; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);' : 'background: rgba(30, 41, 59, 0.6); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);'}">
-                  📦 PKG_VTP
-                </button>
-                <button type="button" 
-                  onclick="window.handleWipWarehouseChange('Repair of semi-finished products_VTP')" 
-                  class="btn btn-xs" 
-                  title="Chỉ xem tồn cuối của kho Repair of semi-finished products_VTP (Bán thành phẩm sửa chữa)"
-                  style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === 'Repair of semi-finished products_VTP' ? 'background: #059669; color: #fff; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);' : 'background: rgba(30, 41, 59, 0.6); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);'}">
-                  🔧 Repair Semi-FG
-                </button>
-                <button type="button" 
-                  onclick="window.handleWipWarehouseChange('Repair of board_VTP')" 
-                  class="btn btn-xs" 
-                  title="Chỉ xem tồn cuối của kho Repair of board_VTP (Bo mạch sửa chữa)"
-                  style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === 'Repair of board_VTP' ? 'background: #059669; color: #fff; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);' : 'background: rgba(30, 41, 59, 0.6); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);'}">
-                  📟 Repair Board
-                </button>
-                <button type="button" 
-                  onclick="window.handleWipWarehouseChange('WH of Hard Test_VTP')" 
-                  class="btn btn-xs" 
-                  title="Chỉ xem tồn cuối của kho WH of Hard Test_VTP (Khu vực Hard Test)"
-                  style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === 'WH of Hard Test_VTP' ? 'background: #059669; color: #fff; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);' : 'background: rgba(30, 41, 59, 0.6); color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.1);'}">
-                  ⚡ WH Hard Test
-                </button>
+              <!-- Phân Nhóm Nút Lọc Nhanh Kho 1C (Tách rõ Xưởng WCA / WCB & Kho Chung) -->
+              <div style="display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.5rem; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: var(--radius-sm); margin-left: 0.35rem; flex-wrap: wrap;">
+                <span style="font-size: 0.725rem; font-weight: 800; color: #34d399; margin-right: 0.15rem;">📦 Kho 1C:</span>
+                ${[
+                  { k: 'ALL', lbl: '🌐 Tất cả kho', clr: '#10b981', bg: '#059669' },
+                  { k: 'WCA_ALL', lbl: '🏢 Tổng WCA', clr: '#38bdf8', bg: '#0284c7' },
+                  { k: 'A workcell ASSEMBLY VTP', lbl: '🏢 WCA ASM', clr: '#38bdf8', bg: '#0284c7' },
+                  { k: 'A workcell Hard Test VTP', lbl: '⚡ WCA HT', clr: '#38bdf8', bg: '#0284c7' },
+                  { k: 'A workcell PKG VTP', lbl: '📦 WCA PKG', clr: '#38bdf8', bg: '#0284c7' },
+                  { k: 'WCB_ALL', lbl: '🏭 Tổng WCB', clr: '#fbbf24', bg: '#d97706' },
+                  { k: 'B workcell ASSEMBLY VTP', lbl: '🏭 WCB ASM', clr: '#fbbf24', bg: '#d97706' },
+                  { k: 'B workcell Hard Test VTP', lbl: '⚡ WCB HT', clr: '#fbbf24', bg: '#d97706' },
+                  { k: 'B workcell PKG VTP', lbl: '📦 WCB PKG', clr: '#fbbf24', bg: '#d97706' },
+                  { k: 'B workcell workcell Repair of semiFG VTP', lbl: '🔧 WCB Rep Semi', clr: '#fbbf24', bg: '#d97706' },
+                  { k: 'UEA workcell Repair of board VTP', lbl: '📟 UEA Rep Board', clr: '#34d399', bg: '#059669' }
+                ].map(b => `
+                  <button type="button"
+                    onclick="window.handleWipWarehouseChange('${b.k}')"
+                    class="btn btn-xs"
+                    title="Lọc tồn kho: ${b.lbl} (${b.k})"
+                    style="font-size: 0.69rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; ${window.WipStore.warehouseFilter === b.k ? `background: ${b.bg}; color: #fff; border: 1px solid ${b.clr}; box-shadow: 0 0 8px ${b.clr}66;` : `background: rgba(30, 41, 59, 0.65); color: ${b.clr}; border: 1px solid ${b.clr}33;`}">
+                    ${b.lbl}
+                  </button>
+                `).join('')}
               </div>
             </div>
           </div>
@@ -1544,12 +1582,25 @@
               <div style="display: flex; align-items: center; gap: 0.35rem;">
                 <span style="font-size: 0.75rem; font-weight: 700; color: #34d399;">📦 Kho 1C:</span>
                 <select id="wipWarehouseFilter" class="select-filter font-bold" style="padding: 0.3rem 0.55rem; font-size: 0.775rem; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); color: #34d399;" onchange="window.handleWipWarehouseChange(this.value)" title="Chọn kho để tra cứu tồn kho Final Balance từ Sheet Inventory 1C">
-                  <option value="ALL" ${window.WipStore.warehouseFilter === 'ALL' ? 'selected' : ''}>📦 Tất cả kho (Tổng hợp)</option>
-                  <option value="WH ASSEMBLY_VTP" ${window.WipStore.warehouseFilter === 'WH ASSEMBLY_VTP' ? 'selected' : ''}>🏭 WH ASSEMBLY_VTP</option>
-                  <option value="PKG_VTP" ${window.WipStore.warehouseFilter === 'PKG_VTP' ? 'selected' : ''}>📦 PKG_VTP</option>
-                  <option value="Repair of semi-finished products_VTP" ${window.WipStore.warehouseFilter === 'Repair of semi-finished products_VTP' ? 'selected' : ''}>🔧 Repair of semi-finished products_VTP</option>
-                  <option value="Repair of board_VTP" ${window.WipStore.warehouseFilter === 'Repair of board_VTP' ? 'selected' : ''}>📟 Repair of board_VTP</option>
-                  <option value="WH of Hard Test_VTP" ${window.WipStore.warehouseFilter === 'WH of Hard Test_VTP' ? 'selected' : ''}>⚡ WH of Hard Test_VTP</option>
+                  <option value="ALL" ${window.WipStore.warehouseFilter === 'ALL' ? 'selected' : ''}>🌐 Tất cả kho (Tổng hợp)</option>
+                  <optgroup label="🏢 Xưởng WCA (A workcell)">
+                    <option value="WCA_ALL" ${window.WipStore.warehouseFilter === 'WCA_ALL' ? 'selected' : ''}>🏢 Tổng Xưởng WCA (A workcell)</option>
+                    <option value="A workcell ASSEMBLY VTP" ${window.WipStore.warehouseFilter === 'A workcell ASSEMBLY VTP' ? 'selected' : ''}>🏢 A workcell ASSEMBLY VTP</option>
+                    <option value="A workcell Hard Test VTP" ${window.WipStore.warehouseFilter === 'A workcell Hard Test VTP' ? 'selected' : ''}>⚡ A workcell Hard Test VTP</option>
+                    <option value="A workcell PKG VTP" ${window.WipStore.warehouseFilter === 'A workcell PKG VTP' ? 'selected' : ''}>📦 A workcell PKG VTP</option>
+                    <option value="A workcell Long Test VTP" ${window.WipStore.warehouseFilter === 'A workcell Long Test VTP' ? 'selected' : ''}>⏱️ A workcell Long Test VTP</option>
+                  </optgroup>
+                  <optgroup label="🏭 Xưởng WCB (B workcell)">
+                    <option value="WCB_ALL" ${window.WipStore.warehouseFilter === 'WCB_ALL' ? 'selected' : ''}>🏭 Tổng Xưởng WCB (B workcell)</option>
+                    <option value="B workcell ASSEMBLY VTP" ${window.WipStore.warehouseFilter === 'B workcell ASSEMBLY VTP' ? 'selected' : ''}>🏭 B workcell ASSEMBLY VTP</option>
+                    <option value="B workcell Hard Test VTP" ${window.WipStore.warehouseFilter === 'B workcell Hard Test VTP' ? 'selected' : ''}>⚡ B workcell Hard Test VTP</option>
+                    <option value="B workcell PKG VTP" ${window.WipStore.warehouseFilter === 'B workcell PKG VTP' ? 'selected' : ''}>📦 B workcell PKG VTP</option>
+                    <option value="B workcell workcell Repair of semiFG VTP" ${window.WipStore.warehouseFilter === 'B workcell workcell Repair of semiFG VTP' ? 'selected' : ''}>🔧 B workcell Repair of semiFG VTP</option>
+                  </optgroup>
+                  <optgroup label="🔧 Kho Chung / UEA">
+                    <option value="UEA workcell Repair of board VTP" ${window.WipStore.warehouseFilter === 'UEA workcell Repair of board VTP' ? 'selected' : ''}>📟 UEA workcell Repair of board VTP</option>
+                    <option value="WH of components VTP" ${window.WipStore.warehouseFilter === 'WH of components VTP' ? 'selected' : ''}>🧱 WH of components VTP</option>
+                  </optgroup>
                 </select>
               </div>
             </div>
@@ -2439,7 +2490,7 @@
     const prevSearchVal = searchInputBefore ? searchInputBefore.value : '';
 
     if (!window.WipStore.activeStockWarehouses) {
-      window.WipStore.activeStockWarehouses = ['all', 'whAssembly', 'whPkg', 'whRepairSemi', 'whRepairBoard'];
+      window.WipStore.activeStockWarehouses = [...DEFAULT_ACTIVE_STOCK_WHS];
     }
 
     if (isChecked) {
@@ -2455,7 +2506,7 @@
     }
 
     try {
-      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS', JSON.stringify(window.WipStore.activeStockWarehouses));
+      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2', JSON.stringify(window.WipStore.activeStockWarehouses));
     } catch(e) {}
 
     window.renderWipControlView();
@@ -2478,7 +2529,7 @@
     if (event) event.stopPropagation();
     window.WipStore.activeStockWarehouses = STOCK_WAREHOUSES_DEF.map(w => w.id);
     try {
-      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS', JSON.stringify(window.WipStore.activeStockWarehouses));
+      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2', JSON.stringify(window.WipStore.activeStockWarehouses));
     } catch(e) {}
     window.renderWipControlView();
     const menu = document.getElementById('wipWhMultiSelectMenu');
@@ -2489,7 +2540,7 @@
     if (event) event.stopPropagation();
     window.WipStore.activeStockWarehouses = ['all']; // Thu gọn về chỉ Tổng Kho
     try {
-      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS', JSON.stringify(window.WipStore.activeStockWarehouses));
+      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2', JSON.stringify(window.WipStore.activeStockWarehouses));
     } catch(e) {}
     window.renderWipControlView();
     const menu = document.getElementById('wipWhMultiSelectMenu');
@@ -2501,7 +2552,7 @@
     if (!whIds || whIds.length === 0) whIds = ['all'];
     window.WipStore.activeStockWarehouses = [...whIds];
     try {
-      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS', JSON.stringify(window.WipStore.activeStockWarehouses));
+      localStorage.setItem('AJAX_WIP_ACTIVE_STOCK_WHS_V2', JSON.stringify(window.WipStore.activeStockWarehouses));
     } catch(e) {}
     window.renderWipControlView();
     const menu = document.getElementById('wipWhMultiSelectMenu');
@@ -2851,7 +2902,7 @@
       return;
     }
 
-    const activeWhKeys = window.WipStore.activeStockWarehouses || ['all', 'whAssembly', 'whPkg', 'whRepairSemi', 'whRepairBoard'];
+    const activeWhKeys = window.WipStore.activeStockWarehouses || [...DEFAULT_ACTIVE_STOCK_WHS];
     const activeWhList = STOCK_WAREHOUSES_DEF.filter(w => activeWhKeys.includes(w.id));
     const showSfgCols = window.WipStore.showSfgColumns !== false;
     const activeDateSet = showSfgCols ? getWipActiveDateSet(fromDate, toDate) : null;
@@ -3058,7 +3109,7 @@
       return;
     }
 
-    const activeWhKeys = window.WipStore.activeStockWarehouses || ['all', 'whAssembly', 'whPkg', 'whRepairSemi', 'whRepairBoard'];
+    const activeWhKeys = window.WipStore.activeStockWarehouses || [...DEFAULT_ACTIVE_STOCK_WHS];
     const activeWhList = STOCK_WAREHOUSES_DEF.filter(w => activeWhKeys.includes(w.id));
     const showSfgCols = window.WipStore.showSfgColumns !== false;
     const activeDateSet = showSfgCols ? getWipActiveDateSet(fromDate, toDate) : null;
