@@ -134,8 +134,9 @@ window.SyncService = {
 
   async fetchSheetCSV(gid) {
     const id = this.config.sheetId;
-    const directUrl = `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`;
-    const gvizUrl = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}&t=${Date.now()}`;
+    const bust = Date.now();
+    const directUrl = `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}&_t=${bust}`;
+    const gvizUrl = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}&t=${bust}`;
     const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(directUrl)}`;
     const wcaGid = this.config.dataMassWcaGid || DEFAULT_CONFIG.dataMassWcaGid;
     const isDataMass = String(gid) === String(this.config.dataMassGid) || String(gid) === String(wcaGid);
@@ -211,12 +212,24 @@ window.SyncService = {
     return results[0];
   },
 
+  getFreshActiveDatamass() {
+    const activeVer = (window.AppStore && window.AppStore.appVersion) || 'V00';
+    if (activeVer === 'V01' && window.DATAMASS_DATA_V01 && Array.isArray(window.DATAMASS_DATA_V01.items) && window.DATAMASS_DATA_V01.items.length > 0) {
+      return window.DATAMASS_DATA_V01;
+    }
+    if (window.DATAMASS_DATA_V00 && Array.isArray(window.DATAMASS_DATA_V00.items) && window.DATAMASS_DATA_V00.items.length > 0) {
+      return window.DATAMASS_DATA_V00;
+    }
+    return window.DEFAULT_DATAMASS_DATA || null;
+  },
+
   refreshVisibleModulesAfterSync() {
     try {
       const activeEl = document.activeElement;
+      const inputType = activeEl && activeEl.tagName === 'INPUT' ? String(activeEl.type || 'text').toLowerCase() : '';
+      const isTextInput = activeEl && activeEl.tagName === 'INPUT' && !['date', 'checkbox', 'radio', 'button', 'submit', 'range'].includes(inputType);
       const isUserTypingOrSelecting = activeEl && (
-        activeEl.tagName === 'INPUT' || 
-        activeEl.tagName === 'SELECT' || 
+        isTextInput ||
         activeEl.tagName === 'TEXTAREA' ||
         activeEl.isContentEditable
       );
@@ -308,8 +321,9 @@ window.SyncService = {
           if (isNewer && stat.version && stat.version > currentV) {
             console.log('🔄 Phát hiện bản Data_Mass mới:', stat.version, '-> Đang nạp...');
             await this.reloadDatamassScript(stat.version);
-            if (window.DEFAULT_DATAMASS_DATA) {
-              window.AppStore.updateLiveCloudData({ dataMass: window.DEFAULT_DATAMASS_DATA });
+            const freshDm = this.getFreshActiveDatamass();
+            if (freshDm) {
+              window.AppStore.updateLiveCloudData({ dataMass: freshDm });
               this.lastSyncTime = new Date();
               this.updateStatusUI('online', `Đã đồng bộ ${this.formatTime(this.lastSyncTime)}`);
               if (window.showToast) {
@@ -321,12 +335,12 @@ window.SyncService = {
             updateAttentionPlanAlertBox();
           }
 
-          // Nếu đang mở Web GitHub và bản tĩnh cũ hơn 2 phút (hoặc vừa mở trang), tự kéo live Google Sheets ngầm để data luôn mới
+          // Nếu đang mở Web GitHub và bản tĩnh cũ hơn 15 phút (máy chủ Local dừng đồng bộ), mới fallback kéo live Google Sheets
           if (isGitHubPages && !this.isSyncing) {
             const parsedStatMs = Date.parse(String(stat.timestamp).replace(' ', 'T') + '+07:00');
-            const isStale = !isNaN(parsedStatMs) && (Date.now() - parsedStatMs > 2 * 60 * 1000);
+            const isStale = !isNaN(parsedStatMs) && (Date.now() - parsedStatMs > 15 * 60 * 1000);
             const lastFb = this._lastCsvFallbackAt || 0;
-            if (isStale && (Date.now() - lastFb > 2 * 60 * 1000)) {
+            if (isStale && (Date.now() - lastFb > 5 * 60 * 1000)) {
               this._lastCsvFallbackAt = Date.now();
               this.fetchLiveData(true);
             }
@@ -375,8 +389,9 @@ window.SyncService = {
             if (sJson.success) {
               syncedViaServer = true;
               await this.reloadDatamassScript(sJson.version || null);
-              if (window.DEFAULT_DATAMASS_DATA) {
-                window.AppStore.updateLiveCloudData({ dataMass: window.DEFAULT_DATAMASS_DATA });
+              const freshDm = this.getFreshActiveDatamass();
+              if (freshDm) {
+                window.AppStore.updateLiveCloudData({ dataMass: freshDm });
               }
               this.refreshVisibleModulesAfterSync();
               this.lastSyncTime = new Date();
@@ -395,11 +410,27 @@ window.SyncService = {
         try {
           const stat = await this.fetchSyncStatusMeta();
           const currentV = (window.DEFAULT_DATAMASS_DATA && window.DEFAULT_DATAMASS_DATA._v) || 0;
-          if (stat && stat.version && stat.version > currentV) {
+          const parsedStatMs = (stat && stat.timestamp)
+            ? Date.parse(String(stat.timestamp).replace(' ', 'T') + '+07:00')
+            : NaN;
+          const isStaticFresh = !isNaN(parsedStatMs) && (Date.now() - parsedStatMs <= 15 * 60 * 1000);
+          if (stat && stat.version && (stat.version > currentV || !silent)) {
             await this.reloadDatamassScript(stat.version);
-            if (window.DEFAULT_DATAMASS_DATA) {
-              window.AppStore.updateLiveCloudData({ dataMass: window.DEFAULT_DATAMASS_DATA });
+            const freshDm = this.getFreshActiveDatamass();
+            if (freshDm) {
+              window.AppStore.updateLiveCloudData({ dataMass: freshDm });
             }
+            this.refreshVisibleModulesAfterSync();
+          }
+          // Nếu dữ liệu đồng bộ từ máy chủ Local lên GitHub còn mới (<= 15 phút), dùng thẳng bản chuẩn này (tránh proxy CSV lỗi/cắt xén làm lệch số liệu)
+          if (isStaticFresh) {
+            this.lastSyncTime = new Date();
+            localStorage.setItem('AJAX_PROPLAN_LAST_SYNC', this.lastSyncTime.toISOString());
+            this.updateStatusUI('online', `Đã đồng bộ ${this.formatTime(this.lastSyncTime)}`);
+            if (!silent && window.showToast) {
+              window.showToast('success', `Đã nạp dữ liệu chuẩn mới nhất từ hệ thống (${stat.timestamp})!`);
+            }
+            return;
           }
         } catch (stErr) {}
       }
