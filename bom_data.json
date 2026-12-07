@@ -339389,6 +339389,60 @@
       }
     ]
   },
+  "80168": {
+    "productCode": "80168",
+    "specCode": "80168",
+    "productName": "Ajax, MP.002.MBR.001v0_868 Mhz_U_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000034379",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000133555",
+        "nomenclature": "[Sticker][4b]_MPJ_U_QR_black_v1",
+        "spec": "[Sticker][4b]_MPJ_U_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000080168": {
+    "productCode": "80168",
+    "specCode": "80168",
+    "productName": "Ajax, MP.002.MBR.001v0_868 Mhz_U_black_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000034379",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000133555",
+        "nomenclature": "[Sticker][4b]_MPJ_U_QR_black_v1",
+        "spec": "[Sticker][4b]_MPJ_U_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
