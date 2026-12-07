@@ -339065,6 +339065,168 @@
       }
     ]
   },
+  "84705": {
+    "productCode": "84705",
+    "specCode": "84705",
+    "productName": "Ajax, LeaksProtect_v8 (9XX)_DIP",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000029469",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_плата з компонентами",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000033457",
+        "nomenclature": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "spec": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000063679",
+        "nomenclature": "LP_brassMetal_Pin2.4x5_nickelPlating_v3",
+        "spec": "LP_brassMetal_Pin2.4x5_nickelPlating_v3",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000008538",
+        "nomenclature": "Antenna_LeaksProtect 868_V1.02",
+        "spec": "Antenna_LeaksProtect 868_V1.02",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000084705": {
+    "productCode": "84705",
+    "specCode": "84705",
+    "productName": "Ajax, LeaksProtect_v8 (9XX)_DIP",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000029469",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_плата з компонентами",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000033457",
+        "nomenclature": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "spec": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000063679",
+        "nomenclature": "LP_brassMetal_Pin2.4x5_nickelPlating_v3",
+        "spec": "LP_brassMetal_Pin2.4x5_nickelPlating_v3",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000008538",
+        "nomenclature": "Antenna_LeaksProtect 868_V1.02",
+        "spec": "Antenna_LeaksProtect 868_V1.02",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "84707": {
+    "productCode": "84707",
+    "specCode": "84707",
+    "productName": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000096477",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_DIP",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000008052",
+        "nomenclature": "LeaksProtect_contact_Positive_v189,5",
+        "spec": "LeaksProtect_contact_Positive_v189,5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000008053",
+        "nomenclature": "LeaksProtect_contact_Negative_v190.5",
+        "spec": "LeaksProtect_contact_Negative_v190.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000084707": {
+    "productCode": "84707",
+    "specCode": "84707",
+    "productName": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000096477",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_DIP",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000008052",
+        "nomenclature": "LeaksProtect_contact_Positive_v189,5",
+        "spec": "LeaksProtect_contact_Positive_v189,5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000008053",
+        "nomenclature": "LeaksProtect_contact_Negative_v190.5",
+        "spec": "LeaksProtect_contact_Negative_v190.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
