@@ -336491,6 +336491,438 @@
       }
     ]
   },
+  "85524": {
+    "productCode": "85524",
+    "specCode": "85524",
+    "productName": "Ajax NVR (16ch) (8EU) plug type G black мережевий відеореєстратор",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000071436",
+        "nomenclature": "Ajax NVR (16ch) (8EU) black (напівфабрикат)",
+        "spec": "Ajax NVR (16ch) (8EU) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171050",
+        "nomenclature": "Ajax, Монтажний комплект (NVR Vietnam black) (плівка)",
+        "spec": "Ajax, Монтажний комплект (NVR Vietnam black) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170900",
+        "nomenclature": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam Black",
+        "spec": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam Black",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000023460",
+        "nomenclature": "KPC_023.001.005_Metal_plug_v14",
+        "spec": "KPC_023.001.005_Metal_plug_v14",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000054154",
+        "nomenclature": "NVR_case_rubber_damper_black_v4.6",
+        "spec": "NVR_case_rubber_damper_black_v4.6",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129341",
+        "nomenclature": "[Package]_NVR_CE_FCC_black_v1",
+        "spec": "[Package]_NVR_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056415",
+        "nomenclature": "CPE Package 240*330",
+        "spec": "CPE Package 240*330",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000072220",
+        "nomenclature": "[Sticker for Package]_NVR_16ch_v1",
+        "spec": "[Sticker for Package]_NVR_16ch_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124403",
+        "nomenclature": "[Manual]_NVR_CE_GPSR_v1",
+        "spec": "[Manual]_NVR_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081297",
+        "nomenclature": "NVR_plastic_Bracket_MU_black_v5",
+        "spec": "NVR_plastic_Bracket_MU_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000101744",
+        "nomenclature": "[Sticker]_BIS_Logo",
+        "spec": "[Sticker]_BIS_Logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000085524": {
+    "productCode": "85524",
+    "specCode": "85524",
+    "productName": "Ajax NVR (16ch) (8EU) plug type G black мережевий відеореєстратор",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000071436",
+        "nomenclature": "Ajax NVR (16ch) (8EU) black (напівфабрикат)",
+        "spec": "Ajax NVR (16ch) (8EU) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171050",
+        "nomenclature": "Ajax, Монтажний комплект (NVR Vietnam black) (плівка)",
+        "spec": "Ajax, Монтажний комплект (NVR Vietnam black) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170900",
+        "nomenclature": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam Black",
+        "spec": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam Black",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000023460",
+        "nomenclature": "KPC_023.001.005_Metal_plug_v14",
+        "spec": "KPC_023.001.005_Metal_plug_v14",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000054154",
+        "nomenclature": "NVR_case_rubber_damper_black_v4.6",
+        "spec": "NVR_case_rubber_damper_black_v4.6",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129341",
+        "nomenclature": "[Package]_NVR_CE_FCC_black_v1",
+        "spec": "[Package]_NVR_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056415",
+        "nomenclature": "CPE Package 240*330",
+        "spec": "CPE Package 240*330",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000072220",
+        "nomenclature": "[Sticker for Package]_NVR_16ch_v1",
+        "spec": "[Sticker for Package]_NVR_16ch_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124403",
+        "nomenclature": "[Manual]_NVR_CE_GPSR_v1",
+        "spec": "[Manual]_NVR_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081297",
+        "nomenclature": "NVR_plastic_Bracket_MU_black_v5",
+        "spec": "NVR_plastic_Bracket_MU_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000101744",
+        "nomenclature": "[Sticker]_BIS_Logo",
+        "spec": "[Sticker]_BIS_Logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "85567": {
+    "productCode": "85567",
+    "specCode": "85567",
+    "productName": "Ajax NVR (8ch) (8EU) plug type G white мережевий відеореєстратор",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000071448",
+        "nomenclature": "Ajax NVR (8ch) (8EU) white (напівфабрикат)",
+        "spec": "Ajax NVR (8ch) (8EU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171000",
+        "nomenclature": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "spec": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170901",
+        "nomenclature": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam White",
+        "spec": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam White",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000023460",
+        "nomenclature": "KPC_023.001.005_Metal_plug_v14",
+        "spec": "KPC_023.001.005_Metal_plug_v14",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000054155",
+        "nomenclature": "NVR_case_rubber_damper_white_v4.6",
+        "spec": "NVR_case_rubber_damper_white_v4.6",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129340",
+        "nomenclature": "[Package]_NVR_CE_FCC_white_v1",
+        "spec": "[Package]_NVR_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056415",
+        "nomenclature": "CPE Package 240*330",
+        "spec": "CPE Package 240*330",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000072219",
+        "nomenclature": "[Sticker for Package]_NVR_8ch_v1",
+        "spec": "[Sticker for Package]_NVR_8ch_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124403",
+        "nomenclature": "[Manual]_NVR_CE_GPSR_v1",
+        "spec": "[Manual]_NVR_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081296",
+        "nomenclature": "NVR_plastic_Bracket_MU_white_v5",
+        "spec": "NVR_plastic_Bracket_MU_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000101744",
+        "nomenclature": "[Sticker]_BIS_Logo",
+        "spec": "[Sticker]_BIS_Logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000085567": {
+    "productCode": "85567",
+    "specCode": "85567",
+    "productName": "Ajax NVR (8ch) (8EU) plug type G white мережевий відеореєстратор",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000071448",
+        "nomenclature": "Ajax NVR (8ch) (8EU) white (напівфабрикат)",
+        "spec": "Ajax NVR (8ch) (8EU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171000",
+        "nomenclature": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "spec": "Ajax, Монтажний комплект (NVR Vietnam white) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170901",
+        "nomenclature": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam White",
+        "spec": "Ajax, Монтажний комплект NVR Cables Kit Type G Vietnam White",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000023460",
+        "nomenclature": "KPC_023.001.005_Metal_plug_v14",
+        "spec": "KPC_023.001.005_Metal_plug_v14",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000054155",
+        "nomenclature": "NVR_case_rubber_damper_white_v4.6",
+        "spec": "NVR_case_rubber_damper_white_v4.6",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129340",
+        "nomenclature": "[Package]_NVR_CE_FCC_white_v1",
+        "spec": "[Package]_NVR_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056415",
+        "nomenclature": "CPE Package 240*330",
+        "spec": "CPE Package 240*330",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000072219",
+        "nomenclature": "[Sticker for Package]_NVR_8ch_v1",
+        "spec": "[Sticker for Package]_NVR_8ch_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124403",
+        "nomenclature": "[Manual]_NVR_CE_GPSR_v1",
+        "spec": "[Manual]_NVR_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081296",
+        "nomenclature": "NVR_plastic_Bracket_MU_white_v5",
+        "spec": "NVR_plastic_Bracket_MU_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000101744",
+        "nomenclature": "[Sticker]_BIS_Logo",
+        "spec": "[Sticker]_BIS_Logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
