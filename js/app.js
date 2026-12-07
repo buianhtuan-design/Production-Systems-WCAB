@@ -10577,3 +10577,195 @@ window.handleUpdateUserRole = async function(username, newRoleOrRoles, opts = {}
     await handleFetchUsersList();
   }
 };
+
+
+// ==========================================================================
+// HỆ THỐNG TỰ ĐỘNG PHÁT HIỆN & LÀM MỚI PHIÊN BẢN MỚI CHO TOÀN BỘ USER
+// (Đảm bảo KTV ca Ngày/Đêm, Lập Kế Hoạch & Viewer luôn chạy bản mới nhất)
+// ==========================================================================
+(function initAppVersionAutoUpdater() {
+  const CURRENT_VER = String(window.AJAX_APP_BUILD_VERSION || '2026.12.07.1400').trim();
+  const CHECK_INTERVAL_MS = 120000; // Kiểm tra mỗi 2 phút
+  const SESSION_RELOAD_KEY = 'AJAX_LAST_AUTO_RELOADED_VER';
+  let pendingNewVersion = null;
+  let autoReloadTimer = null;
+
+  function isUserBusyWithUnsavedWork() {
+    try {
+      // 1. Đang bật camera quét QR
+      if (window.ProductHistoryState && window.ProductHistoryState.isCameraScanning) return true;
+      if (window.MaterialMgmtState && window.MaterialMgmtState.isCameraScanning) return true;
+
+      // 2. Có mã QR đang nhập dở hoặc danh sách quét hàng loạt chưa lưu
+      if (window.ProductHistoryState && window.ProductHistoryState.mobileDraft) {
+        const d = window.ProductHistoryState.mobileDraft;
+        if ((d.qrCode && String(d.qrCode).trim()) || (Array.isArray(d.batchQrItems) && d.batchQrItems.length > 0)) {
+          return true;
+        }
+      }
+
+      // 3. Đang sửa trực tiếp trong bảng lịch sử
+      if (window.ProductHistoryState && Array.isArray(window.ProductHistoryState.inlineEditingRowIds) && window.ProductHistoryState.inlineEditingRowIds.length > 0) {
+        return true;
+      }
+
+      // 4. Có bản ghi trong hàng đợi Outbox chưa đẩy xong lên Cloud
+      const outboxRaw = localStorage.getItem('AJAX_PRODUCT_REPAIR_OUTBOX_V1');
+      if (outboxRaw) {
+        const parsed = JSON.parse(outboxRaw);
+        if (Array.isArray(parsed) && parsed.length > 0) return true;
+      }
+
+      // 5. Đang gõ trong ô nhập liệu
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function performHardCacheBustReload(targetVer) {
+    try {
+      if (typeof sessionStorage !== 'undefined' && targetVer) {
+        sessionStorage.setItem(SESSION_RELOAD_KEY, String(targetVer));
+      }
+    } catch (e) {}
+
+    const doReload = () => {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('_v', String(targetVer || Date.now()));
+        window.location.replace(url.toString());
+      } catch (e) {
+        window.location.reload();
+      }
+    };
+
+    if (typeof caches !== 'undefined' && typeof caches.keys === 'function') {
+      caches.keys()
+        .then(keys => Promise.all(keys.map(k => caches.delete(k))))
+        .catch(() => {})
+        .finally(doReload);
+    } else {
+      doReload();
+    }
+  }
+
+  function showUpdateBanner(remoteInfo, willAutoReload) {
+    let banner = document.getElementById('ajaxAppUpdateBanner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'ajaxAppUpdateBanner';
+      banner.style.cssText = [
+        'position: fixed',
+        'top: 10px',
+        'left: 50%',
+        'transform: translateX(-50%)',
+        'z-index: 99999',
+        'background: linear-gradient(135deg, #0284c7, #2563eb)',
+        'color: #ffffff',
+        'border: 1.5px solid #38bdf8',
+        'border-radius: 12px',
+        'padding: 0.65rem 1rem',
+        'box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6)',
+        'display: flex',
+        'flex-wrap: wrap',
+        'align-items: center',
+        'justify-content: center',
+        'gap: 0.65rem',
+        'max-width: 94vw',
+        'font-size: 0.84rem',
+        'font-weight: 700'
+      ].join(';');
+      document.body.appendChild(banner);
+    }
+
+    const verLabel = remoteInfo && remoteInfo.version ? remoteInfo.version : 'mới';
+    banner.innerHTML = `
+      <span>🚀 Đã có phiên bản mới (<strong>v${verLabel}</strong>)${willAutoReload ? ' — Tự động làm mới sau 3 giây...' : ' — Hoàn tất thao tác hiện tại rồi cập nhật!'}</span>
+      <button type="button" onclick="window.applyAppUpdateNow()" style="background: #facc15; color: #0f172a; border: none; border-radius: 8px; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 900; cursor: pointer;">
+        🔄 Cập Nhật Ngay
+      </button>
+    `;
+  }
+
+  async function checkAppVersionForUpdate() {
+    try {
+      const res = await fetch(`./app_version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res || !res.ok) return false;
+      const info = await res.json();
+      const remoteVer = info && info.version ? String(info.version).trim() : '';
+      if (!remoteVer || remoteVer === CURRENT_VER) return false;
+
+      // Chống vòng lặp reload nếu trình duyệt vừa tự reload cho chính phiên bản này
+      try {
+        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(SESSION_RELOAD_KEY) === remoteVer) {
+          return false;
+        }
+      } catch (e) {}
+
+      pendingNewVersion = info;
+      const busy = isUserBusyWithUnsavedWork();
+      if (!busy) {
+        showUpdateBanner(info, true);
+        if (!autoReloadTimer) {
+          autoReloadTimer = setTimeout(() => {
+            if (!isUserBusyWithUnsavedWork()) {
+              performHardCacheBustReload(remoteVer);
+            } else {
+              autoReloadTimer = null;
+              showUpdateBanner(info, false);
+            }
+          }, 3000);
+        }
+      } else {
+        showUpdateBanner(info, false);
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  window.applyAppUpdateNow = function() {
+    performHardCacheBustReload(pendingNewVersion ? pendingNewVersion.version : Date.now());
+  };
+  window.checkAppVersionForUpdate = checkAppVersionForUpdate;
+  window._AppVersionUpdater = { CURRENT_VER, isUserBusyWithUnsavedWork, checkAppVersionForUpdate };
+
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    setInterval(() => {
+      checkAppVersionForUpdate();
+    }, CHECK_INTERVAL_MS);
+
+    // Nếu đang có bản mới chờ (lúc nãy user đang bận) -> tự động kiểm tra lại mỗi 15 giây khi user rảnh
+    setInterval(() => {
+      if (pendingNewVersion && !autoReloadTimer && !isUserBusyWithUnsavedWork()) {
+        showUpdateBanner(pendingNewVersion, true);
+        autoReloadTimer = setTimeout(() => {
+          if (!isUserBusyWithUnsavedWork()) {
+            performHardCacheBustReload(pendingNewVersion.version);
+          } else {
+            autoReloadTimer = null;
+          }
+        }, 2500);
+      }
+    }, 15000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkAppVersionForUpdate();
+      }
+    });
+
+    window.addEventListener('online', () => {
+      checkAppVersionForUpdate();
+    });
+
+    // Kiểm tra lần đầu sau khi tải trang 8 giây
+    setTimeout(() => {
+      checkAppVersionForUpdate();
+    }, 8000);
+  }
+})();
