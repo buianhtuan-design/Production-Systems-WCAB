@@ -339227,6 +339227,168 @@
       }
     ]
   },
+  "80171": {
+    "productCode": "80171",
+    "specCode": "80171",
+    "productName": "Ajax, MP.002.MBR.001v0_868 Mhz_U_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000034379",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000133554",
+        "nomenclature": "[Sticker][4b]_MPJ_U_QR_white_v1",
+        "spec": "[Sticker][4b]_MPJ_U_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000080171": {
+    "productCode": "80171",
+    "specCode": "80171",
+    "productName": "Ajax, MP.002.MBR.001v0_868 Mhz_U_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000034379",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000133554",
+        "nomenclature": "[Sticker][4b]_MPJ_U_QR_white_v1",
+        "spec": "[Sticker][4b]_MPJ_U_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "85660": {
+    "productCode": "85660",
+    "specCode": "85660",
+    "productName": "Ajax, LeaksProtect_v8_LPJ_9AU_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029470",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056995",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000085660": {
+    "productCode": "85660",
+    "specCode": "85660",
+    "productName": "Ajax, LeaksProtect_v8_LPJ_9AU_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029470",
+        "nomenclature": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "spec": "Ajax, LeaksProtect_v8 (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056995",
+        "nomenclature": "[Sticker][4b]_LPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_LPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "80361": {
+    "productCode": "80361",
+    "specCode": "80361",
+    "productName": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_U_8EU_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000031935",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus_DIP2",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000133560",
+        "nomenclature": "[Sticker][4b]_CPJ_U_QR_white_v1",
+        "spec": "[Sticker][4b]_CPJ_U_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000080361": {
+    "productCode": "80361",
+    "specCode": "80361",
+    "productName": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_U_8EU_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000031935",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus_DIP2",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000133560",
+        "nomenclature": "[Sticker][4b]_CPJ_U_QR_white_v1",
+        "spec": "[Sticker][4b]_CPJ_U_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
