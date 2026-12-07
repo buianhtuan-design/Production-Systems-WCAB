@@ -341315,6 +341315,42 @@
       }
     ]
   },
+  "84712": {
+    "productCode": "84712",
+    "specCode": "84712",
+    "productName": "Ajax LeaksProtect (9NA) white датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000029472",
+        "nomenclature": "Ajax LeaksProtect (9NA) white (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (9NA) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084712": {
+    "productCode": "84712",
+    "specCode": "84712",
+    "productName": "Ajax LeaksProtect (9NA) white датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000029472",
+        "nomenclature": "Ajax LeaksProtect (9NA) white (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (9NA) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
