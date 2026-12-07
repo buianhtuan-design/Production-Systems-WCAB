@@ -219,7 +219,15 @@ window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutator
         return { ok: true, skipped: true, data: list };
       }
 
-      const jsonStr = JSON.stringify(updatedList, null, 2);
+      const isRepairHistoryFile = String(apiUrl || '').includes('product_repair_history');
+      const isExplicitDelete = /\[delete/i.test(String(commitMsg || ''));
+      if (isRepairHistoryFile && !isExplicitDelete && list.length > 50 && updatedList.length < list.length - 50) {
+        console.error(`[CloudSync] Safety abort on ${apiUrl}: refusing unexpected shrink (${list.length} -> ${updatedList.length}) on non-delete commit "${commitMsg}".`);
+        return { ok: false, error: 'Safety abort: unexpected repair history shrink prevented' };
+      }
+
+      // Dùng compact JSON cho product_repair_history.json để giảm ~46% dung lượng, giữ file dưới ngưỡng 1MB của GitHub Contents API
+      const jsonStr = isRepairHistoryFile ? JSON.stringify(updatedList) : JSON.stringify(updatedList, null, 2);
       const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
 
       const putRes = await fetch(apiUrl, {

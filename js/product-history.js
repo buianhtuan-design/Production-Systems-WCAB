@@ -972,6 +972,25 @@
     }
   }
 
+  let _cachedRepairArchiveRecords = null;
+  let _archiveFetchAttempted = false;
+
+  async function loadRepairArchiveOnce() {
+    if (_archiveFetchAttempted) return _cachedRepairArchiveRecords || [];
+    _archiveFetchAttempted = true;
+    try {
+      const res = await fetch('./product_repair_history_archive.json?v=20261207_arch1', { cache: 'no-store' });
+      if (res && res.ok) {
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) {
+          _cachedRepairArchiveRecords = parsed;
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return [];
+  }
+
   function mergeRepairRecordsAuthoritative(localApiRecords, ghApiRecords, deletedSet) {
     const map = new Map();
     const minCloudImportMs = Date.parse(CLOUD_IMPORT_MIN_ISO);
@@ -993,6 +1012,11 @@
           scannedAt: cleanRec.scannedAt || existing.scannedAt || existing.createdAt || ''
         });
       }
+    }
+
+    // Lớp nền bảo vệ lịch sử chỉ đọc (product_repair_history_archive.json) — miễn nhiễm với trình duyệt cache cũ
+    if (Array.isArray(_cachedRepairArchiveRecords)) {
+      _cachedRepairArchiveRecords.forEach(upsert);
     }
 
     if (Array.isArray(localApiRecords)) {
@@ -1028,6 +1052,8 @@
 
   async function loadProductRepairHistory(silent = false) {
     _lastProductRepairPullAt = Date.now();
+    // Nạp lớp lưu trữ lịch sử chỉ đọc (1 lần/phiên) để bảo vệ dữ liệu các ngày trước
+    await loadRepairArchiveOnce();
     // Tự động đẩy lại các bản ghi KTV còn tồn trong Outbox lên Cloud trước khi kéo bản mới nhất
     await flushPendingRepairOutbox();
     await loadRepairDeleteRequests();
