@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-07 09:15:34",
-  "version": 20261207091534,
+  "timestamp": "2026-12-07 09:17:27",
+  "version": 20261207091727,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6402,6 +6402,19 @@
       "qty": "2925",
       "detectedQty": "31",
       "defectPct": "1.06%"
+    },
+    {
+      "date": "07.12.2026",
+      "unblockDate": "",
+      "device": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_плата с компонентами",
+      "area": "QC SMT/DIP",
+      "cl": "Y9",
+      "generator": "SMT",
+      "responsible": "[VTP] Workcell UEA-SMT-Team 1 B",
+      "nonConformance": "Missing component U3/Mất linh kiện U3",
+      "qty": "153",
+      "detectedQty": "7",
+      "defectPct": "4.80%"
     }
   ],
   "summary": {
