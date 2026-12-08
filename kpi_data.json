@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 14:05:00",
-  "version": 20261208140500,
+  "timestamp": "2026-12-08 14:06:14",
+  "version": 20261208140614,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6333,7 +6333,7 @@
       "cl": "",
       "generator": "Assembly",
       "responsible": "[VTP] Workcell B-Assembly-Team 1 A",
-      "nonConformance": "Using the wrong front cover of MCO phod (8EU) WL  for MCO (8EU) ,front cover of MCO phod (8EU) WL dont have logo ajax",
+      "nonConformance": "Using the wrong front cover of MCO phod (8EU) WL  for MCO (8EU) ,front cover of MCO phod (8EU) WL dont have logo ajax\nUnblocking plan: 10/Dec/2026",
       "qty": "4357",
       "detectedQty": "25",
       "defectPct": "4.80%"
