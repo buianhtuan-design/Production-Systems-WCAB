@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:37:51",
-  "version": 20261208103751,
+  "timestamp": "2026-12-08 10:40:01",
+  "version": 20261208104001,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6324,6 +6324,19 @@
       "qty": "4357",
       "detectedQty": "25",
       "defectPct": "4.80%"
+    },
+    {
+      "date": "01.12.2026",
+      "unblockDate": "07.12.2026",
+      "device": "",
+      "area": "",
+      "cl": "",
+      "generator": "",
+      "responsible": "",
+      "nonConformance": "",
+      "qty": "1149",
+      "detectedQty": "",
+      "defectPct": ""
     }
   ],
   "summary": {
