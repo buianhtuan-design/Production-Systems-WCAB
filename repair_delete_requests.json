@@ -1,5 +1,21 @@
 [
   {
+    "id": "DEL_REQ_1796743360039",
+    "recordId": "PRH_1796743294065_0",
+    "qrCode": "31ab4f56131",
+    "model": "Ajax StreetSiren white EU (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "line": "Line 2D",
+    "workcell": "WCA",
+    "defectDesc": "hở nút",
+    "result": "OK",
+    "requester": "Bùi Minh Hiếu",
+    "reason": "chưa chọn thị trường",
+    "status": "PENDING",
+    "createdAt": "2026-12-08T15:22:40.039Z",
+    "timestamp": "2026-12-08 22:22:40"
+  },
+  {
     "id": "DEL_REQ_1796743357791",
     "recordId": "PRH_1796743294065_0",
     "qrCode": "31ab4f56131",
