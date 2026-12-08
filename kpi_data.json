@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:57:05",
-  "version": 20261208105705,
+  "timestamp": "2026-12-08 11:04:26",
+  "version": 20261208110426,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6341,7 +6341,7 @@
     {
       "date": "01.12.2026",
       "unblockDate": "07.12.2026",
-      "device": "",
+      "device": "Ajax BulletCam (8 Mp/4 mm) ASP black",
       "area": "",
       "cl": "",
       "generator": "",
@@ -6359,7 +6359,7 @@
       "cl": "",
       "generator": "Calibration",
       "responsible": "Workcell Fire",
-      "nonConformance": "There are calibration issues with the new smoke channel.",
+      "nonConformance": "There are calibration issues with the new smoke channel.\n* Estimate unblock time: Dec 11, 2026",
       "qty": "66177",
       "detectedQty": "",
       "defectPct": ""

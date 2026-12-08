@@ -343745,6 +343745,1086 @@
       }
     ]
   },
+  "76882": {
+    "productCode": "76882",
+    "specCode": "76882",
+    "productName": "Ajax, AFM.H10.868.001v0_плата з компонентами",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000173940",
+        "nomenclature": "PCB AFM.H10.868.001v0",
+        "spec": "PCB AFM.H10.868.001v0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007993",
+        "nomenclature": "Capacitor GRM155R71E104KE14D",
+        "spec": "Capacitor GRM155R71E104KE14D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007792",
+        "nomenclature": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140457",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140458",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000055322",
+        "nomenclature": "Capacitor GJM1555C1H150FB01D",
+        "spec": "Capacitor GJM1555C1H150FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000170101",
+        "nomenclature": "GJM1555C1H1R2WB01D Ceramic Capacitor",
+        "spec": "GJM1555C1H1R2WB01D Ceramic Capacitor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000043698",
+        "nomenclature": "Microchip SI4463-C2A-GMR",
+        "spec": "Microchip SI4463-C2A-GMR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000096209",
+        "nomenclature": "Ferrite balls BLM15HG102SN1D",
+        "spec": "Ferrite balls BLM15HG102SN1D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140460",
+        "nomenclature": "Inductor LQW15AN20NG00D",
+        "spec": "Inductor LQW15AN20NG00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140461",
+        "nomenclature": "Inductor LQW15AWR12J80D",
+        "spec": "Inductor LQW15AWR12J80D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000053741",
+        "nomenclature": "Inductor LQW15AN3N9B00D",
+        "spec": "Inductor LQW15AN3N9B00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140462",
+        "nomenclature": "Inductor LQW18ANR22G00D",
+        "spec": "Inductor LQW18ANR22G00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140464",
+        "nomenclature": "Inductor LQG15HS18NG02D",
+        "spec": "Inductor LQG15HS18NG02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162218",
+        "nomenclature": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "spec": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000076882": {
+    "productCode": "76882",
+    "specCode": "76882",
+    "productName": "Ajax, AFM.H10.868.001v0_плата з компонентами",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000173940",
+        "nomenclature": "PCB AFM.H10.868.001v0",
+        "spec": "PCB AFM.H10.868.001v0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007993",
+        "nomenclature": "Capacitor GRM155R71E104KE14D",
+        "spec": "Capacitor GRM155R71E104KE14D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007792",
+        "nomenclature": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140457",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140458",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000055322",
+        "nomenclature": "Capacitor GJM1555C1H150FB01D",
+        "spec": "Capacitor GJM1555C1H150FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000170101",
+        "nomenclature": "GJM1555C1H1R2WB01D Ceramic Capacitor",
+        "spec": "GJM1555C1H1R2WB01D Ceramic Capacitor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000043698",
+        "nomenclature": "Microchip SI4463-C2A-GMR",
+        "spec": "Microchip SI4463-C2A-GMR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000096209",
+        "nomenclature": "Ferrite balls BLM15HG102SN1D",
+        "spec": "Ferrite balls BLM15HG102SN1D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140460",
+        "nomenclature": "Inductor LQW15AN20NG00D",
+        "spec": "Inductor LQW15AN20NG00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140461",
+        "nomenclature": "Inductor LQW15AWR12J80D",
+        "spec": "Inductor LQW15AWR12J80D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000053741",
+        "nomenclature": "Inductor LQW15AN3N9B00D",
+        "spec": "Inductor LQW15AN3N9B00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140462",
+        "nomenclature": "Inductor LQW18ANR22G00D",
+        "spec": "Inductor LQW18ANR22G00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140464",
+        "nomenclature": "Inductor LQG15HS18NG02D",
+        "spec": "Inductor LQG15HS18NG02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162218",
+        "nomenclature": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "spec": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "76883": {
+    "productCode": "76883",
+    "specCode": "76883",
+    "productName": "Ajax AFM.H10.868 (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000179167",
+        "nomenclature": "Ajax, AFM.H10.868.001v0_плата з компонентами",
+        "spec": "Ajax, AFM.H10.868.001v0_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000076883": {
+    "productCode": "76883",
+    "specCode": "76883",
+    "productName": "Ajax AFM.H10.868 (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000179167",
+        "nomenclature": "Ajax, AFM.H10.868.001v0_плата з компонентами",
+        "spec": "Ajax, AFM.H10.868.001v0_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "76886": {
+    "productCode": "76886",
+    "specCode": "76886",
+    "productName": "Ajax AFM.H10.915 (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000179040",
+        "nomenclature": "Ajax, AFM.H10.915.001v0_плата з компонентами",
+        "spec": "Ajax, AFM.H10.915.001v0_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000076886": {
+    "productCode": "76886",
+    "specCode": "76886",
+    "productName": "Ajax AFM.H10.915 (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000179040",
+        "nomenclature": "Ajax, AFM.H10.915.001v0_плата з компонентами",
+        "spec": "Ajax, AFM.H10.915.001v0_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "76880": {
+    "productCode": "76880",
+    "specCode": "76880",
+    "productName": "Ajax AFM.D10.915 (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000179034",
+        "nomenclature": "Ajax, AFM.D10.915.001v0_плата з компонентами",
+        "spec": "Ajax, AFM.D10.915.001v0_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000076880": {
+    "productCode": "76880",
+    "specCode": "76880",
+    "productName": "Ajax AFM.D10.915 (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000179034",
+        "nomenclature": "Ajax, AFM.D10.915.001v0_плата з компонентами",
+        "spec": "Ajax, AFM.D10.915.001v0_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "76879": {
+    "productCode": "76879",
+    "specCode": "76879",
+    "productName": "Ajax, AFM.D10.915.001v0_плата з компонентами",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000171821",
+        "nomenclature": "PCB AFM.D10.915.001v0",
+        "spec": "PCB AFM.D10.915.001v0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007993",
+        "nomenclature": "Capacitor GRM155R71E104KE14D",
+        "spec": "Capacitor GRM155R71E104KE14D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007792",
+        "nomenclature": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140457",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140458",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000085570",
+        "nomenclature": "Capacitor GJM1555C1H4R7BB01D",
+        "spec": "Capacitor GJM1555C1H4R7BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000043698",
+        "nomenclature": "Microchip SI4463-C2A-GMR",
+        "spec": "Microchip SI4463-C2A-GMR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000096209",
+        "nomenclature": "Ferrite balls BLM15HG102SN1D",
+        "spec": "Ferrite balls BLM15HG102SN1D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000035496",
+        "nomenclature": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "spec": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000069787",
+        "nomenclature": "Inductor LQW15ANR10J00D",
+        "spec": "Inductor LQW15ANR10J00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010731",
+        "nomenclature": "Inductor LQW15AN3N3C80D",
+        "spec": "Inductor LQW15AN3N3C80D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019560",
+        "nomenclature": "Inductor LQW15AN22NJ00D",
+        "spec": "Inductor LQW15AN22NJ00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140464",
+        "nomenclature": "Inductor LQG15HS18NG02D",
+        "spec": "Inductor LQG15HS18NG02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162218",
+        "nomenclature": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "spec": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000076879": {
+    "productCode": "76879",
+    "specCode": "76879",
+    "productName": "Ajax, AFM.D10.915.001v0_плата з компонентами",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000171821",
+        "nomenclature": "PCB AFM.D10.915.001v0",
+        "spec": "PCB AFM.D10.915.001v0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007993",
+        "nomenclature": "Capacitor GRM155R71E104KE14D",
+        "spec": "Capacitor GRM155R71E104KE14D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007792",
+        "nomenclature": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140457",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140458",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000085570",
+        "nomenclature": "Capacitor GJM1555C1H4R7BB01D",
+        "spec": "Capacitor GJM1555C1H4R7BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000043698",
+        "nomenclature": "Microchip SI4463-C2A-GMR",
+        "spec": "Microchip SI4463-C2A-GMR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000096209",
+        "nomenclature": "Ferrite balls BLM15HG102SN1D",
+        "spec": "Ferrite balls BLM15HG102SN1D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000035496",
+        "nomenclature": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "spec": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000069787",
+        "nomenclature": "Inductor LQW15ANR10J00D",
+        "spec": "Inductor LQW15ANR10J00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010731",
+        "nomenclature": "Inductor LQW15AN3N3C80D",
+        "spec": "Inductor LQW15AN3N3C80D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019560",
+        "nomenclature": "Inductor LQW15AN22NJ00D",
+        "spec": "Inductor LQW15AN22NJ00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140464",
+        "nomenclature": "Inductor LQG15HS18NG02D",
+        "spec": "Inductor LQG15HS18NG02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162218",
+        "nomenclature": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "spec": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "76885": {
+    "productCode": "76885",
+    "specCode": "76885",
+    "productName": "Ajax, AFM.H10.915.001v0_плата з компонентами",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000173939",
+        "nomenclature": "PCB AFM.H10.915.001v0",
+        "spec": "PCB AFM.H10.915.001v0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007993",
+        "nomenclature": "Capacitor GRM155R71E104KE14D",
+        "spec": "Capacitor GRM155R71E104KE14D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007792",
+        "nomenclature": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140457",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140458",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000085570",
+        "nomenclature": "Capacitor GJM1555C1H4R7BB01D",
+        "spec": "Capacitor GJM1555C1H4R7BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000043698",
+        "nomenclature": "Microchip SI4463-C2A-GMR",
+        "spec": "Microchip SI4463-C2A-GMR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000096209",
+        "nomenclature": "Ferrite balls BLM15HG102SN1D",
+        "spec": "Ferrite balls BLM15HG102SN1D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000035496",
+        "nomenclature": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "spec": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000069787",
+        "nomenclature": "Inductor LQW15ANR10J00D",
+        "spec": "Inductor LQW15ANR10J00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010731",
+        "nomenclature": "Inductor LQW15AN3N3C80D",
+        "spec": "Inductor LQW15AN3N3C80D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019560",
+        "nomenclature": "Inductor LQW15AN22NJ00D",
+        "spec": "Inductor LQW15AN22NJ00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140464",
+        "nomenclature": "Inductor LQG15HS18NG02D",
+        "spec": "Inductor LQG15HS18NG02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162218",
+        "nomenclature": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "spec": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000076885": {
+    "productCode": "76885",
+    "specCode": "76885",
+    "productName": "Ajax, AFM.H10.915.001v0_плата з компонентами",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000173939",
+        "nomenclature": "PCB AFM.H10.915.001v0",
+        "spec": "PCB AFM.H10.915.001v0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007993",
+        "nomenclature": "Capacitor GRM155R71E104KE14D",
+        "spec": "Capacitor GRM155R71E104KE14D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007792",
+        "nomenclature": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 6,3V X5R 20% 0402 CL05A225MQ5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140457",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H330FB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140458",
+        "nomenclature": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "spec": "Multilayer Ceramic Capacitor GJM1555C1H3R0BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000085570",
+        "nomenclature": "Capacitor GJM1555C1H4R7BB01D",
+        "spec": "Capacitor GJM1555C1H4R7BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000043698",
+        "nomenclature": "Microchip SI4463-C2A-GMR",
+        "spec": "Microchip SI4463-C2A-GMR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000096209",
+        "nomenclature": "Ferrite balls BLM15HG102SN1D",
+        "spec": "Ferrite balls BLM15HG102SN1D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000035496",
+        "nomenclature": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "spec": "18nH 2% 0402 Murata LQW15AN18NG00D Wirewound Inductor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000069787",
+        "nomenclature": "Inductor LQW15ANR10J00D",
+        "spec": "Inductor LQW15ANR10J00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010731",
+        "nomenclature": "Inductor LQW15AN3N3C80D",
+        "spec": "Inductor LQW15AN3N3C80D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019560",
+        "nomenclature": "Inductor LQW15AN22NJ00D",
+        "spec": "Inductor LQW15AN22NJ00D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000140464",
+        "nomenclature": "Inductor LQG15HS18NG02D",
+        "spec": "Inductor LQG15HS18NG02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162218",
+        "nomenclature": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "spec": "R2520-30.000-10-F-1010-TR-NS3 SMD Crystals 30MHz 10ppm 10pF -10C +60C Raltron RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
