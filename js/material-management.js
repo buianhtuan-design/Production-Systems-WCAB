@@ -1045,6 +1045,37 @@
     const matMap = ensureMaterialIndex();
     const total1CMaterials = matMap.size;
     const totalBomModels = Object.keys(window.BOM_MASTER_DATA || {}).length;
+
+    const isPlanEval = MaterialMgmtState.activeSubFunc === 'plan_eval';
+    const activeSubBtnStyle = 'background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);';
+    const inactiveSubBtnStyle = 'background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.45);';
+    const subTabBarHtml = `
+      <!-- THANH SUB-TAB CHỨC NĂNG QUẢN LÝ NGUYÊN VẬT LIỆU -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 0.85rem 1.15rem; margin-bottom: 1rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+          <button type="button" onclick="window.setMatSubFunc('lookup')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${!isPlanEval ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>🔍</span> 1. Tra cứu Nguyên Vật Liệu
+          </button>
+          <button type="button" onclick="window.setMatSubFunc('plan_eval')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isPlanEval ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>📊</span> 2. Đánh Giá Kế Hoạch Sản Xuất
+          </button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-size: 0.76rem; color: #94a3b8;">
+          <span style="background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;">
+            📦 ${formatNumber(total1CMaterials)} mã 1C
+          </span>
+          <span style="background: rgba(59,130,246,0.14); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;">
+            📋 ${formatNumber(totalBomModels)} BOM-Plan
+          </span>
+        </div>
+      </div>
+    `;
+
+    if (isPlanEval && typeof window.renderMaterialPlanEvalSection === 'function') {
+      container.innerHTML = window.renderMaterialPlanEvalSection(subTabBarHtml);
+      return;
+    }
+
     const selectedEntry = MaterialMgmtState.selectedCode ? matMap.get(MaterialMgmtState.selectedCode) : null;
 
     // Gợi ý tìm kiếm khi đang nhập mà chưa khớp chính xác (hoặc người dùng gõ tên)
@@ -1438,22 +1469,7 @@
 
     container.innerHTML = `
       <div style="max-width: 1440px; margin: 0 auto; padding: 0.25rem 0 2rem 0;">
-        <!-- THANH SUB-TAB CHỨC NĂNG QUẢN LÝ NGUYÊN VẬT LIỆU -->
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 0.85rem 1.15rem; margin-bottom: 1rem;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
-            <button type="button" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);">
-              <span>🔍</span> 1. Tra cứu Nguyên Vật Liệu
-            </button>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-size: 0.76rem; color: #94a3b8;">
-            <span style="background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;">
-              📦 ${formatNumber(total1CMaterials)} mã 1C
-            </span>
-            <span style="background: rgba(59,130,246,0.14); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;">
-              📋 ${formatNumber(totalBomModels)} BOM-Plan
-            </span>
-          </div>
-        </div>
+        ${subTabBarHtml}
 
         <!-- KHỐI SCAN QR BẰNG ĐIỆN THOẠI + NHẬP MÃ TRA CỨU -->
         <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(71, 85, 105, 0.75); border-radius: 14px; padding: 1.05rem 1.15rem; margin-bottom: 1rem;">
@@ -1598,6 +1614,15 @@
   window.handleMaterialCodeScanned = handleMaterialCodeScanned;
   window.selectMaterialByCode = selectMaterialByCode;
   window.copyMaterialText = copyMaterialText;
+
+  window.setMatSubFunc = function (subFunc) {
+    const next = subFunc === 'plan_eval' ? 'plan_eval' : 'lookup';
+    if (next !== 'lookup' && MaterialMgmtState.isCameraScanning) {
+      stopMaterialCamera(false);
+    }
+    MaterialMgmtState.activeSubFunc = next;
+    renderMaterialManagementView();
+  };
 
   window.handleMatQueryInput = function (val) {
     MaterialMgmtState.query = val;

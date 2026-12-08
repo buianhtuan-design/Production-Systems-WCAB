@@ -1369,11 +1369,21 @@
                   📦
                 </div>
                 <div>
-                  <h1 style="font-size: 1.35rem; font-weight: 800; color: #f8fafc; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                  <h1 style="font-size: 1.35rem; font-weight: 800; color: #f8fafc; margin: 0; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                     KIỂM SOÁT TỒN KHO 1C THEO NGÀY (WIP CONTROL)
                     <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.725rem;">
                       SHEET INVENTORY 1C
                     </span>
+                    ${(() => {
+                      const invMeta = (typeof window.getInventory1CUpdateInfo === 'function' ? window.getInventory1CUpdateInfo() : window.INVENTORY_1C_META) || {};
+                      const disp = invMeta.displayText || '';
+                      return `
+                        <span id="wipInv1CUpdateBadge" class="badge" style="background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.45); font-size: 0.735rem; font-weight: 800; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.6rem;" title="Thời gian Update Ngày & Giờ mới nhất trên Sheet Inventory 1C (Tự động đồng bộ khi thay đổi)">
+                          <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
+                          <span id="wipInv1CUpdateText">🕒 Update 1C: ${disp ? escapeWipHtml(disp) : 'Đang kiểm tra...'}</span>
+                        </span>
+                      `;
+                    })()}
                   </h1>
                   <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.2rem 0 0 0;">
                     Lấy dữ liệu WIP từ Sheet <strong>Inventory 1C</strong> &amp; Định mức Sheet <strong>BOM</strong>: <strong>Công Đoạn</strong> • <strong>Group Model</strong> • <strong>Product Name 1C</strong> • <strong>Specification Code (0000...)</strong> • <strong>BOM Nguyên Liệu</strong> • <strong>Stock 1C</strong>

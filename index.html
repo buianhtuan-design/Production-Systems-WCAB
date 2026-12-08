@@ -311,6 +311,10 @@
           <span id="headerSyncBadge" class="live-sync-badge">
             <span class="status-dot"></span> Sẵn sàng
           </span>
+          <button type="button" id="btnGlobalFullscreen" class="btn btn-secondary" onclick="window.toggleAppGlobalFullscreen()" title="Mở rộng tối đa toàn màn hình cho tab đang xem (ẩn thanh menu trái & thanh công cụ trên)" style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.28rem 0.62rem; font-size: 0.75rem; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 7px; color: #fde047; font-weight: 800; white-space: nowrap; cursor: pointer;">
+            <span>⛶</span>
+            <span>Toàn Màn Hình</span>
+          </button>
         </div>
 
         <div class="top-nav-actions" style="display: flex; align-items: center; gap: 0.5rem;">
@@ -798,10 +802,13 @@
               <div class="section-title-wrap">
                 <div class="section-icon-badge" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35); color: #fbbf24;">👥</div>
                 <div>
-                  <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
                     <h2>1. TÌNH TRẠNG NHÂN LỰC &amp; CÂN ĐỐI CA</h2>
                     <button type="button" id="btnToggleManpowerSection" class="btn-filter-toggle" onclick="toggleManpowerSectionCollapse()" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;" title="Thu gọn / Mở rộng bảng nhân lực">
                       🔼 Thu gọn
+                    </button>
+                    <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen('#datamassManpowerSectionCard', '1. Tình Trạng Nhân Lực &amp; Cân Đối Ca')" title="Mở rộng toàn màn hình bảng Tình Trạng Nhân Lực">
+                      ⛶ Mở rộng toàn màn hình
                     </button>
                   </div>
                   <span id="datamassManpowerSubtitle" class="section-subtitle" style="display: none;"></span>
@@ -881,10 +888,13 @@
               <div class="section-title-wrap">
                 <div class="section-icon-badge" style="background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.35); color: #60a5fa;">📊</div>
                 <div>
-                  <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
                     <h2>2. KẾ HOẠCH SẢN XUẤT TỔNG THEO CÔNG ĐOẠN</h2>
                     <button type="button" id="btnToggleStageSummarySection" class="btn-filter-toggle" onclick="toggleStageSummarySectionCollapse()" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;" title="Thu gọn / Mở rộng bảng sản xuất tổng">
                       🔼 Thu gọn
+                    </button>
+                    <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen('#datamassProductionSummaryCard', 'Kế Hoạch Sản Xuất Tổng Theo Công Đoạn')" title="Mở rộng toàn màn hình bảng Kế Hoạch Sản Xuất Tổng">
+                      ⛶ Mở rộng toàn màn hình
                     </button>
                   </div>
                   <span id="datamassStageSummarySubtitle" class="section-subtitle">
@@ -936,6 +946,9 @@
                     </button>
                     <button type="button" id="btnToggleTable2Section" class="btn-filter-toggle" onclick="toggleTable2SectionCollapse()" style="font-size: 0.75rem; padding: 0.25rem 0.65rem; background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12); color: var(--text-muted);" title="Thu gọn / Mở rộng toàn bộ Bảng 2">
                       🔼 Thu gọn bảng
+                    </button>
+                    <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen('#datamassTable2SectionCard', 'Tiến Độ Sản Lượng Theo Model &amp; Công Đoạn')" title="Mở rộng toàn màn hình Bảng 2: Tiến Độ Sản Lượng Theo Model">
+                      ⛶ Mở rộng toàn màn hình
                     </button>
                   </div>
                   <span id="datamassTable2Subtitle" class="section-subtitle">
@@ -1101,6 +1114,9 @@
                     </button>
                     <button type="button" id="btnToggleReportIssueSection" class="btn-filter-toggle" onclick="toggleReportIssueSectionCollapse()" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;" title="Thu gọn / Mở rộng Mục Report Issue">
                       🔼 Thu gọn
+                    </button>
+                    <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen('#datamassReportIssueSectionCard', 'Báo Cáo Report Issue')" title="Mở rộng toàn màn hình Báo Cáo Report Issue">
+                      ⛶ Mở rộng toàn màn hình
                     </button>
                   </div>
                   <span id="datamassReportIssueSubtitle" class="section-subtitle">
@@ -2756,18 +2772,18 @@
   <script src="js/datamass-data.js?v=20261207_sync_fix_v1"></script>
   <script src="js/assembly-capacity-data.js?v=20261204_ct_models_v1"></script>
   <script src="js/hardtest-capacity-data.js?v=20261112_ht_v11"></script>
-  <script src="js/inventory-1c-data.js?v=20261207_wca_wcb_v1"></script>
+  <script src="js/inventory-1c-data.js?v=20261208_inv1c_stamp_v2"></script>
   <script src="js/bom-data.js?v=20261116_bom_v6"></script>
   <script src="js/mass-history-data.js?v=20261201_wc_v1"></script>
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
-  <script src="js/sync.js?v=20261207_sync_fix_v1"></script>
+  <script src="js/sync.js?v=20261208_inv1c_stamp_v2"></script>
   <script src="js/data.js?v=20261207_wca_wcb_v2"></script>
-  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.07.1740';</script>
-  <script src="js/app.js?v=20261207_auto_update_v6"></script>
+  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.08.2040';</script>
+  <script src="js/app.js?v=20261208_fs_sections_v1"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261204_ct_models_v1"></script>
-  <script src="js/wip-control.js?v=20261207_wca_wcb_fix_v6"></script>
+  <script src="js/wip-control.js?v=20261208_inv1c_stamp_v2"></script>
   <script src="js/clips-all-plan.js?v=20261103_clips_nov_v1"></script>
   <script src="js/kpi-data.js?v=20261116_kpi_v7"></script>
   <script src="js/kpi-result.js?v=20261116_prod_adj_v1"></script>
@@ -2775,11 +2791,13 @@
   <script src="js/report-issue.js?v=20261201_wc_v2"></script>
   <script src="js/prod-history.js?v=20261107_prod_hist_v1"></script>
   <script src="js/plan-fact-check.js?v=20261115_adj_v3"></script>
-  <script src="js/assembly-adjustment.js?v=20261202_multi_role_v1"></script>
+  <script src="js/assembly-adjustment.js?v=20261208_fs_sections_v1"></script>
   <script src="js/jsQR.min.js?v=20261201_v1"></script>
   <script src="js/zxing.min.js?v=20261201_v1"></script>
   <script src="js/product-history.js?v=20261207_archive_shield_v8"></script>
-  <script src="js/material-management.js?v=20261207_multi_input_v4"></script>
+  <script src="js/material-management.js?v=20261208_plan_eval_v2"></script>
+  <script src="js/material-plan-eval.js?v=20261208_multi_wh_v4"></script>
+  <script src="js/global-fullscreen.js?v=20261208_fs_sections_v1"></script>
   <script src="js/user-guide.js?v=20261207_user_guide_v2"></script>
 
   <!-- ======================================================== -->

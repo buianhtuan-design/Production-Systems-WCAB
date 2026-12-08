@@ -236,10 +236,40 @@ def fetch_and_parse_inventory_1c(ctx):
     total_stock_all = 0.0
     final_bal_idx = 6  # Cột Final balance chuẩn trong sheet Inventory 1C (cột G, 0-indexed = 6)
     code_idx = 2       # Cột Code trong sheet Inventory 1C (cột C, 0-indexed = 2)
+    sheet_update_date_raw = ''
+    sheet_update_time_raw = ''
 
     for r in reader:
         if not r:
             continue
+        col0_check = r[0].strip() if len(r) > 0 else ''
+        # Nhận diện dòng thời gian cập nhật của Sheet Inventory 1C: ['Update:', '12/8/2026', '', 'Time', '3:12:00 AM']
+        if col0_check.lower().startswith('update'):
+            if len(r) > 1 and r[1].strip():
+                sheet_update_date_raw = r[1].strip()
+            for idx_c, cell_v in enumerate(r):
+                if cell_v.strip().lower().startswith('time'):
+                    for nxt in r[idx_c + 1:]:
+                        if nxt.strip():
+                            sheet_update_time_raw = nxt.strip()
+                            break
+                    break
+            if not sheet_update_time_raw and len(r) > 4 and r[4].strip():
+                sheet_update_time_raw = r[4].strip()
+            continue
+
+        # Bỏ qua dòng tiêu đề phụ 'Warehouse' / 'Nomenclature'
+        if col0_check.lower() in ('warehouse', 'nomenclature'):
+            lower_row_chk = [c.strip().lower() for c in r]
+            if any('final balance' in c for c in lower_row_chk):
+                for i, c in enumerate(r):
+                    c_low = c.strip().lower()
+                    if 'final balance' in c_low:
+                        final_bal_idx = i
+                    elif c_low.startswith('code'):
+                        code_idx = i
+            continue
+
         # Tự động nhận diện cột Final balance và Code từ hàng tiêu đề
         lower_row = [c.strip().lower() for c in r]
         if any('final balance' in c for c in lower_row):
@@ -387,15 +417,68 @@ def fetch_and_parse_inventory_1c(ctx):
         if k not in combined_master_map:
             combined_master_map[k] = v
 
+    # Chuẩn hóa Ngày & Giờ cập nhật từ dòng 1 của Sheet Inventory 1C (VD: '12/8/2026' + '9:08:16 PM' -> '08/12/2026 • 21:08:16 (9:08:16 PM)')
+    sheet_update_date_vn = sheet_update_date_raw
+    if sheet_update_date_raw and '/' in sheet_update_date_raw:
+        d_parts = [p.strip() for p in sheet_update_date_raw.split('/')]
+        if len(d_parts) == 3 and all(p.isdigit() for p in d_parts):
+            p0, p1, p2 = int(d_parts[0]), int(d_parts[1]), int(d_parts[2])
+            if p2 < 100:
+                p2 += 2000
+            # Sheet Google sử dụng định dạng M/D/YYYY (12/8/2026 = ngày 08 tháng 12 năm 2026)
+            if p0 <= 12:
+                sheet_update_date_vn = f"{p1:02d}/{p0:02d}/{p2:04d}"
+            else:
+                sheet_update_date_vn = f"{p0:02d}/{p1:02d}/{p2:04d}"
+
+    sheet_update_time_24 = sheet_update_time_raw
+    if sheet_update_time_raw:
+        for fmt in ('%I:%M:%S %p', '%I:%M %p', '%H:%M:%S', '%H:%M'):
+            try:
+                parsed_t = time.strptime(sheet_update_time_raw.upper(), fmt)
+                sheet_update_time_24 = time.strftime('%H:%M:%S', parsed_t)
+                break
+            except Exception:
+                pass
+
+    sheet_update_stamp = f"{sheet_update_date_raw}|{sheet_update_time_raw}".strip('|')
+    if sheet_update_date_vn and sheet_update_time_raw:
+        if sheet_update_time_24 and sheet_update_time_24 != sheet_update_time_raw:
+            sheet_update_display = f"{sheet_update_date_vn} • {sheet_update_time_24} ({sheet_update_time_raw})"
+        else:
+            sheet_update_display = f"{sheet_update_date_vn} • {sheet_update_time_raw}"
+    else:
+        sheet_update_display = sheet_update_date_vn or sheet_update_time_raw or ''
+
+    synced_now = time.strftime('%Y-%m-%d %H:%M:%S')
+    inv_meta = {
+        'updateDate': sheet_update_date_vn,
+        'updateDateRaw': sheet_update_date_raw,
+        'updateTime': sheet_update_time_raw,
+        'updateTime24': sheet_update_time_24,
+        'updateStamp': sheet_update_stamp,
+        'displayText': sheet_update_display,
+        'totalItems': len(inv_by_nomen),
+        'totalStock': round(total_stock_all, 2),
+        'lastSyncedAt': synced_now
+    }
+
     return {
         'items': combined_master_map,
+        'meta': inv_meta,
         'byNomen': inv_by_nomen,
         'byCode': inv_by_code,
         'allNomens': list(all_nomens),
         'totalItems': len(inv_by_nomen),
         'totalCodes': len(inv_by_code),
         'totalStock': round(total_stock_all, 2),
-        'lastUpdated': time.strftime('%Y-%m-%d %H:%M:%S')
+        'sheetUpdateDate': sheet_update_date_vn,
+        'sheetUpdateDateRaw': sheet_update_date_raw,
+        'sheetUpdateTime': sheet_update_time_raw,
+        'sheetUpdateTime24': sheet_update_time_24,
+        'sheetUpdateStamp': sheet_update_stamp,
+        'sheetUpdateDisplay': sheet_update_display,
+        'lastUpdated': synced_now
     }
 
 def _parse_history_csv_rows(content, default_factory, history_source):
@@ -1435,9 +1518,10 @@ def sync_datamass(push_github=True):
             with open(INVENTORY_1C_JSON_FILE, 'w', encoding='utf-8') as inv_f:
                 json.dump(inventory_1c_data, inv_f, indent=2, ensure_ascii=False)
             with open(INVENTORY_1C_JS_FILE, 'w', encoding='utf-8') as inv_js:
-                inv_js.write('// Tự động sinh từ Google Sheet Inventory 1C - Cập nhật đầu ngày làm việc\n')
+                inv_js.write('// Tự động sinh từ Google Sheet Inventory 1C - Cập nhật theo thời gian thực\n')
+                inv_js.write('window.INVENTORY_1C_META = ' + json.dumps(inventory_1c_data.get('meta', {}), ensure_ascii=False) + ';\n')
                 inv_js.write('window.INVENTORY_1C_MASTER_DATA = ' + json.dumps(inventory_1c_data['items'], ensure_ascii=False) + ';\n')
-            print(f"✅ Đã đồng bộ Sheet Inventory 1C: {inventory_1c_data['totalItems']} mặt hàng ({inventory_1c_data['totalStock']:,.0f} pcs)")
+            print(f"✅ Đã đồng bộ Sheet Inventory 1C: {inventory_1c_data['totalItems']} mặt hàng ({inventory_1c_data['totalStock']:,.0f} pcs) [Update: {inventory_1c_data.get('sheetUpdateDisplay', '')}]")
     except Exception as ie:
         print(f"⚠️ Không thể tải Sheet Inventory 1C: {ie}")
         if os.path.exists(INVENTORY_1C_JSON_FILE):
@@ -2201,6 +2285,10 @@ def sync_datamass(push_github=True):
         'weeks_count': len(weeks),
         'inventory_items_count': inventory_1c_data['totalItems'] if inventory_1c_data else 0,
         'inventory_total_stock': inventory_1c_data['totalStock'] if inventory_1c_data else 0,
+        'inventory_update_date': inventory_1c_data.get('sheetUpdateDate', '') if inventory_1c_data else '',
+        'inventory_update_time': inventory_1c_data.get('sheetUpdateTime', '') if inventory_1c_data else '',
+        'inventory_update_stamp': inventory_1c_data.get('sheetUpdateStamp', '') if inventory_1c_data else '',
+        'inventory_update_display': inventory_1c_data.get('sheetUpdateDisplay', '') if inventory_1c_data else '',
         'mass_history_count': len(mass_history_data),
         'hardtest_items_count': hardtest_capacity_data.get('totalItems', 0)
     }

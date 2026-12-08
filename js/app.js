@@ -5940,6 +5940,9 @@ window.renderManpowerLoadingPlanChart = function(schedule, stagesForManpower, is
             <button type="button" class="btn-filter-toggle is-collapsed" onclick="window.handleToggleManpowerChartCollapse()" title="Mở rộng biểu đồ Loading Plan" style="font-size: 0.76rem; padding: 0.35rem 0.75rem;">
               🔽 Mở rộng
             </button>
+            <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen(this, 'Biểu Đồ Tỉ Lệ Loading Plan Nhân Lực')" title="Mở rộng toàn màn hình Biểu Đồ Loading Plan">
+              ⛶ Mở rộng toàn màn hình
+            </button>
           </div>
         </div>
       </div>
@@ -6262,6 +6265,9 @@ window.renderManpowerLoadingPlanChart = function(schedule, stagesForManpower, is
               <span class="manpower-chart-formula-badge">
                 📐 Loading Plan (%) = 👷 Kế Hoạch Cần ÷ 👥 Nhân Lực Có × 100%
               </span>
+              <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen(this, 'Biểu Đồ Tỉ Lệ Loading Plan Nhân Lực')" title="Mở rộng toàn màn hình Biểu Đồ Loading Plan">
+                ⛶ Mở rộng toàn màn hình
+              </button>
             </div>
             <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.2rem;">
               Đang xem công đoạn: <strong style="color: #38bdf8;">${stageCleanLabel}</strong> • Đơn vị: <strong>Lượt người</strong> &amp; <strong>% Tải Kế Hoạch</strong>

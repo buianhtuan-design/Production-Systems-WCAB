@@ -41,6 +41,7 @@ window.SyncService = {
       this.startAutoSync();
     }
     this.startStatusWatcher();
+    this.startInventory1CStampWatcher();
   },
 
   loadConfig() {
@@ -270,6 +271,15 @@ window.SyncService = {
         const pfcTab = document.getElementById('tab-plan-fact-check');
         if (pfcTab && pfcTab.classList.contains('active')) window.renderPlanFactCheckView('planFactCheckContainer');
       }
+      if (window._MaterialMgmtHelpers && typeof window._MaterialMgmtHelpers.ensureMaterialIndex === 'function') {
+        window._MaterialMgmtHelpers.ensureMaterialIndex(true);
+      }
+      if (typeof window.renderMaterialManagementView === 'function') {
+        const matTab = document.getElementById('tab-material-mgmt');
+        if (matTab && matTab.classList.contains('active')) {
+          window.renderMaterialManagementView('materialManagementContainer');
+        }
+      }
 
       if (winY > 0 || winX > 0) {
         window.scrollTo(winX, winY);
@@ -278,6 +288,135 @@ window.SyncService = {
         }
       }
     } catch (e) {}
+  },
+
+  parseInventory1CHeaderCsv(csvText) {
+    if (!csvText) return null;
+    const rows = this.parseCSV(csvText);
+    if (!rows || !rows.length) return null;
+    for (let i = 0; i < Math.min(rows.length, 5); i++) {
+      const r = rows[i] || [];
+      const c0 = String(r[0] || '').trim().toLowerCase();
+      if (c0.startsWith('update')) {
+        const dateRaw = String(r[1] || '').trim();
+        let timeRaw = '';
+        for (let j = 0; j < r.length; j++) {
+          if (String(r[j] || '').trim().toLowerCase().startsWith('time')) {
+            for (let k = j + 1; k < r.length; k++) {
+              if (String(r[k] || '').trim()) {
+                timeRaw = String(r[k] || '').trim();
+                break;
+              }
+            }
+            break;
+          }
+        }
+        if (!timeRaw && r[4]) timeRaw = String(r[4] || '').trim();
+
+        let dateVn = dateRaw;
+        if (dateRaw && dateRaw.includes('/')) {
+          const parts = dateRaw.split('/').map(p => p.trim());
+          if (parts.length === 3 && parts.every(p => /^\d+$/.test(p))) {
+            let [p0, p1, p2] = parts.map(Number);
+            if (p2 < 100) p2 += 2000;
+            const pad2 = n => String(n).padStart(2, '0');
+            dateVn = p0 <= 12
+              ? `${pad2(p1)}/${pad2(p0)}/${p2}`
+              : `${pad2(p0)}/${pad2(p1)}/${p2}`;
+          }
+        }
+
+        let time24 = timeRaw;
+        const m12 = timeRaw.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)$/i);
+        if (m12) {
+          let hh = parseInt(m12[1], 10);
+          const mm = m12[2];
+          const ss = m12[3] || '00';
+          const ap = m12[4].toUpperCase();
+          if (ap === 'PM' && hh < 12) hh += 12;
+          if (ap === 'AM' && hh === 12) hh = 0;
+          time24 = `${String(hh).padStart(2, '0')}:${mm}:${ss}`;
+        }
+
+        const stamp = [dateRaw, timeRaw].filter(Boolean).join('|');
+        let displayText = '';
+        if (dateVn && timeRaw) {
+          displayText = (time24 && time24 !== timeRaw)
+            ? `${dateVn} • ${time24} (${timeRaw})`
+            : `${dateVn} • ${timeRaw}`;
+        } else {
+          displayText = dateVn || timeRaw || '';
+        }
+
+        if (!stamp && !displayText) return null;
+        return {
+          updateDate: dateVn,
+          updateDateRaw: dateRaw,
+          updateTime: timeRaw,
+          updateTime24: time24,
+          updateStamp: stamp,
+          displayText
+        };
+      }
+    }
+    return null;
+  },
+
+  updateLiveInventory1CBadgesInDom() {
+    try {
+      const info = window.getInventory1CUpdateInfo ? window.getInventory1CUpdateInfo() : null;
+      if (!info || !info.displayText || typeof document === 'undefined') return;
+      const wipBadge = document.getElementById('wipInv1CUpdateText');
+      if (wipBadge) wipBadge.textContent = `Update 1C: ${info.displayText}`;
+      const matBadge = document.getElementById('matEvalInv1CUpdateText');
+      if (matBadge) matBadge.textContent = `Update 1C: ${info.displayText}`;
+    } catch (e) {}
+  },
+
+  startInventory1CStampWatcher() {
+    const checkSheetStamp = async () => {
+      try {
+        const sid = (this.config && this.config.sheetId) || DEFAULT_CONFIG.sheetId;
+        if (!sid || typeof fetch !== 'function') return;
+        const url = `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('Inventory 1C')}&range=A1:E1&t=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res || !res.ok) return;
+        const txt = await res.text();
+        const parsed = this.parseInventory1CHeaderCsv(txt);
+        if (!parsed || !parsed.updateStamp) return;
+
+        const curMeta = window.INVENTORY_1C_META || {};
+        const prevStamp = curMeta.updateStamp || '';
+
+        if (!prevStamp) {
+          window.INVENTORY_1C_META = { ...curMeta, ...parsed };
+          this.updateLiveInventory1CBadgesInDom();
+          return;
+        }
+
+        if (parsed.updateStamp !== prevStamp && this._lastTriggeredInv1CStamp !== parsed.updateStamp) {
+          this._lastTriggeredInv1CStamp = parsed.updateStamp;
+          const isGitHubPages = typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+          console.log(`📦 [Inventory 1C Auto-Upload] Phát hiện thay đổi Ngày/Giờ Update trên Sheet Inventory 1C: ${prevStamp} -> ${parsed.updateStamp}`);
+          if (!isGitHubPages && !this.isSyncing) {
+            await this.fetchLiveData(true);
+            window.INVENTORY_1C_META = { ...(window.INVENTORY_1C_META || {}), ...parsed };
+            this.updateLiveInventory1CBadgesInDom();
+            this.refreshVisibleModulesAfterSync();
+            if (window.showToast) {
+              window.showToast('success', `📦 Phát hiện Sheet Inventory 1C cập nhật mới (${parsed.displayText})! Hệ thống đã tự động tải lên dữ liệu Tồn kho 1C mới nhất.`);
+            }
+          } else {
+            window.INVENTORY_1C_META = { ...curMeta, ...parsed };
+            this.updateLiveInventory1CBadgesInDom();
+          }
+        }
+      } catch (e) {}
+    };
+
+    setTimeout(checkSheetStamp, 1800);
+    if (this.inv1CStampTimer) clearInterval(this.inv1CStampTimer);
+    this.inv1CStampTimer = setInterval(checkSheetStamp, 30000);
   },
 
   async fetchSyncStatusMeta() {
@@ -305,30 +444,62 @@ window.SyncService = {
 
         if (stat && stat.timestamp) {
           const prev = window.LAST_PLAN_CHANGE_INFO || {};
-          const isNewer = (stat.version && stat.version > currentV) || (prev.timestamp && prev.timestamp !== stat.timestamp);
+          const curInvStamp = (window.INVENTORY_1C_META && window.INVENTORY_1C_META.updateStamp) || '';
+          const incomingInvStamp = stat.inventory_update_stamp || '';
+          const invStampChanged = Boolean(incomingInvStamp && incomingInvStamp !== curInvStamp);
+          const hadPrevInvStamp = Boolean(curInvStamp);
+
+          if (stat.inventory_update_display && (!window.INVENTORY_1C_META || !window.INVENTORY_1C_META.displayText)) {
+            window.INVENTORY_1C_META = {
+              ...(window.INVENTORY_1C_META || {}),
+              updateDate: stat.inventory_update_date || '',
+              updateTime: stat.inventory_update_time || '',
+              updateStamp: incomingInvStamp,
+              displayText: stat.inventory_update_display
+            };
+            this.updateLiveInventory1CBadgesInDom();
+          }
+
+          const isNewer = (stat.version && stat.version > currentV) || (prev.timestamp && prev.timestamp !== stat.timestamp) || invStampChanged;
 
           window.LAST_PLAN_CHANGE_INFO = {
             timestamp: stat.timestamp,
             version: stat.version || currentV,
             itemsCount: stat.items_count || 0,
             datesCount: stat.dates_count || 0,
+            inventoryUpdateStamp: incomingInvStamp || curInvStamp,
+            inventoryUpdateDisplay: stat.inventory_update_display || (window.INVENTORY_1C_META && window.INVENTORY_1C_META.displayText) || '',
             detectedAt: new Date()
           };
           try {
             localStorage.setItem('AJAX_PROPLAN_LAST_PLAN_CHANGE', JSON.stringify(window.LAST_PLAN_CHANGE_INFO));
           } catch(e) {}
 
-          if (isNewer && stat.version && stat.version > currentV) {
-            console.log('🔄 Phát hiện bản Data_Mass mới:', stat.version, '-> Đang nạp...');
-            await this.reloadDatamassScript(stat.version);
+          if ((isNewer && stat.version && stat.version > currentV) || invStampChanged) {
+            console.log('🔄 Phát hiện bản dữ liệu mới (Data_Mass / Inventory 1C):', stat.version, incomingInvStamp, '-> Đang nạp...');
+            await this.reloadDatamassScript(stat.version || Date.now());
+            if (stat.inventory_update_display) {
+              window.INVENTORY_1C_META = {
+                ...(window.INVENTORY_1C_META || {}),
+                updateDate: stat.inventory_update_date || '',
+                updateTime: stat.inventory_update_time || '',
+                updateStamp: incomingInvStamp || (window.INVENTORY_1C_META && window.INVENTORY_1C_META.updateStamp) || '',
+                displayText: stat.inventory_update_display
+              };
+            }
             const freshDm = this.getFreshActiveDatamass();
             if (freshDm) {
               window.AppStore.updateLiveCloudData({ dataMass: freshDm });
               this.lastSyncTime = new Date();
               this.updateStatusUI('online', `Đã đồng bộ ${this.formatTime(this.lastSyncTime)}`);
               if (window.showToast) {
-                window.showToast('warning', `⚡ CẢNH BÁO: Phát hiện cập nhật Kế Hoạch Data_Mass lúc ${stat.timestamp}! Hệ thống đã tự làm mới dữ liệu.`);
+                if (invStampChanged && hadPrevInvStamp) {
+                  window.showToast('success', `📦 Phát hiện Sheet Inventory 1C cập nhật mới (${stat.inventory_update_display || incomingInvStamp})! Hệ thống đã tự động nạp tồn kho 1C mới nhất.`);
+                } else {
+                  window.showToast('warning', `⚡ CẢNH BÁO: Phát hiện cập nhật Kế Hoạch Data_Mass lúc ${stat.timestamp}! Hệ thống đã tự làm mới dữ liệu.`);
+                }
               }
+              this.updateLiveInventory1CBadgesInDom();
               this.refreshVisibleModulesAfterSync();
             }
           } else if (typeof updateAttentionPlanAlertBox === 'function') {
@@ -1450,4 +1621,19 @@ window.SyncService = {
     if (!d) return '';
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
   }
+};
+
+window.getInventory1CUpdateInfo = function () {
+  const m = window.INVENTORY_1C_META || {};
+  const lp = window.LAST_PLAN_CHANGE_INFO || {};
+  const displayText = m.displayText || lp.inventoryUpdateDisplay || '';
+  return {
+    updateDate: m.updateDate || '',
+    updateDateRaw: m.updateDateRaw || '',
+    updateTime: m.updateTime || '',
+    updateTime24: m.updateTime24 || '',
+    updateStamp: m.updateStamp || lp.inventoryUpdateStamp || '',
+    displayText,
+    lastSyncedAt: m.lastSyncedAt || lp.timestamp || ''
+  };
 };

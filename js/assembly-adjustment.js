@@ -1642,6 +1642,9 @@
                 <h2 style="font-size: 1.05rem; font-weight: 800; color: #f8fafc; margin: 0; letter-spacing: -0.01em;">
                   📋 KẾ HOẠCH ĐIỀU CHỈNH OVERTIME
                 </h2>
+                <button type="button" class="btn-section-fs" onclick="window.toggleSectionFullscreen('#assemblyAdjustmentSectionCard', 'Kế Hoạch Điều Chỉnh Overtime')" title="Mở rộng toàn màn hình Kế Hoạch Điều Chỉnh Overtime">
+                  ⛶ Mở rộng toàn màn hình
+                </button>
 
                 ${isAdmin ? `
                   <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(52, 211, 153, 0.4); padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.25rem;">
