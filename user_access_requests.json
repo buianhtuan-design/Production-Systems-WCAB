@@ -9,12 +9,15 @@
     "password": "210892",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "Workcell A và B",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-08 09:34:58",
     "rejectReason": "",
-    "createdAt": "2026-12-08 08:27:09"
+    "createdAt": "2026-12-08 08:27:09",
+    "assignedRoles": [
+      "ktv"
+    ]
   },
   {
     "id": "REQ_1796565530525",
