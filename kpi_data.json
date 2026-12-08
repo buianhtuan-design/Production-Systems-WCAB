@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 16:40:52",
-  "version": 20261208164052,
+  "timestamp": "2026-12-08 16:42:19",
+  "version": 20261208164219,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6400,8 +6400,8 @@
       "responsible": "[VTP] Workcell B-Assembly-Team 3 B",
       "nonConformance": "Kính Fresnel lắp không hoàn thiện/The Fresnel lens is not fully installed",
       "qty": "150",
-      "detectedQty": "",
-      "defectPct": ""
+      "detectedQty": "5",
+      "defectPct": "3.33%"
     }
   ],
   "summary": {
