@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796744297159",
+    "fullName": "vanhuutrung",
+    "employeeId": "000017694",
+    "position": "KTV sửa chữa",
+    "team": "Assembly 3D",
+    "username": "vanhuutrung",
+    "password": "Trung@173",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "KTV 3D",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-08 15:38:17"
+  },
+  {
     "id": "REQ_1796718429091",
     "fullName": "Nguyễn Thị Mai",
     "employeeId": "14325",
@@ -137,23 +154,6 @@
     "assignedRoles": [
       "planner"
     ]
-  },
-  {
-    "id": "REQ_1796281659263",
-    "fullName": "Văn Hữu Trung",
-    "employeeId": "17494",
-    "position": "KTV Sửa Chữa",
-    "team": "Team assembly 3D",
-    "username": "Vanhuutrung",
-    "password": "Trung@17",
-    "requestedRole": "Lập Kế Hoạch Sản Xuất (Planner)",
-    "note": "KTV trực tiếp sửa chữa line 3D assembly",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
-    "rejectReason": "",
-    "createdAt": "2026-12-03 07:07:39"
   },
   {
     "id": "REQ_1796280421626",
