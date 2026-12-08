@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 21:25:22",
-  "version": 20261208212522,
+  "timestamp": "2026-12-08 23:48:48",
+  "version": 20261208234848,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6314,7 +6314,7 @@
     },
     {
       "date": "07.12.2026",
-      "unblockDate": "",
+      "unblockDate": "08.12.2026",
       "device": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_плата с компонентами",
       "area": "QC SMT/DIP",
       "cl": "Y9",
