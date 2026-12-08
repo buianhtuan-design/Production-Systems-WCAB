@@ -343205,6 +343205,546 @@
       }
     ]
   },
+  "85658": {
+    "productCode": "85658",
+    "specCode": "85658",
+    "productName": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000121853",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_black_HRD",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000009308",
+        "nomenclature": "Ajax, LeaksProtect 2P_v8_DIP",
+        "spec": "Ajax, LeaksProtect 2P_v8_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105034",
+        "nomenclature": "Ajax LeaksProtect white WL Case frontside Kale Guvenlik logo (напівфабрикат)",
+        "spec": "Ajax LeaksProtect white WL Case frontside Kale Guvenlik logo (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159826",
+        "nomenclature": "LeaksProtect_case_Backside_black_v6",
+        "spec": "LeaksProtect_case_Backside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008054",
+        "nomenclature": "LeaksProtect_contact_Bridge_v191.5",
+        "spec": "LeaksProtect_contact_Bridge_v191.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003661",
+        "nomenclature": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "spec": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008007",
+        "nomenclature": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "spec": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008208",
+        "nomenclature": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "spec": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000026891",
+        "nomenclature": "LeaksProtect CE WL Standard sticker",
+        "spec": "LeaksProtect CE WL Standard sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000085658": {
+    "productCode": "85658",
+    "specCode": "85658",
+    "productName": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000121853",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_black_HRD",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000009308",
+        "nomenclature": "Ajax, LeaksProtect 2P_v8_DIP",
+        "spec": "Ajax, LeaksProtect 2P_v8_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105034",
+        "nomenclature": "Ajax LeaksProtect white WL Case frontside Kale Guvenlik logo (напівфабрикат)",
+        "spec": "Ajax LeaksProtect white WL Case frontside Kale Guvenlik logo (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159826",
+        "nomenclature": "LeaksProtect_case_Backside_black_v6",
+        "spec": "LeaksProtect_case_Backside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008054",
+        "nomenclature": "LeaksProtect_contact_Bridge_v191.5",
+        "spec": "LeaksProtect_contact_Bridge_v191.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003661",
+        "nomenclature": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "spec": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008007",
+        "nomenclature": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "spec": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008208",
+        "nomenclature": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "spec": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000026891",
+        "nomenclature": "LeaksProtect CE WL Standard sticker",
+        "spec": "LeaksProtect CE WL Standard sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "84691": {
+    "productCode": "84691",
+    "specCode": "84691",
+    "productName": "Ajax LeaksProtect (8MA) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000121849",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8MA_black_HRD",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8MA_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000009308",
+        "nomenclature": "Ajax, LeaksProtect 2P_v8_DIP",
+        "spec": "Ajax, LeaksProtect 2P_v8_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159817",
+        "nomenclature": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "spec": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159826",
+        "nomenclature": "LeaksProtect_case_Backside_black_v6",
+        "spec": "LeaksProtect_case_Backside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008054",
+        "nomenclature": "LeaksProtect_contact_Bridge_v191.5",
+        "spec": "LeaksProtect_contact_Bridge_v191.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003661",
+        "nomenclature": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "spec": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008007",
+        "nomenclature": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "spec": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008208",
+        "nomenclature": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "spec": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000106266",
+        "nomenclature": "[Sticker]_LPJ_CE_EU_v1",
+        "spec": "[Sticker]_LPJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000084691": {
+    "productCode": "84691",
+    "specCode": "84691",
+    "productName": "Ajax LeaksProtect (8MA) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000121849",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8MA_black_HRD",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8MA_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000009308",
+        "nomenclature": "Ajax, LeaksProtect 2P_v8_DIP",
+        "spec": "Ajax, LeaksProtect 2P_v8_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159817",
+        "nomenclature": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "spec": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159826",
+        "nomenclature": "LeaksProtect_case_Backside_black_v6",
+        "spec": "LeaksProtect_case_Backside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008054",
+        "nomenclature": "LeaksProtect_contact_Bridge_v191.5",
+        "spec": "LeaksProtect_contact_Bridge_v191.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003661",
+        "nomenclature": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "spec": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008007",
+        "nomenclature": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "spec": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008208",
+        "nomenclature": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "spec": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000106266",
+        "nomenclature": "[Sticker]_LPJ_CE_EU_v1",
+        "spec": "[Sticker]_LPJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "84698": {
+    "productCode": "84698",
+    "specCode": "84698",
+    "productName": "Ajax LeaksProtect (8IN) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000121851",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8IN_black_HRD",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8IN_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000009308",
+        "nomenclature": "Ajax, LeaksProtect 2P_v8_DIP",
+        "spec": "Ajax, LeaksProtect 2P_v8_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159817",
+        "nomenclature": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "spec": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159826",
+        "nomenclature": "LeaksProtect_case_Backside_black_v6",
+        "spec": "LeaksProtect_case_Backside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008054",
+        "nomenclature": "LeaksProtect_contact_Bridge_v191.5",
+        "spec": "LeaksProtect_contact_Bridge_v191.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003661",
+        "nomenclature": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "spec": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008007",
+        "nomenclature": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "spec": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008208",
+        "nomenclature": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "spec": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000025822",
+        "nomenclature": "LP CE sticker 201801",
+        "spec": "LP CE sticker 201801",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000084698": {
+    "productCode": "84698",
+    "specCode": "84698",
+    "productName": "Ajax LeaksProtect (8IN) black (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000121851",
+        "nomenclature": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8IN_black_HRD",
+        "spec": "Ajax, LeaksProtect_v8_868 Mhz_LPJ_8IN_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000009308",
+        "nomenclature": "Ajax, LeaksProtect 2P_v8_DIP",
+        "spec": "Ajax, LeaksProtect 2P_v8_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159817",
+        "nomenclature": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "spec": "LeaksProtect_2p-ASM_Frontside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000159826",
+        "nomenclature": "LeaksProtect_case_Backside_black_v6",
+        "spec": "LeaksProtect_case_Backside_black_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008054",
+        "nomenclature": "LeaksProtect_contact_Bridge_v191.5",
+        "spec": "LeaksProtect_contact_Bridge_v191.5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003661",
+        "nomenclature": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "spec": "AAA Huiderui 1.5v 1200mah LiFeS2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008007",
+        "nomenclature": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "spec": "LeaksProtect_Rubber _O_ring_for_case_Black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008208",
+        "nomenclature": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "spec": "Self-tapping screw 1,5х5,  PH0, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000025822",
+        "nomenclature": "LP CE sticker 201801",
+        "spec": "LP CE sticker 201801",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
