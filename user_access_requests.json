@@ -29,12 +29,15 @@
     "password": "07111999Ha",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "KTV trực tiếp sửa chữa line 3D",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-08 09:35:00",
     "rejectReason": "",
-    "createdAt": "2026-12-06 13:58:50"
+    "createdAt": "2026-12-06 13:58:50",
+    "assignedRoles": [
+      "ktv"
+    ]
   },
   {
     "id": "REQ_1796563822758",
