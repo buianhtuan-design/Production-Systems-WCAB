@@ -1,15 +1,15 @@
 {
-  "id": "PLAN_1796698759051_0lce",
-  "createdAt": "2026-12-08T02:59:18.094Z",
+  "id": "PLAN_1796698925413_eko8",
+  "createdAt": "2026-12-08T03:02:04.309Z",
   "dateStr": "8/12/2026",
-  "timeStr": "09:59:18",
+  "timeStr": "10:02:04",
   "planner": "Bùi Thu Phương",
   "stage": "ASSEMBLY",
-  "modelsCount": 54,
-  "grandPlan": 76901,
-  "grandFact": 60230,
+  "modelsCount": 55,
+  "grandPlan": 80282,
+  "grandFact": 61992,
   "grandPlanDay": 6105,
-  "grandPlanNight": 8441,
+  "grandPlanNight": 8222,
   "workingLinesDay": [
     "1",
     "2",
@@ -340,7 +340,8 @@
       "ASSEMBLY___MotionProtect (8xx)___Ajax MotionProtect black EU (напівфабрикат)___WCB": "NONE",
       "ASSEMBLY___MotionProtect (8xx) white___Ajax MotionProtect (8MA) white (напівфабрикат)___WCB": "3B",
       "ASSEMBLY___DualCurtain Outdoor (8XX)___Ajax DualCurtain Outdoor (8EU) WL Standard white (напівфабрикат)___WCB": "NONE",
-      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_1": "NONE"
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_1": "NONE",
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_2": "3D"
     },
     "simLineOverridesDay": {
       "ASSEMBLY___DoorProtect Plus v5 8xx___Ajax DoorProtect Plus (8EU) WL Standard white (напівфабрикат)": "NONE",
@@ -619,7 +620,8 @@
       "ASSEMBLY___MotionProtect (8xx)___Ajax MotionProtect black EU (напівфабрикат)___WCB": "NONE",
       "ASSEMBLY___MotionProtect (8xx) white___Ajax MotionProtect (8MA) white (напівфабрикат)___WCB": "3B",
       "ASSEMBLY___DualCurtain Outdoor (8XX)___Ajax DualCurtain Outdoor (8EU) WL Standard white (напівфабрикат)___WCB": "NONE",
-      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_1": "NONE"
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_1": "NONE",
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_2": "3D"
     },
     "simLineOverrides": {
       "ASSEMBLY___DoorProtect Plus v5 8xx___Ajax DoorProtect Plus (8EU) WL Standard white (напівфабрикат)": "NONE",
@@ -874,7 +876,8 @@
       "ASSEMBLY___Hub 2 Plus (SA/ECG)___Ajax Hub 2 Plus (9SA/ECG) black (напівфабрикат)___WCA": 65,
       "ASSEMBLY___Hub 2 Plus (SA/ECG)___Ajax Hub 2 Plus (9SA/ECG) white (напівфабрикат)___WCA": 65,
       "ASSEMBLY___MotionCam Outdoor___Ajax MotionCam Outdoor (8EU) white (напівфабрикат)___WCB": 100,
-      "ASSEMBLY___LeaksProtect 8EU white___Ajax LeaksProtect white EU (напівфабрикат)___WCB": 100
+      "ASSEMBLY___LeaksProtect 8EU white___Ajax LeaksProtect white EU (напівфабрикат)___WCB": 100,
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_2": 45
     },
     "simManualPlanDay": {
       "ASSEMBLY___MotionCam HDR (8xx) white___Ajax MotionCam HDR (8EU) white (напівфабрикат)": 0,
@@ -930,14 +933,15 @@
       "ASSEMBLY___HomeSiren white___Ajax HomeSiren white EU (напівфабрикат)___WCB": 1364,
       "ASSEMBLY___LeaksProtect 8EU WL___Ajax LeaksProtect (8EU) WL Standard white (напівфабрикат)___WCB": 726,
       "ASSEMBLY___LeaksProtect 8EU white___Ajax LeaksProtect white EU (напівфабрикат)___WCB": 992,
-      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB": 1419,
-      "ASSEMBLY___DoorProtect 8xx___Ajax DoorProtect (8EU) WL Standard white (напівфабрикат)___WCB": 511
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB": 800,
+      "ASSEMBLY___DoorProtect 8xx___Ajax DoorProtect (8EU) WL Standard white (напівфабрикат)___WCB": 511,
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB___sub_2": 400
     },
     "simManualFactDay": {},
     "simManualFactNight": {},
     "simSubLines": {
       "ASSEMBLY___DualCurtain Outdoor___Ajax DualCurtain Outdoor (9AU) white (напівфабрикат)___WCB": 1,
-      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB": 1
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB": 2
     },
     "simManualShifts": {},
     "simManualNotes": {
@@ -1109,7 +1113,8 @@
       "ASSEMBLY___Hub 2 Plus (SA/ECG)___Ajax Hub 2 Plus (9SA/ECG) white (напівфабрикат)___WCA": "mạch âm lẻ",
       "ASSEMBLY___StreetSiren black___Ajax StreetSiren black EU (напівфабрикат)___WCB": "mạch âm lẻ",
       "ASSEMBLY___DoorProtect 8xx___Ajax DoorProtect (8MA) white (напівфабрикат)___WCB": "mạch âm lẻ",
-      "ASSEMBLY___DualCurtain Outdoor (8XX)___Ajax DualCurtain Outdoor (8EU) WL Standard white (напівфабрикат)___WCB": "mạch âm lẻ"
+      "ASSEMBLY___DualCurtain Outdoor (8XX)___Ajax DualCurtain Outdoor (8EU) WL Standard white (напівфабрикат)___WCB": "mạch âm lẻ",
+      "ASSEMBLY___Keypad white(9xx)___Ajax Keypad (9NA) white (напівфабрикат)___WCA": "mạch âm lẻ"
     },
     "hardtestState": {
       "hardtestSimFromDate": "2026-12-03",
