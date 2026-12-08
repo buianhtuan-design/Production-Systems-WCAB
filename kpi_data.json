@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:42:40",
-  "version": 20261208104240,
+  "timestamp": "2026-12-08 10:43:52",
+  "version": 20261208104352,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6233,6 +6233,19 @@
       "qty": "8328",
       "detectedQty": "0",
       "defectPct": "0.00%"
+    },
+    {
+      "date": "13.11.2026",
+      "unblockDate": "",
+      "device": "Fireprotect 2 RB & EN54 Fireprotect",
+      "area": "Calibration",
+      "cl": "",
+      "generator": "Calibration",
+      "responsible": "Workcell Fire",
+      "nonConformance": "Calibration error 7",
+      "qty": "~3000",
+      "detectedQty": "",
+      "defectPct": ""
     },
     {
       "date": "20.11.2026",
