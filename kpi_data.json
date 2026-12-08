@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:54:37",
-  "version": 20261208105437,
+  "timestamp": "2026-12-08 10:55:51",
+  "version": 20261208105551,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6346,7 +6346,7 @@
       "cl": "",
       "generator": "",
       "responsible": "",
-      "nonConformance": "",
+      "nonConformance": "The microphone gasket’s sphincter is overcompressed, which causes poor sound in device",
       "qty": "1149",
       "detectedQty": "980",
       "defectPct": "85.29%"
