@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 13:07:47",
-  "version": 20261208130747,
+  "timestamp": "2026-12-08 13:09:17",
+  "version": 20261208130917,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6359,7 +6359,7 @@
       "cl": "",
       "generator": "Calibration",
       "responsible": "Workcell Fire",
-      "nonConformance": "There are calibration issues with the new smoke channel.\n* Estimate unblock time: Dec 11, 2026",
+      "nonConformance": "There are calibration issues with the new smoke channel.\n* Estimate unblock time: Dec/11/2026",
       "qty": "66177",
       "detectedQty": "",
       "defectPct": ""
