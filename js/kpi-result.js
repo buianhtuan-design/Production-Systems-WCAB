@@ -2222,8 +2222,8 @@
       <!-- ======================================================== -->
       <!-- MODAL UPLOAD DATA HÀNG NGÀY CHO CÁC CHỈ SỐ               -->
       <!-- ======================================================== -->
-      <div id="kpiUploadModalOverlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: #0f172a; border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 12px; width: 100%; max-width: 650px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+      <div id="kpiUploadModalOverlay" onclick="if(event.target===this) closeKpiUploadModal()" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 1000010; align-items: center; justify-content: center; padding: 1rem;">
+        <div style="background: #0f172a; border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 12px; width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; box-shadow: 0 16px 40px rgba(0,0,0,0.65);">
           
           <div style="padding: 1rem 1.25rem; background: rgba(30, 41, 59, 0.8); border-bottom: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 0.5rem;">
@@ -2433,13 +2433,28 @@
       if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền nạp hoặc cập nhật dữ liệu KPI!');
       return;
     }
-    const m = document.getElementById('kpiUploadModalOverlay');
-    if (m) m.style.display = 'flex';
+    // Gỡ bỏ bản cũ nếu renderKpiResultView đã sinh bản mới bên trong container
+    const allOverlays = document.querySelectorAll('#kpiUploadModalOverlay');
+    let m = allOverlays.length > 0 ? allOverlays[allOverlays.length - 1] : null;
+    for (let i = 0; i < allOverlays.length - 1; i++) {
+      if (allOverlays[i] && allOverlays[i].parentNode) {
+        allOverlays[i].parentNode.removeChild(allOverlays[i]);
+      }
+    }
+    if (m) {
+      // Đưa modal ra trực tiếp <body> để miễn nhiễm với CSS zoom của .page-view (tránh bị mờ màn hình mà hộp thoại trôi xuống dưới)
+      if (document.body && m.parentNode !== document.body) {
+        document.body.appendChild(m);
+      }
+      m.style.zIndex = '1000010';
+      m.style.display = 'flex';
+    }
   };
 
   window.closeKpiUploadModal = function() {
-    const m = document.getElementById('kpiUploadModalOverlay');
-    if (m) m.style.display = 'none';
+    document.querySelectorAll('#kpiUploadModalOverlay').forEach(el => {
+      el.style.display = 'none';
+    });
   };
 
   /**
