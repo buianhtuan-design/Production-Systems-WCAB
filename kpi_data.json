@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 16:19:54",
-  "version": 20261208161954,
+  "timestamp": "2026-12-08 16:21:12",
+  "version": 20261208162112,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6320,7 +6320,7 @@
       "cl": "Y9",
       "generator": "SMT",
       "responsible": "[VTP] Workcell UEA-SMT-Team 1 B",
-      "nonConformance": "Missing component U3/Thiếu linh kiện U3",
+      "nonConformance": "Missing component U3/Thiếu linh kiện U3\nUnblock plan: 09/Dec/26",
       "qty": "153",
       "detectedQty": "7",
       "defectPct": "4.80%"
