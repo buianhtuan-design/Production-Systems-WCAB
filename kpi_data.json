@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 11:35:39",
-  "version": 20261208113539,
+  "timestamp": "2026-12-08 11:36:47",
+  "version": 20261208113647,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6361,6 +6361,19 @@
       "responsible": "Workcell Fire",
       "nonConformance": "There are calibration issues with the new smoke channel.\n* Estimate unblock time: Dec 11, 2026",
       "qty": "66177",
+      "detectedQty": "",
+      "defectPct": ""
+    },
+    {
+      "date": "04.12.2026",
+      "unblockDate": "",
+      "device": "TurretCam",
+      "area": "QC",
+      "cl": "",
+      "generator": "QC",
+      "responsible": "",
+      "nonConformance": "Camera moving",
+      "qty": "922",
       "detectedQty": "",
       "defectPct": ""
     }
