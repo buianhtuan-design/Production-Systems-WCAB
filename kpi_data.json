@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 11:36:47",
-  "version": 20261208113647,
+  "timestamp": "2026-12-08 11:38:53",
+  "version": 20261208113853,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6372,10 +6372,10 @@
       "cl": "",
       "generator": "QC",
       "responsible": "",
-      "nonConformance": "Camera moving",
-      "qty": "922",
-      "detectedQty": "",
-      "defectPct": ""
+      "nonConformance": "Camera moving inside Housing",
+      "qty": "920",
+      "detectedQty": "920",
+      "defectPct": "100.00%"
     }
   ],
   "summary": {
