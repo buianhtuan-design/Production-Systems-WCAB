@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796718426261",
+    "fullName": "Nguyễn Thị Mai",
+    "employeeId": "14325",
+    "position": "Feeder",
+    "team": "Hard Test",
+    "username": "NguyenMai",
+    "password": "210892",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "Workcell A và B",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-08 08:27:06"
+  },
+  {
     "id": "REQ_1796565530525",
     "fullName": "Phạm đình hạnh",
     "employeeId": "00015738",
