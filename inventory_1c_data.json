@@ -375464,6 +375464,17 @@
       "whRepairBoard": 0.0
     }
   },
+  "meta": {
+    "updateDate": "08/12/2026",
+    "updateDateRaw": "12/8/2026",
+    "updateTime": "9:08:16 PM",
+    "updateTime24": "21:08:16",
+    "updateStamp": "12/8/2026|9:08:16 PM",
+    "displayText": "08/12/2026 • 21:08:16 (9:08:16 PM)",
+    "totalItems": 4766,
+    "totalStock": 198330494.28,
+    "lastSyncedAt": "2026-12-08 13:56:32"
+  },
   "byNomen": {
     "[Sticker]_100x150_finger_en_v1": {
       "nomen": "[Sticker]_100x150_finger_en_v1",
@@ -754271,7 +754282,6 @@
     "[Sticker]_FPJ_2_RB_(Heat)_FCC_QR_NA_UL_white_v1",
     "Ajax Brandplate for StreetSiren DoubleDeck black, Luxprotect Solutions (напівфабрикат)",
     "Envelope 610x610x8mm for storing stencils for SMD mounting, plastic",
-    "Update:",
     "NetBasics CT2016 — 8P/6P Modular Plug Crimping Tool",
     "[Sticker][4b]_EN54_FP_(Heat)_CE_QR_PL_[305]_black_v1",
     "Ajax Hub 4G (8EU/UEU) ASP white охоронна централь",
@@ -754469,7 +754479,6 @@
     "Ajax BulletCam black Pre-assembly Back (напівфабрикат)",
     "Applicator Relife RL-062A",
     "Urgo bandage",
-    "Warehouse",
     "Ajax MotionProtect Outdoor (8MA) white (напівфабрикат)",
     "[Package]_SCJ_CE_FCC_WL_white_v1",
     "Ajax, DPP.011.MBR.001v5_WL_8EU_black_HRD",
@@ -757258,7 +757267,6 @@
     "Ajax, KPG.001.MBU.001v1_KPTJ_8EU_black_HRD",
     "Four-sided srewdriver bit 80mm",
     "[Sticker][4b]_JB(136×47)_CE_white_v1",
-    "Nomenclature",
     "CI3102P1V00 (Connector)",
     "Pneumatic Hose Connector PU 6-6 (2 ends, diameter 6)/Đầu nối ống khí nén PU 6-6 (2 đầu, đường kính 6)",
     "WURTH Universal Cleaner 500 ml",
@@ -757941,5 +757949,11 @@
   "totalItems": 4766,
   "totalCodes": 9592,
   "totalStock": 198330494.28,
-  "lastUpdated": "2026-12-08 13:55:15"
+  "sheetUpdateDate": "08/12/2026",
+  "sheetUpdateDateRaw": "12/8/2026",
+  "sheetUpdateTime": "9:08:16 PM",
+  "sheetUpdateTime24": "21:08:16",
+  "sheetUpdateStamp": "12/8/2026|9:08:16 PM",
+  "sheetUpdateDisplay": "08/12/2026 • 21:08:16 (9:08:16 PM)",
+  "lastUpdated": "2026-12-08 13:56:32"
 }
