@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:41:15",
-  "version": 20261208104115,
+  "timestamp": "2026-12-08 10:42:40",
+  "version": 20261208104240,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6335,8 +6335,8 @@
       "responsible": "",
       "nonConformance": "",
       "qty": "1149",
-      "detectedQty": "",
-      "defectPct": ""
+      "detectedQty": "980",
+      "defectPct": "85.29%"
     }
   ],
   "summary": {

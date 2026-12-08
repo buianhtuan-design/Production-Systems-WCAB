@@ -342503,6 +342503,96 @@
       }
     ]
   },
+  "84701": {
+    "productCode": "84701",
+    "specCode": "84701",
+    "productName": "Ajax LeaksProtect (8IN) black датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000025821",
+        "nomenclature": "Ajax LeaksProtect (8IN) black (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (8IN) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074350",
+        "nomenclature": "[Package]_LPJ_CE_black_v3",
+        "spec": "[Package]_LPJ_CE_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124384",
+        "nomenclature": "[Manual]_LPJ_CE_GPSR_v1",
+        "spec": "[Manual]_LPJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084701": {
+    "productCode": "84701",
+    "specCode": "84701",
+    "productName": "Ajax LeaksProtect (8IN) black датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000025821",
+        "nomenclature": "Ajax LeaksProtect (8IN) black (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (8IN) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074350",
+        "nomenclature": "[Package]_LPJ_CE_black_v3",
+        "spec": "[Package]_LPJ_CE_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124384",
+        "nomenclature": "[Manual]_LPJ_CE_GPSR_v1",
+        "spec": "[Manual]_LPJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
