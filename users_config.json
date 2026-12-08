@@ -479,5 +479,20 @@
     "status": "active",
     "description": "Leader - Hard test",
     "createdAt": "2026-12-06T13:43:42.358Z"
+  },
+  {
+    "username": "Pham.dinh.hanh",
+    "fullName": "Phạm đình hạnh",
+    "employeeId": "00015738",
+    "position": "Line leader",
+    "team": "Team assembly",
+    "role": "ktv",
+    "roles": [
+      "ktv"
+    ],
+    "password": "07111999Ha",
+    "status": "active",
+    "description": "Line leader - Team assembly",
+    "createdAt": "2026-12-08T09:35:03.854Z"
   }
 ]
