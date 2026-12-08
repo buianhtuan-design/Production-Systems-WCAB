@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:05:01",
-  "version": 20261208100501,
+  "timestamp": "2026-12-08 10:18:01",
+  "version": 20261208101801,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6222,6 +6222,19 @@
       "defectPct": "0.18%"
     },
     {
+      "date": "09.11.2026",
+      "unblockDate": "20.11.2026",
+      "device": "DP.011.MBR.001v5_[DPP-8XX]",
+      "area": "Hard Test",
+      "cl": "",
+      "generator": "Hard Test",
+      "responsible": "[VTP] Workcell A-Hard Test-Team 1 A",
+      "nonConformance": "Sleep mode exceed",
+      "qty": "8328",
+      "detectedQty": "0",
+      "defectPct": "0.00%"
+    },
+    {
       "date": "20.11.2026",
       "unblockDate": "20.11.2026",
       "device": "Ajax DoorProtect",
@@ -6297,6 +6310,19 @@
       "nonConformance": "Missing component U3/Thiếu linh kiện U3",
       "qty": "153",
       "detectedQty": "7",
+      "defectPct": "4.80%"
+    },
+    {
+      "date": "07.12.2026",
+      "unblockDate": "",
+      "device": "Ajax MotionCam Outdoor (PhOD)",
+      "area": "QC",
+      "cl": "",
+      "generator": "Assembly",
+      "responsible": "[VTP] Workcell B-Assembly-Team 1 A",
+      "nonConformance": "Using the wrong front cover of MCO phod (8EU) WL  for MCO (8EU) ,front cover of MCO phod (8EU) WL dont have logo ajax",
+      "qty": "4357",
+      "detectedQty": "25",
       "defectPct": "4.80%"
     }
   ],
