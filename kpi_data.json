@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-08 10:46:36",
-  "version": 20261208104636,
+  "timestamp": "2026-12-08 10:47:49",
+  "version": 20261208104749,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6242,7 +6242,7 @@
       "cl": "",
       "generator": "Calibration",
       "responsible": "Workcell Fire",
-      "nonConformance": "Calibration error 7",
+      "nonConformance": "Calibration error 7\n* Estimated unblock time: 31/12/2026",
       "qty": "~3000",
       "detectedQty": "",
       "defectPct": ""

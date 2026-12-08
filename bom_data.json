@@ -342593,6 +342593,330 @@
       }
     ]
   },
+  "86373": {
+    "productCode": "86373",
+    "specCode": "86373",
+    "productName": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000105166",
+        "nomenclature": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074760",
+        "nomenclature": "[Package]_LPJ_CE_FCC_WL_white_v3",
+        "spec": "[Package]_LPJ_CE_FCC_WL_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138983",
+        "nomenclature": "[Manual]_LPJ_CE_WL_GPSR_v1",
+        "spec": "[Manual]_LPJ_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086373": {
+    "productCode": "86373",
+    "specCode": "86373",
+    "productName": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white датчик затоплення",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000105166",
+        "nomenclature": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white (напівфабрикат)",
+        "spec": "Ajax LeaksProtect (8EU) WL Kale Guvenlik white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074760",
+        "nomenclature": "[Package]_LPJ_CE_FCC_WL_white_v3",
+        "spec": "[Package]_LPJ_CE_FCC_WL_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000169286",
+        "nomenclature": "CPE Package 110x73",
+        "spec": "CPE Package 110x73",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138983",
+        "nomenclature": "[Manual]_LPJ_CE_WL_GPSR_v1",
+        "spec": "[Manual]_LPJ_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "84950": {
+    "productCode": "84950",
+    "specCode": "84950",
+    "productName": "Ajax SpaceControl (9NA) UPC black брелок",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135732",
+        "nomenclature": "[Package]_SCJ_CE_FCC_black_v1",
+        "spec": "[Package]_SCJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127551",
+        "nomenclature": "[Manual]_SCJ_FCC_v2",
+        "spec": "[Manual]_SCJ_FCC_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000087247",
+        "nomenclature": "[Sticker for package]_UL_logo",
+        "spec": "[Sticker for package]_UL_logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000197006",
+        "nomenclature": "[Sticker]_SCJ_FCC_UL_ASV_v1",
+        "spec": "[Sticker]_SCJ_FCC_UL_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000148804",
+        "nomenclature": "[Sticker]_BTJ_SCJ_Battery_replacement_UL_BP21361_SCA_logo",
+        "spec": "[Sticker]_BTJ_SCJ_Battery_replacement_UL_BP21361_SCA_logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000084950": {
+    "productCode": "84950",
+    "specCode": "84950",
+    "productName": "Ajax SpaceControl (9NA) UPC black брелок",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000135732",
+        "nomenclature": "[Package]_SCJ_CE_FCC_black_v1",
+        "spec": "[Package]_SCJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127551",
+        "nomenclature": "[Manual]_SCJ_FCC_v2",
+        "spec": "[Manual]_SCJ_FCC_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000087247",
+        "nomenclature": "[Sticker for package]_UL_logo",
+        "spec": "[Sticker for package]_UL_logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000197006",
+        "nomenclature": "[Sticker]_SCJ_FCC_UL_ASV_v1",
+        "spec": "[Sticker]_SCJ_FCC_UL_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000148804",
+        "nomenclature": "[Sticker]_BTJ_SCJ_Battery_replacement_UL_BP21361_SCA_logo",
+        "spec": "[Sticker]_BTJ_SCJ_Battery_replacement_UL_BP21361_SCA_logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
