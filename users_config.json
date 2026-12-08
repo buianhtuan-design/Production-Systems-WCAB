@@ -494,5 +494,20 @@
     "status": "active",
     "description": "Line leader - Team assembly",
     "createdAt": "2026-12-08T09:35:03.854Z"
+  },
+  {
+    "username": "NguyenMai",
+    "fullName": "Nguyễn Thị Mai",
+    "employeeId": "14325",
+    "position": "Feeder",
+    "team": "Hard Test",
+    "role": "ktv",
+    "roles": [
+      "ktv"
+    ],
+    "password": "210892",
+    "status": "active",
+    "description": "Feeder - Hard Test",
+    "createdAt": "2026-12-08T09:35:07.528Z"
   }
 ]
