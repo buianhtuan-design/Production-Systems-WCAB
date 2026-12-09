@@ -509,5 +509,21 @@
     "status": "active",
     "description": "Feeder - Hard Test",
     "createdAt": "2026-12-08T09:35:07.528Z"
+  },
+  {
+    "username": "Maithuyen17503",
+    "fullName": "Mai Thị Thuyên",
+    "employeeId": "17503",
+    "position": "LD",
+    "team": "2D",
+    "role": "ktv",
+    "roles": [
+      "ktv",
+      "viewer"
+    ],
+    "password": "thuyen12345",
+    "status": "active",
+    "description": "LD - 2D",
+    "createdAt": "2026-12-09T04:09:12.384Z"
   }
 ]
