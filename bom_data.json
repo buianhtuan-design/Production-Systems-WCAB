@@ -346777,6 +346777,15 @@
     "process": "SMD",
     "materials": [
       {
+        "materialCode": "000182293",
+        "nomenclature": "Ajax AFM.D10.868 (напівфабрикат)",
+        "spec": "Ajax AFM.D10.868 (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
         "materialCode": "000127874",
         "nomenclature": "PCB SC.002.MBR.001v1",
         "spec": "PCB SC.002.MBR.001v1",
@@ -346929,6 +346938,15 @@
     "stage": "SMD",
     "process": "SMD",
     "materials": [
+      {
+        "materialCode": "000182293",
+        "nomenclature": "Ajax AFM.D10.868 (напівфабрикат)",
+        "spec": "Ajax AFM.D10.868 (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "SMD",
+        "stage": "SMD"
+      },
       {
         "materialCode": "000127874",
         "nomenclature": "PCB SC.002.MBR.001v1",
