@@ -1,15 +1,15 @@
 {
-  "id": "PLAN_1796737894131_lj80",
-  "createdAt": "2026-12-08T13:51:33.485Z",
-  "dateStr": "8/12/2026",
-  "timeStr": "20:51:33",
-  "planner": "Phan Văn Thắng",
-  "stage": "ASSEMBLY",
-  "modelsCount": 27,
-  "grandPlan": 67786,
-  "grandFact": 58417,
-  "grandPlanDay": 3337,
-  "grandPlanNight": 9328,
+  "id": "PLAN_1796784622372_iaug",
+  "createdAt": "2026-12-09T02:50:21.169Z",
+  "dateStr": "9/12/2026",
+  "timeStr": "09:50:21",
+  "planner": "Bùi Thu Phương",
+  "stage": "TOTAL_HARDTEST",
+  "modelsCount": 39,
+  "grandPlan": 76430,
+  "grandFact": 58218,
+  "grandPlanDay": 9811,
+  "grandPlanNight": 9732,
   "workingLinesDay": [
     "1",
     "2",
@@ -18,7 +18,8 @@
     "5",
     "6",
     "2C",
-    "3C"
+    "3C",
+    "1C"
   ],
   "workingLinesNight": [
     "1",
@@ -32,11 +33,11 @@
     "3D"
   ],
   "snapshot": {
-    "plannerName": "Phan Văn Thắng",
-    "selectedCapacityStage": "ASSEMBLY",
+    "plannerName": "Bùi Thu Phương",
+    "selectedCapacityStage": "TOTAL_HARDTEST",
     "stageFilter": "ASSEMBLY",
     "simFromDate": "2026-12-03",
-    "simToDate": "2026-12-08",
+    "simToDate": "2026-12-09",
     "simTargetDate": "2026-12-07",
     "simScope": "CUMULATIVE",
     "simPlanStatusFilter": "GAP_NEGATIVE",
@@ -50,7 +51,8 @@
       "5",
       "6",
       "2C",
-      "3C"
+      "3C",
+      "1C"
     ],
     "simWorkingLinesNight": [
       "1",
@@ -1125,7 +1127,7 @@
     },
     "hardtestState": {
       "hardtestSimFromDate": "2026-12-03",
-      "hardtestSimToDate": "2026-12-08",
+      "hardtestSimToDate": "2026-12-09",
       "hardtestSimShiftType": "FULL_DAY",
       "hardtestSimStageFilter": "ALL",
       "hardtestSimGroupFilter": "ALL",
@@ -1213,21 +1215,31 @@
         "HARD TEST___KeyPad TouchScreen white NA___Ajax, KPG.001.MBU.001v1_KPTJ_9NA_white_HRD___WCB": 0,
         "HARD TEST___KeyPad TouchScreen black NA___Ajax, KPG.001.MBU.001v1_KPTJ_9NA_black_HRD___WCB": 0,
         "HARD TEST___KeyPad TouchScreen white AU___Ajax, KPG.001.MBU.001v1_KPTJ_9AU_white_HRD___WCB": 0,
-        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8EU_white_HRD___WCB": 1190,
+        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8EU_white_HRD___WCB": 0,
         "HARD TEST___Hub 2 4G___Ajax, HB2.001.PWB.001v4_HRD___WCA": 1000,
         "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_white_HRD___WCA": 300,
-        "HARD TEST___Hub 4G UEU___Ajax, HB3.002.MBR.001v5_[HB1-8xx-66W-UEU]_8EU_black_HRD___WCA": 105,
+        "HARD TEST___Hub 4G UEU___Ajax, HB3.002.MBR.001v5_[HB1-8xx-66W-UEU]_8EU_black_HRD___WCA": 1,
         "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 583,
-        "HARD TEST___NVR white (8ch EU)___Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_8EU_white_HRD___WCA": 260,
+        "HARD TEST___NVR white (8ch EU)___Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_8EU_white_HRD___WCA": 12,
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 300,
-        "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.MBR.001v5_868 Mhz_MPOJ_EU_white_HRD___WCB": 800,
+        "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.MBR.001v5_868 Mhz_MPOJ_EU_white_HRD___WCB": 0,
         "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.PIR.001v5_DIP___WCB": 180,
         "HARD TEST___HomeSiren white___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_white_HRD___WCB": 1330,
         "HARD TEST___MotionCam Outdoor (PhOD)___Ajax, MCO.001.FLB.001v4_плата з компонентами___WCB": 1000,
-        "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.MBR.001v5_DCOJ_8EU_white_HRD___WCB": 0,
+        "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.MBR.001v5_DCOJ_8EU_white_HRD___WCB": 300,
         "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_white_HRD___WCB": 540,
         "HARD TEST___MotionProtect (9xx)___Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD___WCB": 0,
-        "HARD TEST___MotionProtect Outdoor (9AU) white___Ajax, MPO.001.MBR.001v5_MPOJ_9AU_white_HRD___WCB": 0
+        "HARD TEST___MotionProtect Outdoor (9AU) white___Ajax, MPO.001.MBR.001v5_MPOJ_9AU_white_HRD___WCB": 201,
+        "HARD TEST___DoorProtect 9xx___Ajax, DP.001.MBR.001v9_DPJ_9AU_white_HRD___WCB": 0,
+        "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.PIR.001v4_DIP___WCB": 0,
+        "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": 0,
+        "HARD TEST___LeaksProtect 8EU white___Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_white_HRD___WCB": 860,
+        "HARD TEST___MotionProtect Plus (8xx)___Ajax, CP_M_v4c_Combi_Motion Plus_MPPJ_EU_black_HRD___WCB": 380,
+        "HARD TEST___CombiProtect (8xx)___Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_EU_white_HRD___WCB": 89,
+        "HARD TEST___CombiProtect (8xx)___Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_8MA_white_HRD___WCB": 79,
+        "HARD TEST___CombiProtect (8xx)___Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_8IN_white_HRD___WCB": 60,
+        "HARD TEST___CombiProtect (8xx)___Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_8MA_black_HRD___WCB": 20,
+        "HARD TEST___MotionProtect Outdoor (9NA) white___Ajax, MPO.001.MBR.001v5_MPOJ_9NA_white_HRD___WCB": 620
       },
       "hardtestManualTbNight": {
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 0
@@ -1253,7 +1265,9 @@
         "HARD TEST___Hub 2 4G___Ajax, HB2.001.PWB.001v4_HRD___WCA": 930,
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 703,
         "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_white_HRD___WCB": 535,
-        "A IMP ASM___MotionCam Outdoor (PhOD) Jeweller___Ajax, MCO_Front_White_3part_assembly (напівфабрикат)___WCB": 65
+        "A IMP ASM___MotionCam Outdoor (PhOD) Jeweller___Ajax, MCO_Front_White_3part_assembly (напівфабрикат)___WCB": 65,
+        "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": 2176,
+        "HARD TEST___MotionProtect Plus (9хх)___Ajax, CP_M_v4c_Combi_Motion Plus_MPPJ_9SA_white_HRD___WCB": 46
       },
       "hardtestManualTb": {
         "HARD TEST___MotionCam HDR (8xx) black___Ajax, CAM.008.PIR.001v3_black_HRD___WCA": 0,
