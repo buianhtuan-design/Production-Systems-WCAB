@@ -347378,6 +347378,240 @@
         "category": "Material",
         "process": "SMD",
         "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024373",
+        "nomenclature": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014223",
+        "nomenclature": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "spec": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006280",
+        "nomenclature": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "spec": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007928",
+        "nomenclature": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013771",
+        "nomenclature": "Capacitor CL05A105KQ5NNNC",
+        "spec": "Capacitor CL05A105KQ5NNNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025921",
+        "nomenclature": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "spec": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000020206",
+        "nomenclature": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "spec": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030959",
+        "nomenclature": "Fuse 0686F1000-01 0603",
+        "spec": "Fuse 0686F1000-01 0603",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010369",
+        "nomenclature": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "spec": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011911",
+        "nomenclature": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "spec": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004251",
+        "nomenclature": "100k 5% 0402 Resistors SMD RoHS",
+        "spec": "100k 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003448",
+        "nomenclature": "470R 5% 0402 Resistors SMD RoHS",
+        "spec": "470R 5% 0402 Resistors SMD RoHS",
+        "quantity": 7.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030958",
+        "nomenclature": "180R 1% 0805 Resistors SMD RoHS",
+        "spec": "180R 1% 0805 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004845",
+        "nomenclature": "1k 1% 0402 Resistors SMD RoHS",
+        "spec": "1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006717",
+        "nomenclature": "10k 1% 0402 Resistors SMD RoHS",
+        "spec": "10k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022855",
+        "nomenclature": "59170-1-S-00-D Littlefuse Reed Switch",
+        "spec": "59170-1-S-00-D Littlefuse Reed Switch",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000062091",
+        "nomenclature": "Detector switch TPS-12MTR-HA3-G",
+        "spec": "Detector switch TPS-12MTR-HA3-G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007476",
+        "nomenclature": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "spec": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011808",
+        "nomenclature": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "spec": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000109074",
+        "nomenclature": "Transistor BC847C",
+        "spec": "Transistor BC847C",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000021511",
+        "nomenclature": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "spec": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005037",
+        "nomenclature": "A1001WV-S-XP-02P. connector",
+        "spec": "A1001WV-S-XP-02P. connector",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022483",
+        "nomenclature": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "spec": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019915",
+        "nomenclature": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "spec": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
       }
     ]
   },
@@ -347392,6 +347626,816 @@
         "materialCode": "000077950",
         "nomenclature": "PCB DP.012.MBR.001v3",
         "spec": "PCB DP.012.MBR.001v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024373",
+        "nomenclature": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014223",
+        "nomenclature": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "spec": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006280",
+        "nomenclature": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "spec": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007928",
+        "nomenclature": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013771",
+        "nomenclature": "Capacitor CL05A105KQ5NNNC",
+        "spec": "Capacitor CL05A105KQ5NNNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025921",
+        "nomenclature": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "spec": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000020206",
+        "nomenclature": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "spec": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030959",
+        "nomenclature": "Fuse 0686F1000-01 0603",
+        "spec": "Fuse 0686F1000-01 0603",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010369",
+        "nomenclature": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "spec": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011911",
+        "nomenclature": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "spec": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004251",
+        "nomenclature": "100k 5% 0402 Resistors SMD RoHS",
+        "spec": "100k 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003448",
+        "nomenclature": "470R 5% 0402 Resistors SMD RoHS",
+        "spec": "470R 5% 0402 Resistors SMD RoHS",
+        "quantity": 7.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030958",
+        "nomenclature": "180R 1% 0805 Resistors SMD RoHS",
+        "spec": "180R 1% 0805 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004845",
+        "nomenclature": "1k 1% 0402 Resistors SMD RoHS",
+        "spec": "1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006717",
+        "nomenclature": "10k 1% 0402 Resistors SMD RoHS",
+        "spec": "10k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022855",
+        "nomenclature": "59170-1-S-00-D Littlefuse Reed Switch",
+        "spec": "59170-1-S-00-D Littlefuse Reed Switch",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000062091",
+        "nomenclature": "Detector switch TPS-12MTR-HA3-G",
+        "spec": "Detector switch TPS-12MTR-HA3-G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007476",
+        "nomenclature": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "spec": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011808",
+        "nomenclature": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "spec": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000109074",
+        "nomenclature": "Transistor BC847C",
+        "spec": "Transistor BC847C",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000021511",
+        "nomenclature": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "spec": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005037",
+        "nomenclature": "A1001WV-S-XP-02P. connector",
+        "spec": "A1001WV-S-XP-02P. connector",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022483",
+        "nomenclature": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "spec": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019915",
+        "nomenclature": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "spec": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "83231": {
+    "productCode": "83231",
+    "specCode": "83231",
+    "productName": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000077950",
+        "nomenclature": "PCB DP.012.MBR.001v3",
+        "spec": "PCB DP.012.MBR.001v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024373",
+        "nomenclature": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014223",
+        "nomenclature": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "spec": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006280",
+        "nomenclature": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "spec": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007928",
+        "nomenclature": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013771",
+        "nomenclature": "Capacitor CL05A105KQ5NNNC",
+        "spec": "Capacitor CL05A105KQ5NNNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006996",
+        "nomenclature": "Capacitor CL05B102KB5NNNC",
+        "spec": "Capacitor CL05B102KB5NNNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025921",
+        "nomenclature": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "spec": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007223",
+        "nomenclature": "Microchip LIS3DH",
+        "spec": "Microchip LIS3DH",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000020206",
+        "nomenclature": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "spec": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030959",
+        "nomenclature": "Fuse 0686F1000-01 0603",
+        "spec": "Fuse 0686F1000-01 0603",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010369",
+        "nomenclature": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "spec": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011911",
+        "nomenclature": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "spec": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004251",
+        "nomenclature": "100k 5% 0402 Resistors SMD RoHS",
+        "spec": "100k 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003448",
+        "nomenclature": "470R 5% 0402 Resistors SMD RoHS",
+        "spec": "470R 5% 0402 Resistors SMD RoHS",
+        "quantity": 7.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030958",
+        "nomenclature": "180R 1% 0805 Resistors SMD RoHS",
+        "spec": "180R 1% 0805 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004845",
+        "nomenclature": "1k 1% 0402 Resistors SMD RoHS",
+        "spec": "1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006717",
+        "nomenclature": "10k 1% 0402 Resistors SMD RoHS",
+        "spec": "10k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013361",
+        "nomenclature": "3M 5% 0402 Resistors SMD RoHS",
+        "spec": "3M 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006459",
+        "nomenclature": "100R 1% 0402  Resistors SMD RoHS",
+        "spec": "100R 1% 0402  Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022855",
+        "nomenclature": "59170-1-S-00-D Littlefuse Reed Switch",
+        "spec": "59170-1-S-00-D Littlefuse Reed Switch",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000062091",
+        "nomenclature": "Detector switch TPS-12MTR-HA3-G",
+        "spec": "Detector switch TPS-12MTR-HA3-G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007476",
+        "nomenclature": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "spec": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011808",
+        "nomenclature": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "spec": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000109074",
+        "nomenclature": "Transistor BC847C",
+        "spec": "Transistor BC847C",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000021511",
+        "nomenclature": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "spec": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005037",
+        "nomenclature": "A1001WV-S-XP-02P. connector",
+        "spec": "A1001WV-S-XP-02P. connector",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022483",
+        "nomenclature": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "spec": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019915",
+        "nomenclature": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "spec": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000083231": {
+    "productCode": "83231",
+    "specCode": "83231",
+    "productName": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000077950",
+        "nomenclature": "PCB DP.012.MBR.001v3",
+        "spec": "PCB DP.012.MBR.001v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066157",
+        "nomenclature": "Capacitor GJM1555C1H1R0WB01J",
+        "spec": "Capacitor GJM1555C1H1R0WB01J",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024373",
+        "nomenclature": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 16V X7R 10% 0402 CC0402KPX7R7BB104 Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014223",
+        "nomenclature": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "spec": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006280",
+        "nomenclature": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "spec": "18pF 50V COG 5% 0402 GRM1555C1H180JA01D Murata Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007928",
+        "nomenclature": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013771",
+        "nomenclature": "Capacitor CL05A105KQ5NNNC",
+        "spec": "Capacitor CL05A105KQ5NNNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006996",
+        "nomenclature": "Capacitor CL05B102KB5NNNC",
+        "spec": "Capacitor CL05B102KB5NNNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025921",
+        "nomenclature": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "spec": "CC1310F128RHBR TI Sub-1 GHz wireless MCU IC, VFQFN-32",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007223",
+        "nomenclature": "Microchip LIS3DH",
+        "spec": "Microchip LIS3DH",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000020206",
+        "nomenclature": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "spec": "600R 500mA 0603 BLM18KG601BH1D Murata ferrite bead",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030959",
+        "nomenclature": "Fuse 0686F1000-01 0603",
+        "spec": "Fuse 0686F1000-01 0603",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000010369",
+        "nomenclature": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "spec": "LTST-C193TGKT-5A Green SMD LED 0603 12mcd 5mA 130deg RoHS pcs",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011911",
+        "nomenclature": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "spec": "6.8uH 0805 MLZ2012N6R8LT000 Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004251",
+        "nomenclature": "100k 5% 0402 Resistors SMD RoHS",
+        "spec": "100k 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003448",
+        "nomenclature": "470R 5% 0402 Resistors SMD RoHS",
+        "spec": "470R 5% 0402 Resistors SMD RoHS",
+        "quantity": 7.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000030958",
+        "nomenclature": "180R 1% 0805 Resistors SMD RoHS",
+        "spec": "180R 1% 0805 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004845",
+        "nomenclature": "1k 1% 0402 Resistors SMD RoHS",
+        "spec": "1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006717",
+        "nomenclature": "10k 1% 0402 Resistors SMD RoHS",
+        "spec": "10k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013361",
+        "nomenclature": "3M 5% 0402 Resistors SMD RoHS",
+        "spec": "3M 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006459",
+        "nomenclature": "100R 1% 0402  Resistors SMD RoHS",
+        "spec": "100R 1% 0402  Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022855",
+        "nomenclature": "59170-1-S-00-D Littlefuse Reed Switch",
+        "spec": "59170-1-S-00-D Littlefuse Reed Switch",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000062091",
+        "nomenclature": "Detector switch TPS-12MTR-HA3-G",
+        "spec": "Detector switch TPS-12MTR-HA3-G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007476",
+        "nomenclature": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "spec": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000011808",
+        "nomenclature": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "spec": "0850BM14E0016T 0603 Johanson RF Balun 770MHz ~ 928MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000109074",
+        "nomenclature": "Transistor BC847C",
+        "spec": "Transistor BC847C",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000021511",
+        "nomenclature": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "spec": "DMG2305UX-13 SOT-23-3 MOSFET",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005037",
+        "nomenclature": "A1001WV-S-XP-02P. connector",
+        "spec": "A1001WV-S-XP-02P. connector",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022483",
+        "nomenclature": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "spec": "32.768KHz 20ppm 12.5pF LFXTAL009678REEL quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019915",
+        "nomenclature": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "spec": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
         "quantity": 1.0,
         "category": "Material",
         "process": "SMD",
