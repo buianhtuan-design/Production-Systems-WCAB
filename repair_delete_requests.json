@@ -11,9 +11,11 @@
     "result": "OK",
     "requester": "Bùi Minh Hiếu",
     "reason": "chưa chọn thị trường",
-    "status": "PENDING",
+    "status": "APPROVED",
     "createdAt": "2026-12-08T15:22:40.039Z",
-    "timestamp": "2026-12-08 22:22:40"
+    "timestamp": "2026-12-08 22:22:40",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-09 15:16:14"
   },
   {
     "id": "DEL_REQ_1796743357791",
