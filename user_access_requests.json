@@ -9,12 +9,16 @@
     "password": "thuyen12345",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "leader 2D",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-09 04:09:08",
     "rejectReason": "",
-    "createdAt": "2026-12-08 16:37:55"
+    "createdAt": "2026-12-08 16:37:55",
+    "assignedRoles": [
+      "ktv",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1796744299621",
