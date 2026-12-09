@@ -15,6 +15,77 @@
   let activeSectionTarget = null;
   let activeSectionSelector = '';
   let savedScrollY = 0;
+  let sectionObserver = null;
+
+  const PERSISTENT_CONTAINER_IDS = [
+    'datamassManpowerChartContainer',
+    'datamassAssemblyAdjustmentPlanContainer'
+  ];
+
+  function resolvePersistentSectionTarget(el) {
+    if (!el || el.nodeType !== 1) return el;
+    for (let i = 0; i < PERSISTENT_CONTAINER_IDS.length; i++) {
+      const cid = PERSISTENT_CONTAINER_IDS[i];
+      const host = document.getElementById(cid);
+      if (host && (el === host || host.contains(el))) {
+        return host;
+      }
+    }
+    return el;
+  }
+
+  function disconnectSectionObserver() {
+    if (sectionObserver) {
+      try { sectionObserver.disconnect(); } catch (e) {}
+      sectionObserver = null;
+    }
+  }
+
+  function syncActiveSectionButtons(target) {
+    if (!target) return;
+    target.querySelectorAll('.btn-section-fs').forEach(btn => {
+      if (!btn.classList.contains('is-active')) btn.classList.add('is-active');
+      if (btn.textContent.trim() !== '✕ Thu về khung thường') {
+        btn.innerHTML = '✕ Thu về khung thường';
+      }
+    });
+  }
+
+  function startSectionObserver(target) {
+    disconnectSectionObserver();
+    if (!target || typeof MutationObserver !== 'function') return;
+    sectionObserver = new MutationObserver(() => {
+      if (!document.body || !document.body.classList.contains('app-section-fullscreen')) {
+        disconnectSectionObserver();
+        return;
+      }
+      // Nếu node mục tiêu bị thay thế hoàn toàn bởi innerHTML của cấp cha -> tự động gắn lại class
+      if (!document.body.contains(activeSectionTarget) && activeSectionSelector) {
+        const refreshed = resolvePersistentSectionTarget(document.querySelector(activeSectionSelector));
+        if (refreshed) {
+          applySectionTargetClasses(refreshed);
+          return;
+        }
+      }
+      syncActiveSectionButtons(activeSectionTarget);
+    });
+    try {
+      sectionObserver.observe(target, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  function applySectionTargetClasses(target) {
+    document.querySelectorAll('.ajax-fs-target').forEach(el => el.classList.remove('ajax-fs-target'));
+    document.querySelectorAll('.ajax-fs-ancestor').forEach(el => el.classList.remove('ajax-fs-ancestor'));
+    target.classList.add('ajax-fs-target');
+    let parent = target.parentElement;
+    while (parent && parent !== document.documentElement) {
+      parent.classList.add('ajax-fs-ancestor');
+      parent = parent.parentElement;
+    }
+    activeSectionTarget = target;
+    syncActiveSectionButtons(target);
+  }
 
   function ensureStyles() {
     if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
@@ -154,6 +225,7 @@
   }
 
   function clearSectionClasses() {
+    disconnectSectionObserver();
     if (typeof document === 'undefined') return;
     document.body.classList.remove('app-section-fullscreen');
     document.querySelectorAll('.ajax-fs-target').forEach(el => el.classList.remove('ajax-fs-target'));
@@ -238,6 +310,7 @@
     } else if (targetOrBtn && targetOrBtn.nodeType === 1) {
       target = targetOrBtn.closest('.section-card, .manpower-chart-card, [data-fs-section]') || targetOrBtn;
     }
+    target = resolvePersistentSectionTarget(target);
     if (!target) return false;
 
     // Nếu đang mở toàn màn hình đúng khối này -> thoát về khung thường
@@ -252,22 +325,10 @@
     document.body.classList.remove('app-global-fullscreen');
     clearSectionClasses();
 
-    target.classList.add('ajax-fs-target');
-    let parent = target.parentElement;
-    while (parent && parent !== document.documentElement) {
-      parent.classList.add('ajax-fs-ancestor');
-      parent = parent.parentElement;
-    }
-
-    document.body.classList.add('app-section-fullscreen');
-    activeSectionTarget = target;
     activeSectionSelector = typeof targetOrBtn === 'string' ? targetOrBtn : (target.id ? `#${target.id}` : '');
-
-    // Đổi trạng thái nút bên trong khối đang mở rộng
-    target.querySelectorAll('.btn-section-fs').forEach(btn => {
-      btn.classList.add('is-active');
-      btn.innerHTML = '✕ Thu về khung thường';
-    });
+    applySectionTargetClasses(target);
+    document.body.classList.add('app-section-fullscreen');
+    startSectionObserver(target);
 
     const lbl = document.getElementById('ajaxFsFloatLabel');
     if (lbl) lbl.textContent = label || 'Đang mở rộng toàn màn hình';

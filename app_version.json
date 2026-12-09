@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.08.2102",
-  "updatedAt": "2026-12-08 21:02:00",
-  "note": "Sửa triệt để lỗi hộp thoại Upload Data ở Tab KPI bị mờ/trôi xuống dưới do CSS zoom"
+  "version": "2026.12.09.1205",
+  "updatedAt": "2026-12-09 12:05:00",
+  "note": "Khắc phục triệt để lỗi màn hình trống sau 5 giây khi Mở rộng toàn màn hình các khối động (Overtime, Biểu đồ Loading Plan)"
 }
