@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-09 15:31:15",
-  "version": 20261209153115,
+  "timestamp": "2026-12-09 15:33:40",
+  "version": 20261209153340,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6400,12 +6400,12 @@
       "responsible": "[VTP] Workcell B-Assembly-Team 2 A\n[VTP] Workcell B-Assembly-Team 3C\n[VTP] Workcell B-Assembly-Team 1D",
       "nonConformance": "Incorrectly installing the front cover/ Lắp sai vỏ mặt trước\nUnblocking plan: 09/Dec",
       "qty": "261",
-      "detectedQty": "20",
-      "defectPct": "7.66%"
+      "detectedQty": "21",
+      "defectPct": "8.05%"
     },
     {
       "date": "08.12.2026",
-      "unblockDate": "",
+      "unblockDate": "09.12.2026",
       "device": "Ajax MotionProtect",
       "area": "Assembly",
       "cl": "",
