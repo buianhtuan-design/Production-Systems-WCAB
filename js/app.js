@@ -8527,6 +8527,9 @@ window.switchAppVersion = function(ver) {
   if (typeof window.renderProductHistoryView === 'function' && document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
     window.renderProductHistoryView();
   }
+  if (typeof window.renderMaterialManagementView === 'function' && document.getElementById('tab-material-mgmt')?.classList.contains('active')) {
+    window.renderMaterialManagementView();
+  }
 
   if (window.showToast) {
     if (ver === 'V01') {
@@ -8554,6 +8557,9 @@ window.handleFactoryFilterChange = function(factory) {
   }
   if (typeof window.renderProductHistoryView === 'function' && document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
     window.renderProductHistoryView();
+  }
+  if (typeof window.renderMaterialManagementView === 'function' && document.getElementById('tab-material-mgmt')?.classList.contains('active')) {
+    window.renderMaterialManagementView();
   }
 
   const facLabels = {

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.09.1205",
-  "updatedAt": "2026-12-09 12:05:00",
-  "note": "Khắc phục triệt để lỗi màn hình trống sau 5 giây khi Mở rộng toàn màn hình các khối động (Overtime, Biểu đồ Loading Plan)"
+  "version": "2026.12.09.1358",
+  "updatedAt": "2026-12-09 13:58:00",
+  "note": "Bổ sung bộ lọc chọn Xưởng WorkCell (Tất Cả / WCA / WCB) đồng bộ kho 1C tương ứng và chọn đồng thời nhiều Công Đoạn trong Phần 2 Đánh Giá Kế Hoạch Sản Xuất"
 }

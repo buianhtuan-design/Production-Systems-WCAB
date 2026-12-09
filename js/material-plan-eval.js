@@ -162,12 +162,50 @@
     { value: 'ASM_BOTH', label: '🏢+🏭 Tổng Kho Assembly (WCA + WCB + Fire)', shortLabel: 'Tổng Kho ASM' }
   ];
 
+  function parseStagesFromFilter(raw) {
+    if (Array.isArray(raw)) {
+      return Array.from(new Set(raw.map(s => String(s || '').trim()).filter(s => s && s !== 'ALL')));
+    }
+    const s = String(raw || '').trim();
+    if (!s || s === 'ALL') return [];
+    if (s.includes(',')) {
+      return Array.from(new Set(s.split(',').map(x => x.trim()).filter(x => x && x !== 'ALL')));
+    }
+    return [s];
+  }
+
+  function syncLegacyStageFilterFromSelected() {
+    const arr = Array.isArray(PlanEvalState.selectedStages) ? PlanEvalState.selectedStages.filter(Boolean) : [];
+    if (arr.length === 0) {
+      PlanEvalState.stageFilter = 'ALL';
+    } else if (arr.length === 1) {
+      PlanEvalState.stageFilter = arr[0];
+    } else {
+      PlanEvalState.stageFilter = arr.join(',');
+    }
+  }
+
+  function getActiveWorkcell() {
+    if (window.AppStore && ['ALL', 'WCA', 'WCB'].includes(window.AppStore.factoryFilter)) {
+      return window.AppStore.factoryFilter;
+    }
+    try {
+      const saved = localStorage.getItem('AJAX_PROPLAN_FACTORY');
+      if (saved && ['ALL', 'WCA', 'WCB'].includes(saved)) return saved;
+    } catch (e) {}
+    return 'ALL';
+  }
+
   function loadInitialState() {
+    const defaultStage = (window.WipStore && window.WipStore.stageFilter) || 'ASSEMBLY';
     const base = {
       viewMode: 'BY_MATERIAL', // 'BY_MATERIAL' | 'BY_MODEL'
       fromDate: defRange.fromDate,
       toDate: defRange.toDate,
-      stageFilter: (window.WipStore && window.WipStore.stageFilter) || 'ASSEMBLY',
+      stageFilter: defaultStage,
+      selectedStages: parseStagesFromFilter(defaultStage), // Mảng công đoạn được tích chọn đồng thời (rỗng = Tất cả Công Đoạn)
+      stageDropdownOpen: false,
+      stageSearchText: '',
       modelFilter: 'ALL',
       lastStepFilter: 'ALL',
       warehouseMode: 'ALL',
@@ -187,10 +225,14 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
+          const parsedStages = Array.isArray(parsed.selectedStages)
+            ? parseStagesFromFilter(parsed.selectedStages)
+            : parseStagesFromFilter(parsed.stageFilter || base.stageFilter);
           return {
             ...base,
             viewMode: parsed.viewMode === 'BY_MODEL' ? 'BY_MODEL' : 'BY_MATERIAL',
-            stageFilter: parsed.stageFilter || base.stageFilter,
+            stageFilter: parsedStages.length === 0 ? 'ALL' : (parsedStages.length === 1 ? parsedStages[0] : parsedStages.join(',')),
+            selectedStages: parsedStages,
             warehouseMode: parsed.warehouseMode || 'ALL',
             selectedWarehouses: Array.isArray(parsed.selectedWarehouses) ? parsed.selectedWarehouses.filter(Boolean) : [],
             evalFilter: parsed.evalFilter || 'ALL',
@@ -211,11 +253,13 @@
 
   function saveState() {
     try {
+      syncLegacyStageFilterFromSelected();
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         viewMode: PlanEvalState.viewMode,
         fromDate: PlanEvalState.fromDate,
         toDate: PlanEvalState.toDate,
         stageFilter: PlanEvalState.stageFilter,
+        selectedStages: Array.isArray(PlanEvalState.selectedStages) ? PlanEvalState.selectedStages : [],
         warehouseMode: PlanEvalState.warehouseMode,
         selectedWarehouses: Array.isArray(PlanEvalState.selectedWarehouses) ? PlanEvalState.selectedWarehouses : [],
         evalFilter: PlanEvalState.evalFilter,
@@ -499,9 +543,10 @@
     const fromIso = toIsoDate(PlanEvalState.fromDate);
     const toIso = toIsoDate(PlanEvalState.toDate);
 
-    // Lấy toàn bộ Model của công đoạn / bộ lọc hiện tại (giống hệt WIP Control)
+    // Lấy toàn bộ Model của các công đoạn / bộ lọc hiện tại (giống hệt WIP Control, hỗ trợ nhiều Công đoạn)
+    const activeStages = Array.isArray(PlanEvalState.selectedStages) ? PlanEvalState.selectedStages.filter(Boolean) : [];
     const wipAll = window.AppStore.getWipControlData({
-      stageFilter: PlanEvalState.stageFilter || 'ASSEMBLY',
+      stageFilter: activeStages.length > 0 ? activeStages : 'ALL',
       modelFilter: PlanEvalState.modelFilter || 'ALL',
       lastStepFilter: PlanEvalState.lastStepFilter || 'ALL',
       statusFilter: 'ALL',
@@ -596,8 +641,8 @@
     // Bước 2: Đối chiếu Tồn hệ thống 1C (SL Có) cho từng mã NVL
     const allMaterials = [];
     matMap.forEach(entry => {
-      const relatedStages = PlanEvalState.stageFilter && PlanEvalState.stageFilter !== 'ALL'
-        ? [PlanEvalState.stageFilter]
+      const relatedStages = activeStages.length > 0
+        ? activeStages
         : Array.from(entry.stagesSet);
       const stockInfo = lookupMaterial1CStock(
         entry.code9 !== '—' ? entry.code9 : entry.rawCode,
@@ -794,11 +839,12 @@
 
     const modelSet = new Set();
     const lastStepSet = new Set();
-    const stg = PlanEvalState.stageFilter || 'ALL';
+    const selectedStages = Array.isArray(PlanEvalState.selectedStages) ? PlanEvalState.selectedStages.filter(Boolean) : [];
+    const stageSet = selectedStages.length > 0 ? new Set(selectedStages) : null;
 
     items.forEach(it => {
       if (!it) return;
-      if (stg !== 'ALL' && it.stage !== stg) return;
+      if (stageSet && !stageSet.has(it.stage)) return;
       if (it.model) modelSet.add(it.model);
       if (it.lastStep && String(it.lastStep).trim()) lastStepSet.add(String(it.lastStep).trim());
     });
@@ -1055,19 +1101,121 @@
     return _cachedWhGroups;
   }
 
-  function renderWarehouseMultiSelectHtml(whMeta) {
+  function renderWorkcellSelectorHtml(activeFac) {
+    const cur = ['ALL', 'WCA', 'WCB'].includes(activeFac) ? activeFac : 'ALL';
+    const btnBase = 'padding: 0.28rem 0.55rem; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; transition: all 0.15s; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.22rem; border: 1px solid transparent;';
+    const activeStyle = 'background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border-color: #60a5fa; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);';
+    const idleStyle = 'background: transparent; color: #cbd5e1; border-color: transparent;';
+
+    return `
+      <div id="matEvalWorkcellWrap" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; max-width: 100%; box-sizing: border-box; padding: 0.18rem 0.3rem 0.18rem 0.5rem; border-radius: 10px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.4);">
+        <span style="font-size: 0.74rem; font-weight: 800; color: #38bdf8; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.2rem;">
+          🏭 Xưởng:
+        </span>
+        <div class="btn-group factory-filter-btn-group" id="matEvalFactoryFilterGroup" style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; max-width: 100%; background: rgba(2, 6, 23, 0.85); padding: 0.15rem; border-radius: 8px; border: 1px solid rgba(71, 85, 105, 0.55);">
+          <button type="button" class="btn-mode ${cur === 'ALL' ? 'active' : ''}" data-factory="ALL" onclick="window.setMatPlanEvalWorkcell('ALL')" title="Quản lý tập trung WC A + WC B (Tự động chọn kho WCA + WCB)" style="${btnBase} ${cur === 'ALL' ? activeStyle : idleStyle}">
+            ⭐ Tất Cả
+          </button>
+          <button type="button" class="btn-mode ${cur === 'WCA' ? 'active' : ''}" data-factory="WCA" onclick="window.setMatPlanEvalWorkcell('WCA')" title="Lọc kế hoạch & kho 1C tương ứng Xưởng WCA (A workcell)" style="${btnBase} ${cur === 'WCA' ? activeStyle : idleStyle}">
+            🏢 Xưởng WCA
+          </button>
+          <button type="button" class="btn-mode ${cur === 'WCB' ? 'active' : ''}" data-factory="WCB" onclick="window.setMatPlanEvalWorkcell('WCB')" title="Lọc kế hoạch & kho 1C tương ứng Xưởng WCB (B workcell)" style="${btnBase} ${cur === 'WCB' ? activeStyle : idleStyle}">
+            🏭 Xưởng WCB
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStageMultiSelectHtml(stages) {
+    const stageList = Array.isArray(stages) ? stages : [];
+    const selectedArr = Array.isArray(PlanEvalState.selectedStages) ? PlanEvalState.selectedStages.filter(Boolean) : [];
+    const selectedSet = new Set(selectedArr);
+    const isOpen = Boolean(PlanEvalState.stageDropdownOpen);
+    const searchQ = String(PlanEvalState.stageSearchText || '').trim().toLowerCase();
+    const filteredStages = searchQ ? stageList.filter(st => st.toLowerCase().includes(searchQ)) : stageList;
+
+    let triggerLabel = '🌐 Tất cả Công Đoạn';
+    let triggerTitle = 'Đang đánh giá trên Tất cả Công Đoạn';
+    if (selectedArr.length === 1) {
+      triggerLabel = `🔧 ${selectedArr[0]}`;
+      triggerTitle = `Công đoạn đang chọn: ${selectedArr[0]}`;
+    } else if (selectedArr.length > 1) {
+      triggerLabel = `☑️ Đã chọn ${selectedArr.length} CĐ`;
+      triggerTitle = `Đang gộp ${selectedArr.length} công đoạn:\n• ${selectedArr.join('\n• ')}`;
+    }
+
+    const countBadge = selectedArr.length > 0
+      ? `<span style="background: #c084fc; color: #1e1b4b; padding: 0.05rem 0.42rem; border-radius: 999px; font-size: 0.7rem; font-weight: 900;">${selectedArr.length} CĐ</span>`
+      : '';
+
+    return `
+      <div id="matEvalStagePickerWrap" style="position: relative; display: inline-flex; align-items: center; gap: 0.32rem; background: rgba(88, 28, 135, 0.25); padding: 0.2rem 0.48rem; border-radius: 9px; border: 1px solid rgba(192, 132, 252, 0.5);">
+        <span style="font-size: 0.75rem; font-weight: 800; color: #d8b4fe; white-space: nowrap;">🏭 Công Đoạn:</span>
+        <button type="button" id="matEvalStageTriggerBtn" onclick="window.toggleMatEvalStageDropdown(event)" title="${escapeHtml(triggerTitle)}" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.32rem 0.62rem; border-radius: 7px; font-size: 0.77rem; font-weight: 800; background: #1e1033; color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.55); cursor: pointer; max-width: 245px;">
+          <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(triggerLabel)}</span>
+          ${countBadge}
+          <span style="font-size: 0.65rem; color: #c084fc;">${isOpen ? '▲' : '▼'}</span>
+        </button>
+
+        ${isOpen ? `
+          <div id="matEvalStagePopover" onclick="event.stopPropagation()" style="position: absolute; top: calc(100% + 6px); left: 0; z-index: 1210; width: 360px; max-width: 92vw; background: #0f172a; border: 1.5px solid rgba(192, 132, 252, 0.6); border-radius: 12px; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.85); padding: 0.75rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.5rem; padding-bottom: 0.45rem; border-bottom: 1px solid rgba(71, 85, 105, 0.5);">
+              <span style="font-size: 0.78rem; font-weight: 900; color: #d8b4fe;">☑️ CHỌN ĐỒNG THỜI CÔNG ĐOẠN (${stageList.length} CĐ)</span>
+              <button type="button" onclick="window.toggleMatEvalStageDropdown(event, false)" style="padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: rgba(192, 132, 252, 0.22); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.5);">✓ Xong</button>
+            </div>
+
+            <!-- Nút chọn nhanh theo cụm công đoạn -->
+            <div style="display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.55rem;">
+              <button type="button" onclick="window.setMatEvalStagePreset('ALL')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: ${selectedSet.size === 0 ? '#7e22ce' : 'rgba(30,41,59,0.9)'}; color: ${selectedSet.size === 0 ? '#fff' : '#cbd5e1'}; border: 1px solid rgba(192,132,252,0.45);">🌐 Tất cả CĐ</button>
+              <button type="button" onclick="window.setMatEvalStagePreset('CORE_ASM')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(168,85,247,0.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.45);">🔧 ASM + HT + PKG</button>
+              <button type="button" onclick="window.setMatEvalStagePreset('OPTICS')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45);">🔬 Optics + Focus</button>
+              <button type="button" onclick="window.setMatEvalStagePreset('SMT_DIP')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(251,191,36,0.16); color: #fde047; border: 1px solid rgba(251,191,36,0.45);">🔌 SMT / DIP</button>
+              ${selectedSet.size > 0 ? `<button type="button" onclick="window.setMatEvalStagePreset('CLEAR')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45);">✗ Bỏ tích (${selectedSet.size})</button>` : ''}
+            </div>
+
+            <!-- Ô tìm nhanh công đoạn -->
+            <input type="text" id="matEvalStageSearchInput" value="${escapeHtml(PlanEvalState.stageSearchText || '')}" oninput="window.handleMatEvalStageSearch(this.value)" placeholder="🔎 Tìm nhanh công đoạn (VD: ASSEMBLY, HARD TEST, PKG)..." style="width: 100%; box-sizing: border-box; padding: 0.36rem 0.6rem; border-radius: 7px; font-size: 0.76rem; background: #020617; color: #f8fafc; border: 1px solid rgba(192, 132, 252, 0.45); margin-bottom: 0.55rem;" />
+
+            <!-- Danh sách Checkbox Công Đoạn -->
+            <div style="max-height: 280px; overflow-y: auto; padding-right: 0.2rem; display: flex; flex-direction: column; gap: 0.16rem;">
+              ${filteredStages.length > 0 ? filteredStages.map(st => {
+                const checked = selectedSet.has(st);
+                const encSt = encodeURIComponent(st);
+                return `
+                  <label style="display: flex; align-items: center; gap: 0.48rem; padding: 0.32rem 0.48rem; border-radius: 6px; cursor: pointer; font-size: 0.77rem; font-weight: ${checked ? '800' : '600'}; background: ${checked ? 'rgba(168, 85, 247, 0.22)' : 'rgba(30, 41, 59, 0.45)'}; border: 1px solid ${checked ? 'rgba(192, 132, 252, 0.6)' : 'rgba(71, 85, 105, 0.3)'}; color: ${checked ? '#f3e8ff' : '#e2e8f0'};">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="window.toggleMatEvalStageCheckbox(decodeURIComponent('${encSt}'))" style="width: 15px; height: 15px; accent-color: #a855f7; cursor: pointer; flex-shrink: 0;" />
+                    <span style="flex: 1; word-break: break-word;">🔧 ${escapeHtml(st)}</span>
+                  </label>
+                `;
+              }).join('') : `<div style="padding: 0.8rem; text-align: center; font-size: 0.75rem; color: #94a3b8;">Không tìm thấy công đoạn khớp "${escapeHtml(PlanEvalState.stageSearchText)}"</div>`}
+            </div>
+
+            <div style="margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid rgba(71, 85, 105, 0.45); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #94a3b8;">
+              <span>${selectedSet.size > 0 ? `Đang cộng gộp <strong style="color:#d8b4fe;">${selectedSet.size} công đoạn</strong>` : 'Chưa tích riêng (đang xem Tất cả Công Đoạn)'}</span>
+              <button type="button" onclick="window.toggleMatEvalStageDropdown(event, false)" style="padding: 0.24rem 0.65rem; border-radius: 6px; font-size: 0.73rem; font-weight: 800; cursor: pointer; background: #7e22ce; color: #fff; border: 1px solid #c084fc;">Áp dụng</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function renderWarehouseMultiSelectHtml(whMeta, activeFac) {
     const groups = getAllDiscoveredWarehouses();
     const selectedSet = new Set(Array.isArray(PlanEvalState.selectedWarehouses) ? PlanEvalState.selectedWarehouses : []);
     const isOpen = Boolean(PlanEvalState.whDropdownOpen);
     const searchQ = String(PlanEvalState.whSearchText || '').trim().toLowerCase();
+    const curFac = ['ALL', 'WCA', 'WCB'].includes(activeFac) ? activeFac : getActiveWorkcell();
 
-    const renderGroupCheckboxes = (title, icon, list, accentColor) => {
+    const renderGroupCheckboxes = (title, icon, list, accentColor, highlightTag) => {
       const filtered = searchQ ? list.filter(wn => wn.toLowerCase().includes(searchQ)) : list;
       if (filtered.length === 0) return '';
       return `
         <div style="margin-bottom: 0.45rem;">
-          <div style="font-size: 0.69rem; font-weight: 800; color: ${accentColor}; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.2rem 0.25rem; border-bottom: 1px solid rgba(71,85,105,0.4); margin-bottom: 0.25rem;">
-            ${icon} ${title} (${filtered.length})
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; font-size: 0.69rem; font-weight: 800; color: ${accentColor}; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.2rem 0.25rem; border-bottom: 1px solid rgba(71,85,105,0.4); margin-bottom: 0.25rem;">
+            <span>${icon} ${title} (${filtered.length})</span>
+            ${highlightTag ? `<span style="font-size: 0.62rem; padding: 0.06rem 0.35rem; border-radius: 999px; background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); text-transform: none;">${highlightTag}</span>` : ''}
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.16rem;">
             ${filtered.map(wn => {
@@ -1091,6 +1239,14 @@
       ? `<span style="background: #10b981; color: #022c22; padding: 0.05rem 0.42rem; border-radius: 999px; font-size: 0.7rem; font-weight: 900;">${selectedSet.size} kho</span>`
       : '';
 
+    // Ưu tiên đẩy nhóm kho của Workcell đang chọn lên đầu danh sách
+    const wcaBlock = renderGroupCheckboxes('Kho Xưởng WCA (A workcell)', '🏢', groups.wca, '#38bdf8', curFac === 'WCA' ? '★ Xưởng đang chọn' : (curFac === 'ALL' ? 'WC A' : ''));
+    const wcbBlock = renderGroupCheckboxes('Kho Xưởng WCB (B workcell)', '🏭', groups.wcb, '#fbbf24', curFac === 'WCB' ? '★ Xưởng đang chọn' : (curFac === 'ALL' ? 'WC B' : ''));
+    const otherBlock = renderGroupCheckboxes('Kho Linh Kiện Chung & Kho Khác (1C)', '📦', groups.other, '#6ee7b7', '');
+    const orderedGroupsHtml = curFac === 'WCB'
+      ? `${wcbBlock}${wcaBlock}${otherBlock}`
+      : `${wcaBlock}${wcbBlock}${otherBlock}`;
+
     return `
       <div id="matEvalWhPickerWrap" style="position: relative; display: inline-flex; align-items: center; gap: 0.32rem; background: rgba(6, 78, 59, 0.28); padding: 0.2rem 0.48rem; border-radius: 9px; border: 1px solid rgba(16, 185, 129, 0.5);">
         <span style="font-size: 0.75rem; font-weight: 800; color: #34d399; white-space: nowrap;">📦 Kho 1C:</span>
@@ -1110,10 +1266,11 @@
             <!-- Nút chọn nhanh theo nhóm -->
             <div style="display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.55rem;">
               <button type="button" onclick="window.setMatEvalWhPreset('ALL')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: ${selectedSet.size === 0 && PlanEvalState.warehouseMode === 'ALL' ? '#059669' : 'rgba(30,41,59,0.9)'}; color: ${selectedSet.size === 0 && PlanEvalState.warehouseMode === 'ALL' ? '#fff' : '#cbd5e1'}; border: 1px solid rgba(16,185,129,0.4);">🌐 Tất cả kho</button>
-              <button type="button" onclick="window.setMatEvalWhPreset('USABLE_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45);">✅ Tích kho sạch SX</button>
-              <button type="button" onclick="window.setMatEvalWhPreset('STAGE_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(245,158,11,0.16); color: #fde047; border: 1px solid rgba(245,158,11,0.45);">⭐ Tích kho CĐ</button>
+              <button type="button" onclick="window.setMatEvalWhPreset('WC_AB_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(99,102,241,0.2); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.5);">🏢+🏭 WCA + WCB</button>
               <button type="button" onclick="window.setMatEvalWhPreset('WCA_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45);">🏢 Tích WCA</button>
               <button type="button" onclick="window.setMatEvalWhPreset('WCB_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(251,191,36,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.45);">🏭 Tích WCB</button>
+              <button type="button" onclick="window.setMatEvalWhPreset('STAGE_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(245,158,11,0.16); color: #fde047; border: 1px solid rgba(245,158,11,0.45);">⭐ Tích kho CĐ</button>
+              <button type="button" onclick="window.setMatEvalWhPreset('USABLE_CHECK')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45);">✅ Tích kho sạch SX</button>
               ${selectedSet.size > 0 ? `<button type="button" onclick="window.setMatEvalWhPreset('CLEAR')" style="padding: 0.22rem 0.48rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45);">✗ Bỏ tích (${selectedSet.size})</button>` : ''}
             </div>
 
@@ -1122,9 +1279,7 @@
 
             <!-- Danh sách Checkbox theo nhóm -->
             <div style="max-height: 295px; overflow-y: auto; padding-right: 0.2rem;">
-              ${renderGroupCheckboxes('Kho Xưởng WCA (A workcell)', '🏢', groups.wca, '#38bdf8')}
-              ${renderGroupCheckboxes('Kho Xưởng WCB (B workcell)', '🏭', groups.wcb, '#fbbf24')}
-              ${renderGroupCheckboxes('Kho Linh Kiện Chung & Kho Khác (1C)', '📦', groups.other, '#6ee7b7')}
+              ${orderedGroupsHtml}
             </div>
 
             <div style="margin-top: 0.5rem; padding-top: 0.45rem; border-top: 1px solid rgba(71, 85, 105, 0.45); display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #94a3b8;">
@@ -1357,7 +1512,7 @@
             </div>
           </div>
 
-          <!-- HÀNG ĐIỀU KHIỂN CHÍNH: KHOẢNG NGÀY + TRA CỨU + CÔNG ĐOẠN + CHỌN ĐỒNG THỜI KHO 1C + GROUP MODEL + LAST STEP -->
+          <!-- HÀNG ĐIỀU KHIỂN CHÍNH: KHOẢNG NGÀY + TRA CỨU + CHỌN XƯỞNG (WORKCELL) + CHỌN NHIỀU CÔNG ĐOẠN + CHỌN ĐỒNG THỜI KHO 1C + GROUP MODEL + LAST STEP -->
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.65rem;">
             <!-- Cụm Chọn Ngày & Nút Tra Cứu -->
             <div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.38rem; background: rgba(2, 6, 23, 0.72); padding: 0.36rem 0.65rem; border-radius: 10px; border: 1.5px solid rgba(59, 130, 246, 0.45);">
@@ -1372,17 +1527,14 @@
               </button>
             </div>
 
-            <!-- 1. Chọn Công đoạn -->
-            <div style="display: inline-flex; align-items: center; gap: 0.32rem;">
-              <span style="font-size: 0.75rem; font-weight: 700; color: #cbd5e1;">🏭 Công Đoạn:</span>
-              <select onchange="window.updateMatPlanEvalFilter('stageFilter', this.value)" style="padding: 0.36rem 0.58rem; border-radius: 8px; font-size: 0.77rem; font-weight: 800; background: #0f172a; color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.45); cursor: pointer;">
-                <option value="ALL" ${PlanEvalState.stageFilter === 'ALL' ? 'selected' : ''}>🌐 Tất cả Công Đoạn</option>
-                ${opts.stages.map(st => `<option value="${escapeHtml(st)}" ${PlanEvalState.stageFilter === st ? 'selected' : ''}>🔧 ${escapeHtml(st)}</option>`).join('')}
-              </select>
-            </div>
+            <!-- 0. Chọn WorkCell (Tất Cả / Xưởng WCA / Xưởng WCB) & Đồng bộ kho tương ứng -->
+            ${renderWorkcellSelectorHtml(activeFac)}
+
+            <!-- 1. Chọn ĐỒNG THỜI nhiều Công đoạn -->
+            ${renderStageMultiSelectHtml(opts.stages)}
 
             <!-- 2. Chọn ĐỒNG THỜI nhiều Kho 1C (Tích chọn ngay bên cạnh Công Đoạn) -->
-            ${renderWarehouseMultiSelectHtml(whMeta)}
+            ${renderWarehouseMultiSelectHtml(whMeta, activeFac)}
 
             <!-- 3. Group Model -->
             <div style="display: inline-flex; align-items: center; gap: 0.32rem;">
@@ -1533,9 +1685,10 @@
     return sectionHtml;
   }
 
-  function rerenderParentView(preserveSearchFocus = false, preserveWhSearchFocus = false) {
+  function rerenderParentView(preserveSearchFocus = false, preserveWhSearchFocus = false, preserveStageSearchFocus = false) {
     let caret = null;
     let whCaret = null;
+    let stgCaret = null;
     if (preserveSearchFocus) {
       const inp = document.getElementById('matPlanEvalSearchInput');
       if (inp) {
@@ -1546,6 +1699,12 @@
       const wInp = document.getElementById('matEvalWhSearchInput');
       if (wInp) {
         whCaret = typeof wInp.selectionStart === 'number' ? wInp.selectionStart : wInp.value.length;
+      }
+    }
+    if (preserveStageSearchFocus) {
+      const sInp = document.getElementById('matEvalStageSearchInput');
+      if (sInp) {
+        stgCaret = typeof sInp.selectionStart === 'number' ? sInp.selectionStart : sInp.value.length;
       }
     }
     if (typeof window.renderMaterialManagementView === 'function') {
@@ -1566,6 +1725,15 @@
         wInp2.focus();
         if (whCaret !== null) {
           try { wInp2.setSelectionRange(whCaret, whCaret); } catch (e) {}
+        }
+      }
+    }
+    if (preserveStageSearchFocus) {
+      const sInp2 = document.getElementById('matEvalStageSearchInput');
+      if (sInp2) {
+        sInp2.focus();
+        if (stgCaret !== null) {
+          try { sInp2.setSelectionRange(stgCaret, stgCaret); } catch (e) {}
         }
       }
     }
@@ -1591,19 +1759,142 @@
   window.renderMaterialPlanEvalSection = renderMaterialPlanEvalSection;
   window._computeMatPlanEvaluation = computePlanEvaluation;
 
+  window.setMatPlanEvalWorkcell = function (factory) {
+    if (!['ALL', 'WCA', 'WCB'].includes(factory)) factory = 'ALL';
+    if (window.AppStore) {
+      if (window.AppStore.appVersion !== 'V01' && factory !== 'ALL') {
+        if (typeof window.handleVersionSwitch === 'function') {
+          window.handleVersionSwitch('V01');
+        } else if (typeof window.AppStore.setAppVersion === 'function') {
+          window.AppStore.setAppVersion('V01');
+        }
+      }
+      if (typeof window.AppStore.setFactoryFilter === 'function') {
+        window.AppStore.setFactoryFilter(factory);
+      }
+    }
+
+    // Đồng bộ nút chọn Xưởng trên toàn trang
+    document.querySelectorAll('.factory-filter-btn-group .btn-mode, #factoryFilterGroup .btn-mode').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.factory === factory);
+    });
+
+    // Tự động chọn danh sách kho 1C tương ứng theo quy tắc tập trung WC A & WC B
+    const groups = getAllDiscoveredWarehouses();
+    if (factory === 'WCA') {
+      PlanEvalState.selectedWarehouses = [...groups.wca];
+      PlanEvalState.warehouseMode = 'WCA_ALL';
+    } else if (factory === 'WCB') {
+      PlanEvalState.selectedWarehouses = [...groups.wcb];
+      PlanEvalState.warehouseMode = 'WCB_ALL';
+    } else {
+      PlanEvalState.selectedWarehouses = [...groups.wca, ...groups.wcb];
+      PlanEvalState.warehouseMode = 'ALL';
+    }
+
+    PlanEvalState.modelFilter = 'ALL';
+    PlanEvalState.lastStepFilter = 'ALL';
+    PlanEvalState.whDropdownOpen = false;
+    PlanEvalState.stageDropdownOpen = false;
+
+    if (typeof window.renderDataMassView === 'function') {
+      try { window.renderDataMassView(); } catch (e) {}
+    }
+    rerenderParentView(false);
+
+    if (window.showToast) {
+      const msgMap = {
+        'ALL': `⭐ Đã chọn Tất Cả (WC A + WC B) • Tự động tích ${groups.wca.length + groups.wcb.length} kho WCA & WCB`,
+        'WCA': `🏢 Đã chọn Xưởng WCA • Tự động tích ${groups.wca.length} kho WCA (A workcell)`,
+        'WCB': `🏭 Đã chọn Xưởng WCB • Tự động tích ${groups.wcb.length} kho WCB (B workcell)`
+      };
+      window.showToast('info', msgMap[factory] || `Đã chọn ${factory}`);
+    }
+  };
+
   window.updateMatPlanEvalFilter = function (key, val) {
     PlanEvalState[key] = val;
     if (key === 'stageFilter') {
+      PlanEvalState.selectedStages = parseStagesFromFilter(val);
       PlanEvalState.modelFilter = 'ALL';
       PlanEvalState.lastStepFilter = 'ALL';
     }
     rerenderParentView(false);
   };
 
+  // --- Multi-select Công Đoạn ---
+  window.toggleMatEvalStageDropdown = function (ev, forceState) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+    const next = typeof forceState === 'boolean' ? forceState : !PlanEvalState.stageDropdownOpen;
+    PlanEvalState.stageDropdownOpen = next;
+    if (next) PlanEvalState.whDropdownOpen = false;
+    rerenderParentView(false);
+    if (next) {
+      setTimeout(() => {
+        const sInp = document.getElementById('matEvalStageSearchInput');
+        if (sInp) sInp.focus();
+      }, 20);
+    }
+  };
+
+  window.toggleMatEvalStageCheckbox = function (stageName) {
+    if (!stageName) return;
+    if (!Array.isArray(PlanEvalState.selectedStages)) {
+      PlanEvalState.selectedStages = [];
+    }
+    const idx = PlanEvalState.selectedStages.indexOf(stageName);
+    if (idx !== -1) {
+      PlanEvalState.selectedStages.splice(idx, 1);
+    } else {
+      PlanEvalState.selectedStages.push(stageName);
+    }
+    syncLegacyStageFilterFromSelected();
+    PlanEvalState.modelFilter = 'ALL';
+    PlanEvalState.lastStepFilter = 'ALL';
+    PlanEvalState.stageDropdownOpen = true;
+    rerenderParentView(false);
+  };
+
+  window.setMatEvalStagePreset = function (preset) {
+    const opts = getDistinctFilterOptions();
+    const allStages = Array.isArray(opts.stages) ? opts.stages : [];
+    if (preset === 'ALL' || preset === 'CLEAR') {
+      PlanEvalState.selectedStages = [];
+    } else if (preset === 'CORE_ASM') {
+      PlanEvalState.selectedStages = allStages.filter(st => {
+        const up = st.toUpperCase();
+        return up === 'ASSEMBLY' || up === 'HARD TEST' || up === 'PKG' || up === 'COM PKG';
+      });
+    } else if (preset === 'OPTICS') {
+      PlanEvalState.selectedStages = allStages.filter(st => {
+        const up = st.toUpperCase();
+        return up.includes('OPTICS') || up === 'FOCUS';
+      });
+    } else if (preset === 'SMT_DIP') {
+      PlanEvalState.selectedStages = allStages.filter(st => {
+        const up = st.toUpperCase();
+        return up.includes('SMD') || up.includes('SMT') || up.includes('DIP');
+      });
+    }
+    syncLegacyStageFilterFromSelected();
+    PlanEvalState.modelFilter = 'ALL';
+    PlanEvalState.lastStepFilter = 'ALL';
+    PlanEvalState.stageDropdownOpen = true;
+    rerenderParentView(false);
+  };
+
+  window.handleMatEvalStageSearch = function (val) {
+    PlanEvalState.stageSearchText = val;
+    PlanEvalState.stageDropdownOpen = true;
+    rerenderParentView(false, false, true);
+  };
+
+  // --- Multi-select Kho 1C ---
   window.toggleMatEvalWhDropdown = function (ev, forceState) {
     if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
     const next = typeof forceState === 'boolean' ? forceState : !PlanEvalState.whDropdownOpen;
     PlanEvalState.whDropdownOpen = next;
+    if (next) PlanEvalState.stageDropdownOpen = false;
     rerenderParentView(false);
     if (next) {
       setTimeout(() => {
@@ -1630,15 +1921,24 @@
 
   window.setMatEvalWhPreset = function (preset) {
     const groups = getAllDiscoveredWarehouses();
+    const curFac = getActiveWorkcell();
     if (preset === 'ALL' || preset === 'CLEAR') {
       PlanEvalState.selectedWarehouses = [];
       PlanEvalState.warehouseMode = 'ALL';
+    } else if (preset === 'WC_AB_CHECK') {
+      PlanEvalState.selectedWarehouses = [...groups.wca, ...groups.wcb];
+      PlanEvalState.warehouseMode = 'ALL';
     } else if (preset === 'USABLE_CHECK') {
-      PlanEvalState.selectedWarehouses = groups.all.filter(wn => !/defect|disposal|shortage|surplus|rtv|lost|blocking|clarification|samples/i.test(wn));
+      const pool = curFac === 'WCA' ? groups.wca : (curFac === 'WCB' ? groups.wcb : groups.all);
+      PlanEvalState.selectedWarehouses = pool.filter(wn => !/defect|disposal|shortage|surplus|rtv|lost|blocking|clarification|samples/i.test(wn));
       PlanEvalState.warehouseMode = 'USABLE_ALL';
     } else if (preset === 'STAGE_CHECK') {
-      const stg = PlanEvalState.stageFilter || 'ALL';
-      PlanEvalState.selectedWarehouses = groups.all.filter(wn => isStageMatchingWarehouse(wn, [stg]));
+      const stages = (Array.isArray(PlanEvalState.selectedStages) && PlanEvalState.selectedStages.length > 0)
+        ? PlanEvalState.selectedStages
+        : ['ALL'];
+      const wcPool = curFac === 'WCA' ? groups.wca : (curFac === 'WCB' ? groups.wcb : [...groups.wca, ...groups.wcb]);
+      const matched = wcPool.filter(wn => isStageMatchingWarehouse(wn, stages));
+      PlanEvalState.selectedWarehouses = matched.length > 0 ? matched : groups.all.filter(wn => isStageMatchingWarehouse(wn, stages));
       PlanEvalState.warehouseMode = 'STAGE_ONLY';
     } else if (preset === 'WCA_CHECK') {
       PlanEvalState.selectedWarehouses = [...groups.wca];
@@ -1654,15 +1954,27 @@
   window.handleMatEvalWhSearch = function (val) {
     PlanEvalState.whSearchText = val;
     PlanEvalState.whDropdownOpen = true;
-    rerenderParentView(false, true);
+    rerenderParentView(false, true, false);
   };
 
   if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('click', (e) => {
-      if (!PlanEvalState.whDropdownOpen) return;
-      const wrap = document.getElementById('matEvalWhPickerWrap');
-      if (wrap && !wrap.contains(e.target)) {
-        PlanEvalState.whDropdownOpen = false;
+      let changed = false;
+      if (PlanEvalState.whDropdownOpen) {
+        const wrap = document.getElementById('matEvalWhPickerWrap');
+        if (wrap && !wrap.contains(e.target)) {
+          PlanEvalState.whDropdownOpen = false;
+          changed = true;
+        }
+      }
+      if (PlanEvalState.stageDropdownOpen) {
+        const stgWrap = document.getElementById('matEvalStagePickerWrap');
+        if (stgWrap && !stgWrap.contains(e.target)) {
+          PlanEvalState.stageDropdownOpen = false;
+          changed = true;
+        }
+      }
+      if (changed) {
         rerenderParentView(false);
       }
     });
@@ -1718,7 +2030,10 @@
     if (window.WipStore) {
       if (window.WipStore.fromDate) PlanEvalState.fromDate = toIsoDate(window.WipStore.fromDate);
       if (window.WipStore.toDate) PlanEvalState.toDate = toIsoDate(window.WipStore.toDate);
-      if (window.WipStore.stageFilter) PlanEvalState.stageFilter = window.WipStore.stageFilter;
+      if (window.WipStore.stageFilter) {
+        PlanEvalState.selectedStages = parseStagesFromFilter(window.WipStore.stageFilter);
+        syncLegacyStageFilterFromSelected();
+      }
       if (window.WipStore.modelFilter) PlanEvalState.modelFilter = window.WipStore.modelFilter;
       if (window.WipStore.lastStepFilter) PlanEvalState.lastStepFilter = window.WipStore.lastStepFilter;
       if (window.WipStore.warehouseFilter) {
