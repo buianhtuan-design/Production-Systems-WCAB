@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1796841770381",
+    "fullName": "Lê Thị Kim Huệ",
+    "employeeId": "000012161",
+    "position": "LL HT - D",
+    "team": "Workcell A",
+    "username": "Hue123",
+    "password": "12345678",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "Quản lý serial HT",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-09 18:42:50"
+  },
+  {
     "id": "REQ_1796747875555",
     "fullName": "Mai Thị Thuyên",
     "employeeId": "17503",
