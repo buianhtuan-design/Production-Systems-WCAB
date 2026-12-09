@@ -347075,6 +347075,276 @@
       }
     ]
   },
+  "82103": {
+    "productCode": "82103",
+    "specCode": "82103",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000015917",
+        "nomenclature": "PCB PBJ.003.MBR.001v5",
+        "spec": "PCB PBJ.003.MBR.001v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014223",
+        "nomenclature": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "spec": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024481",
+        "nomenclature": "100nF 25V X7R 10% 0402  GRM155R71E104KE14J Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 25V X7R 10% 0402  GRM155R71E104KE14J Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007748",
+        "nomenclature": "1nF 50V COG 5% 0402 GRM1555C1H102JA01D Ceramic Capacitor SMD RoHS",
+        "spec": "1nF 50V COG 5% 0402 GRM1555C1H102JA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024474",
+        "nomenclature": "47pF 50V COG 5% 0402 CC0402JPNPO9BN470 Ceramic Capacitor SMD RoHS",
+        "spec": "47pF 50V COG 5% 0402 CC0402JPNPO9BN470 Ceramic Capacitor SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006722",
+        "nomenclature": "STM8L151G6U6TR microcontroller",
+        "spec": "STM8L151G6U6TR microcontroller",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000008170",
+        "nomenclature": "LTST-S110TGKT Green SMD LED 1206 Lite-On RoHS pcs",
+        "spec": "LTST-S110TGKT Green SMD LED 1206 Lite-On RoHS pcs",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006872",
+        "nomenclature": "LTST-S110KRKT RED SMD LED 1206 LITE ON RoHS pcs",
+        "spec": "LTST-S110KRKT RED SMD LED 1206 LITE ON RoHS pcs",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006466",
+        "nomenclature": "220R 1% 0402 Resistors SMD RoHS",
+        "spec": "220R 1% 0402 Resistors SMD RoHS",
+        "quantity": 8.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003448",
+        "nomenclature": "470R 5% 0402 Resistors SMD RoHS",
+        "spec": "470R 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007476",
+        "nomenclature": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "spec": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003729",
+        "nomenclature": "RFM69CW-868S2R HopeRF Sub-Ghz Transceiver Module 868MHz",
+        "spec": "RFM69CW-868S2R HopeRF Sub-Ghz Transceiver Module 868MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014413",
+        "nomenclature": "Transistor SSM3J338R",
+        "spec": "Transistor SSM3J338R",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000082103": {
+    "productCode": "82103",
+    "specCode": "82103",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000015917",
+        "nomenclature": "PCB PBJ.003.MBR.001v5",
+        "spec": "PCB PBJ.003.MBR.001v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014223",
+        "nomenclature": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "spec": "22uF 6.3V X5R 20% 0603 GRM188R60J226MEA0J Ceramic Capacitor SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024481",
+        "nomenclature": "100nF 25V X7R 10% 0402  GRM155R71E104KE14J Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 25V X7R 10% 0402  GRM155R71E104KE14J Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007748",
+        "nomenclature": "1nF 50V COG 5% 0402 GRM1555C1H102JA01D Ceramic Capacitor SMD RoHS",
+        "spec": "1nF 50V COG 5% 0402 GRM1555C1H102JA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024474",
+        "nomenclature": "47pF 50V COG 5% 0402 CC0402JPNPO9BN470 Ceramic Capacitor SMD RoHS",
+        "spec": "47pF 50V COG 5% 0402 CC0402JPNPO9BN470 Ceramic Capacitor SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006722",
+        "nomenclature": "STM8L151G6U6TR microcontroller",
+        "spec": "STM8L151G6U6TR microcontroller",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000008170",
+        "nomenclature": "LTST-S110TGKT Green SMD LED 1206 Lite-On RoHS pcs",
+        "spec": "LTST-S110TGKT Green SMD LED 1206 Lite-On RoHS pcs",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006872",
+        "nomenclature": "LTST-S110KRKT RED SMD LED 1206 LITE ON RoHS pcs",
+        "spec": "LTST-S110KRKT RED SMD LED 1206 LITE ON RoHS pcs",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006466",
+        "nomenclature": "220R 1% 0402 Resistors SMD RoHS",
+        "spec": "220R 1% 0402 Resistors SMD RoHS",
+        "quantity": 8.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003448",
+        "nomenclature": "470R 5% 0402 Resistors SMD RoHS",
+        "spec": "470R 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007476",
+        "nomenclature": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "spec": "Button 5.2x5.2 h1.5 ALPS SKQGADE010; SMD SWT; clock button; 4 pins to the outside",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003729",
+        "nomenclature": "RFM69CW-868S2R HopeRF Sub-Ghz Transceiver Module 868MHz",
+        "spec": "RFM69CW-868S2R HopeRF Sub-Ghz Transceiver Module 868MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000014413",
+        "nomenclature": "Transistor SSM3J338R",
+        "spec": "Transistor SSM3J338R",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
