@@ -347363,6 +347363,42 @@
       }
     ]
   },
+  "83216": {
+    "productCode": "83216",
+    "specCode": "83216",
+    "productName": "Ajax, DP.012.MBR.001v3_[DP-8XX]_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000077950",
+        "nomenclature": "PCB DP.012.MBR.001v3",
+        "spec": "PCB DP.012.MBR.001v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000083216": {
+    "productCode": "83216",
+    "specCode": "83216",
+    "productName": "Ajax, DP.012.MBR.001v3_[DP-8XX]_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000077950",
+        "nomenclature": "PCB DP.012.MBR.001v3",
+        "spec": "PCB DP.012.MBR.001v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",

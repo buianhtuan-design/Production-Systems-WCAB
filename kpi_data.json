@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-09 16:23:12",
-  "version": 20261209162312,
+  "timestamp": "2026-12-09 16:25:33",
+  "version": 20261209162533,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6400,8 +6400,8 @@
       "responsible": "[VTP] Workcell B-Assembly-Team 3C",
       "nonConformance": "Incorrectly installing the front cover/ Lắp sai vỏ mặt trước\nUnblocking plan: 09/Dec",
       "qty": "261",
-      "detectedQty": "21",
-      "defectPct": "8.05%"
+      "detectedQty": "20",
+      "defectPct": "7.66%"
     },
     {
       "date": "08.12.2026",
@@ -6410,7 +6410,7 @@
       "area": "Assembly",
       "cl": "",
       "generator": "Assembly",
-      "responsible": "[VTP] Workcell B-Assembly-Team 2 A",
+      "responsible": "[VTP] Workcell B-Assembly-Team 3 B",
       "nonConformance": "Kính Fresnel lắp không hoàn thiện/The Fresnel lens is not fully installed \nUnblocking plan: 09/Dec",
       "qty": "150",
       "detectedQty": "5",
