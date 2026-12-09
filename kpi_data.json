@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-09 16:20:34",
-  "version": 20261209162034,
+  "timestamp": "2026-12-09 16:23:12",
+  "version": 20261209162312,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6410,7 +6410,7 @@
       "area": "Assembly",
       "cl": "",
       "generator": "Assembly",
-      "responsible": "[VTP] Workcell B-Assembly-Team 3 B",
+      "responsible": "[VTP] Workcell B-Assembly-Team 2 A",
       "nonConformance": "Kính Fresnel lắp không hoàn thiện/The Fresnel lens is not fully installed \nUnblocking plan: 09/Dec",
       "qty": "150",
       "detectedQty": "5",
