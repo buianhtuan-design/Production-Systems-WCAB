@@ -353228,6 +353228,15 @@
         "category": "SFG",
         "process": "HARD TEST",
         "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056924",
+        "nomenclature": "[Sticker][4b]_DPPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_DPPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
       }
     ]
   },
@@ -353244,6 +353253,15 @@
         "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
         "quantity": 1.0,
         "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056924",
+        "nomenclature": "[Sticker][4b]_DPPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_DPPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
         "process": "HARD TEST",
         "stage": "HARD TEST"
       }

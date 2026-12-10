@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-10 13:05:54",
-  "version": 20261210130554,
+  "timestamp": "2026-12-10 13:18:51",
+  "version": 20261210131851,
   "totalItems": 529,
   "items": [
     {
@@ -10258,11 +10258,11 @@
       "reporter": "trinh.nam.phuong@ajax.systems",
       "department": "Production",
       "corrective": "Gọi kỹ thuật hỗ trợ",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
+      "status": "Hoàn thành",
+      "correctiveOwner": "duong.dinh.can@ajax.systems",
+      "correctiveDate": "12/10/2026",
       "preventive": "Phòng kỹ thuật đang điều tra nguyên nhân . Cập nhật sau",
-      "preventiveStatus": "",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W44",
