@@ -352655,6 +352655,78 @@
       }
     ]
   },
+  "85692": {
+    "productCode": "85692",
+    "specCode": "85692",
+    "productName": "Ajax, MP.002.MBR.001v0_868 _AFM_D10_Mhz_DIP2 (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000199149",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000176598",
+        "nomenclature": "MotionProtect_contact_positive_v2",
+        "spec": "MotionProtect_contact_positive_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000176544",
+        "nomenclature": "MotionProtect_contact_negative_v2",
+        "spec": "MotionProtect_contact_negative_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000085692": {
+    "productCode": "85692",
+    "specCode": "85692",
+    "productName": "Ajax, MP.002.MBR.001v0_868 _AFM_D10_Mhz_DIP2 (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000199149",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000176598",
+        "nomenclature": "MotionProtect_contact_positive_v2",
+        "spec": "MotionProtect_contact_positive_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000176544",
+        "nomenclature": "MotionProtect_contact_negative_v2",
+        "spec": "MotionProtect_contact_negative_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
