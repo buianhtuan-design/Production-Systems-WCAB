@@ -349703,6 +349703,96 @@
       }
     ]
   },
+  "27025": {
+    "productCode": "27025",
+    "specCode": "27025",
+    "productName": "Ajax, Монтажний комплект (StreetSiren_black) (плівка)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000007681",
+        "nomenclature": "Self-tapping screw 3.5x15, PH2 slot, black, stainless steel",
+        "spec": "Self-tapping screw 3.5x15, PH2 slot, black, stainless steel",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000059460",
+        "nomenclature": "Film EXTRAFOL PB 52*180",
+        "spec": "Film EXTRAFOL PB 52*180",
+        "quantity": 0.001,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000027025": {
+    "productCode": "27025",
+    "specCode": "27025",
+    "productName": "Ajax, Монтажний комплект (StreetSiren_black) (плівка)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000007681",
+        "nomenclature": "Self-tapping screw 3.5x15, PH2 slot, black, stainless steel",
+        "spec": "Self-tapping screw 3.5x15, PH2 slot, black, stainless steel",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000059460",
+        "nomenclature": "Film EXTRAFOL PB 52*180",
+        "spec": "Film EXTRAFOL PB 52*180",
+        "quantity": 0.001,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
