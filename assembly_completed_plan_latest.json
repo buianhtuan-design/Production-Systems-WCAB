@@ -1,8 +1,8 @@
 {
-  "id": "PLAN_1796824845663_ylir",
-  "createdAt": "2026-12-09T14:00:44.801Z",
+  "id": "PLAN_1796827178390_8sb1",
+  "createdAt": "2026-12-09T14:39:37.456Z",
   "dateStr": "9/12/2026",
-  "timeStr": "21:00:44",
+  "timeStr": "21:39:37",
   "planner": "Phan Văn Thắng",
   "stage": "ASSEMBLY",
   "modelsCount": 63,
@@ -364,7 +364,7 @@
       "ASSEMBLY___MotionProtect Outdoor (9NA) white___Ajax MotionProtect Outdoor (9NA) white (напівфабрикат)___WCB": "2D",
       "ASSEMBLY___MotionProtect Plus (8xx)___Ajax MotionProtect Plus black EU (напівфабрикат)___WCB": "2D",
       "ASSEMBLY___LeaksProtect 8MA white___Ajax LeaksProtect (8MA) white (напівфабрикат)___WCB": "1D",
-      "ASSEMBLY___NVR white (8ch EU)___Ajax NVR (8ch) (8EU) white (напівфабрикат)___WCA": "1D"
+      "ASSEMBLY___NVR white (8ch EU)___Ajax NVR (8ch) (8EU) white (напівфабрикат)___WCA": "2D"
     },
     "simLineOverridesDay": {
       "ASSEMBLY___DoorProtect Plus v5 8xx___Ajax DoorProtect Plus (8EU) WL Standard white (напівфабрикат)": "NONE",
@@ -665,7 +665,7 @@
       "ASSEMBLY___MotionProtect Outdoor (9NA) white___Ajax MotionProtect Outdoor (9NA) white (напівфабрикат)___WCB": "2D",
       "ASSEMBLY___MotionProtect Plus (8xx)___Ajax MotionProtect Plus black EU (напівфабрикат)___WCB": "2D",
       "ASSEMBLY___LeaksProtect 8MA white___Ajax LeaksProtect (8MA) white (напівфабрикат)___WCB": "1D",
-      "ASSEMBLY___NVR white (8ch EU)___Ajax NVR (8ch) (8EU) white (напівфабрикат)___WCA": "1D"
+      "ASSEMBLY___NVR white (8ch EU)___Ajax NVR (8ch) (8EU) white (напівфабрикат)___WCA": "2D"
     },
     "simLineOverrides": {
       "ASSEMBLY___DoorProtect Plus v5 8xx___Ajax DoorProtect Plus (8EU) WL Standard white (напівфабрикат)": "NONE",
@@ -896,7 +896,8 @@
       "ASSEMBLY___CombiProtect (8xx)___Ajax CombiProtect (8MA) black (напівфабрикат)___WCB": "7",
       "ASSEMBLY___CombiProtect (9xx)___Ajax CombiProtect (9AU) white (напівфабрикат)___WCB": "8",
       "ASSEMBLY___LeaksProtect 8EU WL black___Ajax LeaksProtect (8EU) WL Standard black (напівфабрикат)___WCB": "4",
-      "ASSEMBLY___LeaksProtect 8MA white___Ajax LeaksProtect (8MA) white (напівфабрикат)___WCB": "5"
+      "ASSEMBLY___LeaksProtect 8MA white___Ajax LeaksProtect (8MA) white (напівфабрикат)___WCB": "5",
+      "ASSEMBLY___NVR white (8ch EU)___Ajax NVR (8ch) (8EU) white (напівфабрикат)___WCA": "1"
     },
     "simManualPfDay": {
       "ASSEMBLY___DoorProtect___Ajax DoorProtect black EU (напівфабрикат)": 100,
