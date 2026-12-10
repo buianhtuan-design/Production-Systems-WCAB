@@ -198,8 +198,11 @@ window.SyncService = {
       this.reloadScriptFile('js/assembly-capacity-data.js', ver),
       this.reloadScriptFile('js/hardtest-capacity-data.js', ver)
     ]);
-    if (window.AppStore && window.ASSEMBLY_CAPACITY_DATA) {
+    if (window.AppStore && window.ASSEMBLY_CAPACITY_DATA && Array.isArray(window.ASSEMBLY_CAPACITY_DATA.items) && window.ASSEMBLY_CAPACITY_DATA.items.length > 0) {
       window.AppStore.assemblyCapacity = window.ASSEMBLY_CAPACITY_DATA;
+    }
+    if (window.AppStore && window.HARDTEST_CAPACITY_DATA && Array.isArray(window.HARDTEST_CAPACITY_DATA.items) && window.HARDTEST_CAPACITY_DATA.items.length > 0) {
+      window.AppStore.hardtestCapacity = window.HARDTEST_CAPACITY_DATA;
     }
     try {
       const mpRes = await fetch('manpower_data.json?t=' + Date.now(), { cache: 'no-store' });

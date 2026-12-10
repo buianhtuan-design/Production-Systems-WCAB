@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.10.1355",
-  "updatedAt": "2026-12-10 13:55:00",
-  "note": "Nâng cấp Barcode Reader cho MacBook (USBKey Module HID): chống lỗi gõ dấu Tiếng Việt Telex/EVKey, hỗ trợ NumpadEnter/không Enter và Global HID Wedge"
+  "version": "2026.12.10.2212",
+  "updatedAt": "2026-12-10 22:12:00",
+  "note": "Khắc phục triệt để lỗi đồng bộ rỗng Ma Trận Line (Assembly) & CT Norm Total Hardtest giữa Local và GitHub bằng khiên bảo vệ chống ghi đè dữ liệu rỗng"
 }

@@ -1079,8 +1079,20 @@ def fetch_and_parse_hardtest_capacity(ctx):
     }
 
     try:
-        with open(HARDTEST_JSON_FILE, 'w', encoding='utf-8') as cf:
-            json.dump(result, cf, indent=2, ensure_ascii=False)
+        new_valid_ct = sum(1 for x in items if float(x.get('ctNorm') or 0) > 0)
+        should_write_ht = len(items) > 0
+        if should_write_ht and os.path.exists(HARDTEST_JSON_FILE):
+            try:
+                with open(HARDTEST_JSON_FILE, 'r', encoding='utf-8') as prev_cf:
+                    prev_ht_obj = json.load(prev_cf)
+                prev_ct_cnt = sum(1 for x in (prev_ht_obj.get('items') or []) if float(x.get('ctNorm') or 0) > 0)
+                if prev_ct_cnt >= 20 and new_valid_ct < max(5, int(prev_ct_cnt * 0.5)):
+                    should_write_ht = False
+            except Exception:
+                pass
+        if should_write_ht:
+            with open(HARDTEST_JSON_FILE, 'w', encoding='utf-8') as cf:
+                json.dump(result, cf, indent=2, ensure_ascii=False)
     except:
         pass
 
@@ -1495,20 +1507,64 @@ def sync_datamass(push_github=True):
         else:
             manpower_sheet_data = {}
 
-    # 0b. Đồng bộ Sheet Assembly Data (Capacity & Line Performance)
+    def _load_prev_js_object(js_path, prefix):
+        if not os.path.exists(js_path):
+            return None
+        try:
+            with open(js_path, 'r', encoding='utf-8') as pf:
+                raw_txt = pf.read().strip()
+            idx = raw_txt.find(prefix)
+            if idx == -1:
+                return None
+            json_part = raw_txt[idx + len(prefix):].strip()
+            if json_part.endswith(';'):
+                json_part = json_part[:-1].strip()
+            return json.loads(json_part)
+        except Exception:
+            return None
+
+    # 0b. Đồng bộ Sheet Assembly Data (Capacity & Line Performance) — có khiên chống ghi đè rỗng
+    prev_asm_cap = _load_prev_js_object(os.path.join(WORKSPACE_DIR, 'js', 'assembly-capacity-data.js'), 'window.ASSEMBLY_CAPACITY_DATA =')
     try:
         assembly_capacity_data = fetch_and_parse_assembly_capacity(ctx)
+        if not assembly_capacity_data or len(assembly_capacity_data.get('items') or []) == 0:
+            if prev_asm_cap and len(prev_asm_cap.get('items') or []) > 0:
+                print(f"⚠️ Sheet Assembly Data trả về 0 mã (lỗi tạm thời Google Sheets) -> Bảo toàn dữ liệu cũ ({len(prev_asm_cap['items'])} mã)!")
+                assembly_capacity_data = prev_asm_cap
     except Exception as ce:
         print(f"⚠️ Không thể tải Sheet Assembly Data: {ce}")
-        assembly_capacity_data = {'stage': 'ASSEMBLY', 'items': [], 'groups': [], 'lines': [], 'totalItems': 0, 'totalGroups': 0}
+        if prev_asm_cap and len(prev_asm_cap.get('items') or []) > 0:
+            print(f"🛡️ Bảo toàn dữ liệu Assembly Capacity cũ ({len(prev_asm_cap['items'])} mã)")
+            assembly_capacity_data = prev_asm_cap
+        else:
+            assembly_capacity_data = {'stage': 'ASSEMBLY', 'items': [], 'groups': [], 'lines': [], 'totalItems': 0, 'totalGroups': 0}
 
-    # 0b2. Đồng bộ Sheet Hardtest Data (Total Hardtest: Hardtest, Optics ASM, Focus)
+    # 0b2. Đồng bộ Sheet Hardtest Data (Total Hardtest: Hardtest, Optics ASM, Focus) — có khiên chống ghi đè rỗng / CT=0
+    prev_ht_cap = _load_prev_js_object(HARDTEST_JS_FILE, 'window.HARDTEST_CAPACITY_DATA =')
+    if not prev_ht_cap and os.path.exists(HARDTEST_JSON_FILE):
+        try:
+            with open(HARDTEST_JSON_FILE, 'r', encoding='utf-8') as phf:
+                prev_ht_cap = json.load(phf)
+        except Exception:
+            prev_ht_cap = None
+    prev_ht_items = (prev_ht_cap.get('items') or []) if isinstance(prev_ht_cap, dict) else []
+    prev_ht_valid_ct = sum(1 for x in prev_ht_items if float(x.get('ctNorm') or 0) > 0)
     try:
         hardtest_capacity_data = fetch_and_parse_hardtest_capacity(ctx)
-        print(f"✅ Đã đồng bộ Sheet Hardtest Data: {hardtest_capacity_data['totalItems']} mã ({hardtest_capacity_data['totalGroups']} groups, {hardtest_capacity_data['totalTbQty']} test blocks)")
+        new_ht_items = (hardtest_capacity_data.get('items') or []) if isinstance(hardtest_capacity_data, dict) else []
+        new_ht_valid_ct = sum(1 for x in new_ht_items if float(x.get('ctNorm') or 0) > 0)
+        if (len(new_ht_items) == 0 and len(prev_ht_items) > 0) or (prev_ht_valid_ct >= 20 and new_ht_valid_ct < max(5, int(prev_ht_valid_ct * 0.5))):
+            print(f"⚠️ Sheet Hardtest Data trả về dữ liệu thiếu CT Norm ({new_ht_valid_ct}/{len(new_ht_items)} mã có CT > 0, bản cũ {prev_ht_valid_ct}/{len(prev_ht_items)}) -> Bảo toàn bản cũ chuẩn!")
+            hardtest_capacity_data = prev_ht_cap
+        else:
+            print(f"✅ Đã đồng bộ Sheet Hardtest Data: {hardtest_capacity_data['totalItems']} mã ({hardtest_capacity_data['totalGroups']} groups, {hardtest_capacity_data['totalTbQty']} test blocks, {new_ht_valid_ct} mã có CT > 0)")
     except Exception as he:
         print(f"⚠️ Không thể tải Sheet Hardtest Data: {he}")
-        hardtest_capacity_data = {'stage': 'TOTAL_HARDTEST', 'items': [], 'groups': [], 'subStages': [], 'totalItems': 0, 'totalGroups': 0, 'totalTbQty': 0}
+        if prev_ht_cap and len(prev_ht_items) > 0:
+            print(f"🛡️ Bảo toàn dữ liệu Hardtest Capacity cũ ({len(prev_ht_items)} mã)")
+            hardtest_capacity_data = prev_ht_cap
+        else:
+            hardtest_capacity_data = {'stage': 'TOTAL_HARDTEST', 'items': [], 'groups': [], 'subStages': [], 'totalItems': 0, 'totalGroups': 0, 'totalTbQty': 0}
 
     # 0c. Đồng bộ Sheet Inventory 1C (Tồn kho WIP cập nhật đầu ngày)
     inventory_1c_data = None
