@@ -349847,6 +349847,222 @@
       }
     ]
   },
+  "83220": {
+    "productCode": "83220",
+    "specCode": "83220",
+    "productName": "Ajax DoorProtect Fibra small magnet white_v2 (напівфабрикат) (Vietnam)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000104019",
+        "nomenclature": "DPS_plastic_SmallMagnetBackside_white_v5",
+        "spec": "DPS_plastic_SmallMagnetBackside_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000104015",
+        "nomenclature": "DPS_plastic_SmallMagnetFrontside_white_v5",
+        "spec": "DPS_plastic_SmallMagnetFrontside_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000091621",
+        "nomenclature": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "spec": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041207",
+        "nomenclature": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "spec": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000083220": {
+    "productCode": "83220",
+    "specCode": "83220",
+    "productName": "Ajax DoorProtect Fibra small magnet white_v2 (напівфабрикат) (Vietnam)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000104019",
+        "nomenclature": "DPS_plastic_SmallMagnetBackside_white_v5",
+        "spec": "DPS_plastic_SmallMagnetBackside_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000104015",
+        "nomenclature": "DPS_plastic_SmallMagnetFrontside_white_v5",
+        "spec": "DPS_plastic_SmallMagnetFrontside_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000091621",
+        "nomenclature": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "spec": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041207",
+        "nomenclature": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "spec": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "83222": {
+    "productCode": "83222",
+    "specCode": "83222",
+    "productName": "Ajax, Монтажний комплект v.6 (Door two) (Vietnam) (плівка)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000005787",
+        "nomenclature": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "spec": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005788",
+        "nomenclature": "Screw 3x12 mm countersunk for CB",
+        "spec": "Screw 3x12 mm countersunk for CB",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000012778",
+        "nomenclature": "Screw 2.5x12 countersunk head PZ",
+        "spec": "Screw 2.5x12 countersunk head PZ",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000059460",
+        "nomenclature": "Film EXTRAFOL PB 52*180",
+        "spec": "Film EXTRAFOL PB 52*180",
+        "quantity": 0.001,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000083995",
+        "nomenclature": "Die cut part acrylic 9mm x 30mm",
+        "spec": "Die cut part acrylic 9mm x 30mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000006421",
+        "nomenclature": "Terminal with wire FBWH28-32AWG",
+        "spec": "Terminal with wire FBWH28-32AWG",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000083222": {
+    "productCode": "83222",
+    "specCode": "83222",
+    "productName": "Ajax, Монтажний комплект v.6 (Door two) (Vietnam) (плівка)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000005787",
+        "nomenclature": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "spec": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005788",
+        "nomenclature": "Screw 3x12 mm countersunk for CB",
+        "spec": "Screw 3x12 mm countersunk for CB",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000012778",
+        "nomenclature": "Screw 2.5x12 countersunk head PZ",
+        "spec": "Screw 2.5x12 countersunk head PZ",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000059460",
+        "nomenclature": "Film EXTRAFOL PB 52*180",
+        "spec": "Film EXTRAFOL PB 52*180",
+        "quantity": 0.001,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000083995",
+        "nomenclature": "Die cut part acrylic 9mm x 30mm",
+        "spec": "Die cut part acrylic 9mm x 30mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000006421",
+        "nomenclature": "Terminal with wire FBWH28-32AWG",
+        "spec": "Terminal with wire FBWH28-32AWG",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
