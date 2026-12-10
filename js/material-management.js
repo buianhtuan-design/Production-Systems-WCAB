@@ -31,6 +31,12 @@
     multiNotFoundCodes: [],
     // Camera scanner state
     isCameraScanning: false,
+    // Hardware Barcode / 2D QR Reader state (USB / Bluetooth HID)
+    isBarcodeReaderActive: false,
+    barcodeReaderCount: 0,
+    barcodeReaderLastCode: '',
+    barcodeReaderLastBanner: '',
+    barcodeReaderLastTime: '',
     mediaStream: null,
     cameraZoom: 1,
     cameraDeviceId: '',
@@ -1478,6 +1484,10 @@
               ${MaterialMgmtState.isCameraScanning ? '⏹️ Tắt Camera Quét' : '📷 Mở Camera Quét Mã QR'}
             </button>
 
+            <button type="button" id="matBarcodeReaderToggleBtn" onclick="window.toggleMatBarcodeReader()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 1rem; border-radius: 10px; font-size: 0.85rem; font-weight: 800; cursor: pointer; ${MaterialMgmtState.isBarcodeReaderActive ? 'background: linear-gradient(135deg, #14b8a6, #0d9488); color: #022c22; border: 1.5px solid #5eead4; box-shadow: 0 4px 14px rgba(20, 184, 166, 0.4);' : 'background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.5);'}" title="Bật chế độ nhận mã QR/Barcode trực tiếp từ súng quét cầm tay USB / Bluetooth">
+              🔫 ${MaterialMgmtState.isBarcodeReaderActive ? 'Barcode Reader: ĐANG BẬT' : 'Quét Bằng Barcode Reader'}
+            </button>
+
             <button type="button" id="matBatchModeBtn" onclick="window.toggleMatBatchMode()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.68rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; ${MaterialMgmtState.batchMode ? 'background: linear-gradient(135deg, #d97706, #f59e0b); color: #0f172a; border: 1.5px solid #fde047; box-shadow: 0 4px 14px rgba(245,158,11,0.35);' : 'background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);'}" title="Bật để quét liên tiếp nhiều mã QR (camera tự giữ mở) hoặc dán nhiều mã 1C cùng lúc">
               📦 Quét Nhiều Mã: ${MaterialMgmtState.batchMode ? `ĐANG BẬT (<span id="matLiveBatchCount">${MaterialMgmtState.batchCodes.length}</span>)` : 'TẮT'}
             </button>
@@ -1516,6 +1526,62 @@
               ` : ''}
             </div>
           </div>
+
+          <!-- KHUNG SÚNG QUÉT BARCODE / 2D QR READER (USB / BLUETOOTH HID) -->
+          ${MaterialMgmtState.isBarcodeReaderActive ? `
+            <div id="matBarcodeReaderPanel" onclick="if(event.target.tagName !== 'BUTTON' && event.target.tagName !== 'INPUT') { var el = document.getElementById('matBarcodeReaderInput'); if(el) el.focus(); }" style="margin-bottom: 0.85rem; background: linear-gradient(135deg, rgba(6, 78, 59, 0.34), rgba(15, 23, 42, 0.96)); border: 1.5px solid #2dd4bf; border-radius: 12px; padding: 0.85rem 1rem; box-shadow: 0 6px 20px rgba(20, 184, 166, 0.16);">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.55rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="pulse-dot" style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399;"></span>
+                  <span style="font-size: 0.84rem; font-weight: 900; color: #5eead4;">
+                    🔫 BARCODE READER ĐANG SẴN SÀNG (${MaterialMgmtState.batchMode ? 'QUÉT NHIỀU MÃ LIÊN TỤC' : 'QUÉT 1 MÃ TRA CỨU NGAY'})
+                  </span>
+                  <span id="matBarcodeReaderFocusBadge" style="font-size: 0.7rem; font-weight: 800; padding: 0.14rem 0.48rem; border-radius: 999px; background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.5);">
+                    🟢 Chống gõ dấu VN • Sẵn sàng
+                  </span>
+                  <span style="font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.5rem; border-radius: 999px; background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4);">
+                    Đã bắn: ${MaterialMgmtState.barcodeReaderCount || 0} mã
+                  </span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                  <button type="button" onclick="window.toggleMatBatchMode()" style="padding: 0.24rem 0.6rem; border-radius: 6px; font-size: 0.73rem; font-weight: 800; cursor: pointer; ${MaterialMgmtState.batchMode ? 'background: rgba(245, 158, 11, 0.26); color: #fde047; border: 1px solid #f59e0b;' : 'background: rgba(30, 41, 59, 0.9); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.5);'}">
+                    ${MaterialMgmtState.batchMode ? '📦 Đang gộp Nhiều Mã (Bấm để đổi 1 mã)' : '📦 Bật Quét Nhiều Mã (Cộng dồn)'}
+                  </button>
+                  <button type="button" onclick="window.toggleMatBarcodeReader(false)" style="padding: 0.24rem 0.6rem; border-radius: 6px; font-size: 0.73rem; font-weight: 800; cursor: pointer; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45);">
+                    ✕ Tắt Barcode Reader
+                  </button>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.45rem; margin-bottom: 0.45rem;">
+                <input
+                  type="text"
+                  id="matBarcodeReaderInput"
+                  class="font-mono"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="Bắn tia súng Barcode / 2D QR Reader vào tem linh kiện / NVL (hỗ trợ cả có/không Enter & chống Telex Mac)..."
+                  onkeydown="window.handleMatBarcodeReaderKeyDown(event, this)"
+                  oninput="window.handleMatBarcodeReaderTyping(this.value)"
+                  onfocus="var b=document.getElementById('matBarcodeReaderFocusBadge'); if(b){ b.textContent='🟢 Focus OK • Chống gõ dấu VN'; b.style.color='#6ee7b7'; }"
+                  onblur="var b=document.getElementById('matBarcodeReaderFocusBadge'); if(b){ b.textContent='🟡 Chế độ nghe toàn trang (Click ô để focus)'; b.style.color='#fde047'; }"
+                  style="flex: 1; background: #020617; border: 2px solid #2dd4bf; border-radius: 9px; padding: 0.62rem 0.85rem; color: #5eead4; font-size: 0.92rem; font-weight: 800; outline: none; box-sizing: border-box;"
+                />
+                <button type="button" onclick="window.handleMatBarcodeReaderSubmit(document.getElementById('matBarcodeReaderInput')?.value || '')" style="flex-shrink: 0; padding: 0 1rem; border-radius: 9px; font-size: 0.83rem; font-weight: 900; cursor: pointer; background: #10b981; color: #022c22; border: none; white-space: nowrap;">
+                  ⚡ Tra Cứu
+                </button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem; font-size: 0.73rem; color: #94a3b8;">
+                <span>💡 Hỗ trợ súng USB &amp; Bluetooth HID trên MacBook/Windows (tự chống Telex/Unikey). <span id="matBarcodeReaderLiveEcho" class="font-mono" style="color:#fde047; font-weight:800;"></span></span>
+                ${MaterialMgmtState.barcodeReaderLastBanner ? `
+                  <span id="matBarcodeReaderStatus" style="color: #6ee7b7; font-weight: 800;">
+                    ${escapeHtml(MaterialMgmtState.barcodeReaderLastBanner)}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
 
           <!-- Ô DÁN / NHẬP NHIỀU MÃ NVL CÙNG LÚC (COPY TỪ EXCEL / GOOGLE SHEET) -->
           ${MaterialMgmtState.showMultiInputBox ? `
@@ -1688,6 +1754,138 @@
     renderMaterialManagementView();
   };
 
+  // ==========================================
+  // HARDWARE BARCODE / 2D QR READER (USB / BLUETOOTH HID — MACOS / WIN)
+  // ==========================================
+  let _matBrController = null;
+
+  function focusMatBarcodeReaderInput() {
+    setTimeout(() => {
+      if (!MaterialMgmtState.isBarcodeReaderActive || MaterialMgmtState.activeSubFunc !== 'lookup') return;
+      const inp = document.getElementById('matBarcodeReaderInput');
+      if (inp) {
+        try {
+          inp.focus({ preventScroll: true });
+        } catch (e) {
+          try { inp.focus(); } catch (e2) {}
+        }
+      }
+    }, 35);
+  }
+
+  function processMatBarcodeCode(cleaned) {
+    if (!cleaned) {
+      focusMatBarcodeReaderInput();
+      return;
+    }
+
+    ensureMaterialIndex();
+    playMatBeep();
+
+    const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    MaterialMgmtState.barcodeReaderCount = (MaterialMgmtState.barcodeReaderCount || 0) + 1;
+    MaterialMgmtState.barcodeReaderLastCode = cleaned;
+    MaterialMgmtState.barcodeReaderLastTime = timeStr;
+
+    if (MaterialMgmtState.batchMode) {
+      const added = addScannedToBatch(cleaned, true);
+      if (added) {
+        MaterialMgmtState.barcodeReaderLastBanner = `✅ ${added.code9} — ${added.nomenclature} (Tổng ${MaterialMgmtState.batchCodes.length} mã • ${timeStr})`;
+        if (window.showToast) {
+          window.showToast('success', `🔫 +1 NVL [${added.code9}] ➔ Tổng danh sách: ${MaterialMgmtState.batchCodes.length} mã`);
+        }
+      } else {
+        MaterialMgmtState.barcodeReaderLastBanner = `⚠️ Không tìm thấy mã 1C cho: ${cleaned} (${timeStr})`;
+        if (window.showToast) {
+          window.showToast('warning', `⚠️ Không tìm thấy mã 1C cho chuỗi vừa quét: ${cleaned}`);
+        }
+      }
+      renderMaterialManagementView();
+    } else {
+      handleMaterialCodeScanned(cleaned);
+      const selItem = MaterialMgmtState.selectedCode && MaterialMgmtState._materialMap
+        ? MaterialMgmtState._materialMap.get(MaterialMgmtState.selectedCode)
+        : null;
+      MaterialMgmtState.barcodeReaderLastBanner = selItem
+        ? `✅ Đã tra cứu ${selItem.code9} — ${selItem.nomenclature} (${timeStr})`
+        : `🔎 Đã bắn: ${cleaned} (${timeStr})`;
+      renderMaterialManagementView();
+    }
+    focusMatBarcodeReaderInput();
+  }
+
+  function getMatBrController() {
+    if (!_matBrController && window.AjaxBarcodeReaderHelper && typeof window.AjaxBarcodeReaderHelper.createController === 'function') {
+      _matBrController = window.AjaxBarcodeReaderHelper.createController({
+        isActive: () => {
+          if (!MaterialMgmtState.isBarcodeReaderActive || MaterialMgmtState.activeSubFunc !== 'lookup') return false;
+          const tabEl = document.getElementById('tab-material-mgmt');
+          return !!(tabEl && tabEl.classList.contains('active'));
+        },
+        getInputEl: () => document.getElementById('matBarcodeReaderInput'),
+        onLiveEcho: (txt) => {
+          const el = document.getElementById('matBarcodeReaderLiveEcho');
+          if (el) el.textContent = txt ? `Đang nhận: "${txt}"` : '';
+        },
+        onSubmit: (cleaned) => processMatBarcodeCode(cleaned)
+      });
+    }
+    return _matBrController;
+  }
+
+  window.toggleMatBarcodeReader = function (forceState) {
+    const next = typeof forceState === 'boolean' ? forceState : !MaterialMgmtState.isBarcodeReaderActive;
+    if (next && MaterialMgmtState.isCameraScanning) {
+      stopMaterialCamera(true);
+    }
+    MaterialMgmtState.isBarcodeReaderActive = next;
+    const ctrl = getMatBrController();
+    if (ctrl) ctrl.clearTimers();
+    renderMaterialManagementView();
+    if (next) {
+      focusMatBarcodeReaderInput();
+      if (window.showToast) {
+        window.showToast('success', '🔫 Đã bật chế độ Barcode Reader (Chống gõ dấu Mac/Win) — Sẵn sàng bắn mã NVL!');
+      }
+    }
+  };
+
+  window.handleMatBarcodeReaderKeyDown = function (e, inputEl) {
+    const ctrl = getMatBrController();
+    if (ctrl) {
+      ctrl.handleInputKeyDown(e, inputEl);
+    } else if (e && (e.key === 'Enter' || e.code === 'NumpadEnter' || e.key === 'Tab')) {
+      e.preventDefault();
+      window.handleMatBarcodeReaderSubmit(inputEl ? inputEl.value : '');
+    }
+  };
+
+  window.handleMatBarcodeReaderTyping = function (val) {
+    const ctrl = getMatBrController();
+    if (ctrl) ctrl.handleInputTyping(val);
+  };
+
+  window.handleMatBarcodeReaderSubmit = function (rawVal) {
+    const ctrl = getMatBrController();
+    if (ctrl) {
+      ctrl.submitNow(rawVal);
+      return;
+    }
+    const cleaned = String(rawVal || '').replace(/[\r\n\t]+/g, '').trim();
+    const inp = document.getElementById('matBarcodeReaderInput');
+    if (inp) inp.value = '';
+    processMatBarcodeCode(cleaned);
+  };
+
+  // Global HID Keyboard Wedge listener cho Tab Quản Lý NVL
+  if (typeof document !== 'undefined' && !window.__matBarcodeWedgeBound) {
+    window.__matBarcodeWedgeBound = true;
+    document.addEventListener('keydown', (e) => {
+      const ctrl = getMatBrController();
+      if (ctrl) ctrl.handleGlobalKeyDown(e);
+    }, true);
+  }
+
   window.toggleMatBatchMode = function () {
     MaterialMgmtState.batchMode = !MaterialMgmtState.batchMode;
     MaterialMgmtState.batchLastBanner = '';
@@ -1696,10 +1894,13 @@
     }
     if (window.showToast) {
       window.showToast('info', MaterialMgmtState.batchMode
-        ? '📦 Đã bật chế độ Quét Nhiều Mã (Batch) — Camera sẽ giữ mở liên tục sau mỗi lần quét!'
+        ? '📦 Đã bật chế độ Quét Nhiều Mã (Batch) — Camera / Barcode Reader sẽ cộng dồn liên tiếp nhiều mã!'
         : 'Đã tắt chế độ Quét Nhiều Mã.');
     }
     renderMaterialManagementView();
+    if (MaterialMgmtState.isBarcodeReaderActive) {
+      focusMatBarcodeReaderInput();
+    }
   };
 
   window.removeMatFromBatch = function (normCode) {

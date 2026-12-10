@@ -179,6 +179,10 @@
     pendingLineFilter: 'ALL',
     isPendingListCollapsed: false,
     _batchScanDedupMap: {},
+    isBarcodeReaderActive: false,
+    barcodeReaderCount: 0,
+    barcodeReaderLastCode: '',
+    barcodeReaderLastTime: '',
     selectedInlineRowIds: [],
     inlineEditingRowIds: [],
     inlineEditDraftMap: {},
@@ -1984,17 +1988,89 @@
               </div>
             </div>
           ` : `
-            <!-- KHUNG KÍCH HOẠT CAMERA & Ô NHẬP QR CODE -->
+            <!-- KHUNG KÍCH HOẠT CAMERA, BARCODE READER & Ô NHẬP QR CODE -->
             <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-              <button
-                type="button"
-                class="btn"
-                onclick="window.handleStartCameraForMobileInput()"
-                style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: ${isBatchMode ? 'linear-gradient(135deg, #059669, #0284c7)' : '#0284c7'}; color: #fff; font-weight: 900; font-size: 0.95rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);"
-              >
-                <span style="font-size: 1.25rem;">${isBatchMode ? '📦' : '📷'}</span>
-                <span>${isBatchMode ? 'BẬT CAMERA QUÉT LOẠT NHIỀU MÃ QR' : 'BẬT CAMERA QUÉT MÃ QR CODE'}</span>
-              </button>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button
+                  type="button"
+                  class="btn"
+                  onclick="window.handleStartCameraForMobileInput()"
+                  style="flex: 1 1 240px; padding: 0.75rem 1rem; border-radius: 8px; background: ${isBatchMode ? 'linear-gradient(135deg, #059669, #0284c7)' : '#0284c7'}; color: #fff; font-weight: 900; font-size: 0.92rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);"
+                >
+                  <span style="font-size: 1.2rem;">${isBatchMode ? '📦' : '📷'}</span>
+                  <span>${isBatchMode ? 'BẬT CAMERA QUÉT LOẠT NHIỀU MÃ QR' : 'BẬT CAMERA QUÉT MÃ QR CODE'}</span>
+                </button>
+                <button
+                  type="button"
+                  id="phBarcodeReaderToggleBtn"
+                  class="btn"
+                  onclick="window.handleTogglePhBarcodeReader()"
+                  style="flex: 1 1 220px; padding: 0.75rem 1rem; border-radius: 8px; ${s.isBarcodeReaderActive ? 'background: linear-gradient(135deg, #10b981, #0d9488); color: #022c22; border: 1.5px solid #5eead4; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);' : 'background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(16, 185, 129, 0.2)); color: #5eead4; border: 1.5px solid rgba(45, 212, 191, 0.55);'} font-weight: 900; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.45rem;"
+                  title="Kích hoạt chế độ nhận mã QR/Barcode từ thiết bị súng quét USB / Bluetooth (HID Keyboard Wedge)"
+                >
+                  <span style="font-size: 1.15rem;">🔫</span>
+                  <span>${s.isBarcodeReaderActive ? 'BARCODE READER: ĐANG BẬT' : 'QUÉT BẰNG BARCODE READER'}</span>
+                </button>
+              </div>
+
+              ${s.isBarcodeReaderActive ? `
+                <!-- KHUNG NHẬN MÃ TỪ SÚNG QUÉT BARCODE / 2D QR READER (USB / BLUETOOTH) -->
+                <div id="phBarcodeReaderPanel" onclick="if(event.target.tagName !== 'BUTTON' && event.target.tagName !== 'INPUT') { var el = document.getElementById('phBarcodeReaderInput'); if(el) el.focus(); }" style="background: linear-gradient(135deg, rgba(6, 78, 59, 0.35), rgba(15, 23, 42, 0.96)); border: 1.5px solid #2dd4bf; border-radius: 10px; padding: 0.75rem 0.85rem; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18);">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                      <span class="pulse-dot" style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399;"></span>
+                      <span style="font-size: 0.8rem; font-weight: 900; color: #5eead4;">
+                        🔫 BARCODE READER SẴN SÀNG (${isBatchMode ? 'QUÉT LOẠT LIÊN TỤC' : 'QUÉT 1 MÃ LẺ'})
+                      </span>
+                      <span id="phBarcodeReaderFocusBadge" style="font-size: 0.69rem; font-weight: 800; padding: 0.12rem 0.45rem; border-radius: 999px; background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.5);">
+                        🟢 Chống gõ dấu VN • Sẵn sàng
+                      </span>
+                      <span style="font-size: 0.7rem; font-weight: 800; padding: 0.12rem 0.45rem; border-radius: 999px; background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4);">
+                        Đã bắn: ${s.barcodeReaderCount || 0} mã
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="window.handleTogglePhBarcodeReader(false)"
+                      style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 6px; padding: 0.22rem 0.55rem; font-size: 0.72rem; font-weight: 800; cursor: pointer;"
+                    >
+                      ✕ Tắt Barcode Reader
+                    </button>
+                  </div>
+                  <div style="display: flex; gap: 0.45rem; margin-bottom: 0.42rem;">
+                    <input
+                      type="text"
+                      id="phBarcodeReaderInput"
+                      class="font-mono"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      placeholder="Bắn súng Barcode / 2D QR Reader vào tem sản phẩm (hỗ trợ cả có/không Enter & chống Telex Mac)..."
+                      onkeydown="window.handlePhBarcodeReaderKeyDown(event, this)"
+                      oninput="window.handlePhBarcodeReaderTyping(this.value)"
+                      onfocus="var b=document.getElementById('phBarcodeReaderFocusBadge'); if(b){ b.textContent='🟢 Focus OK • Chống gõ dấu VN'; b.style.color='#6ee7b7'; }"
+                      onblur="var b=document.getElementById('phBarcodeReaderFocusBadge'); if(b){ b.textContent='🟡 Chế độ nghe toàn trang (Click ô để focus)'; b.style.color='#fde047'; }"
+                      style="flex: 1; padding: 0.6rem 0.8rem; font-size: 0.92rem; font-weight: 800; background: #020617; color: #5eead4; border: 2px solid #2dd4bf; border-radius: 8px; outline: none; box-sizing: border-box;"
+                    />
+                    <button
+                      type="button"
+                      onclick="window.handlePhBarcodeReaderSubmit(document.getElementById('phBarcodeReaderInput')?.value || '')"
+                      style="flex-shrink: 0; background: #10b981; color: #022c22; border: none; border-radius: 8px; padding: 0 0.9rem; font-weight: 900; font-size: 0.8rem; cursor: pointer;"
+                    >
+                      ⚡ Nhận Mã
+                    </button>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.72rem; color: #94a3b8;">
+                    <span>💡 Hỗ trợ súng USB &amp; Bluetooth HID trên MacBook/Windows (tự động chống Telex/Unikey). <span id="phBarcodeReaderLiveEcho" class="font-mono" style="color:#fde047; font-weight:800;"></span></span>
+                    ${s.barcodeReaderLastCode ? `
+                      <span class="font-mono" style="color: #6ee7b7; font-weight: 800;">
+                        ✅ Gần nhất: ${s.barcodeReaderLastCode} (${s.barcodeReaderLastTime || ''})
+                      </span>
+                    ` : ''}
+                  </div>
+                </div>
+              ` : ''}
 
               ${isBatchMode ? `
                 <!-- CHẾ ĐỘ QUÉT / NHẬP LOẠT NHIỀU MÃ QR CÙNG 1 LỖI -->
@@ -5953,6 +6029,120 @@
       window.openDuplicateQrConfirmForTargets([cleaned], 'single', null);
     }
     return true;
+  }
+
+  // ==========================================
+  // HARDWARE BARCODE / 2D QR READER (USB / BLUETOOTH HID — MACOS / WIN)
+  // ==========================================
+  let _phBrController = null;
+
+  function focusPhBarcodeReaderInput() {
+    setTimeout(() => {
+      const s = window.ProductHistoryState;
+      if (!s || !s.isBarcodeReaderActive || s.duplicateQrConfirm) return;
+      const inp = document.getElementById('phBarcodeReaderInput');
+      if (inp) {
+        try {
+          inp.focus({ preventScroll: true });
+        } catch (e) {
+          try { inp.focus(); } catch (e2) {}
+        }
+      }
+    }, 35);
+  }
+
+  function processPhBarcodeCode(cleaned) {
+    const s = window.ProductHistoryState;
+    if (!cleaned) {
+      focusPhBarcodeReaderInput();
+      return;
+    }
+
+    const now = new Date();
+    s.barcodeReaderCount = (s.barcodeReaderCount || 0) + 1;
+    s.barcodeReaderLastCode = cleaned;
+    s.barcodeReaderLastTime = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    const isBatch = !!(s.mobileDraft && s.mobileDraft.batchMode);
+    handleQrDecodedSuccess(cleaned, 'Barcode Reader');
+    if (isBatch && !s.duplicateQrConfirm) {
+      window.renderProductHistoryView();
+    }
+    focusPhBarcodeReaderInput();
+  }
+
+  function getPhBrController() {
+    if (!_phBrController && window.AjaxBarcodeReaderHelper && typeof window.AjaxBarcodeReaderHelper.createController === 'function') {
+      _phBrController = window.AjaxBarcodeReaderHelper.createController({
+        isActive: () => {
+          const s = window.ProductHistoryState;
+          if (!s || !s.isBarcodeReaderActive || s.activeSubView !== 'input' || s.duplicateQrConfirm) return false;
+          const tabEl = document.getElementById('tab-product-qr-history');
+          return !!(tabEl && tabEl.classList.contains('active'));
+        },
+        getInputEl: () => document.getElementById('phBarcodeReaderInput'),
+        onLiveEcho: (txt) => {
+          const el = document.getElementById('phBarcodeReaderLiveEcho');
+          if (el) el.textContent = txt ? `Đang nhận: "${txt}"` : '';
+        },
+        onSubmit: (cleaned) => processPhBarcodeCode(cleaned)
+      });
+    }
+    return _phBrController;
+  }
+
+  window.handleTogglePhBarcodeReader = function(forceState) {
+    const s = window.ProductHistoryState;
+    const next = typeof forceState === 'boolean' ? forceState : !s.isBarcodeReaderActive;
+    if (next && s.isCameraScanning && typeof window.handleStopCameraScanner === 'function') {
+      window.handleStopCameraScanner();
+    }
+    s.isBarcodeReaderActive = next;
+    const ctrl = getPhBrController();
+    if (ctrl) ctrl.clearTimers();
+    window.renderProductHistoryView();
+    if (next) {
+      focusPhBarcodeReaderInput();
+      if (window.showToast) {
+        window.showToast('success', '🔫 Đã bật chế độ Barcode Reader (Chống gõ dấu Mac/Win) — Sẵn sàng bắn mã!');
+      }
+    }
+  };
+
+  window.handlePhBarcodeReaderKeyDown = function(e, inputEl) {
+    const ctrl = getPhBrController();
+    if (ctrl) {
+      ctrl.handleInputKeyDown(e, inputEl);
+    } else if (e && (e.key === 'Enter' || e.code === 'NumpadEnter' || e.key === 'Tab')) {
+      e.preventDefault();
+      window.handlePhBarcodeReaderSubmit(inputEl ? inputEl.value : '');
+    }
+  };
+
+  window.handlePhBarcodeReaderTyping = function(val) {
+    const ctrl = getPhBrController();
+    if (ctrl) ctrl.handleInputTyping(val);
+  };
+
+  window.handlePhBarcodeReaderSubmit = function(rawVal) {
+    const ctrl = getPhBrController();
+    if (ctrl) {
+      ctrl.submitNow(rawVal);
+      return;
+    }
+    const cleaned = String(rawVal || '').replace(/[\r\n\t]+/g, '').trim();
+    const inp = document.getElementById('phBarcodeReaderInput');
+    if (inp) inp.value = '';
+    processPhBarcodeCode(cleaned);
+  };
+
+  // Global HID Keyboard Wedge listener: bắt chuỗi súng bắn mã ngay cả khi không focus vào ô input
+  if (typeof document !== 'undefined' && !window.__phBarcodeWedgeBound) {
+    window.__phBarcodeWedgeBound = true;
+    document.addEventListener('keydown', (e) => {
+      const ctrl = getPhBrController();
+      if (ctrl) ctrl.handleGlobalKeyDown(e);
+    }, true);
   }
 
   function prepareVideoElementForIOS(video) {
