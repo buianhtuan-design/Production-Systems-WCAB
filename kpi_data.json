@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-10 16:09:42",
-  "version": 20261210160942,
+  "timestamp": "2026-12-10 16:12:49",
+  "version": 20261210161249,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6327,7 +6327,7 @@
     },
     {
       "date": "07.12.2026",
-      "unblockDate": "",
+      "unblockDate": "10.12.2026",
       "device": "Ajax MotionCam Outdoor (PhOD)",
       "area": "QC",
       "cl": "",
