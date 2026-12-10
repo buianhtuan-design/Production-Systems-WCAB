@@ -350063,6 +350063,96 @@
       }
     ]
   },
+  "83227": {
+    "productCode": "83227",
+    "specCode": "83227",
+    "productName": "Ajax DoorProtect Fibra small magnet black_v2 (напівфабрикат) (Vietnam)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000104021",
+        "nomenclature": "DPS_plastic_SmallMagnetBackside_black_v5",
+        "spec": "DPS_plastic_SmallMagnetBackside_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000104017",
+        "nomenclature": "DPS_plastic_SmallMagnetFrontside_black_v5",
+        "spec": "DPS_plastic_SmallMagnetFrontside_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000091621",
+        "nomenclature": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "spec": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041207",
+        "nomenclature": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "spec": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000083227": {
+    "productCode": "83227",
+    "specCode": "83227",
+    "productName": "Ajax DoorProtect Fibra small magnet black_v2 (напівфабрикат) (Vietnam)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000104021",
+        "nomenclature": "DPS_plastic_SmallMagnetBackside_black_v5",
+        "spec": "DPS_plastic_SmallMagnetBackside_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000104017",
+        "nomenclature": "DPS_plastic_SmallMagnetFrontside_black_v5",
+        "spec": "DPS_plastic_SmallMagnetFrontside_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000091621",
+        "nomenclature": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "spec": "Neodymium cylindrical magnet N45 8x8 Ni-coated oriented through length Hawell Magnetics",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041207",
+        "nomenclature": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "spec": "KISCUTF13202 adhesive tape die-cut part 24*4mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
