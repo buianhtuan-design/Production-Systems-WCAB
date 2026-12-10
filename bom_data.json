@@ -352943,6 +352943,312 @@
       }
     ]
   },
+  "82931": {
+    "productCode": "82931",
+    "specCode": "82931",
+    "productName": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_WL_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000021443",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DIP",
+        "spec": "Ajax, PBD.001.MBR.001v2_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056932",
+        "nomenclature": "[Sticker][4b]_DBTJ_QR_WL_black_v1",
+        "spec": "[Sticker][4b]_DBTJ_QR_WL_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000082931": {
+    "productCode": "82931",
+    "specCode": "82931",
+    "productName": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_WL_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000021443",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DIP",
+        "spec": "Ajax, PBD.001.MBR.001v2_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056932",
+        "nomenclature": "[Sticker][4b]_DBTJ_QR_WL_black_v1",
+        "spec": "[Sticker][4b]_DBTJ_QR_WL_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "82107": {
+    "productCode": "82107",
+    "specCode": "82107",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000015918",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056910",
+        "nomenclature": "[Sticker][4b]_BTJ_QR_white_v1",
+        "spec": "[Sticker][4b]_BTJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000082107": {
+    "productCode": "82107",
+    "specCode": "82107",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000015918",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056910",
+        "nomenclature": "[Sticker][4b]_BTJ_QR_white_v1",
+        "spec": "[Sticker][4b]_BTJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "83218": {
+    "productCode": "83218",
+    "specCode": "83218",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085679",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056919",
+        "nomenclature": "[Sticker][4b]_DPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_DPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000083218": {
+    "productCode": "83218",
+    "specCode": "83218",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085679",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056919",
+        "nomenclature": "[Sticker][4b]_DPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_DPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "83225": {
+    "productCode": "83225",
+    "specCode": "83225",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085679",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056920",
+        "nomenclature": "[Sticker][4b]_DPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_DPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000083225": {
+    "productCode": "83225",
+    "specCode": "83225",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085679",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056920",
+        "nomenclature": "[Sticker][4b]_DPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_DPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "83233": {
+    "productCode": "83233",
+    "specCode": "83233",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPPJ_8EU_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085681",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056925",
+        "nomenclature": "[Sticker][4b]_DPPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_DPPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000083233": {
+    "productCode": "83233",
+    "specCode": "83233",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPPJ_8EU_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085681",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056925",
+        "nomenclature": "[Sticker][4b]_DPPJ_QR_black_v1",
+        "spec": "[Sticker][4b]_DPPJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "83236": {
+    "productCode": "83236",
+    "specCode": "83236",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPPJ_8EU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085681",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000083236": {
+    "productCode": "83236",
+    "specCode": "83236",
+    "productName": "Ajax, DP.012.MBR.001v3_SDPPJ_8EU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000085681",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
