@@ -350153,6 +350153,618 @@
       }
     ]
   },
+  "81032": {
+    "productCode": "81032",
+    "specCode": "81032",
+    "productName": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000098744",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_плата з компонентами",
+        "spec": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000001225",
+        "nomenclature": "Tamper 12х5, 5х6mm 3pin 5mm",
+        "spec": "Tamper 12х5, 5х6mm 3pin 5mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000041308",
+        "nomenclature": "Metal screen SC_DD_002",
+        "spec": "Metal screen SC_DD_002",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000031503",
+        "nomenclature": "SC_DD_Bracket Smoke Chamber 00027_F1 EM4.002.MBR.BKTv27",
+        "spec": "SC_DD_Bracket Smoke Chamber 00027_F1 EM4.002.MBR.BKTv27",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000173671",
+        "nomenclature": "SC20001.C005-00_Back2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C005-00_Back2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000019071",
+        "nomenclature": "LED VSLY5940",
+        "spec": "LED VSLY5940",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000022020",
+        "nomenclature": "Photodiode PD333-3C/H0/L2",
+        "spec": "Photodiode PD333-3C/H0/L2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000032604",
+        "nomenclature": "LED OSB56P5111A Blue",
+        "spec": "LED OSB56P5111A Blue",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000033457",
+        "nomenclature": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "spec": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000081032": {
+    "productCode": "81032",
+    "specCode": "81032",
+    "productName": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000098744",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_плата з компонентами",
+        "spec": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000001225",
+        "nomenclature": "Tamper 12х5, 5х6mm 3pin 5mm",
+        "spec": "Tamper 12х5, 5х6mm 3pin 5mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000041308",
+        "nomenclature": "Metal screen SC_DD_002",
+        "spec": "Metal screen SC_DD_002",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000031503",
+        "nomenclature": "SC_DD_Bracket Smoke Chamber 00027_F1 EM4.002.MBR.BKTv27",
+        "spec": "SC_DD_Bracket Smoke Chamber 00027_F1 EM4.002.MBR.BKTv27",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000173671",
+        "nomenclature": "SC20001.C005-00_Back2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C005-00_Back2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000019071",
+        "nomenclature": "LED VSLY5940",
+        "spec": "LED VSLY5940",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000022020",
+        "nomenclature": "Photodiode PD333-3C/H0/L2",
+        "spec": "Photodiode PD333-3C/H0/L2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000032604",
+        "nomenclature": "LED OSB56P5111A Blue",
+        "spec": "LED OSB56P5111A Blue",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000033457",
+        "nomenclature": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "spec": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "83738": {
+    "productCode": "83738",
+    "specCode": "83738",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard white (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000107569",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000062526",
+        "nomenclature": "Ajax, EM4.002.TRM.001v8_WH_плата з компонентами",
+        "spec": "Ajax, EM4.002.TRM.001v8_WH_плата з компонентами",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000207274",
+        "nomenclature": "Ajax, Fire 2.0_Front_RB_white_engraving (напівфабрикат)",
+        "spec": "Ajax, Fire 2.0_Front_RB_white_engraving (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007848",
+        "nomenclature": "Spring FireProtect_SPRING_v4.03",
+        "spec": "Spring FireProtect_SPRING_v4.03",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008770",
+        "nomenclature": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "spec": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007905",
+        "nomenclature": "Self-tapping screw 3x10, slot PH2, uncoated, stainless steel",
+        "spec": "Self-tapping screw 3x10, slot PH2, uncoated, stainless steel",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037990",
+        "nomenclature": "Fire 2.0_Back_white",
+        "spec": "Fire 2.0_Back_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000057616",
+        "nomenclature": "FP2_plastic_Panel_WL_white_v32",
+        "spec": "FP2_plastic_Panel_WL_white_v32",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037993",
+        "nomenclature": "Fire 2.0_Battery_repeller_white",
+        "spec": "Fire 2.0_Battery_repeller_white",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037986",
+        "nomenclature": "Fire 2.0_Сap_white",
+        "spec": "Fire 2.0_Сap_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037989",
+        "nomenclature": "Fire 2.0_Button_white",
+        "spec": "Fire 2.0_Button_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173667",
+        "nomenclature": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "spec": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173670",
+        "nomenclature": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000096385",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_WL_v2",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_WL_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132668",
+        "nomenclature": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "spec": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000045966",
+        "nomenclature": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "spec": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173669",
+        "nomenclature": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173668",
+        "nomenclature": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "spec": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000016704",
+        "nomenclature": "CO sensor TGS5141-P00",
+        "spec": "CO sensor TGS5141-P00",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000057618",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_WL_white_v1",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000083738": {
+    "productCode": "83738",
+    "specCode": "83738",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard white (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000107569",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000062526",
+        "nomenclature": "Ajax, EM4.002.TRM.001v8_WH_плата з компонентами",
+        "spec": "Ajax, EM4.002.TRM.001v8_WH_плата з компонентами",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000207274",
+        "nomenclature": "Ajax, Fire 2.0_Front_RB_white_engraving (напівфабрикат)",
+        "spec": "Ajax, Fire 2.0_Front_RB_white_engraving (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007848",
+        "nomenclature": "Spring FireProtect_SPRING_v4.03",
+        "spec": "Spring FireProtect_SPRING_v4.03",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008770",
+        "nomenclature": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "spec": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007905",
+        "nomenclature": "Self-tapping screw 3x10, slot PH2, uncoated, stainless steel",
+        "spec": "Self-tapping screw 3x10, slot PH2, uncoated, stainless steel",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037990",
+        "nomenclature": "Fire 2.0_Back_white",
+        "spec": "Fire 2.0_Back_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000057616",
+        "nomenclature": "FP2_plastic_Panel_WL_white_v32",
+        "spec": "FP2_plastic_Panel_WL_white_v32",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037993",
+        "nomenclature": "Fire 2.0_Battery_repeller_white",
+        "spec": "Fire 2.0_Battery_repeller_white",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037986",
+        "nomenclature": "Fire 2.0_Сap_white",
+        "spec": "Fire 2.0_Сap_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037989",
+        "nomenclature": "Fire 2.0_Button_white",
+        "spec": "Fire 2.0_Button_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173667",
+        "nomenclature": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "spec": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173670",
+        "nomenclature": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000096385",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_WL_v2",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_WL_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132668",
+        "nomenclature": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "spec": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000045966",
+        "nomenclature": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "spec": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173669",
+        "nomenclature": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173668",
+        "nomenclature": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "spec": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000016704",
+        "nomenclature": "CO sensor TGS5141-P00",
+        "spec": "CO sensor TGS5141-P00",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000057618",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_WL_white_v1",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
