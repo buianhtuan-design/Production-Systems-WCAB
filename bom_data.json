@@ -352835,6 +352835,114 @@
       }
     ]
   },
+  "82105": {
+    "productCode": "82105",
+    "specCode": "82105",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000015918",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056911",
+        "nomenclature": "[Sticker][4b]_BTJ_QR_black_v1",
+        "spec": "[Sticker][4b]_BTJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000082105": {
+    "productCode": "82105",
+    "specCode": "82105",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000015918",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056911",
+        "nomenclature": "[Sticker][4b]_BTJ_QR_black_v1",
+        "spec": "[Sticker][4b]_BTJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "82112": {
+    "productCode": "82112",
+    "specCode": "82112",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_WL_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000015918",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056912",
+        "nomenclature": "[Sticker][4b]_BTJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_BTJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000082112": {
+    "productCode": "82112",
+    "specCode": "82112",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_WL_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000015918",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056912",
+        "nomenclature": "[Sticker][4b]_BTJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_BTJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
