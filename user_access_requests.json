@@ -9,12 +9,15 @@
     "password": "12345678",
     "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
     "note": "Quản lý serial HT",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ktv",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-10 03:30:14",
     "rejectReason": "",
-    "createdAt": "2026-12-09 18:42:50"
+    "createdAt": "2026-12-09 18:42:50",
+    "assignedRoles": [
+      "ktv"
+    ]
   },
   {
     "id": "REQ_1796747875555",
