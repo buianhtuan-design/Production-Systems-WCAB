@@ -349793,6 +349793,60 @@
       }
     ]
   },
+  "82102": {
+    "productCode": "82102",
+    "specCode": "82102",
+    "productName": "Ajax, Монтажний комплект (Button Vietnam)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000157408",
+        "nomenclature": "Package Zip-Lock 35*45",
+        "spec": "Package Zip-Lock 35*45",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041519",
+        "nomenclature": "Scotch tape PR 32 20*20 mm",
+        "spec": "Scotch tape PR 32 20*20 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000082102": {
+    "productCode": "82102",
+    "specCode": "82102",
+    "productName": "Ajax, Монтажний комплект (Button Vietnam)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000157408",
+        "nomenclature": "Package Zip-Lock 35*45",
+        "spec": "Package Zip-Lock 35*45",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041519",
+        "nomenclature": "Scotch tape PR 32 20*20 mm",
+        "spec": "Scotch tape PR 32 20*20 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
