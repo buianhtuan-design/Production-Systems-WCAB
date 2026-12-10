@@ -65,15 +65,15 @@
       "2C",
       "3C"
     ],
-    "assyDirect": 43.0,
-    "assyTotal": 58.0,
+    "assyDirect": 42.0,
+    "assyTotal": 57.0,
     "assyLinesDirect": {
-      "1C": 14.0,
+      "1C": 13.0,
       "2C": 16.0,
       "3C": 13.0
     },
     "assyLinesTotal": {
-      "1C": 19.0,
+      "1C": 18.0,
       "2C": 21.0,
       "3C": 18.0
     },
