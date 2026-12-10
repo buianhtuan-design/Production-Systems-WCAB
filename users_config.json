@@ -525,5 +525,20 @@
     "status": "active",
     "description": "LD - 2D",
     "createdAt": "2026-12-09T04:09:12.384Z"
+  },
+  {
+    "username": "Hue123",
+    "fullName": "Lê Thị Kim Huệ",
+    "employeeId": "000012161",
+    "position": "LL HT - D",
+    "team": "Workcell A",
+    "role": "ktv",
+    "roles": [
+      "ktv"
+    ],
+    "password": "12345678",
+    "status": "active",
+    "description": "LL HT - D - Workcell A",
+    "createdAt": "2026-12-10T03:30:17.859Z"
   }
 ]
