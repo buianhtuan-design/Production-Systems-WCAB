@@ -352385,6 +352385,276 @@
       }
     ]
   },
+  "85691": {
+    "productCode": "85691",
+    "specCode": "85691",
+    "productName": "Ajax, MP.002.MBR.001v0_868_AFM_D10_Mhz_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000199142",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_board with components",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_board with components",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000001307",
+        "nomenclature": "Lhi 968, pyrosensor",
+        "spec": "Lhi 968, pyrosensor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000033457",
+        "nomenclature": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "spec": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000010042",
+        "nomenclature": "Sticker Ø 8 mm",
+        "spec": "Sticker Ø 8 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000085691": {
+    "productCode": "85691",
+    "specCode": "85691",
+    "productName": "Ajax, MP.002.MBR.001v0_868_AFM_D10_Mhz_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000199142",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_868 Mhz_board with components",
+        "spec": "Ajax, MP.002.MBR.001v0_868 Mhz_board with components",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000001307",
+        "nomenclature": "Lhi 968, pyrosensor",
+        "spec": "Lhi 968, pyrosensor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000033457",
+        "nomenclature": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "spec": "32.768KHz 10ppm 12.5pF Checkers C38TDTn12.540K-32.768K d3x8mm quartz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000010042",
+        "nomenclature": "Sticker Ø 8 mm",
+        "spec": "Sticker Ø 8 mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "83232": {
+    "productCode": "83232",
+    "specCode": "83232",
+    "productName": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000085680",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_плата з компонентами",
+        "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059510",
+        "nomenclature": "DPS_metal_Antenna_nickelPlating_v1",
+        "spec": "DPS_metal_Antenna_nickelPlating_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059509",
+        "nomenclature": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "spec": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000012540",
+        "nomenclature": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "spec": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000083232": {
+    "productCode": "83232",
+    "specCode": "83232",
+    "productName": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000085680",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_плата з компонентами",
+        "spec": "Ajax, DP.012.MBR.001v3_[DPP-8ХХ]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059510",
+        "nomenclature": "DPS_metal_Antenna_nickelPlating_v1",
+        "spec": "DPS_metal_Antenna_nickelPlating_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059509",
+        "nomenclature": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "spec": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000012540",
+        "nomenclature": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "spec": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "86043": {
+    "productCode": "86043",
+    "specCode": "86043",
+    "productName": "Ajax, DPS.001.MBR.001v4_[DPS-8XX]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000130748",
+        "nomenclature": "Ajax, DPS.001.MBR.001v4_[DPS-8XX]_плата з компонентами",
+        "spec": "Ajax, DPS.001.MBR.001v4_[DPS-8XX]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059510",
+        "nomenclature": "DPS_metal_Antenna_nickelPlating_v1",
+        "spec": "DPS_metal_Antenna_nickelPlating_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059509",
+        "nomenclature": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "spec": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000012540",
+        "nomenclature": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "spec": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000086043": {
+    "productCode": "86043",
+    "specCode": "86043",
+    "productName": "Ajax, DPS.001.MBR.001v4_[DPS-8XX]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000130748",
+        "nomenclature": "Ajax, DPS.001.MBR.001v4_[DPS-8XX]_плата з компонентами",
+        "spec": "Ajax, DPS.001.MBR.001v4_[DPS-8XX]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059510",
+        "nomenclature": "DPS_metal_Antenna_nickelPlating_v1",
+        "spec": "DPS_metal_Antenna_nickelPlating_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059509",
+        "nomenclature": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "spec": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000012540",
+        "nomenclature": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "spec": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
