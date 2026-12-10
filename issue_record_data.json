@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-10 11:01:23",
-  "version": 20261210110123,
+  "timestamp": "2026-12-10 11:07:34",
+  "version": 20261210110734,
   "totalItems": 529,
   "items": [
     {
@@ -14434,11 +14434,11 @@
       "reporter": "vu.xuan.vo@ajax.systems",
       "department": "Warehouse",
       "corrective": "Đổi trả hàng",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "status": "Hoàn thành",
+      "correctiveOwner": "mai.dong.hai@ajax.systems",
+      "correctiveDate": "12/10/2026",
+      "preventive": "Check tem vendor trc khi dán tem WH để đúng mã hàng.",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W49",
