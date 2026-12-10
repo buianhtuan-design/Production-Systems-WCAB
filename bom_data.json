@@ -351197,6 +351197,1194 @@
       }
     ]
   },
+  "86008": {
+    "productCode": "86008",
+    "specCode": "86008",
+    "productName": "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000060760",
+        "nomenclature": "Ajax FireProtect 2 RB (CO) (8EU) white (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (CO) (8EU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000062438",
+        "nomenclature": "FP2H_plastic_Bracket_MU_white_v6",
+        "spec": "FP2H_plastic_Bracket_MU_white_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000055850",
+        "nomenclature": "CPE package 123x180 FP/FPP 2",
+        "spec": "CPE package 123x180 FP/FPP 2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000139270",
+        "nomenclature": "[Manual]_FPJ_2_RB_(CO)_CE_FCC_GPSR_v6",
+        "spec": "[Manual]_FPJ_2_RB_(CO)_CE_FCC_GPSR_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000106481",
+        "nomenclature": "[Package]_FPJ_2_RB_(CO)_CE_FCC_white_v1",
+        "spec": "[Package]_FPJ_2_RB_(CO)_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000060674",
+        "nomenclature": "FPJ_2_RB/SB_H/HC/C_package_liner",
+        "spec": "FPJ_2_RB/SB_H/HC/C_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000203010",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(CO)_CE_v2",
+        "spec": "[MiniManual]_FPJ_2_RB_(CO)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000197668",
+        "nomenclature": "[Sticker for package]_FPJ_2_RB_(CO)_PL_v1",
+        "spec": "[Sticker for package]_FPJ_2_RB_(CO)_PL_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086008": {
+    "productCode": "86008",
+    "specCode": "86008",
+    "productName": "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000060760",
+        "nomenclature": "Ajax FireProtect 2 RB (CO) (8EU) white (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (CO) (8EU) white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000062438",
+        "nomenclature": "FP2H_plastic_Bracket_MU_white_v6",
+        "spec": "FP2H_plastic_Bracket_MU_white_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000055850",
+        "nomenclature": "CPE package 123x180 FP/FPP 2",
+        "spec": "CPE package 123x180 FP/FPP 2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000139270",
+        "nomenclature": "[Manual]_FPJ_2_RB_(CO)_CE_FCC_GPSR_v6",
+        "spec": "[Manual]_FPJ_2_RB_(CO)_CE_FCC_GPSR_v6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000106481",
+        "nomenclature": "[Package]_FPJ_2_RB_(CO)_CE_FCC_white_v1",
+        "spec": "[Package]_FPJ_2_RB_(CO)_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000060674",
+        "nomenclature": "FPJ_2_RB/SB_H/HC/C_package_liner",
+        "spec": "FPJ_2_RB/SB_H/HC/C_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000203010",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(CO)_CE_v2",
+        "spec": "[MiniManual]_FPJ_2_RB_(CO)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000197668",
+        "nomenclature": "[Sticker for package]_FPJ_2_RB_(CO)_PL_v1",
+        "spec": "[Sticker for package]_FPJ_2_RB_(CO)_PL_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "83541": {
+    "productCode": "83541",
+    "specCode": "83541",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) black (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000107569",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000062512",
+        "nomenclature": "Ajax, EM4.002.TRM.001v7_BL_плата з компонентами",
+        "spec": "Ajax, EM4.002.TRM.001v7_BL_плата з компонентами",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000207273",
+        "nomenclature": "Ajax, Fire 2.0_Front_RB_black_engraving (напівфабрикат)",
+        "spec": "Ajax, Fire 2.0_Front_RB_black_engraving (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007848",
+        "nomenclature": "Spring FireProtect_SPRING_v4.03",
+        "spec": "Spring FireProtect_SPRING_v4.03",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007682",
+        "nomenclature": "Screw PA 1,7x6 SUS304 bl",
+        "spec": "Screw PA 1,7x6 SUS304 bl",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007680",
+        "nomenclature": "Screw PA 3x10 SUS304 bl",
+        "spec": "Screw PA 3x10 SUS304 bl",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043730",
+        "nomenclature": "Fire 2.0_Back_black",
+        "spec": "Fire 2.0_Back_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043733",
+        "nomenclature": "Fire 2.0_Panel_black",
+        "spec": "Fire 2.0_Panel_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043731",
+        "nomenclature": "Fire 2.0_Battery_repeller_black",
+        "spec": "Fire 2.0_Battery_repeller_black",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043735",
+        "nomenclature": "Fire 2.0_Сap_black",
+        "spec": "Fire 2.0_Сap_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043736",
+        "nomenclature": "Fire 2.0_Button_black",
+        "spec": "Fire 2.0_Button_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173666",
+        "nomenclature": "SC20001.C001-00_Mesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C001-00_Mesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173670",
+        "nomenclature": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000096304",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_v2",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132669",
+        "nomenclature": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "spec": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000045966",
+        "nomenclature": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "spec": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173669",
+        "nomenclature": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173668",
+        "nomenclature": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "spec": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000096266",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_black_v2",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000016704",
+        "nomenclature": "CO sensor TGS5141-P00",
+        "spec": "CO sensor TGS5141-P00",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000083541": {
+    "productCode": "83541",
+    "specCode": "83541",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) black (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000107569",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[FPP_RB_40_8ХХ]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000062512",
+        "nomenclature": "Ajax, EM4.002.TRM.001v7_BL_плата з компонентами",
+        "spec": "Ajax, EM4.002.TRM.001v7_BL_плата з компонентами",
+        "quantity": 2.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000207273",
+        "nomenclature": "Ajax, Fire 2.0_Front_RB_black_engraving (напівфабрикат)",
+        "spec": "Ajax, Fire 2.0_Front_RB_black_engraving (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007848",
+        "nomenclature": "Spring FireProtect_SPRING_v4.03",
+        "spec": "Spring FireProtect_SPRING_v4.03",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007682",
+        "nomenclature": "Screw PA 1,7x6 SUS304 bl",
+        "spec": "Screw PA 1,7x6 SUS304 bl",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007680",
+        "nomenclature": "Screw PA 3x10 SUS304 bl",
+        "spec": "Screw PA 3x10 SUS304 bl",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043730",
+        "nomenclature": "Fire 2.0_Back_black",
+        "spec": "Fire 2.0_Back_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043733",
+        "nomenclature": "Fire 2.0_Panel_black",
+        "spec": "Fire 2.0_Panel_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043731",
+        "nomenclature": "Fire 2.0_Battery_repeller_black",
+        "spec": "Fire 2.0_Battery_repeller_black",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043735",
+        "nomenclature": "Fire 2.0_Сap_black",
+        "spec": "Fire 2.0_Сap_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043736",
+        "nomenclature": "Fire 2.0_Button_black",
+        "spec": "Fire 2.0_Button_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173666",
+        "nomenclature": "SC20001.C001-00_Mesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C001-00_Mesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173670",
+        "nomenclature": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000096304",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_v2",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_info_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132669",
+        "nomenclature": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "spec": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000045966",
+        "nomenclature": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "spec": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173669",
+        "nomenclature": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173668",
+        "nomenclature": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "spec": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000096266",
+        "nomenclature": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_black_v2",
+        "spec": "[Sticker]_FPJ_2_RB_(Heat/Smoke/CO)_CE_QR_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000016704",
+        "nomenclature": "CO sensor TGS5141-P00",
+        "spec": "CO sensor TGS5141-P00",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "75492": {
+    "productCode": "75492",
+    "specCode": "75492",
+    "productName": "Ajax EN54 FireProtect (Heat) (8IN) black сповіщувач пожежний тепловий (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000167966",
+        "nomenclature": "Ajax EN54 FireProtect (Heat) (8IN) black (напівфабрикат)",
+        "spec": "Ajax EN54 FireProtect (Heat) (8IN) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152011",
+        "nomenclature": "FP2EN54_plastic_Bracket_black_v17",
+        "spec": "FP2EN54_plastic_Bracket_black_v17",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000159906",
+        "nomenclature": "[Package]_EN54_FP_(Heat)_CE_FCC_black_v3",
+        "spec": "[Package]_EN54_FP_(Heat)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000103880",
+        "nomenclature": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "spec": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000140295",
+        "nomenclature": "[Manual]_EN54_FP_(Heat)_CE_GPSR_v4",
+        "spec": "[Manual]_EN54_FP_(Heat)_CE_GPSR_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000149568",
+        "nomenclature": "[Sticker]_EN54_FP_(Heat)_model_name_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Heat)_model_name_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000075492": {
+    "productCode": "75492",
+    "specCode": "75492",
+    "productName": "Ajax EN54 FireProtect (Heat) (8IN) black сповіщувач пожежний тепловий (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000167966",
+        "nomenclature": "Ajax EN54 FireProtect (Heat) (8IN) black (напівфабрикат)",
+        "spec": "Ajax EN54 FireProtect (Heat) (8IN) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152011",
+        "nomenclature": "FP2EN54_plastic_Bracket_black_v17",
+        "spec": "FP2EN54_plastic_Bracket_black_v17",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000159906",
+        "nomenclature": "[Package]_EN54_FP_(Heat)_CE_FCC_black_v3",
+        "spec": "[Package]_EN54_FP_(Heat)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000103880",
+        "nomenclature": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "spec": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000140295",
+        "nomenclature": "[Manual]_EN54_FP_(Heat)_CE_GPSR_v4",
+        "spec": "[Manual]_EN54_FP_(Heat)_CE_GPSR_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000149568",
+        "nomenclature": "[Sticker]_EN54_FP_(Heat)_model_name_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Heat)_model_name_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "75529": {
+    "productCode": "75529",
+    "specCode": "75529",
+    "productName": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black сповіщувач пожежний димовий зі звуковим оповіщувачем (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000140759",
+        "nomenclature": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black (напівфабрикат)",
+        "spec": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152011",
+        "nomenclature": "FP2EN54_plastic_Bracket_black_v17",
+        "spec": "FP2EN54_plastic_Bracket_black_v17",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000149580",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke/Sounder)_model_name_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke/Sounder)_model_name_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138488",
+        "nomenclature": "[Package]_EN54_FP_(Smoke/Sounder)_CE_FCC_black_v2",
+        "spec": "[Package]_EN54_FP_(Smoke/Sounder)_CE_FCC_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000103880",
+        "nomenclature": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "spec": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000133804",
+        "nomenclature": "[Manual]_EN54_FP_(Smoke/Sounder)_CE_GPSR_v2",
+        "spec": "[Manual]_EN54_FP_(Smoke/Sounder)_CE_GPSR_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000075529": {
+    "productCode": "75529",
+    "specCode": "75529",
+    "productName": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black сповіщувач пожежний димовий зі звуковим оповіщувачем (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000140759",
+        "nomenclature": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black (напівфабрикат)",
+        "spec": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152011",
+        "nomenclature": "FP2EN54_plastic_Bracket_black_v17",
+        "spec": "FP2EN54_plastic_Bracket_black_v17",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000149580",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke/Sounder)_model_name_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke/Sounder)_model_name_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138488",
+        "nomenclature": "[Package]_EN54_FP_(Smoke/Sounder)_CE_FCC_black_v2",
+        "spec": "[Package]_EN54_FP_(Smoke/Sounder)_CE_FCC_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000103880",
+        "nomenclature": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "spec": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000133804",
+        "nomenclature": "[Manual]_EN54_FP_(Smoke/Sounder)_CE_GPSR_v2",
+        "spec": "[Manual]_EN54_FP_(Smoke/Sounder)_CE_GPSR_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "79013": {
+    "productCode": "79013",
+    "specCode": "79013",
+    "productName": "Ajax, SC.002.MBR.001v1_[8ХХ_AFM_D10]_DIP",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000199159",
+        "nomenclature": "Ajax, SC.002.MBR.001v1_[8ХХ_AFM_D10]_плата з компонентами",
+        "spec": "Ajax, SC.002.MBR.001v1_[8ХХ_AFM_D10]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000006311",
+        "nomenclature": "CR2032 battery cross-holder",
+        "spec": "CR2032 battery cross-holder",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000079013": {
+    "productCode": "79013",
+    "specCode": "79013",
+    "productName": "Ajax, SC.002.MBR.001v1_[8ХХ_AFM_D10]_DIP",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000199159",
+        "nomenclature": "Ajax, SC.002.MBR.001v1_[8ХХ_AFM_D10]_плата з компонентами",
+        "spec": "Ajax, SC.002.MBR.001v1_[8ХХ_AFM_D10]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000006311",
+        "nomenclature": "CR2032 battery cross-holder",
+        "spec": "CR2032 battery cross-holder",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "82104": {
+    "productCode": "82104",
+    "specCode": "82104",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000015912",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_плата з компонентами",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000006311",
+        "nomenclature": "CR2032 battery cross-holder",
+        "spec": "CR2032 battery cross-holder",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000082104": {
+    "productCode": "82104",
+    "specCode": "82104",
+    "productName": "Ajax, PBJ.003.MBR.001v5_868 Mhz_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000015912",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_плата з компонентами",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000006311",
+        "nomenclature": "CR2032 battery cross-holder",
+        "spec": "CR2032 battery cross-holder",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "83217": {
+    "productCode": "83217",
+    "specCode": "83217",
+    "productName": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000085673",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DP-8XX]_плата з компонентами",
+        "spec": "Ajax, DP.012.MBR.001v3_[DP-8XX]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059510",
+        "nomenclature": "DPS_metal_Antenna_nickelPlating_v1",
+        "spec": "DPS_metal_Antenna_nickelPlating_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059509",
+        "nomenclature": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "spec": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000012540",
+        "nomenclature": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "spec": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000083217": {
+    "productCode": "83217",
+    "specCode": "83217",
+    "productName": "Ajax, DP.012.MBR.001v3_[DP-8XX]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000085673",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_[DP-8XX]_плата з компонентами",
+        "spec": "Ajax, DP.012.MBR.001v3_[DP-8XX]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059510",
+        "nomenclature": "DPS_metal_Antenna_nickelPlating_v1",
+        "spec": "DPS_metal_Antenna_nickelPlating_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000059509",
+        "nomenclature": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "spec": "DPS_metal_TerminalPositive_nickelPlating_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000012540",
+        "nomenclature": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "spec": "Contact Spring_terminal_DP&amp;GP_v2.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "82926": {
+    "productCode": "82926",
+    "specCode": "82926",
+    "productName": "Ajax, PBD.001.MBR.001v2_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000021442",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_плата з компонентами",
+        "spec": "Ajax, PBD.001.MBR.001v2_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000006311",
+        "nomenclature": "CR2032 battery cross-holder",
+        "spec": "CR2032 battery cross-holder",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000082926": {
+    "productCode": "82926",
+    "specCode": "82926",
+    "productName": "Ajax, PBD.001.MBR.001v2_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000021442",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_плата з компонентами",
+        "spec": "Ajax, PBD.001.MBR.001v2_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000006311",
+        "nomenclature": "CR2032 battery cross-holder",
+        "spec": "CR2032 battery cross-holder",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
