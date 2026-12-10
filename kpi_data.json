@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-10 15:32:38",
-  "version": 20261210153238,
+  "timestamp": "2026-12-10 15:35:41",
+  "version": 20261210153541,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6389,19 +6389,6 @@
       "qty": "150",
       "detectedQty": "4",
       "defectPct": "2.67%"
-    },
-    {
-      "date": "06.12.2026",
-      "unblockDate": "",
-      "device": "Ajax MotionCam Outdoor (PhOD)",
-      "area": "QC",
-      "cl": "",
-      "generator": "Assembly",
-      "responsible": "[VTP] Workcell B-Assembly-Team 3C",
-      "nonConformance": "Incorrectly installing the front cover/ Lắp sai vỏ mặt trước\nUnblocking plan: 09/Dec",
-      "qty": "261",
-      "detectedQty": "20",
-      "defectPct": "7.66%"
     },
     {
       "date": "08.12.2026",
