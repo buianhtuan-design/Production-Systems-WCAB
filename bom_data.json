@@ -355373,6 +355373,132 @@
       }
     ]
   },
+  "83221": {
+    "productCode": "83221",
+    "specCode": "83221",
+    "productName": "Ajax Superior DoorProtect magnet white_v1 (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000103669",
+        "nomenclature": "DPS2_plastic_MagnetBackside_white_v4",
+        "spec": "DPS2_plastic_MagnetBackside_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103657",
+        "nomenclature": "DPS2_plastic_MagnetFrontside_white_v5",
+        "spec": "DPS2_plastic_MagnetFrontside_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103659",
+        "nomenclature": "DPS2_plastic_MagnetBracket_white_v3",
+        "spec": "DPS2_plastic_MagnetBracket_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000083994",
+        "nomenclature": "Die cut part acrylic 10mm x 35mm",
+        "spec": "Die cut part acrylic 10mm x 35mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000061393",
+        "nomenclature": "Screw M3x8",
+        "spec": "Screw M3x8",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000091622",
+        "nomenclature": "neodymium magnet N38 size: 13x35x5",
+        "spec": "neodymium magnet N38 size: 13x35x5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000083221": {
+    "productCode": "83221",
+    "specCode": "83221",
+    "productName": "Ajax Superior DoorProtect magnet white_v1 (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000103669",
+        "nomenclature": "DPS2_plastic_MagnetBackside_white_v4",
+        "spec": "DPS2_plastic_MagnetBackside_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103657",
+        "nomenclature": "DPS2_plastic_MagnetFrontside_white_v5",
+        "spec": "DPS2_plastic_MagnetFrontside_white_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103659",
+        "nomenclature": "DPS2_plastic_MagnetBracket_white_v3",
+        "spec": "DPS2_plastic_MagnetBracket_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000083994",
+        "nomenclature": "Die cut part acrylic 10mm x 35mm",
+        "spec": "Die cut part acrylic 10mm x 35mm",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000061393",
+        "nomenclature": "Screw M3x8",
+        "spec": "Screw M3x8",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000091622",
+        "nomenclature": "neodymium magnet N38 size: 13x35x5",
+        "spec": "neodymium magnet N38 size: 13x35x5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
