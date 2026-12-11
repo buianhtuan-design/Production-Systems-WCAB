@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-11 13:45:08",
-  "version": 20261211134508,
-  "totalItems": 529,
+  "timestamp": "2026-12-11 13:47:50",
+  "version": 20261211134750,
+  "totalItems": 530,
   "items": [
     {
       "id": "9c12697c",
@@ -15344,6 +15344,35 @@
       "dateOnly": "12/10/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "b9c6026b",
+      "date": "12/11/2026 13:43:48",
+      "shift": "Shift B",
+      "workcell": "Workcell B",
+      "location": "HARD TEST",
+      "product": "Home Siren",
+      "priority": "Blocker - Dừng line",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "2 Test block home siren bị lỗi",
+      "description": "Lỗi Measurement Buzzer current less than allowed [365863 < 400000] trên 2 test block",
+      "impact": "Không hoàn thành được kế hoạch ngày 11/12/2026",
+      "impactDate": "12/11/2026",
+      "reporter": "do.thi.hong.thuong@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "",
+      "status": "Đang tiến hành",
+      "correctiveOwner": "do.thi.hong.thuong@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "Đang tiến hành",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W50",
+      "dateOnly": "12/11/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "HARD TEST"
     }
   ]
 }
