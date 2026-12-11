@@ -360305,6 +360305,222 @@
       }
     ]
   },
+  "76973": {
+    "productCode": "76973",
+    "specCode": "76973",
+    "productName": "Ajax SpaceControl (8EU) ASP black брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000200044",
+        "nomenclature": "Ajax, SC.002.MBR.001v1_AFM_8EU_black_HRD",
+        "spec": "Ajax, SC.002.MBR.001v1_AFM_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074397",
+        "nomenclature": "[Package]_SCJ_CE_black_v3",
+        "spec": "[Package]_SCJ_CE_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000148272",
+        "nomenclature": "[Manual]_SCJ_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000186393",
+        "nomenclature": "[Sticker]_SCJ_CE_EU_v3",
+        "spec": "[Sticker]_SCJ_CE_EU_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056277",
+        "nomenclature": "[Sticker]_UKCA_v1",
+        "spec": "[Sticker]_UKCA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000076973": {
+    "productCode": "76973",
+    "specCode": "76973",
+    "productName": "Ajax SpaceControl (8EU) ASP black брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000200044",
+        "nomenclature": "Ajax, SC.002.MBR.001v1_AFM_8EU_black_HRD",
+        "spec": "Ajax, SC.002.MBR.001v1_AFM_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074397",
+        "nomenclature": "[Package]_SCJ_CE_black_v3",
+        "spec": "[Package]_SCJ_CE_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000148272",
+        "nomenclature": "[Manual]_SCJ_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006248",
+        "nomenclature": "SpaceControl_case_backside_black",
+        "spec": "SpaceControl_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006249",
+        "nomenclature": "SpaceControl_case_frontside_black",
+        "spec": "SpaceControl_case_frontside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057052",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_black_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000186393",
+        "nomenclature": "[Sticker]_SCJ_CE_EU_v3",
+        "spec": "[Sticker]_SCJ_CE_EU_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000056277",
+        "nomenclature": "[Sticker]_UKCA_v1",
+        "spec": "[Sticker]_UKCA_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
