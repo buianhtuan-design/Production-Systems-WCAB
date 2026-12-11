@@ -355823,6 +355823,204 @@
       }
     ]
   },
+  "83226": {
+    "productCode": "83226",
+    "specCode": "83226",
+    "productName": "Ajax Superior DoorProtect Jeweller (8EU) black (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000134961",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_black_HRD",
+        "spec": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103668",
+        "nomenclature": "DPS2_plastic_Backside_black_v4",
+        "spec": "DPS2_plastic_Backside_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000108013",
+        "nomenclature": "DPS2_plastic_Frontside_AJ_black_v7",
+        "spec": "DPS2_plastic_Frontside_AJ_black_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000088234",
+        "nomenclature": "DPS2_plastic_Button_black_v2",
+        "spec": "DPS2_plastic_Button_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000033411",
+        "nomenclature": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "spec": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131676",
+        "nomenclature": "[Sticker]_SDPJ_CE_EU_v1",
+        "spec": "[Sticker]_SDPJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000023716",
+        "nomenclature": "QR code PD sticker",
+        "spec": "QR code PD sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000087749",
+        "nomenclature": "DPS2_plastic_OpticalFiber_milky_v1",
+        "spec": "DPS2_plastic_OpticalFiber_milky_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000134718",
+        "nomenclature": "[Sticker]_SDPJ_UKCA_NFA2P_INCERT_PD_v1",
+        "spec": "[Sticker]_SDPJ_UKCA_NFA2P_INCERT_PD_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000083226": {
+    "productCode": "83226",
+    "specCode": "83226",
+    "productName": "Ajax Superior DoorProtect Jeweller (8EU) black (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000134961",
+        "nomenclature": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_black_HRD",
+        "spec": "Ajax, DP.012.MBR.001v3_SDPJ_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103668",
+        "nomenclature": "DPS2_plastic_Backside_black_v4",
+        "spec": "DPS2_plastic_Backside_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000108013",
+        "nomenclature": "DPS2_plastic_Frontside_AJ_black_v7",
+        "spec": "DPS2_plastic_Frontside_AJ_black_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000088234",
+        "nomenclature": "DPS2_plastic_Button_black_v2",
+        "spec": "DPS2_plastic_Button_black_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000033411",
+        "nomenclature": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "spec": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131676",
+        "nomenclature": "[Sticker]_SDPJ_CE_EU_v1",
+        "spec": "[Sticker]_SDPJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000023716",
+        "nomenclature": "QR code PD sticker",
+        "spec": "QR code PD sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000087749",
+        "nomenclature": "DPS2_plastic_OpticalFiber_milky_v1",
+        "spec": "DPS2_plastic_OpticalFiber_milky_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000134718",
+        "nomenclature": "[Sticker]_SDPJ_UKCA_NFA2P_INCERT_PD_v1",
+        "spec": "[Sticker]_SDPJ_UKCA_NFA2P_INCERT_PD_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
