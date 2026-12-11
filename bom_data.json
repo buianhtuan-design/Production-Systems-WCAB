@@ -356597,6 +356597,546 @@
       }
     ]
   },
+  "83626": {
+    "productCode": "83626",
+    "specCode": "83626",
+    "productName": "Ajax Superior DoorProtect G3 Jeweller (8EU) white (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000131838",
+        "nomenclature": "Ajax, DPS.001.MBR.001v4_DPG3J_8EU_white_HRD",
+        "spec": "Ajax, DPS.001.MBR.001v4_DPG3J_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000108012",
+        "nomenclature": "DPS2_plastic_Frontside_AJ_white_v7",
+        "spec": "DPS2_plastic_Frontside_AJ_white_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103667",
+        "nomenclature": "DPS2_plastic_Backside_white_v4",
+        "spec": "DPS2_plastic_Backside_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000088230",
+        "nomenclature": "DPS2_plastic_Button_white_v2",
+        "spec": "DPS2_plastic_Button_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000033411",
+        "nomenclature": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "spec": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000196101",
+        "nomenclature": "[Sticker]_SDPG3J_CE_EU_v2",
+        "spec": "[Sticker]_SDPG3J_CE_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000171324",
+        "nomenclature": "[Sticker]_SDPG3J_UKCA_UA_NFA2P_INCERT_v1",
+        "spec": "[Sticker]_SDPG3J_UKCA_UA_NFA2P_INCERT_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000087749",
+        "nomenclature": "DPS2_plastic_OpticalFiber_milky_v1",
+        "spec": "DPS2_plastic_OpticalFiber_milky_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000083626": {
+    "productCode": "83626",
+    "specCode": "83626",
+    "productName": "Ajax Superior DoorProtect G3 Jeweller (8EU) white (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000131838",
+        "nomenclature": "Ajax, DPS.001.MBR.001v4_DPG3J_8EU_white_HRD",
+        "spec": "Ajax, DPS.001.MBR.001v4_DPG3J_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000108012",
+        "nomenclature": "DPS2_plastic_Frontside_AJ_white_v7",
+        "spec": "DPS2_plastic_Frontside_AJ_white_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103667",
+        "nomenclature": "DPS2_plastic_Backside_white_v4",
+        "spec": "DPS2_plastic_Backside_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000088230",
+        "nomenclature": "DPS2_plastic_Button_white_v2",
+        "spec": "DPS2_plastic_Button_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000033411",
+        "nomenclature": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "spec": "CR123A PANASONIC Lithium Power CR-123PE/BN Indonesia",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000196101",
+        "nomenclature": "[Sticker]_SDPG3J_CE_EU_v2",
+        "spec": "[Sticker]_SDPG3J_CE_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000171324",
+        "nomenclature": "[Sticker]_SDPG3J_UKCA_UA_NFA2P_INCERT_v1",
+        "spec": "[Sticker]_SDPG3J_UKCA_UA_NFA2P_INCERT_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000087749",
+        "nomenclature": "DPS2_plastic_OpticalFiber_milky_v1",
+        "spec": "DPS2_plastic_OpticalFiber_milky_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "81036": {
+    "productCode": "81036",
+    "specCode": "81036",
+    "productName": "Ajax EN54 FireProtect (Smoke) (8EU) white (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000098745",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008770",
+        "nomenclature": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "spec": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103591",
+        "nomenclature": "Fire 2.0_Front_V27_white_F3.6",
+        "spec": "Fire 2.0_Front_V27_white_F3.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037987",
+        "nomenclature": "Fire 2.0_Panel_white",
+        "spec": "Fire 2.0_Panel_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173667",
+        "nomenclature": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "spec": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132668",
+        "nomenclature": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "spec": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000124340",
+        "nomenclature": "FP2EN54_plastic_Back_white_v21",
+        "spec": "FP2EN54_plastic_Back_white_v21",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105287",
+        "nomenclature": "FP2EN54_plastic_BatteryCap_white_v9",
+        "spec": "FP2EN54_plastic_BatteryCap_white_v9",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000121389",
+        "nomenclature": "FP2EN54_plastic_SpecTool_white_v7",
+        "spec": "FP2EN54_plastic_SpecTool_white_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000099034",
+        "nomenclature": "FP2EN54_silicone_RubberButton_white_v3",
+        "spec": "FP2EN54_silicone_RubberButton_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000013316",
+        "nomenclature": "Socket_ Shelter spring_v3.0",
+        "spec": "Socket_ Shelter spring_v3.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000137683",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke)_info_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke)_info_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173670",
+        "nomenclature": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000137692",
+        "nomenclature": "[Sticker][4b]_EN54_FP_(Smoke)_CE_QR_EU_[306]_white_v2",
+        "spec": "[Sticker][4b]_EN54_FP_(Smoke)_CE_QR_EU_[306]_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173669",
+        "nomenclature": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173668",
+        "nomenclature": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "spec": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000081036": {
+    "productCode": "81036",
+    "specCode": "81036",
+    "productName": "Ajax EN54 FireProtect (Smoke) (8EU) white (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000098745",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[SD_8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000008770",
+        "nomenclature": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "spec": "Self-tapping screw 1,7х6,  PH1, SUS304",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103591",
+        "nomenclature": "Fire 2.0_Front_V27_white_F3.6",
+        "spec": "Fire 2.0_Front_V27_white_F3.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037987",
+        "nomenclature": "Fire 2.0_Panel_white",
+        "spec": "Fire 2.0_Panel_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173667",
+        "nomenclature": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "spec": "SC20001.C001-00_Mesh2_plastic_WF_M_WH-O-LGCW3354_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132668",
+        "nomenclature": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "spec": "Case element  FP2_MeshMetal_0,65mm_hole11mm_v4 white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000124340",
+        "nomenclature": "FP2EN54_plastic_Back_white_v21",
+        "spec": "FP2EN54_plastic_Back_white_v21",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105287",
+        "nomenclature": "FP2EN54_plastic_BatteryCap_white_v9",
+        "spec": "FP2EN54_plastic_BatteryCap_white_v9",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000121389",
+        "nomenclature": "FP2EN54_plastic_SpecTool_white_v7",
+        "spec": "FP2EN54_plastic_SpecTool_white_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000099034",
+        "nomenclature": "FP2EN54_silicone_RubberButton_white_v3",
+        "spec": "FP2EN54_silicone_RubberButton_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000013316",
+        "nomenclature": "Socket_ Shelter spring_v3.0",
+        "spec": "Socket_ Shelter spring_v3.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000137683",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke)_info_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke)_info_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173670",
+        "nomenclature": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C004-00_Cowl2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000137692",
+        "nomenclature": "[Sticker][4b]_EN54_FP_(Smoke)_CE_QR_EU_[306]_white_v2",
+        "spec": "[Sticker][4b]_EN54_FP_(Smoke)_CE_QR_EU_[306]_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173669",
+        "nomenclature": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "spec": "SC20001.C003-00_CoreMesh2_plastic_WF_M_BL-O-LGCKA02_T3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000173668",
+        "nomenclature": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "spec": "SC20001.C002-00_InsertMesh_metal_VT_M_T1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
