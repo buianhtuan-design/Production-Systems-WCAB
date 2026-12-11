@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-11 17:48:13",
-  "version": 20261211174813,
+  "timestamp": "2026-12-11 17:55:00",
+  "version": 20261211175500,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6350,19 +6350,6 @@
       "qty": "1149",
       "detectedQty": "980",
       "defectPct": "85.29%"
-    },
-    {
-      "date": "02.12.2026",
-      "unblockDate": "",
-      "device": "Fireprotect 2 RB & EN54 Fireprotect",
-      "area": "Calibration",
-      "cl": "",
-      "generator": "Calibration",
-      "responsible": "Workcell Fire",
-      "nonConformance": "There are calibration issues with the new smoke channel.\n* Estimate unblock time: Dec/11/2026",
-      "qty": "26877",
-      "detectedQty": "",
-      "defectPct": ""
     },
     {
       "date": "04.12.2026",
