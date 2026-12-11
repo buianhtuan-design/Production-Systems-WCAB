@@ -354977,6 +354977,402 @@
       }
     ]
   },
+  "78161": {
+    "productCode": "78161",
+    "specCode": "78161",
+    "productName": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000098739",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[SD+Sounder_8XX]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[SD+Sounder_8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007682",
+        "nomenclature": "Screw PA 1,7x6 SUS304 bl",
+        "spec": "Screw PA 1,7x6 SUS304 bl",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007680",
+        "nomenclature": "Screw PA 3x10 SUS304 bl",
+        "spec": "Screw PA 3x10 SUS304 bl",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103592",
+        "nomenclature": "Fire 2.0_Front_V27_black_F3.6",
+        "spec": "Fire 2.0_Front_V27_black_F3.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043733",
+        "nomenclature": "Fire 2.0_Panel_black",
+        "spec": "Fire 2.0_Panel_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043735",
+        "nomenclature": "Fire 2.0_Сap_black",
+        "spec": "Fire 2.0_Сap_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000031501",
+        "nomenclature": "SC_DD_Mesh Smoke Chamber`s 00027_F1 EM4.002.MBR.MSHv27",
+        "spec": "SC_DD_Mesh Smoke Chamber`s 00027_F1 EM4.002.MBR.MSHv27",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000045966",
+        "nomenclature": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "spec": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132669",
+        "nomenclature": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "spec": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000124341",
+        "nomenclature": "FP2EN54_plastic_Back_black_v21",
+        "spec": "FP2EN54_plastic_Back_black_v21",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105285",
+        "nomenclature": "FP2EN54_plastic_BatteryCap_black_v9",
+        "spec": "FP2EN54_plastic_BatteryCap_black_v9",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000121390",
+        "nomenclature": "FP2EN54_plastic_SpecTool_black_v7",
+        "spec": "FP2EN54_plastic_SpecTool_black_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105295",
+        "nomenclature": "FP2EN54_silicone_Rubber_black_v1",
+        "spec": "FP2EN54_silicone_Rubber_black_v1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000099036",
+        "nomenclature": "FP2EN54_silicone_RubberButton_black_v3",
+        "spec": "FP2EN54_silicone_RubberButton_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000013316",
+        "nomenclature": "Socket_ Shelter spring_v3.0",
+        "spec": "Socket_ Shelter spring_v3.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132693",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke/Sounder)_info_MA/SA/NA_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke/Sounder)_info_MA/SA/NA_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000031504",
+        "nomenclature": "SC_DD_Cowl Smoke Chamber`s 00027_F1 EM4.002.MBR.CWLv27",
+        "spec": "SC_DD_Cowl Smoke Chamber`s 00027_F1 EM4.002.MBR.CWLv27",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000118079",
+        "nomenclature": "[Sticker][4b]_EN54_FP_(Smoke/Sounder)_CE_QR_MA_[308]_black_v1",
+        "spec": "[Sticker][4b]_EN54_FP_(Smoke/Sounder)_CE_QR_MA_[308]_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000078161": {
+    "productCode": "78161",
+    "specCode": "78161",
+    "productName": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) black (напівфабрикат) (Vietnam)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000098739",
+        "nomenclature": "Ajax, EM4.002.MBR.001v4_[SD+Sounder_8XX]_DIP",
+        "spec": "Ajax, EM4.002.MBR.001v4_[SD+Sounder_8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007682",
+        "nomenclature": "Screw PA 1,7x6 SUS304 bl",
+        "spec": "Screw PA 1,7x6 SUS304 bl",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000007680",
+        "nomenclature": "Screw PA 3x10 SUS304 bl",
+        "spec": "Screw PA 3x10 SUS304 bl",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000103592",
+        "nomenclature": "Fire 2.0_Front_V27_black_F3.6",
+        "spec": "Fire 2.0_Front_V27_black_F3.6",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043733",
+        "nomenclature": "Fire 2.0_Panel_black",
+        "spec": "Fire 2.0_Panel_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000043735",
+        "nomenclature": "Fire 2.0_Сap_black",
+        "spec": "Fire 2.0_Сap_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000037988",
+        "nomenclature": "Fire 2.0_Ligh_clear",
+        "spec": "Fire 2.0_Ligh_clear",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000031501",
+        "nomenclature": "SC_DD_Mesh Smoke Chamber`s 00027_F1 EM4.002.MBR.MSHv27",
+        "spec": "SC_DD_Mesh Smoke Chamber`s 00027_F1 EM4.002.MBR.MSHv27",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000045966",
+        "nomenclature": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "spec": "FPP2_2-assembly_BuzerO-ring_MU_ceramics_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132669",
+        "nomenclature": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "spec": "Case element FP2_MeshMetal_0,65mm_hole11mm_v4 black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000124341",
+        "nomenclature": "FP2EN54_plastic_Back_black_v21",
+        "spec": "FP2EN54_plastic_Back_black_v21",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105285",
+        "nomenclature": "FP2EN54_plastic_BatteryCap_black_v9",
+        "spec": "FP2EN54_plastic_BatteryCap_black_v9",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000121390",
+        "nomenclature": "FP2EN54_plastic_SpecTool_black_v7",
+        "spec": "FP2EN54_plastic_SpecTool_black_v7",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000105295",
+        "nomenclature": "FP2EN54_silicone_Rubber_black_v1",
+        "spec": "FP2EN54_silicone_Rubber_black_v1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000099036",
+        "nomenclature": "FP2EN54_silicone_RubberButton_black_v3",
+        "spec": "FP2EN54_silicone_RubberButton_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000013316",
+        "nomenclature": "Socket_ Shelter spring_v3.0",
+        "spec": "Socket_ Shelter spring_v3.0",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000132693",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke/Sounder)_info_MA/SA/NA_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke/Sounder)_info_MA/SA/NA_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000131702",
+        "nomenclature": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "spec": "Battery contact Fire 2.0_klema-_CR123_v8",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000031504",
+        "nomenclature": "SC_DD_Cowl Smoke Chamber`s 00027_F1 EM4.002.MBR.CWLv27",
+        "spec": "SC_DD_Cowl Smoke Chamber`s 00027_F1 EM4.002.MBR.CWLv27",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000118079",
+        "nomenclature": "[Sticker][4b]_EN54_FP_(Smoke/Sounder)_CE_QR_MA_[308]_black_v1",
+        "spec": "[Sticker][4b]_EN54_FP_(Smoke/Sounder)_CE_QR_MA_[308]_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
