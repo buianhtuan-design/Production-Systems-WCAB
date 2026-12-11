@@ -358073,6 +358073,1302 @@
       }
     ]
   },
+  "79876": {
+    "productCode": "79876",
+    "specCode": "79876",
+    "productName": "Ajax DoorProtect (9NA) UPC black датчик відкриття (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000087889",
+        "nomenclature": "Ajax DoorProtect (9NA) UPC black (напівфабрикат)",
+        "spec": "Ajax DoorProtect (9NA) UPC black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171041",
+        "nomenclature": "Ajax, Монтажний комплект v.5 (Door two Vietnam) (плівка)",
+        "spec": "Ajax, Монтажний комплект v.5 (Door two Vietnam) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020614",
+        "nomenclature": "Ajax DoorProtect black magnet (напівфабрикат)",
+        "spec": "Ajax DoorProtect black magnet (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020616",
+        "nomenclature": "Ajax DoorProtect black small magnet (напівфабрикат)",
+        "spec": "Ajax DoorProtect black small magnet (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000094150",
+        "nomenclature": "[Package]_DPJ_CE_FCC_black_v4",
+        "spec": "[Package]_DPJ_CE_FCC_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000005278",
+        "nomenclature": "DoorProtect_case_bracket_black",
+        "spec": "DoorProtect_case_bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000094937",
+        "nomenclature": "Package_liner_1_DP_CE_FCC_v1",
+        "spec": "Package_liner_1_DP_CE_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000094938",
+        "nomenclature": "Package_liner_2_DP_CE_FCC_v1",
+        "spec": "Package_liner_2_DP_CE_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127547",
+        "nomenclature": "[Manual]_DPJ_FCC_v1",
+        "spec": "[Manual]_DPJ_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000087247",
+        "nomenclature": "[Sticker for package]_UL_logo",
+        "spec": "[Sticker for package]_UL_logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000079876": {
+    "productCode": "79876",
+    "specCode": "79876",
+    "productName": "Ajax DoorProtect (9NA) UPC black датчик відкриття (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000087889",
+        "nomenclature": "Ajax DoorProtect (9NA) UPC black (напівфабрикат)",
+        "spec": "Ajax DoorProtect (9NA) UPC black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171041",
+        "nomenclature": "Ajax, Монтажний комплект v.5 (Door two Vietnam) (плівка)",
+        "spec": "Ajax, Монтажний комплект v.5 (Door two Vietnam) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020614",
+        "nomenclature": "Ajax DoorProtect black magnet (напівфабрикат)",
+        "spec": "Ajax DoorProtect black magnet (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020616",
+        "nomenclature": "Ajax DoorProtect black small magnet (напівфабрикат)",
+        "spec": "Ajax DoorProtect black small magnet (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000094150",
+        "nomenclature": "[Package]_DPJ_CE_FCC_black_v4",
+        "spec": "[Package]_DPJ_CE_FCC_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000005278",
+        "nomenclature": "DoorProtect_case_bracket_black",
+        "spec": "DoorProtect_case_bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000094937",
+        "nomenclature": "Package_liner_1_DP_CE_FCC_v1",
+        "spec": "Package_liner_1_DP_CE_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000094938",
+        "nomenclature": "Package_liner_2_DP_CE_FCC_v1",
+        "spec": "Package_liner_2_DP_CE_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127547",
+        "nomenclature": "[Manual]_DPJ_FCC_v1",
+        "spec": "[Manual]_DPJ_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000087247",
+        "nomenclature": "[Sticker for package]_UL_logo",
+        "spec": "[Sticker for package]_UL_logo",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "79912": {
+    "productCode": "79912",
+    "specCode": "79912",
+    "productName": "Ajax SpaceControl (8EU) WL Standard ASP white брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000200043",
+        "nomenclature": "Ajax, SC.002.MBR.001v1_AFM_WL_8EU_white_HRD",
+        "spec": "Ajax, SC.002.MBR.001v1_AFM_WL_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074793",
+        "nomenclature": "[Package]_SCJ_CE_WL_white_v3",
+        "spec": "[Package]_SCJ_CE_WL_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206847",
+        "nomenclature": "[Manual]_SCJWL_CE_FCC_WL_GPSR_v1",
+        "spec": "[Manual]_SCJWL_CE_FCC_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024046",
+        "nomenclature": "SpaceControl_WL_case_backside_white",
+        "spec": "SpaceControl_WL_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006094",
+        "nomenclature": "SpaceControl_case_frontside_white",
+        "spec": "SpaceControl_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057054",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206848",
+        "nomenclature": "[Sticker]_SCJ_CE_EU_WL_v1",
+        "spec": "[Sticker]_SCJ_CE_EU_WL_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000079912": {
+    "productCode": "79912",
+    "specCode": "79912",
+    "productName": "Ajax SpaceControl (8EU) WL Standard ASP white брелок (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000200043",
+        "nomenclature": "Ajax, SC.002.MBR.001v1_AFM_WL_8EU_white_HRD",
+        "spec": "Ajax, SC.002.MBR.001v1_AFM_WL_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074793",
+        "nomenclature": "[Package]_SCJ_CE_WL_white_v3",
+        "spec": "[Package]_SCJ_CE_WL_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206847",
+        "nomenclature": "[Manual]_SCJWL_CE_FCC_WL_GPSR_v1",
+        "spec": "[Manual]_SCJWL_CE_FCC_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024046",
+        "nomenclature": "SpaceControl_WL_case_backside_white",
+        "spec": "SpaceControl_WL_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006094",
+        "nomenclature": "SpaceControl_case_frontside_white",
+        "spec": "SpaceControl_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057054",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206848",
+        "nomenclature": "[Sticker]_SCJ_CE_EU_WL_v1",
+        "spec": "[Sticker]_SCJ_CE_EU_WL_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82108": {
+    "productCode": "82108",
+    "specCode": "82108",
+    "productName": "Ajax Button (8EU) ASP black тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120080",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_black_HRD",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000204232",
+        "nomenclature": "Ajax, Монтажний комплект (Button Vietnam)",
+        "spec": "Ajax, Монтажний комплект (Button Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000143767",
+        "nomenclature": "[Package]_BTJ_CE_FCC_black_v1",
+        "spec": "[Package]_BTJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127270",
+        "nomenclature": "[Manual]_BTJ_CE_GPSR_v1",
+        "spec": "[Manual]_BTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014821",
+        "nomenclature": "Button_case_backside_v3_black",
+        "spec": "Button_case_backside_v3_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036357",
+        "nomenclature": "Button_case_ frontside_3part_assembly_black",
+        "spec": "Button_case_ frontside_3part_assembly_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014824",
+        "nomenclature": "Button_case_pushbutton_v3_black",
+        "spec": "Button_case_pushbutton_v3_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014827",
+        "nomenclature": "Button_rubberpad_v3_white",
+        "spec": "Button_rubberpad_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014831",
+        "nomenclature": "Button_foam_gasket",
+        "spec": "Button_foam_gasket",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131034",
+        "nomenclature": "[Sticker]_BTJ_CE_EU_v2",
+        "spec": "[Sticker]_BTJ_CE_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082108": {
+    "productCode": "82108",
+    "specCode": "82108",
+    "productName": "Ajax Button (8EU) ASP black тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120080",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_black_HRD",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000204232",
+        "nomenclature": "Ajax, Монтажний комплект (Button Vietnam)",
+        "spec": "Ajax, Монтажний комплект (Button Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000143767",
+        "nomenclature": "[Package]_BTJ_CE_FCC_black_v1",
+        "spec": "[Package]_BTJ_CE_FCC_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127270",
+        "nomenclature": "[Manual]_BTJ_CE_GPSR_v1",
+        "spec": "[Manual]_BTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014821",
+        "nomenclature": "Button_case_backside_v3_black",
+        "spec": "Button_case_backside_v3_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036357",
+        "nomenclature": "Button_case_ frontside_3part_assembly_black",
+        "spec": "Button_case_ frontside_3part_assembly_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014824",
+        "nomenclature": "Button_case_pushbutton_v3_black",
+        "spec": "Button_case_pushbutton_v3_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014827",
+        "nomenclature": "Button_rubberpad_v3_white",
+        "spec": "Button_rubberpad_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014831",
+        "nomenclature": "Button_foam_gasket",
+        "spec": "Button_foam_gasket",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131034",
+        "nomenclature": "[Sticker]_BTJ_CE_EU_v2",
+        "spec": "[Sticker]_BTJ_CE_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82110": {
+    "productCode": "82110",
+    "specCode": "82110",
+    "productName": "Ajax Button (8EU) ASP white тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120075",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_white_HRD",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000204232",
+        "nomenclature": "Ajax, Монтажний комплект (Button Vietnam)",
+        "spec": "Ajax, Монтажний комплект (Button Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074261",
+        "nomenclature": "[Package]_BTJ_CE_white_v3",
+        "spec": "[Package]_BTJ_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127270",
+        "nomenclature": "[Manual]_BTJ_CE_GPSR_v1",
+        "spec": "[Manual]_BTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014822",
+        "nomenclature": "Button_case_backside_v3_white",
+        "spec": "Button_case_backside_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036849",
+        "nomenclature": "Button_case_ frontside_3part_assembly_white",
+        "spec": "Button_case_ frontside_3part_assembly_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014823",
+        "nomenclature": "Button_case_pushbutton_v3_white",
+        "spec": "Button_case_pushbutton_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014827",
+        "nomenclature": "Button_rubberpad_v3_white",
+        "spec": "Button_rubberpad_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014831",
+        "nomenclature": "Button_foam_gasket",
+        "spec": "Button_foam_gasket",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131034",
+        "nomenclature": "[Sticker]_BTJ_CE_EU_v2",
+        "spec": "[Sticker]_BTJ_CE_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082110": {
+    "productCode": "82110",
+    "specCode": "82110",
+    "productName": "Ajax Button (8EU) ASP white тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120075",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_white_HRD",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000204232",
+        "nomenclature": "Ajax, Монтажний комплект (Button Vietnam)",
+        "spec": "Ajax, Монтажний комплект (Button Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074261",
+        "nomenclature": "[Package]_BTJ_CE_white_v3",
+        "spec": "[Package]_BTJ_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127270",
+        "nomenclature": "[Manual]_BTJ_CE_GPSR_v1",
+        "spec": "[Manual]_BTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014822",
+        "nomenclature": "Button_case_backside_v3_white",
+        "spec": "Button_case_backside_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036849",
+        "nomenclature": "Button_case_ frontside_3part_assembly_white",
+        "spec": "Button_case_ frontside_3part_assembly_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014823",
+        "nomenclature": "Button_case_pushbutton_v3_white",
+        "spec": "Button_case_pushbutton_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014827",
+        "nomenclature": "Button_rubberpad_v3_white",
+        "spec": "Button_rubberpad_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014831",
+        "nomenclature": "Button_foam_gasket",
+        "spec": "Button_foam_gasket",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131034",
+        "nomenclature": "[Sticker]_BTJ_CE_EU_v2",
+        "spec": "[Sticker]_BTJ_CE_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "83739": {
+    "productCode": "83739",
+    "specCode": "83739",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard ASP white датчик диму, температури та чадного газу (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000069628",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard white (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000106467",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_white_v1",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000207464",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_GPSR_v9",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_GPSR_v9",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000037992",
+        "nomenclature": "Fire 2.0_Bracket_white",
+        "spec": "Fire 2.0_Bracket_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000083739": {
+    "productCode": "83739",
+    "specCode": "83739",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard ASP white датчик диму, температури та чадного газу (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000069628",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard white (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) WL Standard white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000106467",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_white_v1",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000207464",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_GPSR_v9",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_WL_GPSR_v9",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000037992",
+        "nomenclature": "Fire 2.0_Bracket_white",
+        "spec": "Fire 2.0_Bracket_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82116": {
+    "productCode": "82116",
+    "specCode": "82116",
+    "productName": "Ajax Button (8EU) WL Standard ASP white тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120086",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_WL_white_HRD",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_WL_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000204232",
+        "nomenclature": "Ajax, Монтажний комплект (Button Vietnam)",
+        "spec": "Ajax, Монтажний комплект (Button Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000052760",
+        "nomenclature": "[Package]_BTJ_CE_WL_white_v1",
+        "spec": "[Package]_BTJ_CE_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138955",
+        "nomenclature": "[Manual]_BTJ_CE_WL_GPSR_v1",
+        "spec": "[Manual]_BTJ_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024065",
+        "nomenclature": "Button_WL_case_backside_white",
+        "spec": "Button_WL_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036849",
+        "nomenclature": "Button_case_ frontside_3part_assembly_white",
+        "spec": "Button_case_ frontside_3part_assembly_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014823",
+        "nomenclature": "Button_case_pushbutton_v3_white",
+        "spec": "Button_case_pushbutton_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014827",
+        "nomenclature": "Button_rubberpad_v3_white",
+        "spec": "Button_rubberpad_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014831",
+        "nomenclature": "Button_foam_gasket",
+        "spec": "Button_foam_gasket",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026819",
+        "nomenclature": "Button CE WL Standard sticker",
+        "spec": "Button CE WL Standard sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082116": {
+    "productCode": "82116",
+    "specCode": "82116",
+    "productName": "Ajax Button (8EU) WL Standard ASP white тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120086",
+        "nomenclature": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_WL_white_HRD",
+        "spec": "Ajax, PBJ.003.MBR.001v5_868 Mhz_BTJ_8EU_WL_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000204232",
+        "nomenclature": "Ajax, Монтажний комплект (Button Vietnam)",
+        "spec": "Ajax, Монтажний комплект (Button Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000052760",
+        "nomenclature": "[Package]_BTJ_CE_WL_white_v1",
+        "spec": "[Package]_BTJ_CE_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138955",
+        "nomenclature": "[Manual]_BTJ_CE_WL_GPSR_v1",
+        "spec": "[Manual]_BTJ_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024065",
+        "nomenclature": "Button_WL_case_backside_white",
+        "spec": "Button_WL_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036849",
+        "nomenclature": "Button_case_ frontside_3part_assembly_white",
+        "spec": "Button_case_ frontside_3part_assembly_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014823",
+        "nomenclature": "Button_case_pushbutton_v3_white",
+        "spec": "Button_case_pushbutton_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014827",
+        "nomenclature": "Button_rubberpad_v3_white",
+        "spec": "Button_rubberpad_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014831",
+        "nomenclature": "Button_foam_gasket",
+        "spec": "Button_foam_gasket",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026819",
+        "nomenclature": "Button CE WL Standard sticker",
+        "spec": "Button CE WL Standard sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
