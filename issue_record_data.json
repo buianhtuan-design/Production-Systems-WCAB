@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-12 09:27:16",
-  "version": 20261212092716,
+  "timestamp": "2026-12-12 10:02:40",
+  "version": 20261212100240,
   "totalItems": 534,
   "items": [
     {
@@ -14926,12 +14926,12 @@
       "impactDate": "12/7/2026",
       "reporter": "nguyen.thi.soan@ajax.systems",
       "department": "HR - Nhân sự",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "- Bố trí nhân sự thay thế\n- Tuyển dụng thay thế sớm\n- Rà soát quy trình tuyển dụng + onboarding",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.h@ajax.systems",
+      "correctiveDate": "12/12/2026",
+      "preventive": "- Phỏng vấn để tìm hiểu kỹ động lực đi làm\n- Vai trò của leader khi onboard NLĐ",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W50",
