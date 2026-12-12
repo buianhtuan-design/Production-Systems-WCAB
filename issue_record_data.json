@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-12 10:11:10",
-  "version": 20261212101110,
-  "totalItems": 534,
+  "timestamp": "2026-12-12 10:34:17",
+  "version": 20261212103417,
+  "totalItems": 535,
   "items": [
     {
       "id": "9c12697c",
@@ -15487,6 +15487,35 @@
       "deviationNo": "",
       "weekNo": "W50",
       "dateOnly": "12/11/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "5202c944",
+      "date": "12/12/2026 10:14:43",
+      "shift": "Shift B",
+      "workcell": "Workcell B",
+      "location": "ASSEMBLY",
+      "product": "MotionProtect",
+      "priority": "Critial - Quan trọng",
+      "category": "Quality - Chất lượng",
+      "fourM": "Method - Phương Pháp",
+      "issueName": "Tem QR dán chờm",
+      "description": "Tem QR dán chờm phát sinh liên tiếp.op ngoại quan không kiểm tra để lọt nhiều hàng lỗi xuống cuối line",
+      "impact": "Lọt lỗi sang các công đoạn sau",
+      "impactDate": "12/12/2026",
+      "reporter": "nguyen.thi.thu.huong@ajax.systems",
+      "department": "Production",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W50",
+      "dateOnly": "12/12/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
     }
