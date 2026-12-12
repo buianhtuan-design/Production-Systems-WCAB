@@ -1,15 +1,15 @@
 {
-  "id": "PLAN_1797086581224_hxrk",
-  "createdAt": "2026-12-12T14:43:00.379Z",
+  "id": "PLAN_1797087849711_gztz",
+  "createdAt": "2026-12-12T15:04:08.656Z",
   "dateStr": "12/12/2026",
-  "timeStr": "21:43:00",
+  "timeStr": "22:04:08",
   "planner": "Nguyễn Tuấn Lịch",
-  "stage": "ASSEMBLY",
-  "modelsCount": 51,
-  "grandPlan": 60610,
-  "grandFact": 44732,
-  "grandPlanDay": 7042,
-  "grandPlanNight": 8975,
+  "stage": "TOTAL_HARDTEST",
+  "modelsCount": 10,
+  "grandPlan": 27160,
+  "grandFact": 22353,
+  "grandPlanDay": 7023,
+  "grandPlanNight": 5993,
   "workingLinesDay": [
     "1",
     "2",
@@ -34,7 +34,7 @@
   ],
   "snapshot": {
     "plannerName": "Nguyễn Tuấn Lịch",
-    "selectedCapacityStage": "ASSEMBLY",
+    "selectedCapacityStage": "TOTAL_HARDTEST",
     "stageFilter": "ASSEMBLY",
     "simFromDate": "2026-12-10",
     "simToDate": "2026-12-12",
@@ -1255,7 +1255,7 @@
       "ASSEMBLY___MotionCam Outdoor (PhOD) Jeweller___Ajax MotionCam Outdoor (PhOD) Jeweller (8IN) white (напівфабрикат)___WCB": "mạch âm lẻ",
       "HARD TEST___DoorProtect 9xx___Ajax, DP.001.MBR.001v9_DPJ_9AU_white_HRD___WCB": "mạch âm lẻ",
       "HARD TEST___DoorProtect Plus 8xx___Ajax, DoorProtect Plus_ v.9_868 Mhz_DPPJ_8EU_white_HRD___WCB": "Không có Wip",
-      "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD___WCB": "Không có Wip",
+      "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD___WCB": "đã chuyển MRB chờ scrap đêm 11.12",
       "HARD TEST___Hub 2 Plus (NA/AFA)___Ajax, HB2.008.MBR.001v1_H2P_AFA_9NA_black_HRD___WCA": "KH âm lẻ",
       "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.PIR.001v4_DIP___WCB": "mạch âm lẻ",
       "HARD TEST___KeyPad TouchScreen white (8xx)___Ajax, KPG.001.MBU.001v1_KPTJ_8EU_white_HRD___WCB": "mạch âm lẻ",
@@ -1299,7 +1299,8 @@
       "ASSEMBLY___MotionProtect Plus (8xx)___Ajax MotionProtect Plus black EU (напівфабрикат)___WCB": "Tồn 116 pcs",
       "ASSEMBLY___MotionProtect Plus (8xx)___Ajax MotionProtect Plus white EU (напівфабрикат)___WCB": "mạch âm lẻ",
       "ASSEMBLY___StreetSiren white___Ajax StreetSiren white EU (напівфабрикат)___WCB": "Tồn 10 pcs",
-      "ASSEMBLY___MotionProtect Outdoor (9AU) white___Ajax MotionProtect Outdoor (9AU) white (напівфабрикат)___WCB": "Thiếu mạch phụ"
+      "ASSEMBLY___MotionProtect Outdoor (9AU) white___Ajax MotionProtect Outdoor (9AU) white (напівфабрикат)___WCB": "Thiếu mạch phụ",
+      "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": "13 pcs báo phế"
     },
     "hardtestState": {
       "hardtestSimFromDate": "2026-12-10",
@@ -1436,14 +1437,16 @@
       "hardtestManualTbNight": {
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 0,
         "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8EU_white_HRD___WCB": 0,
-        "HARD TEST___Keypad (8xx)___Ajax, Keypad V12_868 Mhz_KPJ_8EU_white_HRD___WCA": 3,
-        "HARD TEST___NVR___Ajax, NVR.003.PWB.001v3_NVR_HRD___WCA": 3,
+        "HARD TEST___Keypad (8xx)___Ajax, Keypad V12_868 Mhz_KPJ_8EU_white_HRD___WCA": 1,
+        "HARD TEST___NVR___Ajax, NVR.003.PWB.001v3_NVR_HRD___WCA": 1,
         "HARD TEST___HomeSiren white___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_white_HRD___WCB": 0,
         "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": 13,
         "HARD TEST___HomeSiren 9NA white___Ajax, HS.001.MBR.001v5_HSJ_9NA_white_HRD___WCB": 4,
         "HARD TEST___Hub 4G UEU___Ajax, HB3.002.MBR.001v5_[HB1-8xx-66W-UEU]_8EU_black_HRD___WCA": 0,
         "HARD TEST___AFM H10 8хх___Ajax, AFM.H10.868.001v0_плата з компонентами___WCB": 0,
-        "HARD TEST___MotionProtect (9xx) white___Ajax, MP.002.MBR.001v0_MPJ_9SA_white_HRD___WCB": 0
+        "HARD TEST___MotionProtect (9xx) white___Ajax, MP.002.MBR.001v0_MPJ_9SA_white_HRD___WCB": 1,
+        "HARD TEST___Hub 2 4G white___Ajax, HB2.006.MBR.001v0_HB2_66A_ECG_8EU_white_HRD___WCA": 1,
+        "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_WL_white_HRD___WCA": 1
       },
       "hardtestManualManNight": {
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 0,
@@ -1455,7 +1458,9 @@
         "HARD TEST___HomeSiren 9NA white___Ajax, HS.001.MBR.001v5_HSJ_9NA_white_HRD___WCB": 2,
         "HARD TEST___Hub 4G UEU___Ajax, HB3.002.MBR.001v5_[HB1-8xx-66W-UEU]_8EU_black_HRD___WCA": 0,
         "HARD TEST___AFM H10 8хх___Ajax, AFM.H10.868.001v0_плата з компонентами___WCB": 0,
-        "HARD TEST___MotionProtect (9xx) white___Ajax, MP.002.MBR.001v0_MPJ_9SA_white_HRD___WCB": 0
+        "HARD TEST___MotionProtect (9xx) white___Ajax, MP.002.MBR.001v0_MPJ_9SA_white_HRD___WCB": 0,
+        "HARD TEST___Hub 2 4G white___Ajax, HB2.006.MBR.001v0_HB2_66A_ECG_8EU_white_HRD___WCA": 1,
+        "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_WL_white_HRD___WCA": 1
       },
       "hardtestManualPlanNight": {
         "HARD TEST___MotionCam Outdoor (915) white___Ajax, MCO.001.MBR.001v13_MCOJ_9AU_white_HRD": 2,
@@ -1477,7 +1482,9 @@
         "HARD TEST___MotionCam Outdoor___Ajax, MCO.001.MBR.001v13_MCOJ_8EU_white_HRD___WCB": 535,
         "A IMP ASM___MotionCam Outdoor (PhOD) Jeweller___Ajax, MCO_Front_White_3part_assembly (напівфабрикат)___WCB": 65,
         "HARD TEST___MotionProtect Plus (9хх)___Ajax, CP_M_v4c_Combi_Motion Plus_MPPJ_9SA_white_HRD___WCB": 46,
-        "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": 4000
+        "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": 5000,
+        "HARD TEST___Hub 2 4G white___Ajax, HB2.006.MBR.001v0_HB2_66A_ECG_8EU_white_HRD___WCA": 212,
+        "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_WL_white_HRD___WCA": 265
       },
       "hardtestManualTb": {
         "HARD TEST___MotionCam HDR (8xx) black___Ajax, CAM.008.PIR.001v3_black_HRD___WCA": 0,
