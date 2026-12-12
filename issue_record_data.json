@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-11 21:00:06",
-  "version": 20261211210006,
+  "timestamp": "2026-12-12 05:16:40",
+  "version": 20261212051640,
   "totalItems": 534,
   "items": [
     {
@@ -15477,12 +15477,12 @@
       "impactDate": "12/11/2026",
       "reporter": "pham.van.chinh@ajax.systems",
       "department": "ETD - Kĩ Thuật",
-      "corrective": "Vận hành 1 máy chờ kỹ thuật khắc phục",
-      "status": "Đang tiến hành",
-      "correctiveOwner": "pham.van.chinh@ajax.systems",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "máy đã kết nối lại bị đơ chương trình",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.dinh.khanh@ajax.systems",
+      "correctiveDate": "12/12/2026",
+      "preventive": "reset lại máy",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W50",
