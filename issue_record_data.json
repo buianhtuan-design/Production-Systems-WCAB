@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-13 18:31:04",
-  "version": 20261213183104,
-  "totalItems": 544,
+  "timestamp": "2026-12-13 18:32:24",
+  "version": 20261213183224,
+  "totalItems": 545,
   "items": [
     {
       "id": "9c12697c",
@@ -15779,6 +15779,35 @@
       "dateOnly": "12/13/2026",
       "deptScope": "OTHER",
       "stageGroup": "MATERIAL WH"
+    },
+    {
+      "id": "2c523b90",
+      "date": "12/13/2026 18:29:39",
+      "shift": "Shift B",
+      "workcell": "Workcell A",
+      "location": "HARD TEST",
+      "product": "HUB",
+      "priority": "Blocker - Dừng line",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "2 Test block lỗi",
+      "description": "Measurement Antenna O RFMO A less than allowed [0.779 < 1]",
+      "impact": "Không hoàn thành kế hoạch ngày 12/12 300pcs",
+      "impactDate": "12/13/2026",
+      "reporter": "do.thi.hong.thuong@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "",
+      "status": "Đang tiến hành",
+      "correctiveOwner": "do.thi.hong.thuong@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "Đang tiến hành",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/13/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "HARD TEST"
     }
   ]
 }
