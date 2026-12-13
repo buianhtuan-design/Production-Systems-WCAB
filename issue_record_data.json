@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-13 18:52:00",
-  "version": 20261213185200,
+  "timestamp": "2026-12-13 18:53:22",
+  "version": 20261213185322,
   "totalItems": 545,
   "items": [
     {
@@ -13534,12 +13534,12 @@
       "impactDate": "11/28/2026",
       "reporter": "vu.thi.minh@ajax.systems",
       "department": "Production",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
+      "corrective": "Tạm thời sử dụng tem 1C của linh kiện để phân biệt",
+      "status": "Hoàn thành",
+      "correctiveOwner": "bui.anh.tuan@ajax.systems",
+      "correctiveDate": "12/13/2026",
       "preventive": "",
-      "preventiveStatus": "",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W48",
