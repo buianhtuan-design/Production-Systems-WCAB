@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-13 19:06:36",
-  "version": 20261213190636,
-  "totalItems": 545,
+  "timestamp": "2026-12-13 19:57:17",
+  "version": 20261213195717,
+  "totalItems": 546,
   "items": [
     {
       "id": "9c12697c",
@@ -15808,6 +15808,35 @@
       "dateOnly": "12/13/2026",
       "deptScope": "SFPD",
       "stageGroup": "HARD TEST"
+    },
+    {
+      "id": "adca1faf",
+      "date": "12/13/2026 17:47:02",
+      "shift": "Shift B",
+      "workcell": "Workcell A",
+      "location": "ASSEMBLY",
+      "product": "Keypad",
+      "priority": "Critial - Quan trọng",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "Thiết bị trên line",
+      "description": "Máy calibration lỗi",
+      "impact": "Ảnh hưởng đến hiệu suất, không hoàn thành kế hoạch ngày.",
+      "impactDate": "12/13/2026",
+      "reporter": "nguyen.thihien@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/13/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
     }
   ]
 }
