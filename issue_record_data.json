@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-12 22:11:39",
-  "version": 20261212221139,
-  "totalItems": 541,
+  "timestamp": "2026-12-13 04:47:55",
+  "version": 20261213044755,
+  "totalItems": 542,
   "items": [
     {
       "id": "9c12697c",
@@ -15690,6 +15690,35 @@
       "deviationNo": "",
       "weekNo": "W50",
       "dateOnly": "12/12/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "3c3d42ce",
+      "date": "12/13/2026 1:59:50",
+      "shift": "Shift A",
+      "workcell": "Workcell B",
+      "location": "ASSEMBLY",
+      "product": "Motion Cam HDR",
+      "priority": "Major - Chính",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "Tốc độ băng tải",
+      "description": "Băng tải chạy không đều, lúc nhanh lúc chậm",
+      "impact": "Ảnh hưởng đến tiến độ sản xuất của dây chuyền",
+      "impactDate": "12/13/2026",
+      "reporter": "pham.van.chinh@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "Liên lạc kỹ thuật để sửa chữa",
+      "status": "Chưa bắt đầu",
+      "correctiveOwner": "pham.van.chinh@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/13/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
     }
