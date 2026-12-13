@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-13 20:02:03",
-  "version": 20261213200203,
+  "timestamp": "2026-12-13 20:04:01",
+  "version": 20261213200401,
   "totalItems": 546,
   "items": [
     {
@@ -15245,12 +15245,12 @@
       "impactDate": "12/9/2026",
       "reporter": "nguyen.thi.thao@ajax.systems",
       "department": "Production",
-      "corrective": "",
-      "status": "Đang tiến hành",
-      "correctiveOwner": "nguyen.thi.thao@ajax.systems",
-      "correctiveDate": "",
+      "corrective": "Thảo luận với cac bộ phận liên quan để điều chỉnh",
+      "status": "Hoàn thành",
+      "correctiveOwner": "bui.anh.tuan@ajax.systems",
+      "correctiveDate": "12/13/2026",
       "preventive": "",
-      "preventiveStatus": "",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W50",
