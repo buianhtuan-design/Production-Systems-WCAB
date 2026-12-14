@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 11:48:52",
-  "version": 20261214114852,
+  "timestamp": "2026-12-14 11:52:39",
+  "version": 20261214115239,
   "totalItems": 551,
   "items": [
     {
@@ -14694,12 +14694,12 @@
       "impactDate": "12/6/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
       "department": "Production",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Dán lại tem dài hơn và miết lại để dính chặt Tem cố định vào sản phẩm",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.xuan.duy@ajax.systems",
+      "correctiveDate": "12/14/2026",
+      "preventive": "Yêu cầu OP dán QR thực hiện dán tem dài và miết chặt trước khi thả lên băng tải.",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W50",
