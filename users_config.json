@@ -540,5 +540,20 @@
     "status": "active",
     "description": "LL HT - D - Workcell A",
     "createdAt": "2026-12-10T03:30:17.859Z"
+  },
+  {
+    "username": "Hoang.a.toan",
+    "fullName": "Hoàng a toán",
+    "employeeId": "000017596",
+    "position": "KTV sửa chữa",
+    "team": "Assembly",
+    "role": "ktv",
+    "roles": [
+      "ktv"
+    ],
+    "password": "24072004",
+    "status": "active",
+    "description": "KTV sửa chữa - Assembly",
+    "createdAt": "2026-12-14T10:43:50.780Z"
   }
 ]
