@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 08:36:31",
-  "version": 20261214083631,
+  "timestamp": "2026-12-14 08:38:36",
+  "version": 20261214083836,
   "totalItems": 551,
   "items": [
     {
@@ -15854,12 +15854,12 @@
       "impactDate": "12/13/2026",
       "reporter": "chu.thi.thanh.thanh@ajax.systems",
       "department": "QD - Chất lượng",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "NVL OK, có thể dùng đc",
+      "status": "Hoàn thành",
+      "correctiveOwner": "le.thi.giang@ajax.systems",
+      "correctiveDate": "12/14/2026",
+      "preventive": "Đã claim NCC",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
