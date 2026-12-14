@@ -361673,6 +361673,186 @@
       }
     ]
   },
+  "82320": {
+    "productCode": "82320",
+    "specCode": "82320",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP black датчик диму, температури та чадного газу (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000043744",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) black (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129110",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_black_v3",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000043734",
+        "nomenclature": "Fire 2.0_Bracket_black",
+        "spec": "Fire 2.0_Bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206116",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000202993",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_v4",
+        "spec": "[MiniManual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000197681",
+        "nomenclature": "[Sticker for package]_FPJ_2_RB_(Heat/Smoke/CO)_PL_v1",
+        "spec": "[Sticker for package]_FPJ_2_RB_(Heat/Smoke/CO)_PL_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082320": {
+    "productCode": "82320",
+    "specCode": "82320",
+    "productName": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP black датчик диму, температури та чадного газу (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000043744",
+        "nomenclature": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) black (напівфабрикат)",
+        "spec": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129110",
+        "nomenclature": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_black_v3",
+        "spec": "[Package]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000043734",
+        "nomenclature": "Fire 2.0_Bracket_black",
+        "spec": "Fire 2.0_Bracket_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000048272",
+        "nomenclature": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "spec": "FireProtect 2 RB/SB (HSC/HS) package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000206116",
+        "nomenclature": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_GPSR_v10",
+        "spec": "[Manual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_FCC_GPSR_v10",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000202993",
+        "nomenclature": "[MiniManual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_v4",
+        "spec": "[MiniManual]_FPJ_2_RB_(Heat/Smoke/CO)_CE_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000197681",
+        "nomenclature": "[Sticker for package]_FPJ_2_RB_(Heat/Smoke/CO)_PL_v1",
+        "spec": "[Sticker for package]_FPJ_2_RB_(Heat/Smoke/CO)_PL_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
