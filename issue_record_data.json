@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 09:01:25",
-  "version": 20261214090125,
+  "timestamp": "2026-12-14 09:11:15",
+  "version": 20261214091115,
   "totalItems": 551,
   "items": [
     {
@@ -15739,11 +15739,11 @@
       "reporter": "do.thi.hong.thuong@ajax.systems",
       "department": "Planning - Kế hoạch",
       "corrective": "",
-      "status": "Đang tiến hành",
+      "status": "Hoàn thành",
       "correctiveOwner": "do.thi.hong.thuong@ajax.systems",
-      "correctiveDate": "",
+      "correctiveDate": "12/14/2026",
       "preventive": "",
-      "preventiveStatus": "Đang tiến hành",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
