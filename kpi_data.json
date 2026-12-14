@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 20:57:40",
-  "version": 20261214205740,
+  "timestamp": "2026-12-14 21:01:34",
+  "version": 20261214210134,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -1138,63 +1138,58 @@
   "remarks": [
     {
       "team": "[VTP] WH-Warehouse PROD-Team 1 A",
-      "resultAve": "99 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] WH-Warehouse PROD-Team 1 B",
-      "resultAve": "98 %",
-      "count": "9"
-    },
-    {
-      "team": "[VTP] WH-Warehouse PROD-Team 1 C",
-      "resultAve": "99 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] WH-Warehouse PROD-Team 1 D",
-      "resultAve": "99 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell A-Assembly-Team 1 B",
-      "resultAve": "89 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell A-Assembly-Team 2 C",
-      "resultAve": "96 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell A-Assembly-Team 3 B",
-      "resultAve": "87 %",
-      "count": "1"
-    },
-    {
-      "team": "[VTP] Workcell A-Hard Test-Team 1 A",
-      "resultAve": "96 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell A-Hard Test-Team 1 D",
-      "resultAve": "96 %",
-      "count": "14"
-    },
-    {
-      "team": "[VTP] Workcell A-Long Test-Team 1 B",
-      "resultAve": "98 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell A-Masterbox-Team 1 A",
       "resultAve": "100 %",
       "count": "4"
     },
     {
+      "team": "[VTP] WH-Warehouse PROD-Team 1 B",
+      "resultAve": "95 %",
+      "count": "4"
+    },
+    {
+      "team": "[VTP] WH-Warehouse PROD-Team 1 C",
+      "resultAve": "100 %",
+      "count": "3"
+    },
+    {
+      "team": "[VTP] WH-Warehouse PROD-Team 1 D",
+      "resultAve": "100 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell A-Assembly-Team 1 B",
+      "resultAve": "94 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell A-Assembly-Team 2 C",
+      "resultAve": "95 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell A-Hard Test-Team 1 A",
+      "resultAve": "94 %",
+      "count": "9"
+    },
+    {
+      "team": "[VTP] Workcell A-Hard Test-Team 1 D",
+      "resultAve": "98 %",
+      "count": "9"
+    },
+    {
+      "team": "[VTP] Workcell A-Long Test-Team 1 B",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell A-Masterbox-Team 1 A",
+      "resultAve": "100 %",
+      "count": "1"
+    },
+    {
       "team": "[VTP] Workcell A-Masterbox-Team 1 B",
       "resultAve": "100 %",
-      "count": "6"
+      "count": "1"
     },
     {
       "team": "[VTP] Workcell A-Masterbox-Team 1 C",
@@ -1204,377 +1199,377 @@
     {
       "team": "[VTP] Workcell A-Masterbox-Team 1 D",
       "resultAve": "100 %",
-      "count": "1"
+      "count": "3"
     },
     {
       "team": "[VTP] Workcell A-PKG-Team 1 C",
       "resultAve": "100 %",
-      "count": "11"
+      "count": "6"
     },
     {
       "team": "[VTP] Workcell A-QC-Team 1 C",
-      "resultAve": "98 %",
-      "count": "14"
-    },
-    {
-      "team": "[VTP] Workcell B-Assembly-Team 1 A",
-      "resultAve": "91 %",
-      "count": "17"
-    },
-    {
-      "team": "[VTP] Workcell B-Assembly-Team 1 C",
-      "resultAve": "95 %",
-      "count": "15"
-    },
-    {
-      "team": "[VTP] Workcell B-Assembly-Team 1 D",
-      "resultAve": "93 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell B-Assembly-Team 2 A",
-      "resultAve": "95 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell B-Assembly-Team 2 B",
-      "resultAve": "89 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell B-Assembly-Team 2 C",
       "resultAve": "100 %",
       "count": "2"
     },
     {
-      "team": "[VTP] Workcell B-Assembly-Team 2 D",
+      "team": "[VTP] Workcell B-Assembly-Team 1 A",
+      "resultAve": "88 %",
+      "count": "13"
+    },
+    {
+      "team": "[VTP] Workcell B-Assembly-Team 1 C",
+      "resultAve": "98 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell B-Assembly-Team 1 D",
+      "resultAve": "88 %",
+      "count": "11"
+    },
+    {
+      "team": "[VTP] Workcell B-Assembly-Team 2 A",
       "resultAve": "92 %",
-      "count": "21"
+      "count": "5"
+    },
+    {
+      "team": "[VTP] Workcell B-Assembly-Team 2 B",
+      "resultAve": "93 %",
+      "count": "4"
+    },
+    {
+      "team": "[VTP] Workcell B-Assembly-Team 2 D",
+      "resultAve": "90 %",
+      "count": "9"
     },
     {
       "team": "[VTP] Workcell B-Assembly-Team 3 A",
-      "resultAve": "93 %",
-      "count": "13"
+      "resultAve": "100 %",
+      "count": "3"
     },
     {
       "team": "[VTP] Workcell B-Assembly-Team 3 C",
-      "resultAve": "92 %",
-      "count": "16"
+      "resultAve": "91 %",
+      "count": "8"
     },
     {
       "team": "[VTP] Workcell B-COM PKG-Team 1 A",
-      "resultAve": "100 %",
-      "count": "11"
+      "resultAve": "99 %",
+      "count": "8"
     },
     {
       "team": "[VTP] Workcell B-COM PKG-Team 1 B",
-      "resultAve": "95 %",
-      "count": "4"
+      "resultAve": "97 %",
+      "count": "7"
     },
     {
       "team": "[VTP] Workcell B-COM PKG-Team 1 C",
-      "resultAve": "98 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell B-COM PKG-Team 1 D",
-      "resultAve": "97 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell B-Hard Test-Team 1 B",
-      "resultAve": "99 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell B-Hard Test-Team 1 C",
-      "resultAve": "96 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell B-Long Test-Team 1 A",
       "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell B-Long Test-Team 1 C",
-      "resultAve": "98 %",
-      "count": "14"
-    },
-    {
-      "team": "[VTP] Workcell B-Long Test-Team 1 D",
-      "resultAve": "97 %",
-      "count": "16"
-    },
-    {
-      "team": "[VTP] Workcell B-Masterbox-Team 1 A",
-      "resultAve": "100 %",
-      "count": "7"
-    },
-    {
-      "team": "[VTP] Workcell B-Masterbox-Team 1 B",
-      "resultAve": "94 %",
-      "count": "4"
-    },
-    {
-      "team": "[VTP] Workcell B-Masterbox-Team 1 C",
-      "resultAve": "96 %",
-      "count": "7"
-    },
-    {
-      "team": "[VTP] Workcell B-Masterbox-Team 1 D",
-      "resultAve": "98 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell B-PKG FULL-Team 1 A",
-      "resultAve": "99 %",
       "count": "6"
     },
     {
-      "team": "[VTP] Workcell B-PKG FULL-Team 1 B",
+      "team": "[VTP] Workcell B-COM PKG-Team 1 D",
+      "resultAve": "90 %",
+      "count": "9"
+    },
+    {
+      "team": "[VTP] Workcell B-Hard Test-Team 1 B",
       "resultAve": "100 %",
-      "count": "3"
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell B-Hard Test-Team 1 C",
+      "resultAve": "97 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell B-Long Test-Team 1 A",
+      "resultAve": "97 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell B-Long Test-Team 1 C",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell B-Long Test-Team 1 D",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell B-PKG FULL-Team 1 A",
+      "resultAve": "100 %",
+      "count": "5"
     },
     {
       "team": "[VTP] Workcell B-PKG-Team 1 A",
       "resultAve": "100 %",
-      "count": "6"
+      "count": "2"
     },
     {
       "team": "[VTP] Workcell B-PKG-Team 1 B",
-      "resultAve": "99 %",
-      "count": "4"
+      "resultAve": "97 %",
+      "count": "7"
     },
     {
       "team": "[VTP] Workcell B-PKG-Team 1 D",
       "resultAve": "100 %",
-      "count": "12"
+      "count": "7"
     },
     {
       "team": "[VTP] Workcell B-QC-Team 1 A",
       "resultAve": "100 %",
-      "count": "11"
+      "count": "7"
     },
     {
       "team": "[VTP] Workcell B-QC-Team 1 B",
-      "resultAve": "99 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell B-QC-Team 1 D",
-      "resultAve": "97 %",
-      "count": "14"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 A",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 B",
-      "resultAve": "96 %",
-      "count": "5"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 C",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 D",
-      "resultAve": "94 %",
-      "count": "15"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Debug-Team 1 A",
-      "resultAve": "100 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Debug-Team 1 B",
-      "resultAve": "100 %",
-      "count": "6"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Debug-Team 1 C",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell DRD-Debug-Team 1 D",
-      "resultAve": "100 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell Fire-Assembly-Team 1 A",
-      "resultAve": "99 %",
-      "count": "6"
-    },
-    {
-      "team": "[VTP] Workcell Fire-Assembly-Team 1 B",
-      "resultAve": "97 %",
-      "count": "8"
-    },
-    {
-      "team": "[VTP] Workcell Fire-Assembly-Team 1 C",
-      "resultAve": "99 %",
+      "resultAve": "98 %",
       "count": "9"
     },
     {
-      "team": "[VTP] Workcell Fire-Assembly-Team 1 D",
-      "resultAve": "96 %",
-      "count": "12"
+      "team": "[VTP] Workcell B-QC-Team 1 D",
+      "resultAve": "98 %",
+      "count": "8"
     },
     {
-      "team": "[VTP] Workcell Fire-Assembly-Team 2 C",
-      "resultAve": "92 %",
-      "count": "1"
-    },
-    {
-      "team": "[VTP] Workcell Fire-Long Test-Team 1 A",
-      "resultAve": "96 %",
+      "team": "[VTP] Workcell DRD Video-Assembly Rework-Team 1 A",
+      "resultAve": "100 %",
       "count": "3"
     },
     {
-      "team": "[VTP] Workcell Fire-Long Test-Team 1 B",
+      "team": "[VTP] Workcell DRD Video-Assembly Rework-Team 1 B",
       "resultAve": "100 %",
       "count": "2"
     },
     {
-      "team": "[VTP] Workcell Fire-Long Test-Team 1 C",
-      "resultAve": "100 %",
-      "count": "9"
+      "team": "[VTP] Workcell DRD Video-Assembly Rework-Team 1 D",
+      "resultAve": "88 %",
+      "count": "1"
     },
     {
-      "team": "[VTP] Workcell Fire-Long Test-Team 1 D",
-      "resultAve": "99 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell Fire-PKG-Team 1 A",
-      "resultAve": "100 %",
-      "count": "8"
-    },
-    {
-      "team": "[VTP] Workcell Fire-PKG-Team 1 B",
-      "resultAve": "100 %",
-      "count": "5"
-    },
-    {
-      "team": "[VTP] Workcell Fire-PKG-Team 1 C",
-      "resultAve": "99 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell Fire-PKG-Team 1 D",
-      "resultAve": "98 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell UEA-DIP-Team 1 A",
-      "resultAve": "97 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell UEA-DIP-Team 1 B",
-      "resultAve": "96 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell UEA-DIP-Team 1 C",
-      "resultAve": "95 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell UEA-DIP-Team 1 D",
-      "resultAve": "98 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Lacquering-Team 1 A",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Lacquering-Team 1 B",
-      "resultAve": "99 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Lacquering-Team 1 C",
-      "resultAve": "100 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Lacquering-Team 1 D",
-      "resultAve": "99 %",
-      "count": "13"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Selective-Team 1 A",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Selective-Team 1 B",
-      "resultAve": "100 %",
-      "count": "10"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Selective-Team 1 C",
-      "resultAve": "100 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell UEA-Selective-Team 1 D",
-      "resultAve": "99 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell UEA-SMT-Team 1 A",
-      "resultAve": "99 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell UEA-SMT-Team 1 B",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell UEA-SMT-Team 1 C",
-      "resultAve": "100 %",
-      "count": "14"
-    },
-    {
-      "team": "[VTP] Workcell UEA-SMT-Team 1 D",
-      "resultAve": "99 %",
-      "count": "12"
-    },
-    {
-      "team": "[VTP] Workcell Video-Assembly-Team 1 A",
-      "resultAve": "96 %",
-      "count": "16"
-    },
-    {
-      "team": "[VTP] Workcell Video-Hard Test-Team 1 A",
-      "resultAve": "98 %",
-      "count": "20"
-    },
-    {
-      "team": "[VTP] Workcell Video-Long test-Team 1 A",
-      "resultAve": "100 %",
-      "count": "11"
-    },
-    {
-      "team": "[VTP] Workcell Video-PKG-Team 1 A",
+      "team": "[VTP] Workcell DRD Video-Debug-Team 1 A",
       "resultAve": "100 %",
       "count": "4"
     },
     {
-      "team": "Total",
+      "team": "[VTP] Workcell DRD Video-Debug-Team 1 D",
+      "resultAve": "100 %",
+      "count": "1"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 A",
       "resultAve": "97 %",
-      "count": "872"
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 B",
+      "resultAve": "97 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 C",
+      "resultAve": "100 %",
+      "count": "5"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Assembly Rework-Team 1 D",
+      "resultAve": "95 %",
+      "count": "9"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Debug-Team 1 A",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Debug-Team 1 B",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Debug-Team 1 C",
+      "resultAve": "100 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell DRD-Debug-Team 1 D",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Assembly-Team 1 A",
+      "resultAve": "100 %",
+      "count": "3"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Assembly-Team 1 B",
+      "resultAve": "96 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Assembly-Team 1 C",
+      "resultAve": "100 %",
+      "count": "4"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Assembly-Team 1 D",
+      "resultAve": "96 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Assembly-Team 2 C",
+      "resultAve": "93 %",
+      "count": "2"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Long Test-Team 1 A",
+      "resultAve": "100 %",
+      "count": "1"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Long Test-Team 1 B",
+      "resultAve": "100 %",
+      "count": "5"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Long Test-Team 1 C",
+      "resultAve": "100 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell Fire-Long Test-Team 1 D",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell Fire-PKG-Team 1 A",
+      "resultAve": "92 %",
+      "count": "2"
+    },
+    {
+      "team": "[VTP] Workcell Fire-PKG-Team 1 B",
+      "resultAve": "100 %",
+      "count": "4"
+    },
+    {
+      "team": "[VTP] Workcell Fire-PKG-Team 1 C",
+      "resultAve": "100 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell Fire-PKG-Team 1 D",
+      "resultAve": "99 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell UEA-DIP-Team 1 A",
+      "resultAve": "98 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell UEA-DIP-Team 1 B",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-DIP-Team 1 C",
+      "resultAve": "97 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell UEA-DIP-Team 1 D",
+      "resultAve": "96 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Lacquering-Team 1 A",
+      "resultAve": "98 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Lacquering-Team 1 B",
+      "resultAve": "99 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Lacquering-Team 1 C",
+      "resultAve": "100 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Lacquering-Team 1 D",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Selective-Team 1 A",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Selective-Team 1 B",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Selective-Team 1 C",
+      "resultAve": "97 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell UEA-Selective-Team 1 D",
+      "resultAve": "99 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-SMT-Team 1 A",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell UEA-SMT-Team 1 B",
+      "resultAve": "97 %",
+      "count": "8"
+    },
+    {
+      "team": "[VTP] Workcell UEA-SMT-Team 1 C",
+      "resultAve": "100 %",
+      "count": "6"
+    },
+    {
+      "team": "[VTP] Workcell UEA-SMT-Team 1 D",
+      "resultAve": "100 %",
+      "count": "7"
+    },
+    {
+      "team": "[VTP] Workcell Video-Assembly-Team 1 A",
+      "resultAve": "96 %",
+      "count": "15"
+    },
+    {
+      "team": "[VTP] Workcell Video-Hard Test-Team 1 A",
+      "resultAve": "97 %",
+      "count": "13"
+    },
+    {
+      "team": "[VTP] Workcell Video-Long test-Team 1 A",
+      "resultAve": "98 %",
+      "count": "12"
+    },
+    {
+      "team": "[VTP] Workcell Video-PKG-Team 1 A",
+      "resultAve": "100 %",
+      "count": "12"
+    },
+    {
+      "team": "[VTP] Workcell Video-QC-Team 1 A",
+      "resultAve": "99 %",
+      "count": "13"
+    },
+    {
+      "team": "Total",
+      "resultAve": "98 %",
+      "count": "551"
     }
   ],
   "ftt": [
@@ -2483,7 +2478,7 @@
   ],
   "scrap": {
     "target": "0.0387%",
-    "actual": "0.0312%",
+    "actual": "0.0358%",
     "items": [
       {
         "item": "CMT_4p-ASM_FrontASM_MU_black_v2",
@@ -6432,13 +6427,13 @@
   ],
   "summary": {
     "totalProductivity": "102,15%",
-    "totalRemarks": "97 %",
+    "totalRemarks": "98 %",
     "scrapTarget": "0.0387%",
-    "scrapActual": "0.0312%",
+    "scrapActual": "0.0358%",
     "workcellTeamsCount": 28
   },
   "meta": {
     "prodFilterNote": "Applied filters:\nDowntime unit is man-hours\nDate is on or after 12/1/2026 12:00:00 AM and is before 12/15/2026 12:00:00 AM\n[Param] Drilldown Productivity is District, Stage, or Team\nLocation is not (Blank)\nShift is not (Blank)\nproduct_name is not (Blank)\nHappened before update is True\nHappened before update is True\nLocStep is not GUM-DIP and is not GUM-Calibration - TERM\nLocStage is not GUM-DIP\nReason Key is not test in progress and is not Testing",
-    "remarksFilterNote": "Applied filters:\nDate is on or after 11/1/2026 and is before 11/25/2026"
+    "remarksFilterNote": "Applied filters:\nDate is on or after 12/1/2026"
   }
 }
