@@ -361853,6 +361853,186 @@
       }
     ]
   },
+  "81039": {
+    "productCode": "81039",
+    "specCode": "81039",
+    "productName": "Ajax EN54 FireProtect (Smoke) (8EU) PL black сповіщувач пожежний димовий (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000157970",
+        "nomenclature": "Ajax EN54 FireProtect (Smoke) (8EU) PL black (напівфабрикат)",
+        "spec": "Ajax EN54 FireProtect (Smoke) (8EU) PL black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152011",
+        "nomenclature": "FP2EN54_plastic_Bracket_black_v17",
+        "spec": "FP2EN54_plastic_Bracket_black_v17",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000159936",
+        "nomenclature": "[Package]_EN54_FP_(Smoke)_CE_FCC_black_v3",
+        "spec": "[Package]_EN54_FP_(Smoke)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000103880",
+        "nomenclature": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "spec": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000133805",
+        "nomenclature": "[Manual]_EN54_FP_(Smoke)_CE_GPSR_v2",
+        "spec": "[Manual]_EN54_FP_(Smoke)_CE_GPSR_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000149581",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke)_model_name_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke)_model_name_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000203062",
+        "nomenclature": "[MiniManual]_EN54_FP_(Smoke)_CE_v2",
+        "spec": "[MiniManual]_EN54_FP_(Smoke)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000081039": {
+    "productCode": "81039",
+    "specCode": "81039",
+    "productName": "Ajax EN54 FireProtect (Smoke) (8EU) PL black сповіщувач пожежний димовий (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000157970",
+        "nomenclature": "Ajax EN54 FireProtect (Smoke) (8EU) PL black (напівфабрикат)",
+        "spec": "Ajax EN54 FireProtect (Smoke) (8EU) PL black (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152011",
+        "nomenclature": "FP2EN54_plastic_Bracket_black_v17",
+        "spec": "FP2EN54_plastic_Bracket_black_v17",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000047183",
+        "nomenclature": "CPE package 160х240 white matte for FP/FPP",
+        "spec": "CPE package 160х240 white matte for FP/FPP",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000159936",
+        "nomenclature": "[Package]_EN54_FP_(Smoke)_CE_FCC_black_v3",
+        "spec": "[Package]_EN54_FP_(Smoke)_CE_FCC_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000103880",
+        "nomenclature": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "spec": "FPJ_Detectors_EN54_(S/H/SA/HA)_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000133805",
+        "nomenclature": "[Manual]_EN54_FP_(Smoke)_CE_GPSR_v2",
+        "spec": "[Manual]_EN54_FP_(Smoke)_CE_GPSR_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000149581",
+        "nomenclature": "[Sticker]_EN54_FP_(Smoke)_model_name_EU_v2",
+        "spec": "[Sticker]_EN54_FP_(Smoke)_model_name_EU_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000203062",
+        "nomenclature": "[MiniManual]_EN54_FP_(Smoke)_CE_v2",
+        "spec": "[MiniManual]_EN54_FP_(Smoke)_CE_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
