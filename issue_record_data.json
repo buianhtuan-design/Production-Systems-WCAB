@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 08:14:48",
-  "version": 20261214081448,
-  "totalItems": 550,
+  "timestamp": "2026-12-14 08:18:41",
+  "version": 20261214081841,
+  "totalItems": 551,
   "items": [
     {
       "id": "9c12697c",
@@ -15953,6 +15953,35 @@
       "dateOnly": "12/14/2026",
       "deptScope": "SFPD",
       "stageGroup": "HARD TEST"
+    },
+    {
+      "id": "524e97de",
+      "date": "12/13/2026 8:07:00",
+      "shift": "Shift B",
+      "workcell": "Workcell A",
+      "location": "ASSEMBLY",
+      "product": "MotionProtect",
+      "priority": "Critial - Quan trọng",
+      "category": "Quality - Chất lượng",
+      "fourM": "Man - Con Người",
+      "issueName": "Bỏ qua thao tác",
+      "description": "Không bóc tem vàng dán trên cảm biến",
+      "impact": "Longtest k test được cảm biến",
+      "impactDate": "12/14/2026",
+      "reporter": "nguyen.thi.huong@ajax.systems",
+      "department": "Production",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/13/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
     }
   ]
 }
