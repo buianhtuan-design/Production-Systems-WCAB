@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 11:56:06",
-  "version": 20261214115606,
+  "timestamp": "2026-12-14 11:59:48",
+  "version": 20261214115948,
   "totalItems": 551,
   "items": [
     {
@@ -15448,12 +15448,12 @@
       "impactDate": "12/11/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
       "department": "Production",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Yêu cầu OP thực hiện đúng SOP",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.xuan.duy@ajax.systems",
+      "correctiveDate": "12/14/2026",
+      "preventive": "LL thường xuyên kiểm tra thao tác của nhân viên, 1h/lần để tránh OP bỏ qua thao tác",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W50",
