@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-14 13:55:38",
-  "version": 20261214135538,
-  "totalItems": 551,
+  "timestamp": "2026-12-14 14:01:45",
+  "version": 20261214140145,
+  "totalItems": 552,
   "items": [
     {
       "id": "9c12697c",
@@ -15980,6 +15980,35 @@
       "deviationNo": "",
       "weekNo": "W51",
       "dateOnly": "12/13/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "e65c5495",
+      "date": "12/14/2026 13:58:53",
+      "shift": "Shift D",
+      "workcell": "Workcell B",
+      "location": "ASSEMBLY",
+      "product": "MotionProtect",
+      "priority": "Major - Chính",
+      "category": "Quality - Chất lượng",
+      "fourM": "Material - NVL",
+      "issueName": "Case Mirror bẩn",
+      "description": "Case mirror bị bám bẩn số lượng 14/231 ~ 6% 1C:150034",
+      "impact": "Ảnh hưởng đến tiến độ sản xuất",
+      "impactDate": "12/14/2026",
+      "reporter": "ta.minh.phuong@ajax.systems",
+      "department": "QD - Chất lượng",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/14/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
     }
