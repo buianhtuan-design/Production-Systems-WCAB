@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1797226681828",
+    "fullName": "Hoàng a toán",
+    "employeeId": "000017596",
+    "position": "KTV sửa chữa",
+    "team": "Assembly",
+    "username": "Hoang.a.toan",
+    "password": "24072004",
+    "requestedRole": "KTV Sửa Chữa (Nhập lỗi QR)",
+    "note": "KTV trực tiếp sữa chưa line 3D assembly",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-14 05:38:01"
+  },
+  {
     "id": "REQ_1796841770381",
     "fullName": "Lê Thị Kim Huệ",
     "employeeId": "000012161",
