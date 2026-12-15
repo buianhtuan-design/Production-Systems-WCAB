@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-15 08:42:58",
-  "version": 20261215084258,
+  "timestamp": "2026-12-15 08:47:45",
+  "version": 20261215084745,
   "totalItems": 553,
   "items": [
     {
@@ -15999,12 +15999,12 @@
       "impactDate": "12/14/2026",
       "reporter": "ta.minh.phuong@ajax.systems",
       "department": "QD - Chất lượng",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Nhờ line hỗ trợ lau trước khi dùng. Linh kiện bên trong nên k cần bắt chặt",
+      "status": "Hoàn thành",
+      "correctiveOwner": "le.thi.giang@ajax.systems",
+      "correctiveDate": "12/15/2026",
+      "preventive": "Claim NCC cải tiến",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
