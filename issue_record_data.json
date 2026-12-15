@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-15 09:08:12",
-  "version": 20261215090812,
-  "totalItems": 553,
+  "timestamp": "2026-12-15 09:55:29",
+  "version": 20261215095529,
+  "totalItems": 554,
   "items": [
     {
       "id": "9c12697c",
@@ -16040,6 +16040,35 @@
       "dateOnly": "12/14/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "445a0c3c",
+      "date": "12/15/2026 9:47:21",
+      "shift": "Shift D",
+      "workcell": "Workcell A",
+      "location": "HARD TEST",
+      "product": "DCO",
+      "priority": "Critial - Quan trọng",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "Dco.MBR",
+      "description": "Lỗi 1TB từ 8h đến hiện tại vẫn chưa khắc phục được",
+      "impact": "Khsx",
+      "impactDate": "12/15/2026",
+      "reporter": "le.thi.kim.hue@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "Dang khắc phục",
+      "status": "Đang tiến hành",
+      "correctiveOwner": "le.thi.kim.hue@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/15/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "HARD TEST"
     }
   ]
 }
