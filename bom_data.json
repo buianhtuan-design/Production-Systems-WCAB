@@ -362570,6 +362570,87 @@
         "category": "SFG",
         "process": "PKG",
         "stage": "PKG"
+      },
+      {
+        "materialCode": "000170909",
+        "nomenclature": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "spec": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074768",
+        "nomenclature": "[Package]_MCOJ_(PhOD)_CE_WL_white_v3",
+        "spec": "[Package]_MCOJ_(PhOD)_CE_WL_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000028165",
+        "nomenclature": "Cardboard packaging MotionCam Outdoor",
+        "spec": "Cardboard packaging MotionCam Outdoor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138988",
+        "nomenclature": "[Manual]_MCOJ_(PhOD)_CE_WL_GPSR_v1",
+        "spec": "[Manual]_MCOJ_(PhOD)_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026214",
+        "nomenclature": "CPE package 155x375 white matte for MCO",
+        "spec": "CPE package 155x375 white matte for MCO",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024999",
+        "nomenclature": "MotionCam_Outdoor_Bracket white",
+        "spec": "MotionCam_Outdoor_Bracket white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000012923",
+        "nomenclature": "Cable tie 4.8x300mm, nylon, white",
+        "spec": "Cable tie 4.8x300mm, nylon, white",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025000",
+        "nomenclature": "MotionCam_Outdoor_Hood_white",
+        "spec": "MotionCam_Outdoor_Hood_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
       }
     ]
   },
@@ -362586,6 +362667,717 @@
         "spec": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard white (напівфабрикат)",
         "quantity": 1.0,
         "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170909",
+        "nomenclature": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "spec": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074768",
+        "nomenclature": "[Package]_MCOJ_(PhOD)_CE_WL_white_v3",
+        "spec": "[Package]_MCOJ_(PhOD)_CE_WL_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000028165",
+        "nomenclature": "Cardboard packaging MotionCam Outdoor",
+        "spec": "Cardboard packaging MotionCam Outdoor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000138988",
+        "nomenclature": "[Manual]_MCOJ_(PhOD)_CE_WL_GPSR_v1",
+        "spec": "[Manual]_MCOJ_(PhOD)_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026214",
+        "nomenclature": "CPE package 155x375 white matte for MCO",
+        "spec": "CPE package 155x375 white matte for MCO",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024999",
+        "nomenclature": "MotionCam_Outdoor_Bracket white",
+        "spec": "MotionCam_Outdoor_Bracket white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000012923",
+        "nomenclature": "Cable tie 4.8x300mm, nylon, white",
+        "spec": "Cable tie 4.8x300mm, nylon, white",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025000",
+        "nomenclature": "MotionCam_Outdoor_Hood_white",
+        "spec": "MotionCam_Outdoor_Hood_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82928": {
+    "productCode": "82928",
+    "specCode": "82928",
+    "productName": "Ajax DoubleButton (8EU) ASP black тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120035",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_black_HRD",
+        "spec": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074264",
+        "nomenclature": "[Package]_DBTJ_CE_black_v3",
+        "spec": "[Package]_DBTJ_CE_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124373",
+        "nomenclature": "[Manual]_DBTJ_CE_GPSR_v1",
+        "spec": "[Manual]_DBTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014821",
+        "nomenclature": "Button_case_backside_v3_black",
+        "spec": "Button_case_backside_v3_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036899",
+        "nomenclature": "Double Button_case_ frontside_3part_assembly_black",
+        "spec": "Double Button_case_ frontside_3part_assembly_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020834",
+        "nomenclature": "Double Button_case_pushbutton_red",
+        "spec": "Double Button_case_pushbutton_red",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020837",
+        "nomenclature": "Double Button_rubberpad_white",
+        "spec": "Double Button_rubberpad_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131035",
+        "nomenclature": "[Sticker]_DBTJ_CE_EU_v1",
+        "spec": "[Sticker]_DBTJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082928": {
+    "productCode": "82928",
+    "specCode": "82928",
+    "productName": "Ajax DoubleButton (8EU) ASP black тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120035",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_black_HRD",
+        "spec": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074264",
+        "nomenclature": "[Package]_DBTJ_CE_black_v3",
+        "spec": "[Package]_DBTJ_CE_black_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124373",
+        "nomenclature": "[Manual]_DBTJ_CE_GPSR_v1",
+        "spec": "[Manual]_DBTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014821",
+        "nomenclature": "Button_case_backside_v3_black",
+        "spec": "Button_case_backside_v3_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036899",
+        "nomenclature": "Double Button_case_ frontside_3part_assembly_black",
+        "spec": "Double Button_case_ frontside_3part_assembly_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020834",
+        "nomenclature": "Double Button_case_pushbutton_red",
+        "spec": "Double Button_case_pushbutton_red",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020837",
+        "nomenclature": "Double Button_rubberpad_white",
+        "spec": "Double Button_rubberpad_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131035",
+        "nomenclature": "[Sticker]_DBTJ_CE_EU_v1",
+        "spec": "[Sticker]_DBTJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82930": {
+    "productCode": "82930",
+    "specCode": "82930",
+    "productName": "Ajax DoubleButton (8EU) ASP white тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120030",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_white_HRD",
+        "spec": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074265",
+        "nomenclature": "[Package]_DBTJ_CE_white_v3",
+        "spec": "[Package]_DBTJ_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124373",
+        "nomenclature": "[Manual]_DBTJ_CE_GPSR_v1",
+        "spec": "[Manual]_DBTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014822",
+        "nomenclature": "Button_case_backside_v3_white",
+        "spec": "Button_case_backside_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036900",
+        "nomenclature": "Double Button_case_ frontside_3part_assembly_white",
+        "spec": "Double Button_case_ frontside_3part_assembly_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020834",
+        "nomenclature": "Double Button_case_pushbutton_red",
+        "spec": "Double Button_case_pushbutton_red",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020837",
+        "nomenclature": "Double Button_rubberpad_white",
+        "spec": "Double Button_rubberpad_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131035",
+        "nomenclature": "[Sticker]_DBTJ_CE_EU_v1",
+        "spec": "[Sticker]_DBTJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082930": {
+    "productCode": "82930",
+    "specCode": "82930",
+    "productName": "Ajax DoubleButton (8EU) ASP white тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120030",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_white_HRD",
+        "spec": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074265",
+        "nomenclature": "[Package]_DBTJ_CE_white_v3",
+        "spec": "[Package]_DBTJ_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124373",
+        "nomenclature": "[Manual]_DBTJ_CE_GPSR_v1",
+        "spec": "[Manual]_DBTJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000014822",
+        "nomenclature": "Button_case_backside_v3_white",
+        "spec": "Button_case_backside_v3_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036900",
+        "nomenclature": "Double Button_case_ frontside_3part_assembly_white",
+        "spec": "Double Button_case_ frontside_3part_assembly_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020834",
+        "nomenclature": "Double Button_case_pushbutton_red",
+        "spec": "Double Button_case_pushbutton_red",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020837",
+        "nomenclature": "Double Button_rubberpad_white",
+        "spec": "Double Button_rubberpad_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000131035",
+        "nomenclature": "[Sticker]_DBTJ_CE_EU_v1",
+        "spec": "[Sticker]_DBTJ_CE_EU_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000129756",
+        "nomenclature": "[Sticker]_UKCA_UA_TR_v1",
+        "spec": "[Sticker]_UKCA_UA_TR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "82932": {
+    "productCode": "82932",
+    "specCode": "82932",
+    "productName": "Ajax DoubleButton (8EU) WL Standard ASP black тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120040",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_WL_black_HRD",
+        "spec": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_WL_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000030327",
+        "nomenclature": "Cardboard packaging DoubleButton CE WL Standard bl",
+        "spec": "Cardboard packaging DoubleButton CE WL Standard bl",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000078155",
+        "nomenclature": "[Manual]_DBTJ_CE_WL_v3",
+        "spec": "[Manual]_DBTJ_CE_WL_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036899",
+        "nomenclature": "Double Button_case_ frontside_3part_assembly_black",
+        "spec": "Double Button_case_ frontside_3part_assembly_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020834",
+        "nomenclature": "Double Button_case_pushbutton_red",
+        "spec": "Double Button_case_pushbutton_red",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020837",
+        "nomenclature": "Double Button_rubberpad_white",
+        "spec": "Double Button_rubberpad_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024061",
+        "nomenclature": "Button_WL_case_backside_black",
+        "spec": "Button_WL_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000030311",
+        "nomenclature": "DoubleButton CE WL Standard sticker",
+        "spec": "DoubleButton CE WL Standard sticker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000082932": {
+    "productCode": "82932",
+    "specCode": "82932",
+    "productName": "Ajax DoubleButton (8EU) WL Standard ASP black тривожна кнопка (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000120040",
+        "nomenclature": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_WL_black_HRD",
+        "spec": "Ajax, PBD.001.MBR.001v2_DBTJ_8EU_WL_black_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039789",
+        "nomenclature": "Sticker CE 20*11 мм",
+        "spec": "Sticker CE 20*11 мм",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000030327",
+        "nomenclature": "Cardboard packaging DoubleButton CE WL Standard bl",
+        "spec": "Cardboard packaging DoubleButton CE WL Standard bl",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000078155",
+        "nomenclature": "[Manual]_DBTJ_CE_WL_v3",
+        "spec": "[Manual]_DBTJ_CE_WL_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000036899",
+        "nomenclature": "Double Button_case_ frontside_3part_assembly_black",
+        "spec": "Double Button_case_ frontside_3part_assembly_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020834",
+        "nomenclature": "Double Button_case_pushbutton_red",
+        "spec": "Double Button_case_pushbutton_red",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000020837",
+        "nomenclature": "Double Button_rubberpad_white",
+        "spec": "Double Button_rubberpad_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024061",
+        "nomenclature": "Button_WL_case_backside_black",
+        "spec": "Button_WL_case_backside_black",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000030311",
+        "nomenclature": "DoubleButton CE WL Standard sticker",
+        "spec": "DoubleButton CE WL Standard sticker",
+        "quantity": 1.0,
+        "category": "Material",
         "process": "PKG",
         "stage": "PKG"
       }
