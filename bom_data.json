@@ -371069,6 +371069,60 @@
       }
     ]
   },
+  "79621": {
+    "productCode": "79621",
+    "specCode": "79621",
+    "productName": "Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000046034",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_(9XX)_DIP2",
+        "spec": "Ajax, MP.002.MBR.001v0_(9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000057014",
+        "nomenclature": "[Sticker][4b]_MPJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_MPJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000079621": {
+    "productCode": "79621",
+    "specCode": "79621",
+    "productName": "Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000046034",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_(9XX)_DIP2",
+        "spec": "Ajax, MP.002.MBR.001v0_(9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000057014",
+        "nomenclature": "[Sticker][4b]_MPJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_MPJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
