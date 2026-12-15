@@ -362555,6 +362555,42 @@
       }
     ]
   },
+  "83133": {
+    "productCode": "83133",
+    "specCode": "83133",
+    "productName": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard ASP white датчик руху з камерою (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000037117",
+        "nomenclature": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard white (напівфабрикат)",
+        "spec": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000083133": {
+    "productCode": "83133",
+    "specCode": "83133",
+    "productName": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard ASP white датчик руху з камерою (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000037117",
+        "nomenclature": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard white (напівфабрикат)",
+        "spec": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) WL Standard white (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
