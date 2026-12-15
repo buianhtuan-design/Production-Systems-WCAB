@@ -364715,6 +364715,1914 @@
       }
     ]
   },
+  "84022": {
+    "productCode": "84022",
+    "specCode": "84022",
+    "productName": "Ajax, DB.001.MB2.001v20_[GD9FS1G8]_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000163828",
+        "nomenclature": "PCB DB.001.MB2.001v20",
+        "spec": "PCB DB.001.MB2.001v20",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025536",
+        "nomenclature": "100nF 16V X7R 5% 0402 GRM155R71C104JA88J Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 16V X7R 5% 0402 GRM155R71C104JA88J Ceramic Capacitor SMD RoHS",
+        "quantity": 82.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000050369",
+        "nomenclature": "Capacitor CL10A226MP8NRNC",
+        "spec": "Capacitor CL10A226MP8NRNC",
+        "quantity": 18.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000094845",
+        "nomenclature": "Capacitor GRM188R61E106KA73J",
+        "spec": "Capacitor GRM188R61E106KA73J",
+        "quantity": 19.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025530",
+        "nomenclature": "18pF 50V COG 5% 0402 GRM1555C1H180JA01J Murata Ceramic Capacitor SMD RoHS",
+        "spec": "18pF 50V COG 5% 0402 GRM1555C1H180JA01J Murata Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000020453",
+        "nomenclature": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 11.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000084525",
+        "nomenclature": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006998",
+        "nomenclature": "10nF 25V X7R 10% 0402 CL05B103KA5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "10nF 25V X7R 10% 0402 CL05B103KA5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000012336",
+        "nomenclature": "47pF 50V COG 1% 0402 GRM1555C1H470FA01D Ceramic Capacitor SMD RoHS",
+        "spec": "47pF 50V COG 1% 0402 GRM1555C1H470FA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000023548",
+        "nomenclature": "47nF 16V X7R 5% 0402 GRM155R71C473JA01D Ceramic Capacitor SMD RoHS",
+        "spec": "47nF 16V X7R 5% 0402 GRM155R71C473JA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004839",
+        "nomenclature": "680pF 50V COG 5% 0402 CL05C681JB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "680pF 50V COG 5% 0402 CL05C681JB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009741",
+        "nomenclature": "10uF 6.3V X6S 20% 0402 GRM155C80J106ME11D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 6.3V X6S 20% 0402 GRM155C80J106ME11D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003387",
+        "nomenclature": "15pF 50V 5% C0G 0402 CL05C150JB5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "15pF 50V 5% C0G 0402 CL05C150JB5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006996",
+        "nomenclature": "Capacitor CL05B102KB5NNNC",
+        "spec": "Capacitor CL05B102KB5NNNC",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000021833",
+        "nomenclature": "82pF 50V C0G 5% 0402 CC0402JRNPO9BN820 Ceramic Capacitor SMD RoHS",
+        "spec": "82pF 50V C0G 5% 0402 CC0402JRNPO9BN820 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000023659",
+        "nomenclature": "1uF 10V Х5R 10% 0402 Samsung CL05A105KP5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "1uF 10V Х5R 10% 0402 Samsung CL05A105KP5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009740",
+        "nomenclature": "10pF COG 50V 5% 0402 CL05C100JB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "10pF COG 50V 5% 0402 CL05C100JB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024338",
+        "nomenclature": "9pF 50V C0G 0.1pF 0402 CC0402BRNPO9BN9R0 Yageo Ceramic Capacitor SMD RoHS",
+        "spec": "9pF 50V C0G 0.1pF 0402 CC0402BRNPO9BN9R0 Yageo Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003382",
+        "nomenclature": "2.2uF 10V 10% X7R 0603 CL10B225KP8NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 10V 10% X7R 0603 CL10B225KP8NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007928",
+        "nomenclature": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000008233",
+        "nomenclature": "1uF 25V X7R 10% 0603  CL10B105KA8NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "1uF 25V X7R 10% 0603  CL10B105KA8NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025129",
+        "nomenclature": "Capacitor GRM155R61A225ME95D",
+        "spec": "Capacitor GRM155R61A225ME95D",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000015982",
+        "nomenclature": "12pF 50V COG 5% 0402 CL05C120JB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "12pF 50V COG 5% 0402 CL05C120JB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000050381",
+        "nomenclature": "Capacitor GJM1555C1H1R8BB01D",
+        "spec": "Capacitor GJM1555C1H1R8BB01D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000035090",
+        "nomenclature": "Capacitor CC0402CRNPO9BNR80",
+        "spec": "Capacitor CC0402CRNPO9BNR80",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000045462",
+        "nomenclature": "Capacitor GRM155R61H474KE11D",
+        "spec": "Capacitor GRM155R61H474KE11D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007139",
+        "nomenclature": "15pF 50V COG 1% 0402 Murata GRM1555C1H150FA01D Ceramic Capacitor SMD RoHS",
+        "spec": "15pF 50V COG 1% 0402 Murata GRM1555C1H150FA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007957",
+        "nomenclature": "2.2nF 50V X7R 10% 0402 CL05B222KB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2nF 50V X7R 10% 0402 CL05B222KB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162627",
+        "nomenclature": "C0402X7R100-105KNP Ceramic Capacitor",
+        "spec": "C0402X7R100-105KNP Ceramic Capacitor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000105833",
+        "nomenclature": "Capacitor GJM0335C1H1R2BB01D",
+        "spec": "Capacitor GJM0335C1H1R2BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000087466",
+        "nomenclature": "Capacitor GRM1555C1H271JA01D",
+        "spec": "Capacitor GRM1555C1H271JA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000051436",
+        "nomenclature": "Capacitor CL05A475KP5NRNC",
+        "spec": "Capacitor CL05A475KP5NRNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000083123",
+        "nomenclature": "Microcircuit TPS628511DRLR",
+        "spec": "Microcircuit TPS628511DRLR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000148534",
+        "nomenclature": "TPS63002DRCR Buck-Boost Switching Regulator IC Positive Fixed 5V 1 Output 1.6A (Switch) 10-VFDFN Exp",
+        "spec": "TPS63002DRCR Buck-Boost Switching Regulator IC Positive Fixed 5V 1 Output 1.6A (Switch) 10-VFDFN Exp",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000056186",
+        "nomenclature": "Microchip TPS628510DRLR",
+        "spec": "Microchip TPS628510DRLR",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000063910",
+        "nomenclature": "Microchip PAM2804AAB010",
+        "spec": "Microchip PAM2804AAB010",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000061402",
+        "nomenclature": "Microcircuit SGM42507B-2.8XC6G/TR",
+        "spec": "Microcircuit SGM42507B-2.8XC6G/TR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000033440",
+        "nomenclature": "Image sensor OS04C10-A43H",
+        "spec": "Image sensor OS04C10-A43H",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000097057",
+        "nomenclature": "Development board SKY85333-11",
+        "spec": "Development board SKY85333-11",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000130064",
+        "nomenclature": "Microchip MP28162GC-Z",
+        "spec": "Microchip MP28162GC-Z",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000047012",
+        "nomenclature": "Microchip NCP160AMX280TBG",
+        "spec": "Microchip NCP160AMX280TBG",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000033426",
+        "nomenclature": "Microchip OA08000-U96G",
+        "spec": "Microchip OA08000-U96G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000113141",
+        "nomenclature": "GD9FS1G8F2DLGI NAND Flash 1 Gbit x8 FBGA-63",
+        "spec": "GD9FS1G8F2DLGI NAND Flash 1 Gbit x8 FBGA-63",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019624",
+        "nomenclature": "74LVC1T45Z6-7 SOT-563-6 microchip",
+        "spec": "74LVC1T45Z6-7 SOT-563-6 microchip",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000076759",
+        "nomenclature": "Metal cases DB_metal_ShieldFrame_silver_v1 Vantech",
+        "spec": "Metal cases DB_metal_ShieldFrame_silver_v1 Vantech",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108117",
+        "nomenclature": "Case element DB_metal_CPUShieldFrame_silver",
+        "spec": "Case element DB_metal_CPUShieldFrame_silver",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108116",
+        "nomenclature": "Case element DB_metal_5vConvShieldFrame_silver_v1",
+        "spec": "Case element DB_metal_5vConvShieldFrame_silver_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005529",
+        "nomenclature": "220 Ohm 0805 BLM21PG221SN1D Murata Chip EMIFIL Inductor",
+        "spec": "220 Ohm 0805 BLM21PG221SN1D Murata Chip EMIFIL Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004296",
+        "nomenclature": "1 kOhm 25% 0.35A 100MHz 0402 Murata BLM15AX102SN1D SMD Ferrite bead",
+        "spec": "1 kOhm 25% 0.35A 100MHz 0402 Murata BLM15AX102SN1D SMD Ferrite bead",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000084784",
+        "nomenclature": "Fuse ERB-RD0R50X",
+        "spec": "Fuse ERB-RD0R50X",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000094846",
+        "nomenclature": "Inductor LQM2HPN1R0MG0L",
+        "spec": "Inductor LQM2HPN1R0MG0L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000053300",
+        "nomenclature": "Inductor SRN2510-2R2M",
+        "spec": "Inductor SRN2510-2R2M",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000102512",
+        "nomenclature": "Inductor EPL2010-102MLC",
+        "spec": "Inductor EPL2010-102MLC",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022220",
+        "nomenclature": "4.7uH 20% 1.5A 1239AS-H-4R7M=P2 Murata SMD 1008 Inductor",
+        "spec": "4.7uH 20% 1.5A 1239AS-H-4R7M=P2 Murata SMD 1008 Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000052007",
+        "nomenclature": "Inductor LQW15AN2N7C00D",
+        "spec": "Inductor LQW15AN2N7C00D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000101938",
+        "nomenclature": "Inductor LQM21PN1R5MGHL",
+        "spec": "Inductor LQM21PN1R5MGHL",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000034092",
+        "nomenclature": "Inductor LQM2HPN1R5MG0L",
+        "spec": "Inductor LQM2HPN1R5MG0L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006529",
+        "nomenclature": "15k 1% 0402 Resistors SMD RoHS",
+        "spec": "15k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013019",
+        "nomenclature": "26.1k 1% 0402 Resistors SMD RoHS",
+        "spec": "26.1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006467",
+        "nomenclature": "240R 1% 0402 Resistors SMD RoHS",
+        "spec": "240R 1% 0402 Resistors SMD RoHS",
+        "quantity": 12.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006558",
+        "nomenclature": "510k 1% 0402 Resistors SMD RoHS",
+        "spec": "510k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006538",
+        "nomenclature": "Resistor 0402WGF3002TCE",
+        "spec": "Resistor 0402WGF3002TCE",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004845",
+        "nomenclature": "1k 1% 0402 Resistors SMD RoHS",
+        "spec": "1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009719",
+        "nomenclature": "22R 1% 0402 Resistors SMD RoHS",
+        "spec": "22R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006717",
+        "nomenclature": "10k 1% 0402 Resistors SMD RoHS",
+        "spec": "10k 1% 0402 Resistors SMD RoHS",
+        "quantity": 16.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009245",
+        "nomenclature": "1R 1% 0402 Resistors SMD RoHS",
+        "spec": "1R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007927",
+        "nomenclature": "1M 1% 0402 Resistors SMD RoHS",
+        "spec": "1M 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007515",
+        "nomenclature": "100k 1% 0402 Resistors SMD RoHS",
+        "spec": "100k 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000017810",
+        "nomenclature": "84.5k 1% 0402 Resistors SMD RoHS",
+        "spec": "84.5k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013942",
+        "nomenclature": "53.6K 1% 0402 Resistors SMD RoHS",
+        "spec": "53.6K 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013604",
+        "nomenclature": "Resistor RC0402FR-0724K9L",
+        "spec": "Resistor RC0402FR-0724K9L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006609",
+        "nomenclature": "200k 1% 0402 Resistors SMD RoHS",
+        "spec": "200k 1% 0402 Resistors SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006500",
+        "nomenclature": "4.7k 1% 0402 Resistors SMD RoHS",
+        "spec": "4.7k 1% 0402 Resistors SMD RoHS",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006501",
+        "nomenclature": "5.1k 1% 0402 Resistors SMD RoHS",
+        "spec": "5.1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000122344",
+        "nomenclature": "330m 1% 0603 1/10W CRL0603-FW-R330ELF Bourns Current Sense Thick Film Resistors SMD RoHS",
+        "spec": "330m 1% 0603 1/10W CRL0603-FW-R330ELF Bourns Current Sense Thick Film Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006608",
+        "nomenclature": "Resistor 0402WGF7502TCE",
+        "spec": "Resistor 0402WGF7502TCE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006493",
+        "nomenclature": "2.2k 1% 0402 Resistors SMD RoHS",
+        "spec": "2.2k 1% 0402 Resistors SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108113",
+        "nomenclature": "200R 5% 1/20W 0201 RC0201JR-07200RL Yageo Resistors SMD RoHS",
+        "spec": "200R 5% 1/20W 0201 RC0201JR-07200RL Yageo Resistors SMD RoHS",
+        "quantity": 7.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004249",
+        "nomenclature": "Resistor 0402WGJ0000TCE",
+        "spec": "Resistor 0402WGJ0000TCE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000121516",
+        "nomenclature": "Resistor RC2512FK-074R02L",
+        "spec": "Resistor RC2512FK-074R02L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006478",
+        "nomenclature": "470R 1% 0402 Resistors SMD RoHS",
+        "spec": "470R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004779",
+        "nomenclature": "120R 5% 0402 Resistors SMD RoHS",
+        "spec": "120R 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006607",
+        "nomenclature": "Resistor RC0402FR-0768KL",
+        "spec": "Resistor RC0402FR-0768KL",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000105830",
+        "nomenclature": "Inductor LQP03TN1N6B02D",
+        "spec": "Inductor LQP03TN1N6B02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005528",
+        "nomenclature": "49.9R 1% 0402 Resistors SMD RoHS",
+        "spec": "49.9R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009716",
+        "nomenclature": "Resistor RC0402FR-07280KL",
+        "spec": "Resistor RC0402FR-07280KL",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006543",
+        "nomenclature": "Resistor RC0402FR-0749K9L",
+        "spec": "Resistor RC0402FR-0749K9L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000039730",
+        "nomenclature": "Thermistor NTCG103JF103FT1",
+        "spec": "Thermistor NTCG103JF103FT1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000102505",
+        "nomenclature": "Microcircuit attenuator PAT0816-C-5DB-T5",
+        "spec": "Microcircuit attenuator PAT0816-C-5DB-T5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108115",
+        "nomenclature": "M1.6x3.0mm_D3.3mm_Taihe_Steel_Spacer",
+        "spec": "M1.6x3.0mm_D3.3mm_Taihe_Steel_Spacer",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000037361",
+        "nomenclature": "Microchip WF200SDR",
+        "spec": "Microchip WF200SDR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000109862",
+        "nomenclature": "D2V5L1BS2LP4-7B diode",
+        "spec": "D2V5L1BS2LP4-7B diode",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066419",
+        "nomenclature": "Transistor SSM3J66MFV,L3F",
+        "spec": "Transistor SSM3J66MFV,L3F",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009410",
+        "nomenclature": "Transistor DTC143ZET1G",
+        "spec": "Transistor DTC143ZET1G",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000106054",
+        "nomenclature": "Transistor CSD13202Q2",
+        "spec": "Transistor CSD13202Q2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024484",
+        "nomenclature": "DMN1008UFDF-13 transistor",
+        "spec": "DMN1008UFDF-13 transistor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000061398",
+        "nomenclature": "W1359-02PATRI0R 1.25mm board connector (Hsuan Mao)",
+        "spec": "W1359-02PATRI0R 1.25mm board connector (Hsuan Mao)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000074607",
+        "nomenclature": "Connector C3513-08DGNBQNR",
+        "spec": "Connector C3513-08DGNBQNR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000132190",
+        "nomenclature": "Board connector MUP-B6032-01 SMD",
+        "spec": "Board connector MUP-B6032-01 SMD",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000050977",
+        "nomenclature": "Connector B01M-5P-R11",
+        "spec": "Connector B01M-5P-R11",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019915",
+        "nomenclature": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "spec": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000037376",
+        "nomenclature": "Quartz crystal CXAN-321-38.4MHz",
+        "spec": "Quartz crystal CXAN-321-38.4MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000104810",
+        "nomenclature": "Frequency filter quartz 32.768KHz 15pF 100ppm 2.0x1.6mm SMD SMAN-211 Aker",
+        "spec": "Frequency filter quartz 32.768KHz 15pF 100ppm 2.0x1.6mm SMD SMAN-211 Aker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
+  "000084022": {
+    "productCode": "84022",
+    "specCode": "84022",
+    "productName": "Ajax, DB.001.MB2.001v20_[GD9FS1G8]_плата з компонентами (Vietnam)",
+    "stage": "SMD",
+    "process": "SMD",
+    "materials": [
+      {
+        "materialCode": "000163828",
+        "nomenclature": "PCB DB.001.MB2.001v20",
+        "spec": "PCB DB.001.MB2.001v20",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025536",
+        "nomenclature": "100nF 16V X7R 5% 0402 GRM155R71C104JA88J Ceramic Capacitor SMD RoHS",
+        "spec": "100nF 16V X7R 5% 0402 GRM155R71C104JA88J Ceramic Capacitor SMD RoHS",
+        "quantity": 82.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000050369",
+        "nomenclature": "Capacitor CL10A226MP8NRNC",
+        "spec": "Capacitor CL10A226MP8NRNC",
+        "quantity": 18.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000094845",
+        "nomenclature": "Capacitor GRM188R61E106KA73J",
+        "spec": "Capacitor GRM188R61E106KA73J",
+        "quantity": 19.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025530",
+        "nomenclature": "18pF 50V COG 5% 0402 GRM1555C1H180JA01J Murata Ceramic Capacitor SMD RoHS",
+        "spec": "18pF 50V COG 5% 0402 GRM1555C1H180JA01J Murata Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000020453",
+        "nomenclature": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 11.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000084525",
+        "nomenclature": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "4.7uF 10V X5R 10% 0603 CL10A475KP8NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006998",
+        "nomenclature": "10nF 25V X7R 10% 0402 CL05B103KA5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "10nF 25V X7R 10% 0402 CL05B103KA5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000012336",
+        "nomenclature": "47pF 50V COG 1% 0402 GRM1555C1H470FA01D Ceramic Capacitor SMD RoHS",
+        "spec": "47pF 50V COG 1% 0402 GRM1555C1H470FA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000023548",
+        "nomenclature": "47nF 16V X7R 5% 0402 GRM155R71C473JA01D Ceramic Capacitor SMD RoHS",
+        "spec": "47nF 16V X7R 5% 0402 GRM155R71C473JA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004839",
+        "nomenclature": "680pF 50V COG 5% 0402 CL05C681JB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "680pF 50V COG 5% 0402 CL05C681JB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009741",
+        "nomenclature": "10uF 6.3V X6S 20% 0402 GRM155C80J106ME11D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 6.3V X6S 20% 0402 GRM155C80J106ME11D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003387",
+        "nomenclature": "15pF 50V 5% C0G 0402 CL05C150JB5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "spec": "15pF 50V 5% C0G 0402 CL05C150JB5NNNC Samsung Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006996",
+        "nomenclature": "Capacitor CL05B102KB5NNNC",
+        "spec": "Capacitor CL05B102KB5NNNC",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000021833",
+        "nomenclature": "82pF 50V C0G 5% 0402 CC0402JRNPO9BN820 Ceramic Capacitor SMD RoHS",
+        "spec": "82pF 50V C0G 5% 0402 CC0402JRNPO9BN820 Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000023659",
+        "nomenclature": "1uF 10V Х5R 10% 0402 Samsung CL05A105KP5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "1uF 10V Х5R 10% 0402 Samsung CL05A105KP5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009740",
+        "nomenclature": "10pF COG 50V 5% 0402 CL05C100JB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "10pF COG 50V 5% 0402 CL05C100JB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024338",
+        "nomenclature": "9pF 50V C0G 0.1pF 0402 CC0402BRNPO9BN9R0 Yageo Ceramic Capacitor SMD RoHS",
+        "spec": "9pF 50V C0G 0.1pF 0402 CC0402BRNPO9BN9R0 Yageo Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000003382",
+        "nomenclature": "2.2uF 10V 10% X7R 0603 CL10B225KP8NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2uF 10V 10% X7R 0603 CL10B225KP8NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007928",
+        "nomenclature": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "spec": "10uF 10V 10% 0603 GRM188R61A106KE69D Ceramic Capacitor SMD RoHS",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000008233",
+        "nomenclature": "1uF 25V X7R 10% 0603  CL10B105KA8NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "1uF 25V X7R 10% 0603  CL10B105KA8NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000025129",
+        "nomenclature": "Capacitor GRM155R61A225ME95D",
+        "spec": "Capacitor GRM155R61A225ME95D",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000015982",
+        "nomenclature": "12pF 50V COG 5% 0402 CL05C120JB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "12pF 50V COG 5% 0402 CL05C120JB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000050381",
+        "nomenclature": "Capacitor GJM1555C1H1R8BB01D",
+        "spec": "Capacitor GJM1555C1H1R8BB01D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000035090",
+        "nomenclature": "Capacitor CC0402CRNPO9BNR80",
+        "spec": "Capacitor CC0402CRNPO9BNR80",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000045462",
+        "nomenclature": "Capacitor GRM155R61H474KE11D",
+        "spec": "Capacitor GRM155R61H474KE11D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007139",
+        "nomenclature": "15pF 50V COG 1% 0402 Murata GRM1555C1H150FA01D Ceramic Capacitor SMD RoHS",
+        "spec": "15pF 50V COG 1% 0402 Murata GRM1555C1H150FA01D Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007957",
+        "nomenclature": "2.2nF 50V X7R 10% 0402 CL05B222KB5NNNC Ceramic Capacitor SMD RoHS",
+        "spec": "2.2nF 50V X7R 10% 0402 CL05B222KB5NNNC Ceramic Capacitor SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000046151",
+        "nomenclature": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "spec": "Multilayer Ceramic Capacitors GRM1555C1H560GA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000162627",
+        "nomenclature": "C0402X7R100-105KNP Ceramic Capacitor",
+        "spec": "C0402X7R100-105KNP Ceramic Capacitor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000105833",
+        "nomenclature": "Capacitor GJM0335C1H1R2BB01D",
+        "spec": "Capacitor GJM0335C1H1R2BB01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024472",
+        "nomenclature": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "spec": "100pF 50V COG 5% 0402 CC0402JPNPO9BN101 Ceramic Capacitor SMD RoHS",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000087466",
+        "nomenclature": "Capacitor GRM1555C1H271JA01D",
+        "spec": "Capacitor GRM1555C1H271JA01D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000051436",
+        "nomenclature": "Capacitor CL05A475KP5NRNC",
+        "spec": "Capacitor CL05A475KP5NRNC",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000083123",
+        "nomenclature": "Microcircuit TPS628511DRLR",
+        "spec": "Microcircuit TPS628511DRLR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000148534",
+        "nomenclature": "TPS63002DRCR Buck-Boost Switching Regulator IC Positive Fixed 5V 1 Output 1.6A (Switch) 10-VFDFN Exp",
+        "spec": "TPS63002DRCR Buck-Boost Switching Regulator IC Positive Fixed 5V 1 Output 1.6A (Switch) 10-VFDFN Exp",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000056186",
+        "nomenclature": "Microchip TPS628510DRLR",
+        "spec": "Microchip TPS628510DRLR",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000063910",
+        "nomenclature": "Microchip PAM2804AAB010",
+        "spec": "Microchip PAM2804AAB010",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000061402",
+        "nomenclature": "Microcircuit SGM42507B-2.8XC6G/TR",
+        "spec": "Microcircuit SGM42507B-2.8XC6G/TR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000033440",
+        "nomenclature": "Image sensor OS04C10-A43H",
+        "spec": "Image sensor OS04C10-A43H",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000097057",
+        "nomenclature": "Development board SKY85333-11",
+        "spec": "Development board SKY85333-11",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000130064",
+        "nomenclature": "Microchip MP28162GC-Z",
+        "spec": "Microchip MP28162GC-Z",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000047012",
+        "nomenclature": "Microchip NCP160AMX280TBG",
+        "spec": "Microchip NCP160AMX280TBG",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000033426",
+        "nomenclature": "Microchip OA08000-U96G",
+        "spec": "Microchip OA08000-U96G",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000113141",
+        "nomenclature": "GD9FS1G8F2DLGI NAND Flash 1 Gbit x8 FBGA-63",
+        "spec": "GD9FS1G8F2DLGI NAND Flash 1 Gbit x8 FBGA-63",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019624",
+        "nomenclature": "74LVC1T45Z6-7 SOT-563-6 microchip",
+        "spec": "74LVC1T45Z6-7 SOT-563-6 microchip",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000076759",
+        "nomenclature": "Metal cases DB_metal_ShieldFrame_silver_v1 Vantech",
+        "spec": "Metal cases DB_metal_ShieldFrame_silver_v1 Vantech",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108117",
+        "nomenclature": "Case element DB_metal_CPUShieldFrame_silver",
+        "spec": "Case element DB_metal_CPUShieldFrame_silver",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108116",
+        "nomenclature": "Case element DB_metal_5vConvShieldFrame_silver_v1",
+        "spec": "Case element DB_metal_5vConvShieldFrame_silver_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005529",
+        "nomenclature": "220 Ohm 0805 BLM21PG221SN1D Murata Chip EMIFIL Inductor",
+        "spec": "220 Ohm 0805 BLM21PG221SN1D Murata Chip EMIFIL Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004296",
+        "nomenclature": "1 kOhm 25% 0.35A 100MHz 0402 Murata BLM15AX102SN1D SMD Ferrite bead",
+        "spec": "1 kOhm 25% 0.35A 100MHz 0402 Murata BLM15AX102SN1D SMD Ferrite bead",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000084784",
+        "nomenclature": "Fuse ERB-RD0R50X",
+        "spec": "Fuse ERB-RD0R50X",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000094846",
+        "nomenclature": "Inductor LQM2HPN1R0MG0L",
+        "spec": "Inductor LQM2HPN1R0MG0L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000053300",
+        "nomenclature": "Inductor SRN2510-2R2M",
+        "spec": "Inductor SRN2510-2R2M",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000102512",
+        "nomenclature": "Inductor EPL2010-102MLC",
+        "spec": "Inductor EPL2010-102MLC",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000022220",
+        "nomenclature": "4.7uH 20% 1.5A 1239AS-H-4R7M=P2 Murata SMD 1008 Inductor",
+        "spec": "4.7uH 20% 1.5A 1239AS-H-4R7M=P2 Murata SMD 1008 Inductor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000052007",
+        "nomenclature": "Inductor LQW15AN2N7C00D",
+        "spec": "Inductor LQW15AN2N7C00D",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000101938",
+        "nomenclature": "Inductor LQM21PN1R5MGHL",
+        "spec": "Inductor LQM21PN1R5MGHL",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000034092",
+        "nomenclature": "Inductor LQM2HPN1R5MG0L",
+        "spec": "Inductor LQM2HPN1R5MG0L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006529",
+        "nomenclature": "15k 1% 0402 Resistors SMD RoHS",
+        "spec": "15k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013019",
+        "nomenclature": "26.1k 1% 0402 Resistors SMD RoHS",
+        "spec": "26.1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006467",
+        "nomenclature": "240R 1% 0402 Resistors SMD RoHS",
+        "spec": "240R 1% 0402 Resistors SMD RoHS",
+        "quantity": 12.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006558",
+        "nomenclature": "510k 1% 0402 Resistors SMD RoHS",
+        "spec": "510k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006538",
+        "nomenclature": "Resistor 0402WGF3002TCE",
+        "spec": "Resistor 0402WGF3002TCE",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004845",
+        "nomenclature": "1k 1% 0402 Resistors SMD RoHS",
+        "spec": "1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 6.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009719",
+        "nomenclature": "22R 1% 0402 Resistors SMD RoHS",
+        "spec": "22R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006717",
+        "nomenclature": "10k 1% 0402 Resistors SMD RoHS",
+        "spec": "10k 1% 0402 Resistors SMD RoHS",
+        "quantity": 16.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009245",
+        "nomenclature": "1R 1% 0402 Resistors SMD RoHS",
+        "spec": "1R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007927",
+        "nomenclature": "1M 1% 0402 Resistors SMD RoHS",
+        "spec": "1M 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000007515",
+        "nomenclature": "100k 1% 0402 Resistors SMD RoHS",
+        "spec": "100k 1% 0402 Resistors SMD RoHS",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000017810",
+        "nomenclature": "84.5k 1% 0402 Resistors SMD RoHS",
+        "spec": "84.5k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013942",
+        "nomenclature": "53.6K 1% 0402 Resistors SMD RoHS",
+        "spec": "53.6K 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000013604",
+        "nomenclature": "Resistor RC0402FR-0724K9L",
+        "spec": "Resistor RC0402FR-0724K9L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006609",
+        "nomenclature": "200k 1% 0402 Resistors SMD RoHS",
+        "spec": "200k 1% 0402 Resistors SMD RoHS",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006500",
+        "nomenclature": "4.7k 1% 0402 Resistors SMD RoHS",
+        "spec": "4.7k 1% 0402 Resistors SMD RoHS",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006501",
+        "nomenclature": "5.1k 1% 0402 Resistors SMD RoHS",
+        "spec": "5.1k 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000122344",
+        "nomenclature": "330m 1% 0603 1/10W CRL0603-FW-R330ELF Bourns Current Sense Thick Film Resistors SMD RoHS",
+        "spec": "330m 1% 0603 1/10W CRL0603-FW-R330ELF Bourns Current Sense Thick Film Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006608",
+        "nomenclature": "Resistor 0402WGF7502TCE",
+        "spec": "Resistor 0402WGF7502TCE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006493",
+        "nomenclature": "2.2k 1% 0402 Resistors SMD RoHS",
+        "spec": "2.2k 1% 0402 Resistors SMD RoHS",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108113",
+        "nomenclature": "200R 5% 1/20W 0201 RC0201JR-07200RL Yageo Resistors SMD RoHS",
+        "spec": "200R 5% 1/20W 0201 RC0201JR-07200RL Yageo Resistors SMD RoHS",
+        "quantity": 7.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004249",
+        "nomenclature": "Resistor 0402WGJ0000TCE",
+        "spec": "Resistor 0402WGJ0000TCE",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000121516",
+        "nomenclature": "Resistor RC2512FK-074R02L",
+        "spec": "Resistor RC2512FK-074R02L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006478",
+        "nomenclature": "470R 1% 0402 Resistors SMD RoHS",
+        "spec": "470R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000004779",
+        "nomenclature": "120R 5% 0402 Resistors SMD RoHS",
+        "spec": "120R 5% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006607",
+        "nomenclature": "Resistor RC0402FR-0768KL",
+        "spec": "Resistor RC0402FR-0768KL",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000105830",
+        "nomenclature": "Inductor LQP03TN1N6B02D",
+        "spec": "Inductor LQP03TN1N6B02D",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000005528",
+        "nomenclature": "49.9R 1% 0402 Resistors SMD RoHS",
+        "spec": "49.9R 1% 0402 Resistors SMD RoHS",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009716",
+        "nomenclature": "Resistor RC0402FR-07280KL",
+        "spec": "Resistor RC0402FR-07280KL",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000006543",
+        "nomenclature": "Resistor RC0402FR-0749K9L",
+        "spec": "Resistor RC0402FR-0749K9L",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000039730",
+        "nomenclature": "Thermistor NTCG103JF103FT1",
+        "spec": "Thermistor NTCG103JF103FT1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000102505",
+        "nomenclature": "Microcircuit attenuator PAT0816-C-5DB-T5",
+        "spec": "Microcircuit attenuator PAT0816-C-5DB-T5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000108115",
+        "nomenclature": "M1.6x3.0mm_D3.3mm_Taihe_Steel_Spacer",
+        "spec": "M1.6x3.0mm_D3.3mm_Taihe_Steel_Spacer",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000037361",
+        "nomenclature": "Microchip WF200SDR",
+        "spec": "Microchip WF200SDR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000109862",
+        "nomenclature": "D2V5L1BS2LP4-7B diode",
+        "spec": "D2V5L1BS2LP4-7B diode",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000066419",
+        "nomenclature": "Transistor SSM3J66MFV,L3F",
+        "spec": "Transistor SSM3J66MFV,L3F",
+        "quantity": 5.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000009410",
+        "nomenclature": "Transistor DTC143ZET1G",
+        "spec": "Transistor DTC143ZET1G",
+        "quantity": 4.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000106054",
+        "nomenclature": "Transistor CSD13202Q2",
+        "spec": "Transistor CSD13202Q2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000024484",
+        "nomenclature": "DMN1008UFDF-13 transistor",
+        "spec": "DMN1008UFDF-13 transistor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000061398",
+        "nomenclature": "W1359-02PATRI0R 1.25mm board connector (Hsuan Mao)",
+        "spec": "W1359-02PATRI0R 1.25mm board connector (Hsuan Mao)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000074607",
+        "nomenclature": "Connector C3513-08DGNBQNR",
+        "spec": "Connector C3513-08DGNBQNR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000132190",
+        "nomenclature": "Board connector MUP-B6032-01 SMD",
+        "spec": "Board connector MUP-B6032-01 SMD",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000050977",
+        "nomenclature": "Connector B01M-5P-R11",
+        "spec": "Connector B01M-5P-R11",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000019915",
+        "nomenclature": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "spec": "24.000MHz 9pF ±10/20 ppm 3.2x2.5 AKER CXAN-321 (CXAN-024000-3F09D50) SMD кварц",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000037376",
+        "nomenclature": "Quartz crystal CXAN-321-38.4MHz",
+        "spec": "Quartz crystal CXAN-321-38.4MHz",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      },
+      {
+        "materialCode": "000104810",
+        "nomenclature": "Frequency filter quartz 32.768KHz 15pF 100ppm 2.0x1.6mm SMD SMAN-211 Aker",
+        "spec": "Frequency filter quartz 32.768KHz 15pF 100ppm 2.0x1.6mm SMD SMAN-211 Aker",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "SMD",
+        "stage": "SMD"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
