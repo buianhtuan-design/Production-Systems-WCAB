@@ -371123,6 +371123,420 @@
       }
     ]
   },
+  "86611": {
+    "productCode": "86611",
+    "specCode": "86611",
+    "productName": "Ajax SpaceControl (9AU) AR WL Prosegur white брелок",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039883",
+        "nomenclature": "Ajax SpaceControl white WL Case backside Prosegur logo (напівфабрикат)",
+        "spec": "Ajax SpaceControl white WL Case backside Prosegur logo (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074795",
+        "nomenclature": "[Package]_SCJ_CE_WL_PSG_white_v3",
+        "spec": "[Package]_SCJ_CE_WL_PSG_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000139002",
+        "nomenclature": "[Manual]_SCJ_CE_WL_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000053617",
+        "nomenclature": "SpaceControl_case_frontside_PSG_white",
+        "spec": "SpaceControl_case_frontside_PSG_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057054",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000104831",
+        "nomenclature": "[Sticker]_SСJ_PSG_WL_AU_FCC_v1",
+        "spec": "[Sticker]_SСJ_PSG_WL_AU_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000100702",
+        "nomenclature": "[Sticker for Package]_SC_JWL_CE_Prosegur_v1",
+        "spec": "[Sticker for Package]_SC_JWL_CE_Prosegur_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086611": {
+    "productCode": "86611",
+    "specCode": "86611",
+    "productName": "Ajax SpaceControl (9AU) AR WL Prosegur white брелок",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000011014",
+        "nomenclature": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "spec": "Ajax, SpaceControl v8 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000039883",
+        "nomenclature": "Ajax SpaceControl white WL Case backside Prosegur logo (напівфабрикат)",
+        "spec": "Ajax SpaceControl white WL Case backside Prosegur logo (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074795",
+        "nomenclature": "[Package]_SCJ_CE_WL_PSG_white_v3",
+        "spec": "[Package]_SCJ_CE_WL_PSG_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000007042",
+        "nomenclature": "SpaceControl package liner",
+        "spec": "SpaceControl package liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000139002",
+        "nomenclature": "[Manual]_SCJ_CE_WL_GPSR_v1",
+        "spec": "[Manual]_SCJ_CE_WL_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000053617",
+        "nomenclature": "SpaceControl_case_frontside_PSG_white",
+        "spec": "SpaceControl_case_frontside_PSG_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000006095",
+        "nomenclature": "SpaceControl_case_optical fiber_clear color",
+        "spec": "SpaceControl_case_optical fiber_clear color",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000029476",
+        "nomenclature": "Battery CR2032 Panasonic BAT487",
+        "spec": "Battery CR2032 Panasonic BAT487",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000057054",
+        "nomenclature": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "spec": "[Sticker][4b]_SCJ_QR_WL_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000104831",
+        "nomenclature": "[Sticker]_SСJ_PSG_WL_AU_FCC_v1",
+        "spec": "[Sticker]_SСJ_PSG_WL_AU_FCC_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000100702",
+        "nomenclature": "[Sticker for Package]_SC_JWL_CE_Prosegur_v1",
+        "spec": "[Sticker for Package]_SC_JWL_CE_Prosegur_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "79622": {
+    "productCode": "79622",
+    "specCode": "79622",
+    "productName": "Ajax MotionProtect (9AU) WL Standard white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000125178",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD",
+        "spec": "Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005324",
+        "nomenclature": "MotionProtect_case_backside_white",
+        "spec": "MotionProtect_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024145",
+        "nomenclature": "MotionProtect_WL_case_frontside_white",
+        "spec": "MotionProtect_WL_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005327",
+        "nomenclature": "MotionProtect_case_switch_white",
+        "spec": "MotionProtect_case_switch_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024141",
+        "nomenclature": "MotionProtect_WL_case_optical fiber",
+        "spec": "MotionProtect_WL_case_optical fiber",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059497",
+        "nomenclature": "MPS_plastic_CaseMirror_white_v2",
+        "spec": "MPS_plastic_CaseMirror_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005329",
+        "nomenclature": "WP 1.2 GI 12 v1 4-0.015. WH Fresnel Lens",
+        "spec": "WP 1.2 GI 12 v1 4-0.015. WH Fresnel Lens",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000155189",
+        "nomenclature": "[Sticker]_MPJ_FCC_AU_WL_PSG_v2",
+        "spec": "[Sticker]_MPJ_FCC_AU_WL_PSG_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
+  "000079622": {
+    "productCode": "79622",
+    "specCode": "79622",
+    "productName": "Ajax MotionProtect (9AU) WL Standard white (напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "process": "ASSEMBLY",
+    "materials": [
+      {
+        "materialCode": "000125178",
+        "nomenclature": "Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD",
+        "spec": "Ajax, MP.002.MBR.001v0_MPJ_9AU_WL_white_HRD",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005324",
+        "nomenclature": "MotionProtect_case_backside_white",
+        "spec": "MotionProtect_case_backside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024145",
+        "nomenclature": "MotionProtect_WL_case_frontside_white",
+        "spec": "MotionProtect_WL_case_frontside_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005327",
+        "nomenclature": "MotionProtect_case_switch_white",
+        "spec": "MotionProtect_case_switch_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000024141",
+        "nomenclature": "MotionProtect_WL_case_optical fiber",
+        "spec": "MotionProtect_WL_case_optical fiber",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000059497",
+        "nomenclature": "MPS_plastic_CaseMirror_white_v2",
+        "spec": "MPS_plastic_CaseMirror_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000003659",
+        "nomenclature": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "spec": "CR-123a Huiderui 3V 1600mAh LiMnO2 battery",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000005329",
+        "nomenclature": "WP 1.2 GI 12 v1 4-0.015. WH Fresnel Lens",
+        "spec": "WP 1.2 GI 12 v1 4-0.015. WH Fresnel Lens",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      },
+      {
+        "materialCode": "000155189",
+        "nomenclature": "[Sticker]_MPJ_FCC_AU_WL_PSG_v2",
+        "spec": "[Sticker]_MPJ_FCC_AU_WL_PSG_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "ASSEMBLY",
+        "stage": "ASSEMBLY"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
