@@ -364175,6 +364175,546 @@
       }
     ]
   },
+  "56527": {
+    "productCode": "56527",
+    "specCode": "56527",
+    "productName": "Ajax, Монтажний комплект (Doorbell white v2)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000083685",
+        "nomenclature": "DB_3p-ASM_WedgeTurn25_white_v2",
+        "spec": "DB_3p-ASM_WedgeTurn25_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000090393",
+        "nomenclature": "DB_3p-ASM_WedgeIncline10_white_v2",
+        "spec": "DB_3p-ASM_WedgeIncline10_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000136046",
+        "nomenclature": "DB_WireExtender_2",
+        "spec": "DB_WireExtender_2",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000049938",
+        "nomenclature": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "spec": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005787",
+        "nomenclature": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "spec": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005788",
+        "nomenclature": "Screw 3x12 mm countersunk for CB",
+        "spec": "Screw 3x12 mm countersunk for CB",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000038889",
+        "nomenclature": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "spec": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041519",
+        "nomenclature": "Scotch tape PR 32 20*20 mm",
+        "spec": "Scotch tape PR 32 20*20 mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000096705",
+        "nomenclature": "Package Zip-Lock 40*90",
+        "spec": "Package Zip-Lock 40*90",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000061469",
+        "nomenclature": "DB_Bellkit",
+        "spec": "DB_Bellkit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000079426",
+        "nomenclature": "Doorbell package liner_v2",
+        "spec": "Doorbell package liner_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000056527": {
+    "productCode": "56527",
+    "specCode": "56527",
+    "productName": "Ajax, Монтажний комплект (Doorbell white v2)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000083685",
+        "nomenclature": "DB_3p-ASM_WedgeTurn25_white_v2",
+        "spec": "DB_3p-ASM_WedgeTurn25_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000090393",
+        "nomenclature": "DB_3p-ASM_WedgeIncline10_white_v2",
+        "spec": "DB_3p-ASM_WedgeIncline10_white_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000136046",
+        "nomenclature": "DB_WireExtender_2",
+        "spec": "DB_WireExtender_2",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000049938",
+        "nomenclature": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "spec": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005787",
+        "nomenclature": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "spec": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005788",
+        "nomenclature": "Screw 3x12 mm countersunk for CB",
+        "spec": "Screw 3x12 mm countersunk for CB",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000038889",
+        "nomenclature": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "spec": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041519",
+        "nomenclature": "Scotch tape PR 32 20*20 mm",
+        "spec": "Scotch tape PR 32 20*20 mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000096705",
+        "nomenclature": "Package Zip-Lock 40*90",
+        "spec": "Package Zip-Lock 40*90",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000061469",
+        "nomenclature": "DB_Bellkit",
+        "spec": "DB_Bellkit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000079426",
+        "nomenclature": "Doorbell package liner_v2",
+        "spec": "Doorbell package liner_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "66404": {
+    "productCode": "66404",
+    "specCode": "66404",
+    "productName": "Ajax, Монтажний комплект (Doorbell Vietnam graphite v2)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000083688",
+        "nomenclature": "DB_3p-ASM_WedgeTurn25_RAL7024_graphite_v2",
+        "spec": "DB_3p-ASM_WedgeTurn25_RAL7024_graphite_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000090400",
+        "nomenclature": "DB_3p-ASM_WedgeIncline10_RAL7024_graphite_v2",
+        "spec": "DB_3p-ASM_WedgeIncline10_RAL7024_graphite_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000136046",
+        "nomenclature": "DB_WireExtender_2",
+        "spec": "DB_WireExtender_2",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000049938",
+        "nomenclature": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "spec": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005787",
+        "nomenclature": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "spec": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005788",
+        "nomenclature": "Screw 3x12 mm countersunk for CB",
+        "spec": "Screw 3x12 mm countersunk for CB",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000038889",
+        "nomenclature": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "spec": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041519",
+        "nomenclature": "Scotch tape PR 32 20*20 mm",
+        "spec": "Scotch tape PR 32 20*20 mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000096705",
+        "nomenclature": "Package Zip-Lock 40*90",
+        "spec": "Package Zip-Lock 40*90",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000061469",
+        "nomenclature": "DB_Bellkit",
+        "spec": "DB_Bellkit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000079426",
+        "nomenclature": "Doorbell package liner_v2",
+        "spec": "Doorbell package liner_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
+  "000066404": {
+    "productCode": "66404",
+    "specCode": "66404",
+    "productName": "Ajax, Монтажний комплект (Doorbell Vietnam graphite v2)",
+    "stage": "Com PKG",
+    "process": "Com PKG",
+    "materials": [
+      {
+        "materialCode": "000083688",
+        "nomenclature": "DB_3p-ASM_WedgeTurn25_RAL7024_graphite_v2",
+        "spec": "DB_3p-ASM_WedgeTurn25_RAL7024_graphite_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000090400",
+        "nomenclature": "DB_3p-ASM_WedgeIncline10_RAL7024_graphite_v2",
+        "spec": "DB_3p-ASM_WedgeIncline10_RAL7024_graphite_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000136046",
+        "nomenclature": "DB_WireExtender_2",
+        "spec": "DB_WireExtender_2",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000049938",
+        "nomenclature": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "spec": "DIN965 Screw M3x6 pot/gl A2 PH",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005787",
+        "nomenclature": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "spec": "Screw for metal TECH 3.5/13 mm countersunk RN cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005788",
+        "nomenclature": "Screw 3x12 mm countersunk for CB",
+        "spec": "Screw 3x12 mm countersunk for CB",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000005790",
+        "nomenclature": "Screw un. 3.0/30 tai p/r CP",
+        "spec": "Screw un. 3.0/30 tai p/r CP",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000003989",
+        "nomenclature": "Dowel 6x30 nylon UPA/100/.",
+        "spec": "Dowel 6x30 nylon UPA/100/.",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000038889",
+        "nomenclature": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "spec": "DIN965 Screw M2.5x6 pot/hl A2 PH1 stainless steel",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000041519",
+        "nomenclature": "Scotch tape PR 32 20*20 mm",
+        "spec": "Scotch tape PR 32 20*20 mm",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000096705",
+        "nomenclature": "Package Zip-Lock 40*90",
+        "spec": "Package Zip-Lock 40*90",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000061469",
+        "nomenclature": "DB_Bellkit",
+        "spec": "DB_Bellkit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000015288",
+        "nomenclature": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "spec": "Self-tapping screw 2.9*16 DIN 7981 half-round head. Cb",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      },
+      {
+        "materialCode": "000079426",
+        "nomenclature": "Doorbell package liner_v2",
+        "spec": "Doorbell package liner_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "Com PKG",
+        "stage": "Com PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
