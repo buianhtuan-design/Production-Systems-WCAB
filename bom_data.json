@@ -363383,6 +363383,402 @@
       }
     ]
   },
+  "83132": {
+    "productCode": "83132",
+    "specCode": "83132",
+    "productName": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) ASP white датчик руху з камерою (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000037097",
+        "nomenclature": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) white (golden sample)",
+        "spec": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) white (golden sample)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170909",
+        "nomenclature": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "spec": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074360",
+        "nomenclature": "[Package]_MCOJ_(PhOD)_CE_white_v3",
+        "spec": "[Package]_MCOJ_(PhOD)_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000028165",
+        "nomenclature": "Cardboard packaging MotionCam Outdoor",
+        "spec": "Cardboard packaging MotionCam Outdoor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026214",
+        "nomenclature": "CPE package 155x375 white matte for MCO",
+        "spec": "CPE package 155x375 white matte for MCO",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024999",
+        "nomenclature": "MotionCam_Outdoor_Bracket white",
+        "spec": "MotionCam_Outdoor_Bracket white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000012923",
+        "nomenclature": "Cable tie 4.8x300mm, nylon, white",
+        "spec": "Cable tie 4.8x300mm, nylon, white",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025000",
+        "nomenclature": "MotionCam_Outdoor_Hood_white",
+        "spec": "MotionCam_Outdoor_Hood_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125037",
+        "nomenclature": "[Manual]_MCOJ_(PhOD)_CE_GPSR_v1",
+        "spec": "[Manual]_MCOJ_(PhOD)_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000083132": {
+    "productCode": "83132",
+    "specCode": "83132",
+    "productName": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) ASP white датчик руху з камерою (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000037097",
+        "nomenclature": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) white (golden sample)",
+        "spec": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) white (golden sample)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170909",
+        "nomenclature": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "spec": "Ajax, Монтажний комплект (MCO Vietnam) (плівка)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074360",
+        "nomenclature": "[Package]_MCOJ_(PhOD)_CE_white_v3",
+        "spec": "[Package]_MCOJ_(PhOD)_CE_white_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000028165",
+        "nomenclature": "Cardboard packaging MotionCam Outdoor",
+        "spec": "Cardboard packaging MotionCam Outdoor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026214",
+        "nomenclature": "CPE package 155x375 white matte for MCO",
+        "spec": "CPE package 155x375 white matte for MCO",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024999",
+        "nomenclature": "MotionCam_Outdoor_Bracket white",
+        "spec": "MotionCam_Outdoor_Bracket white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000012923",
+        "nomenclature": "Cable tie 4.8x300mm, nylon, white",
+        "spec": "Cable tie 4.8x300mm, nylon, white",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025000",
+        "nomenclature": "MotionCam_Outdoor_Hood_white",
+        "spec": "MotionCam_Outdoor_Hood_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000125037",
+        "nomenclature": "[Manual]_MCOJ_(PhOD)_CE_GPSR_v1",
+        "spec": "[Manual]_MCOJ_(PhOD)_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "83124": {
+    "productCode": "83124",
+    "specCode": "83124",
+    "productName": "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000026461",
+        "nomenclature": "Ajax MotionCam Outdoor (8EU) white (golden sample)",
+        "spec": "Ajax MotionCam Outdoor (8EU) white (golden sample)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171019",
+        "nomenclature": "Ajax, Монтажний комплект (MCO Vietnam)",
+        "spec": "Ajax, Монтажний комплект (MCO Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000143702",
+        "nomenclature": "[Package]_MCOJ_CE_FCC_white_v1",
+        "spec": "[Package]_MCOJ_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000028165",
+        "nomenclature": "Cardboard packaging MotionCam Outdoor",
+        "spec": "Cardboard packaging MotionCam Outdoor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026214",
+        "nomenclature": "CPE package 155x375 white matte for MCO",
+        "spec": "CPE package 155x375 white matte for MCO",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024999",
+        "nomenclature": "MotionCam_Outdoor_Bracket white",
+        "spec": "MotionCam_Outdoor_Bracket white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025000",
+        "nomenclature": "MotionCam_Outdoor_Hood_white",
+        "spec": "MotionCam_Outdoor_Hood_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000012923",
+        "nomenclature": "Cable tie 4.8x300mm, nylon, white",
+        "spec": "Cable tie 4.8x300mm, nylon, white",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124379",
+        "nomenclature": "[Manual]_MCOJ_CE_GPSR_v1",
+        "spec": "[Manual]_MCOJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000083124": {
+    "productCode": "83124",
+    "specCode": "83124",
+    "productName": "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000026461",
+        "nomenclature": "Ajax MotionCam Outdoor (8EU) white (golden sample)",
+        "spec": "Ajax MotionCam Outdoor (8EU) white (golden sample)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000171019",
+        "nomenclature": "Ajax, Монтажний комплект (MCO Vietnam)",
+        "spec": "Ajax, Монтажний комплект (MCO Vietnam)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000143702",
+        "nomenclature": "[Package]_MCOJ_CE_FCC_white_v1",
+        "spec": "[Package]_MCOJ_CE_FCC_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000028165",
+        "nomenclature": "Cardboard packaging MotionCam Outdoor",
+        "spec": "Cardboard packaging MotionCam Outdoor",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000026214",
+        "nomenclature": "CPE package 155x375 white matte for MCO",
+        "spec": "CPE package 155x375 white matte for MCO",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000024999",
+        "nomenclature": "MotionCam_Outdoor_Bracket white",
+        "spec": "MotionCam_Outdoor_Bracket white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000025000",
+        "nomenclature": "MotionCam_Outdoor_Hood_white",
+        "spec": "MotionCam_Outdoor_Hood_white",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000012923",
+        "nomenclature": "Cable tie 4.8x300mm, nylon, white",
+        "spec": "Cable tie 4.8x300mm, nylon, white",
+        "quantity": 3.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124379",
+        "nomenclature": "[Manual]_MCOJ_CE_GPSR_v1",
+        "spec": "[Manual]_MCOJ_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
