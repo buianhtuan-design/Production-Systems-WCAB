@@ -372131,6 +372131,114 @@
       }
     ]
   },
+  "80342": {
+    "productCode": "80342",
+    "specCode": "80342",
+    "productName": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_9NA_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029482",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056914",
+        "nomenclature": "[Sticker][4b]_CPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_CPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000080342": {
+    "productCode": "80342",
+    "specCode": "80342",
+    "productName": "Ajax, CP_M_v4c_Combi_Motion Plus_CPJ_9NA_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029482",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056914",
+        "nomenclature": "[Sticker][4b]_CPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_CPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "78056": {
+    "productCode": "78056",
+    "specCode": "78056",
+    "productName": "Ajax, SS.005.MBR.001v2_SSJ_9NA_UPC_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000191963",
+        "nomenclature": "Ajax, SS.005.MBR.001v2_[9XX]_DIP",
+        "spec": "Ajax, SS.005.MBR.001v2_[9XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000196574",
+        "nomenclature": "[Sticker][4b]_SSJ_FCC_UL_QR_[457]_white_ASV_v1",
+        "spec": "[Sticker][4b]_SSJ_FCC_UL_QR_[457]_white_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000078056": {
+    "productCode": "78056",
+    "specCode": "78056",
+    "productName": "Ajax, SS.005.MBR.001v2_SSJ_9NA_UPC_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000191963",
+        "nomenclature": "Ajax, SS.005.MBR.001v2_[9XX]_DIP",
+        "spec": "Ajax, SS.005.MBR.001v2_[9XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000196574",
+        "nomenclature": "[Sticker][4b]_SSJ_FCC_UL_QR_[457]_white_ASV_v1",
+        "spec": "[Sticker][4b]_SSJ_FCC_UL_QR_[457]_white_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
