@@ -1282,12 +1282,7 @@
       showSfpdRow = sfpdClipPass;
     }
 
-    // 7. Danh sách các đầu mục tiếp theo (Mục 6, 7, 8)
-    const otherSections = [
-      { id: 'kpiSecAttendance', icon: '👥', title: '6. Attendance %', desc: 'Tỉ lệ chuyên cần & cân đối nhân lực thực tế theo ca' },
-      { id: 'kpiSecFtt', icon: '✨', title: '7. FTT %', desc: 'First Time Through - Tỉ lệ đạt chất lượng ngay lần kiểm tra đầu' },
-      { id: 'kpiSecDownTime', icon: '⏱️', title: '8. Down Time', desc: 'Thời gian dừng máy & phân loại nguyên nhân sự cố dây chuyền' }
-    ];
+    // 7. Phần 6-7-8 đã được thay thế bằng khối "TỔNG HỢP KẾT QUẢ KPI" (Target measures PROD5 VTP) bên dưới
 
     container.innerHTML = `
       <div class="kpi-result-dashboard" style="display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: 3rem;">
@@ -1400,10 +1395,16 @@
               </span>
               `}
 
+              <!-- 6. Nút Thu gọn / Mở rộng mục Bảng Tổng Hợp Chỉ Số Vận Hành Trọng Yếu -->
+              <button type="button" id="btnToggleKpiSecProductivityCollapse" onclick="window.toggleKpiSectionCollapse('mainSummaryCollapsed')" style="padding: 0.3rem 0.68rem; border-radius: 6px; font-size: 0.75rem; font-weight: 800; cursor: pointer; background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); white-space: nowrap;" title="Thu gọn hoặc mở rộng phần Bảng Tổng Hợp Chỉ Số Vận Hành Trọng Yếu">
+                ${getKpiCollapseState().mainSummaryCollapsed ? '▼ Mở rộng' : '▲ Thu gọn'}
+              </button>
+
             </div>
 
           </div>
 
+          <div id="kpiSecProductivityBody" style="${getKpiCollapseState().mainSummaryCollapsed ? 'display: none;' : ''}">
           <!-- ======================================================== -->
           <!-- BẢNG TỔNG HỢP CÁC CHỈ SỐ KPI (THEO ĐÚNG CONCEPT ẢNH SỐ 1) -->
           <!-- ======================================================== -->
@@ -2180,41 +2181,15 @@
               </tbody>
             </table>
           </div>
+          </div>
 
         </div>
 
         <!-- ======================================================== -->
-        <!-- DANH SÁCH 3 MỤC CÒN LẠI (6, 7, 8) SẴN SÀNG NHẬN FORMAT   -->
+        <!-- TỔNG HỢP KẾT QUẢ KPI (SHEET "KPI DATA" -> TARGET MEASURES PROD5 VTP) -->
         <!-- ======================================================== -->
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-          ${otherSections.map((sec, idx) => `
-            <div class="section-card" id="${sec.id}" style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
-              <div class="section-header-row" style="background: rgba(15, 23, 42, 0.65); padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: center; gap: 0.75rem;">
-                  <span style="font-size: 1.2rem;">${sec.icon}</span>
-                  <div>
-                    <h3 style="font-size: 0.975rem; font-weight: 800; color: #f8fafc; margin: 0; letter-spacing: 0.2px;">
-                      ${sec.title}
-                    </h3>
-                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; display: block;">
-                      ${sec.desc}
-                    </span>
-                  </div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); font-size: 0.725rem; font-weight: 700; padding: 0.2rem 0.6rem;">
-                    Mục ${idx + 6}
-                  </span>
-                </div>
-              </div>
-
-              <div id="${sec.id}Content" style="padding: 1.25rem; min-height: 70px; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.25); border-top: 1px dashed rgba(255, 255, 255, 0.05);">
-                <div style="text-align: center; color: var(--text-muted); font-size: 0.825rem; font-style: italic;">
-                  (Khu vực chờ cập nhật format chi tiết cho ${sec.title})
-                </div>
-              </div>
-            </div>
-          `).join('')}
+        <div id="kpiSecProd5Summary" class="section-card" style="background: var(--bg-card); border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.22);">
+          ${renderKpiProd5SummaryInnerHtml()}
         </div>
 
       </div>
@@ -2883,5 +2858,878 @@
     }
     return rows;
   }
+
+  // =========================================================================
+  // THU GỌN / MỞ RỘNG CÁC MỤC TRONG TAB BÁO CÁO KPI KẾT QUẢ
+  // =========================================================================
+  const KPI_COLLAPSE_STORAGE_KEY = 'AJAX_KPI_COLLAPSE_STATE_V1';
+  function getKpiCollapseState() {
+    if (!window.__KpiCollapseState) {
+      let parsed = {};
+      try {
+        const raw = localStorage.getItem(KPI_COLLAPSE_STORAGE_KEY);
+        if (raw) parsed = JSON.parse(raw) || {};
+      } catch (e) {}
+      window.__KpiCollapseState = {
+        mainSummaryCollapsed: Boolean(parsed.mainSummaryCollapsed),
+        prod5Collapsed: Boolean(parsed.prod5Collapsed)
+      };
+    }
+    return window.__KpiCollapseState;
+  }
+
+  window.toggleKpiSectionCollapse = function(key) {
+    const cs = getKpiCollapseState();
+    cs[key] = !cs[key];
+    try {
+      localStorage.setItem(KPI_COLLAPSE_STORAGE_KEY, JSON.stringify(cs));
+    } catch (e) {}
+    if (key === 'mainSummaryCollapsed') {
+      const bodyEl = document.getElementById('kpiSecProductivityBody');
+      const btnEl = document.getElementById('btnToggleKpiSecProductivityCollapse');
+      if (bodyEl) bodyEl.style.display = cs.mainSummaryCollapsed ? 'none' : '';
+      if (btnEl) btnEl.textContent = cs.mainSummaryCollapsed ? '▼ Mở rộng' : '▲ Thu gọn';
+    } else if (key === 'prod5Collapsed') {
+      const bodyEl = document.getElementById('kpiSecProd5Body');
+      const btnEl = document.getElementById('btnToggleKpiProd5Collapse');
+      if (bodyEl) bodyEl.style.display = cs.prod5Collapsed ? 'none' : '';
+      if (btnEl) btnEl.textContent = cs.prod5Collapsed ? '▼ Mở rộng' : '▲ Thu gọn';
+    }
+  };
+
+  // =========================================================================
+  // TỔNG HỢP KẾT QUẢ KPI — SHEET "KPI DATA" -> "TARGET MEASURES PROD5 VTP"
+  // =========================================================================
+  window.KpiProd5FilterState = window.KpiProd5FilterState || {
+    department: 'PRODUCTION', // Mặc định tập trung nhóm Production (Workcell); ETD/QD/WH ở nhóm Tham khảo
+    district: 'ALL',
+    position: 'ALL',
+    indicator: 'ALL',
+    bonusLevel: 'ALL',        // 'ALL' | 'ALERT_123' | 'level 1' .. 'level 5'
+    matrixFilter: null,       // null | { type: 'INDICATOR' | 'WORKCELL', key: string, level: 'level 1'..'level 5' }
+    search: '',
+    showAllRows: false
+  };
+
+  const PROD5_CORE_INDICATOR_GROUPS = [
+    'Productivity',
+    'Clip (all plant)',
+    'Blocked batches (v1)',
+    'Inspection remarks, %',
+    'Scrap, %',
+    'Attendance'
+  ];
+
+  const PROD5_WORKCELL_ORDER = [
+    'Workcell UEA',
+    'Workcell A',
+    'Workcell B',
+    'Workcell Fire',
+    'Workcell Video',
+    'Workcell DRD'
+  ];
+
+  const PROD5_LEVEL_KEYS = ['level 1', 'level 2', 'level 3', 'level 4', 'level 5'];
+
+  function mapProd5IndicatorToCoreGroup(indName) {
+    const low = String(indName || '').trim().toLowerCase();
+    if (low.startsWith('productivity')) return 'Productivity';
+    if (low.includes('clip')) return 'Clip (all plant)';
+    if (low.includes('blocked batches')) return 'Blocked batches (v1)';
+    if (low.includes('inspection remarks')) return 'Inspection remarks, %';
+    if (low.includes('scrap')) return 'Scrap, %';
+    if (low.includes('attendance')) return 'Attendance';
+    return '';
+  }
+
+  function isProd5ProductionDept(dept) {
+    return /^workcell/i.test(String(dept || '').trim());
+  }
+
+  function matchesProd5DepartmentFilter(rowDept, filterVal) {
+    if (!filterVal || filterVal === 'ALL') return true;
+    if (filterVal === 'PRODUCTION') return isProd5ProductionDept(rowDept);
+    if (filterVal === 'REFERENCE') return !isProd5ProductionDept(rowDept);
+    return rowDept === filterVal;
+  }
+
+  function matchesProd5BonusLevel(rowLvl, filterVal) {
+    if (!filterVal || filterVal === 'ALL') return true;
+    const low = String(rowLvl || '').trim().toLowerCase();
+    if (filterVal === 'ALERT_123') {
+      return low === 'level 1' || low === 'level 2' || low === 'level 3';
+    }
+    return low === String(filterVal).trim().toLowerCase();
+  }
+
+  function matchesProd5MatrixFilter(row, mf) {
+    if (!mf) return true;
+    const rowLvl = String(row.bonusLevel || '').trim().toLowerCase();
+    if (mf.level && rowLvl !== mf.level) return false;
+    if (mf.type === 'INDICATOR') {
+      return mapProd5IndicatorToCoreGroup(row.indicator) === mf.key;
+    }
+    if (mf.type === 'WORKCELL') {
+      return row.department === mf.key;
+    }
+    return true;
+  }
+
+  function escProd5Html(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getProd5BonusLevelBadge(rawLvl) {
+    const val = String(rawLvl || '').trim();
+    if (!val) return '<span style="color:#64748b;">—</span>';
+    const low = val.toLowerCase();
+    let style = 'background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35);';
+    if (low.includes('5')) {
+      style = 'background: rgba(16,185,129,0.22); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.55);';
+    } else if (low.includes('4')) {
+      style = 'background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.5);';
+    } else if (low.includes('3')) {
+      style = 'background: rgba(245,158,11,0.2); color: #fde047; border: 1px solid rgba(245,158,11,0.5);';
+    } else if (low.includes('2')) {
+      style = 'background: rgba(249,115,22,0.22); color: #fdba74; border: 1px solid rgba(249,115,22,0.5);';
+    } else if (low.includes('1')) {
+      style = 'background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);';
+    }
+    return `<span style="display:inline-block; padding: 0.14rem 0.5rem; border-radius: 5px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; ${style}">${escProd5Html(val)}</span>`;
+  }
+
+  function getFilteredProd5Data() {
+    const tm = (window.KPI_MASTER_DATA && window.KPI_MASTER_DATA.targetMeasuresProd5) || null;
+    const allRows = (tm && Array.isArray(tm.rows)) ? tm.rows : [];
+    const fs = window.KpiProd5FilterState;
+
+    const prodDeptSet = new Set();
+    const refDeptSet = new Set();
+    const distSet = new Set();
+    const posSet = new Set();
+    const indSet = new Set();
+    const lvlSet = new Set();
+
+    allRows.forEach(r => {
+      if (r.department) {
+        if (isProd5ProductionDept(r.department)) prodDeptSet.add(r.department);
+        else refDeptSet.add(r.department);
+      }
+      if (matchesProd5DepartmentFilter(r.department, fs.department)) {
+        if (r.district) distSet.add(r.district);
+        if (r.position) posSet.add(r.position);
+        if (r.indicator) indSet.add(r.indicator);
+      }
+      if (r.bonusLevel) lvlSet.add(r.bonusLevel);
+    });
+
+    const q = String(fs.search || '').trim().toLowerCase();
+
+    // Tập dòng thuộc phạm vi bộ phận/khu vực/chức vụ/chỉ số/tìm kiếm (TRƯỚC khi lọc Level / Matrix)
+    const scopeRows = allRows.filter(r => {
+      if (!matchesProd5DepartmentFilter(r.department, fs.department)) return false;
+      if (fs.district !== 'ALL' && r.district !== fs.district) return false;
+      if (fs.position !== 'ALL' && r.position !== fs.position) return false;
+      if (fs.indicator !== 'ALL' && r.indicator !== fs.indicator) return false;
+      if (q) {
+        const hay = `${r.department} ${r.district} ${r.position} ${r.fullName} ${r.indicator} ${r.bonusLevel} ${r.fact}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    // Bảng ma trận 1 (Ảnh 2 - Trái): Indicators x Level 1..5 (đếm số lượng unique Full name trong scopeRows)
+    const indicatorMatrix = PROD5_CORE_INDICATOR_GROUPS.map(grp => {
+      const counts = {};
+      PROD5_LEVEL_KEYS.forEach(lv => { counts[lv] = new Set(); });
+      scopeRows.forEach(r => {
+        if (mapProd5IndicatorToCoreGroup(r.indicator) !== grp) return;
+        const lv = String(r.bonusLevel || '').trim().toLowerCase();
+        const nm = String(r.fullName || '').trim();
+        if (nm && counts[lv]) counts[lv].add(nm);
+      });
+      const obj = { key: grp };
+      PROD5_LEVEL_KEYS.forEach(lv => { obj[lv] = counts[lv].size; });
+      return obj;
+    });
+
+    // Bảng ma trận 2 (Ảnh 2 - Phải): Workcell x Level 1..5 (đếm số lượng unique Full name theo từng Workcell)
+    const workcellPoolRows = allRows.filter(r => {
+      if (!isProd5ProductionDept(r.department)) return false;
+      if (fs.district !== 'ALL' && r.district !== fs.district) return false;
+      if (fs.position !== 'ALL' && r.position !== fs.position) return false;
+      if (fs.indicator !== 'ALL' && r.indicator !== fs.indicator) return false;
+      if (q) {
+        const hay = `${r.department} ${r.district} ${r.position} ${r.fullName} ${r.indicator} ${r.bonusLevel} ${r.fact}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const extraWcs = Array.from(prodDeptSet).filter(w => !PROD5_WORKCELL_ORDER.includes(w)).sort();
+    const wcOrder = [...PROD5_WORKCELL_ORDER.filter(w => prodDeptSet.has(w)), ...extraWcs];
+    const workcellMatrix = wcOrder.map(wc => {
+      const counts = {};
+      PROD5_LEVEL_KEYS.forEach(lv => { counts[lv] = new Set(); });
+      workcellPoolRows.forEach(r => {
+        if (r.department !== wc) return;
+        const lv = String(r.bonusLevel || '').trim().toLowerCase();
+        const nm = String(r.fullName || '').trim();
+        if (nm && counts[lv]) counts[lv].add(nm);
+      });
+      const obj = { key: wc };
+      PROD5_LEVEL_KEYS.forEach(lv => { obj[lv] = counts[lv].size; });
+      return obj;
+    });
+
+    // Thống kê tổng Level 1-2-3 cho dropdown Level
+    const l123Set = new Set();
+    scopeRows.forEach(r => {
+      const lv = String(r.bonusLevel || '').trim().toLowerCase();
+      const nm = String(r.fullName || '').trim();
+      if (nm && (lv === 'level 1' || lv === 'level 2' || lv === 'level 3')) l123Set.add(nm);
+    });
+
+    // Tập dòng sau khi áp dụng lọc Bonus Level và Matrix Cell
+    const baseForTable = (fs.matrixFilter && fs.matrixFilter.type === 'WORKCELL') ? workcellPoolRows : scopeRows;
+    const filtered = baseForTable.filter(r =>
+      matchesProd5BonusLevel(r.bonusLevel, fs.bonusLevel) &&
+      matchesProd5MatrixFilter(r, fs.matrixFilter)
+    );
+    const uniquePeople = new Set(filtered.map(r => String(r.fullName || '').trim()).filter(Boolean));
+    const scopePeople = new Set(scopeRows.map(r => String(r.fullName || '').trim()).filter(Boolean));
+
+    // Danh sách chi tiết theo từng Full name khi đang chọn 1 ô ma trận hoặc lọc Level cảnh báo
+    const showPeoplePanel = Boolean(fs.matrixFilter) || fs.bonusLevel === 'level 1' || fs.bonusLevel === 'level 2' || fs.bonusLevel === 'level 3' || fs.bonusLevel === 'ALERT_123';
+    const alertPeopleMap = new Map();
+    if (showPeoplePanel) {
+      filtered.forEach(r => {
+        const nameKey = String(r.fullName || '').trim();
+        if (!nameKey) return;
+        let entry = alertPeopleMap.get(nameKey);
+        if (!entry) {
+          entry = {
+            fullName: nameKey,
+            departments: new Set(),
+            districts: new Set(),
+            position: r.position || '',
+            adjPremium: r.adjustedPremium || r.personAdjustedPremium || '',
+            items: []
+          };
+          alertPeopleMap.set(nameKey, entry);
+        }
+        if (r.department) entry.departments.add(r.department);
+        if (r.district) entry.districts.add(r.district);
+        if (!entry.adjPremium && (r.adjustedPremium || r.personAdjustedPremium)) {
+          entry.adjPremium = r.adjustedPremium || r.personAdjustedPremium;
+        }
+        entry.items.push({
+          district: r.district,
+          indicator: r.indicator,
+          fact: r.fact,
+          bonusLevel: r.bonusLevel
+        });
+      });
+    }
+    const alertPeopleList = Array.from(alertPeopleMap.values()).sort((a, b) => {
+      const dA = Array.from(a.departments)[0] || '';
+      const dB = Array.from(b.departments)[0] || '';
+      if (dA !== dB) return dA.localeCompare(dB);
+      return a.fullName.localeCompare(b.fullName);
+    });
+
+    const prodDepts = Array.from(prodDeptSet).sort((a, b) => {
+      const rank = (name) => {
+        if (name === 'Workcell A') return 1;
+        if (name === 'Workcell B') return 2;
+        return 10;
+      };
+      const ra = rank(a), rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      return a.localeCompare(b);
+    });
+    const refDepts = Array.from(refDeptSet).sort((a, b) => a.localeCompare(b));
+
+    return {
+      tm,
+      allRows,
+      scopeRows,
+      scopePeopleCount: scopePeople.size,
+      filtered,
+      uniquePeopleCount: uniquePeople.size,
+      prodDepts,
+      refDepts,
+      departments: [...prodDepts, ...refDepts],
+      districts: Array.from(distSet).sort((a, b) => a.localeCompare(b)),
+      positions: Array.from(posSet).sort((a, b) => a.localeCompare(b)),
+      indicators: Array.from(indSet).sort((a, b) => a.localeCompare(b)),
+      levels: Array.from(lvlSet).sort((a, b) => b.localeCompare(a)),
+      indicatorMatrix,
+      workcellMatrix,
+      l123PeopleCount: l123Set.size,
+      showPeoplePanel,
+      alertPeopleList
+    };
+  }
+
+  function renderProd5MatrixCellHtml(type, rowKey, lvlKey, count, activeMf) {
+    const isActive = activeMf && activeMf.type === type && activeMf.key === rowKey && activeMf.level === lvlKey;
+    const encKey = encodeURIComponent(rowKey);
+    const encLvl = encodeURIComponent(lvlKey);
+    if (!count) {
+      return `<td class="font-mono" style="padding: 0.36rem 0.45rem; text-align: center; color: #475569; font-size: 0.76rem; border-left: 1px solid rgba(51,65,85,0.45);">0</td>`;
+    }
+    const colorMap = {
+      'level 1': { fg: '#fca5a5', bg: 'rgba(239, 68, 68, 0.2)', activeBg: 'rgba(239, 68, 68, 0.45)', bd: '#f87171' },
+      'level 2': { fg: '#fdba74', bg: 'rgba(249, 115, 22, 0.2)', activeBg: 'rgba(249, 115, 22, 0.45)', bd: '#fb923c' },
+      'level 3': { fg: '#fde047', bg: 'rgba(245, 158, 11, 0.18)', activeBg: 'rgba(245, 158, 11, 0.42)', bd: '#fbbf24' },
+      'level 4': { fg: '#7dd3fc', bg: 'rgba(56, 189, 248, 0.16)', activeBg: 'rgba(56, 189, 248, 0.4)', bd: '#38bdf8' },
+      'level 5': { fg: '#6ee7b7', bg: 'rgba(16, 185, 129, 0.16)', activeBg: 'rgba(16, 185, 129, 0.4)', bd: '#34d399' }
+    };
+    const cm = colorMap[lvlKey] || colorMap['level 3'];
+    return `
+      <td style="padding: 0.24rem 0.3rem; text-align: center; border-left: 1px solid rgba(51,65,85,0.45);">
+        <button
+          type="button"
+          onclick="window.toggleKpiProd5MatrixCell('${type}', decodeURIComponent('${encKey}'), decodeURIComponent('${encLvl}'))"
+          title="Bấm để xem danh sách ${count} Full name (${escProd5Html(rowKey)} • ${escProd5Html(lvlKey)})"
+          class="font-mono"
+          style="width: 100%; min-width: 42px; padding: 0.22rem 0.35rem; border-radius: 6px; font-size: 0.8rem; font-weight: 900; cursor: pointer; background: ${isActive ? cm.activeBg : cm.bg}; color: ${isActive ? '#ffffff' : cm.fg}; border: ${isActive ? `2px solid ${cm.bd}` : `1px solid ${cm.bd}66`}; box-shadow: ${isActive ? `0 0 10px ${cm.bd}66` : 'none'}; transition: all 0.12s;"
+        >
+          ${count}
+        </button>
+      </td>
+    `;
+  }
+
+  function renderKpiProd5SummaryInnerHtml() {
+    const data = getFilteredProd5Data();
+    const tm = data.tm;
+    const fs = window.KpiProd5FilterState;
+    const cs = getKpiCollapseState();
+    const periodLabel = (tm && tm.period) ? tm.period : '01-27.12.2026';
+    const targetMonthLabel = (tm && tm.targetMonth) ? tm.targetMonth : 'Target measures PROD5 VTP';
+
+    const DEFAULT_LIMIT = 200;
+    const isNarrowed = Boolean(fs.matrixFilter) || fs.district !== 'ALL' || fs.position !== 'ALL' || fs.indicator !== 'ALL' || fs.bonusLevel !== 'ALL' || String(fs.search || '').trim() !== '' || (fs.department !== 'ALL' && fs.department !== 'PRODUCTION');
+    const displayRows = (isNarrowed || fs.showAllRows) ? data.filtered : data.filtered.slice(0, DEFAULT_LIMIT);
+    const hiddenCount = Math.max(0, data.filtered.length - displayRows.length);
+
+    const scopeLabel = fs.department === 'PRODUCTION'
+      ? `🏭 Production (${data.prodDepts.length} Workcell)`
+      : (fs.department === 'REFERENCE'
+        ? `📋 Tham khảo (${data.refDepts.join(' / ')})`
+        : (fs.department === 'ALL' ? '🌐 Toàn nhà máy' : `🏢 ${fs.department}`));
+
+    let peoplePanelTitle = '⚠️ DANH SÁCH FULL NAME THEO BỘ LỌC';
+    if (fs.matrixFilter) {
+      const lvLabel = String(fs.matrixFilter.level || '').toUpperCase();
+      peoplePanelTitle = `📊 DANH SÁCH FULL NAME: ${fs.matrixFilter.key} • ${lvLabel}`;
+    } else if (fs.bonusLevel === 'level 1') {
+      peoplePanelTitle = '🔴 DANH SÁCH FULL NAME ĐANG BỊ LEVEL 1';
+    } else if (fs.bonusLevel === 'level 2') {
+      peoplePanelTitle = '🟠 DANH SÁCH FULL NAME ĐANG BỊ LEVEL 2';
+    } else if (fs.bonusLevel === 'level 3') {
+      peoplePanelTitle = '🟡 DANH SÁCH FULL NAME ĐANG BỊ LEVEL 3';
+    } else if (fs.bonusLevel === 'ALERT_123') {
+      peoplePanelTitle = '⚠️ DANH SÁCH FULL NAME ĐANG BỊ CẢNH BÁO LEVEL 1 – 2 – 3';
+    }
+
+    // Nhóm các dòng liền kề theo (department + district + position + fullName) để gộp cột Adjusted % chuẩn như Ảnh số 3
+    const blocks = [];
+    for (let i = 0; i < displayRows.length; i++) {
+      const r = displayRows[i];
+      const key = `${r.department}|||${r.district}|||${r.position}|||${r.fullName}`;
+      if (blocks.length > 0 && blocks[blocks.length - 1].key === key) {
+        blocks[blocks.length - 1].rows.push(r);
+        if (!blocks[blocks.length - 1].adjVal && (r.adjustedPremium || r.personAdjustedPremium)) {
+          blocks[blocks.length - 1].adjVal = r.adjustedPremium || r.personAdjustedPremium;
+        }
+      } else {
+        blocks.push({
+          key,
+          adjVal: r.adjustedPremium || r.personAdjustedPremium || '',
+          rows: [r]
+        });
+      }
+    }
+
+    let tbodyHtml = '';
+    if (displayRows.length === 0) {
+      tbodyHtml = `
+        <tr>
+          <td colspan="14" style="padding: 2rem; text-align: center; color: #94a3b8; font-size: 0.85rem;">
+            ${data.allRows.length === 0
+              ? '⏳ Chưa có dữ liệu Target measures PROD5 VTP. Hãy bấm nút <strong>Upload Data → Đồng bộ Sheet KPI Data</strong>.'
+              : '🔎 Không tìm thấy kết quả KPI nào khớp bộ lọc hiện tại. Thử xóa từ khóa hoặc bấm Đặt lại.'}
+          </td>
+        </tr>
+      `;
+    } else {
+      tbodyHtml = blocks.map((blk, bIdx) => {
+        const span = blk.rows.length;
+        const blockBg = bIdx % 2 === 0 ? 'rgba(15, 23, 42, 0.48)' : 'rgba(30, 41, 59, 0.35)';
+        const adjNum = parseFloat(String(blk.adjVal || '').replace(',', '.'));
+        const adjColor = !isNaN(adjNum)
+          ? (adjNum >= 90 ? '#34d399' : (adjNum >= 70 ? '#38bdf8' : (adjNum >= 50 ? '#fbbf24' : '#f87171')))
+          : '#cbd5e1';
+
+        return blk.rows.map((r, rIdx) => {
+          const topBorder = rIdx === 0 ? 'border-top: 2px solid rgba(56, 189, 248, 0.38);' : 'border-top: 1px solid rgba(51, 65, 85, 0.45);';
+          return `
+            <tr style="background: ${blockBg}; ${topBorder}">
+              <td style="padding: 0.42rem 0.55rem; color: #93c5fd; font-weight: 700; white-space: nowrap;">${escProd5Html(r.department)}</td>
+              <td style="padding: 0.42rem 0.55rem; color: #e2e8f0; font-weight: 600; white-space: nowrap;">${escProd5Html(r.district)}</td>
+              <td style="padding: 0.42rem 0.55rem; color: #cbd5e1; white-space: nowrap;">${escProd5Html(r.position)}</td>
+              <td style="padding: 0.42rem 0.6rem; color: #f8fafc; font-weight: 800; white-space: nowrap;">${escProd5Html(r.fullName)}</td>
+              <td style="padding: 0.42rem 0.6rem; color: #fde047; font-weight: 700; white-space: nowrap;">${escProd5Html(r.indicator)}</td>
+              <td style="padding: 0.42rem 0.45rem; text-align: center; color: #94a3b8; font-weight: 700;">${escProd5Html(r.unit)}</td>
+              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #fca5a5; white-space: nowrap;">${escProd5Html(r.b1)}</td>
+              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #fdba74; white-space: nowrap;">${escProd5Html(r.b2)}</td>
+              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #fde047; white-space: nowrap;">${escProd5Html(r.b3)}</td>
+              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #7dd3fc; white-space: nowrap;">${escProd5Html(r.b4)}</td>
+              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #6ee7b7; white-space: nowrap;">${escProd5Html(r.b5)}</td>
+              <td class="font-mono" style="padding: 0.42rem 0.55rem; text-align: right; font-weight: 900; color: #ffffff; background: rgba(250, 204, 21, 0.08); border-left: 1px solid rgba(250, 204, 21, 0.28); border-right: 1px solid rgba(250, 204, 21, 0.28); white-space: nowrap;">${escProd5Html(r.fact !== undefined && r.fact !== null && String(r.fact).trim() !== '' ? r.fact : '—')}</td>
+              <td style="padding: 0.42rem 0.5rem; text-align: center; white-space: nowrap;">${getProd5BonusLevelBadge(r.bonusLevel)}</td>
+              ${rIdx === 0 ? `
+                <td rowspan="${span}" class="font-mono" style="padding: 0.45rem 0.6rem; text-align: center; vertical-align: middle; font-size: 0.92rem; font-weight: 900; color: ${adjColor}; background: rgba(15, 23, 42, 0.72); border-left: 1px solid rgba(71, 85, 105, 0.55); white-space: nowrap;">
+                  ${blk.adjVal ? `${escProd5Html(blk.adjVal)}%` : '—'}
+                </td>
+              ` : ''}
+            </tr>
+          `;
+        }).join('');
+      }).join('');
+    }
+
+    return `
+      <!-- Header Bar -->
+      <div class="section-header-row" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9)); padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(56, 189, 248, 0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap;">
+          <span style="font-size: 1.35rem;">🏆</span>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <h3 style="font-size: 1.02rem; font-weight: 900; color: #38bdf8; margin: 0; letter-spacing: 0.3px;">
+                TỔNG HỢP KẾT QUẢ KPI
+              </h3>
+              <span style="font-size: 0.72rem; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 999px; background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.5);">
+                📅 Kỳ: ${escProd5Html(periodLabel)}
+              </span>
+              <span style="font-size: 0.72rem; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 999px; background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.45);">
+                ${escProd5Html(scopeLabel)}
+              </span>
+              <span style="font-size: 0.72rem; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);">
+                👥 ${data.uniquePeopleCount} nhân sự • ${data.filtered.length.toLocaleString('vi-VN')} / ${data.scopeRows.length.toLocaleString('vi-VN')} dòng
+              </span>
+            </div>
+            <span style="font-size: 0.74rem; color: #94a3b8; margin-top: 0.15rem; display: block;">
+              Nguồn dữ liệu trực tiếp từ Sheet <strong>KPI Data</strong> → <strong>Target measures PROD5 VTP</strong> (${escProd5Html(targetMonthLabel)}) — Bấm vào bất kỳ ô số nào trên 2 bảng tổng hợp bên dưới để xem danh sách Full name chi tiết.
+            </span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+          <button type="button" onclick="window.copyKpiProd5ToSheet()" style="padding: 0.34rem 0.72rem; border-radius: 7px; font-size: 0.75rem; font-weight: 800; cursor: pointer; background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45);">
+            📋 Copy Google Sheet
+          </button>
+          <button type="button" onclick="window.resetKpiProd5Filters()" style="padding: 0.34rem 0.68rem; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35);">
+            ↺ Đặt lại
+          </button>
+          <button type="button" class="btn-section-fs" data-fs-target="#kpiSecProd5Summary" onclick="window.toggleSectionFullscreen('#kpiSecProd5Summary', 'Tổng Hợp Kết Quả KPI (PROD5 VTP)')" style="padding: 0.34rem 0.72rem; border-radius: 7px; font-size: 0.75rem; font-weight: 800; cursor: pointer; background: rgba(245, 158, 11, 0.16); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.45);">
+            ⛶ Mở rộng toàn màn hình
+          </button>
+          <button type="button" id="btnToggleKpiProd5Collapse" onclick="window.toggleKpiSectionCollapse('prod5Collapsed')" style="padding: 0.34rem 0.68rem; border-radius: 7px; font-size: 0.75rem; font-weight: 800; cursor: pointer; background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); white-space: nowrap;" title="Thu gọn hoặc mở rộng phần Tổng Hợp Kết Quả KPI">
+            ${cs.prod5Collapsed ? '▼ Mở rộng' : '▲ Thu gọn'}
+          </button>
+        </div>
+      </div>
+
+      <div id="kpiSecProd5Body" style="${cs.prod5Collapsed ? 'display: none;' : ''}">
+      <!-- 2 BẢNG MA TRẬN TỔNG HỢP THEO ẢNH SỐ 2: (1) INDICATORS x LEVEL 1..5 & (2) WORKCELL x LEVEL 1..5 -->
+      <div id="kpiProd5SummaryMatrices" style="padding: 0.8rem 1.15rem; background: rgba(15, 23, 42, 0.78); border-bottom: 1px solid rgba(71, 85, 105, 0.45); display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 0.9rem;">
+        <!-- Bảng Trái: Indicators x Level 1..5 -->
+        <div style="background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; overflow: hidden;">
+          <div style="overflow-x: auto;">
+            <table id="kpiProd5IndicatorMatrixTable" style="width: 100%; border-collapse: collapse; font-size: 0.76rem;">
+              <thead>
+                <tr style="background: rgba(30, 41, 59, 0.95); border-bottom: 1.5px solid rgba(56, 189, 248, 0.4);">
+                  <th style="padding: 0.48rem 0.65rem; text-align: left; color: #fde047; font-weight: 900; white-space: nowrap;">Indicators (Số Full name)</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #fca5a5; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 1</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #fdba74; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 2</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #fde047; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 3</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #7dd3fc; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 4</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #6ee7b7; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 5</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.indicatorMatrix.map((row, idx) => `
+                  <tr style="border-top: 1px solid rgba(51,65,85,0.45); background: ${idx % 2 === 0 ? 'rgba(15,23,42,0.45)' : 'rgba(30,41,59,0.28)'};">
+                    <td style="padding: 0.38rem 0.65rem; font-weight: 800; color: #f8fafc; white-space: nowrap;">${escProd5Html(row.key)}</td>
+                    ${PROD5_LEVEL_KEYS.map(lv => renderProd5MatrixCellHtml('INDICATOR', row.key, lv, row[lv], fs.matrixFilter)).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bảng Phải: Workcell x Level 1..5 -->
+        <div style="background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(168, 85, 247, 0.38); border-radius: 10px; overflow: hidden;">
+          <div style="overflow-x: auto;">
+            <table id="kpiProd5WorkcellMatrixTable" style="width: 100%; border-collapse: collapse; font-size: 0.76rem;">
+              <thead>
+                <tr style="background: rgba(30, 41, 59, 0.95); border-bottom: 1.5px solid rgba(168, 85, 247, 0.42);">
+                  <th style="padding: 0.48rem 0.65rem; text-align: left; color: #93c5fd; font-weight: 900; white-space: nowrap;">Workcell (Số Full name)</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #fca5a5; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 1</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #fdba74; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 2</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #fde047; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 3</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #7dd3fc; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 4</th>
+                  <th style="padding: 0.48rem 0.4rem; text-align: center; color: #6ee7b7; font-weight: 800; border-left: 1px solid rgba(51,65,85,0.5);">Level 5</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.workcellMatrix.map((row, idx) => `
+                  <tr style="border-top: 1px solid rgba(51,65,85,0.45); background: ${idx % 2 === 0 ? 'rgba(15,23,42,0.45)' : 'rgba(30,41,59,0.28)'};">
+                    <td style="padding: 0.38rem 0.65rem; font-weight: 800; color: #93c5fd; white-space: nowrap;">${escProd5Html(row.key)}</td>
+                    ${PROD5_LEVEL_KEYS.map(lv => renderProd5MatrixCellHtml('WORKCELL', row.key, lv, row[lv], fs.matrixFilter)).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DANH SÁCH FULL NAME CHI TIẾT (HIỆN TỨC THÌ KHI BẤM VÀO Ô SỐ TRÊN 2 BẢNG MA TRẬN HOẶC LỌC LEVEL) -->
+      ${data.showPeoplePanel ? `
+        <div id="kpiProd5AlertPeoplePanel" style="padding: 0.8rem 1.15rem; background: linear-gradient(135deg, rgba(30, 27, 75, 0.55), rgba(15, 23, 42, 0.94)); border-bottom: 1.5px solid rgba(248, 113, 113, 0.45);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem;">
+            <div style="font-size: 0.82rem; font-weight: 900; color: #fde047; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+              <span>${escProd5Html(peoplePanelTitle)}</span>
+              <span style="font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 999px; background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5);">
+                ${data.alertPeopleList.length} Full name
+              </span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <button type="button" onclick="window.copyKpiProd5AlertPeople()" style="padding: 0.24rem 0.62rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);">
+                📋 Copy DS Full Name
+              </button>
+              <button type="button" onclick="window.clearKpiProd5MatrixAndAlert()" style="padding: 0.24rem 0.62rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45);">
+                ✕ Bỏ chọn ô
+              </button>
+            </div>
+          </div>
+
+          ${data.alertPeopleList.length === 0 ? `
+            <div style="padding: 0.75rem; text-align: center; font-size: 0.8rem; color: #34d399; font-weight: 700;">
+              ✅ Không có nhân sự nào ở mức này trong phạm vi đang lọc!
+            </div>
+          ` : `
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 0.5rem; max-height: 290px; overflow-y: auto; padding-right: 0.2rem;">
+              ${data.alertPeopleList.map((p, idx) => {
+                const deptsTxt = Array.from(p.departments).join(', ');
+                const distsTxt = Array.from(p.districts).join(', ');
+                const encName = encodeURIComponent(p.fullName);
+                const seenInd = new Set();
+                const uniqueInds = [];
+                p.items.forEach(it => {
+                  const k = `${it.indicator}|||${it.bonusLevel}|||${it.fact}`;
+                  if (!seenInd.has(k)) {
+                    seenInd.add(k);
+                    uniqueInds.push(it);
+                  }
+                });
+                return `
+                  <div onclick="window.selectKpiProd5AlertPerson(decodeURIComponent('${encName}'))" title="Bấm để xem toàn bộ chỉ số của ${escProd5Html(p.fullName)} trong bảng chi tiết bên dưới" style="cursor: pointer; padding: 0.52rem 0.68rem; border-radius: 8px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(71, 85, 105, 0.6); display: flex; flex-direction: column; gap: 0.28rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.35rem;">
+                      <span style="font-size: 0.8rem; font-weight: 900; color: #f8fafc;">${idx + 1}. ${escProd5Html(p.fullName)}</span>
+                      <span class="font-mono" style="font-size: 0.75rem; font-weight: 900; color: #fbbf24; background: rgba(245,158,11,0.16); padding: 0.08rem 0.38rem; border-radius: 4px;">
+                        ${p.adjPremium ? `${escProd5Html(p.adjPremium)}%` : '—'}
+                      </span>
+                    </div>
+                    <div style="font-size: 0.69rem; color: #93c5fd; font-weight: 700;">
+                      ${escProd5Html(deptsTxt)}${distsTxt ? ` • <span style="color:#cbd5e1;">${escProd5Html(distsTxt)}</span>` : ''}${p.position ? ` • <span style="color:#94a3b8;">${escProd5Html(p.position)}</span>` : ''}
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.22rem;">
+                      ${uniqueInds.slice(0, 5).map(it => {
+                        const lvLow = String(it.bonusLevel || '').toLowerCase();
+                        const cStyle = lvLow.includes('1')
+                          ? 'background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.45);'
+                          : (lvLow.includes('2')
+                            ? 'background:rgba(249,115,22,0.22); color:#fdba74; border:1px solid rgba(249,115,22,0.45);'
+                            : (lvLow.includes('3')
+                              ? 'background:rgba(245,158,11,0.2); color:#fde047; border:1px solid rgba(245,158,11,0.45);'
+                              : (lvLow.includes('4')
+                                ? 'background:rgba(56,189,248,0.18); color:#7dd3fc; border:1px solid rgba(56,189,248,0.45);'
+                                : 'background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid rgba(16,185,129,0.45);')));
+                        return `<span style="font-size: 0.66rem; font-weight: 700; padding: 0.08rem 0.35rem; border-radius: 4px; ${cStyle}">${escProd5Html(it.indicator)}: <b>${escProd5Html(it.fact)}</b> (${escProd5Html(it.bonusLevel)})</span>`;
+                      }).join('')}
+                      ${uniqueInds.length > 5 ? `<span style="font-size:0.65rem; color:#94a3b8;">+${uniqueInds.length - 5} chỉ số</span>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      ` : ''}
+
+      <!-- Filter Bar tra cứu nhanh -->
+      <div style="padding: 0.75rem 1.15rem; background: rgba(2, 6, 23, 0.55); border-bottom: 1px solid rgba(71, 85, 105, 0.45); display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+        <div style="display: inline-flex; align-items: center; gap: 0.3rem;">
+          <span style="font-size: 0.73rem; font-weight: 700; color: #93c5fd;">🏢 Department:</span>
+          <select id="kpiProd5DeptSelect" onchange="window.updateKpiProd5Filter('department', this.value)" style="padding: 0.34rem 0.55rem; border-radius: 7px; font-size: 0.76rem; font-weight: 800; background: #0f172a; color: #f8fafc; border: 1px solid rgba(96, 165, 250, 0.55); cursor: pointer;">
+            <optgroup label="🏭 PRODUCTION (SẢN XUẤT — WORKCELL)">
+              <option value="PRODUCTION" ${fs.department === 'PRODUCTION' ? 'selected' : ''}>🏭 Production — Tất cả Workcell (${data.prodDepts.length})</option>
+              ${data.prodDepts.map(d => `<option value="${escProd5Html(d)}" ${fs.department === d ? 'selected' : ''}>&nbsp;&nbsp;↳ ${escProd5Html(d)}</option>`).join('')}
+            </optgroup>
+            <optgroup label="📋 THAM KHẢO (ETD / QD / WH)">
+              <option value="REFERENCE" ${fs.department === 'REFERENCE' ? 'selected' : ''}>📋 Tham khảo — Tất cả (${data.refDepts.join(', ')})</option>
+              ${data.refDepts.map(d => `<option value="${escProd5Html(d)}" ${fs.department === d ? 'selected' : ''}>&nbsp;&nbsp;↳ ${escProd5Html(d)}</option>`).join('')}
+            </optgroup>
+            <optgroup label="🌐 TOÀN NHÀ MÁY">
+              <option value="ALL" ${fs.department === 'ALL' ? 'selected' : ''}>🌐 Tất cả Department (${data.departments.length})</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div style="display: inline-flex; align-items: center; gap: 0.3rem;">
+          <span style="font-size: 0.73rem; font-weight: 700; color: #cbd5e1;">📍 District:</span>
+          <select onchange="window.updateKpiProd5Filter('district', this.value)" style="padding: 0.34rem 0.55rem; border-radius: 7px; font-size: 0.76rem; font-weight: 700; background: #0f172a; color: #f8fafc; border: 1px solid rgba(100, 116, 139, 0.5); max-width: 175px; cursor: pointer;">
+            <option value="ALL" ${fs.district === 'ALL' ? 'selected' : ''}>Tất cả District (${data.districts.length})</option>
+            ${data.districts.map(d => `<option value="${escProd5Html(d)}" ${fs.district === d ? 'selected' : ''}>${escProd5Html(d)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div style="display: inline-flex; align-items: center; gap: 0.3rem;">
+          <span style="font-size: 0.73rem; font-weight: 700; color: #cbd5e1;">👤 Position:</span>
+          <select onchange="window.updateKpiProd5Filter('position', this.value)" style="padding: 0.34rem 0.55rem; border-radius: 7px; font-size: 0.76rem; font-weight: 700; background: #0f172a; color: #f8fafc; border: 1px solid rgba(100, 116, 139, 0.5); max-width: 160px; cursor: pointer;">
+            <option value="ALL" ${fs.position === 'ALL' ? 'selected' : ''}>Tất cả Chức vụ</option>
+            ${data.positions.map(p => `<option value="${escProd5Html(p)}" ${fs.position === p ? 'selected' : ''}>${escProd5Html(p)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div style="display: inline-flex; align-items: center; gap: 0.3rem;">
+          <span style="font-size: 0.73rem; font-weight: 700; color: #fde047;">📌 Indicator:</span>
+          <select onchange="window.updateKpiProd5Filter('indicator', this.value)" style="padding: 0.34rem 0.55rem; border-radius: 7px; font-size: 0.76rem; font-weight: 700; background: #0f172a; color: #fde047; border: 1px solid rgba(245, 158, 11, 0.4); max-width: 185px; cursor: pointer;">
+            <option value="ALL" ${fs.indicator === 'ALL' ? 'selected' : ''}>Tất cả Chỉ số (${data.indicators.length})</option>
+            ${data.indicators.map(ind => `<option value="${escProd5Html(ind)}" ${fs.indicator === ind ? 'selected' : ''}>${escProd5Html(ind)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div style="display: inline-flex; align-items: center; gap: 0.3rem;">
+          <span style="font-size: 0.73rem; font-weight: 700; color: #6ee7b7;">🏅 Level:</span>
+          <select onchange="window.updateKpiProd5Filter('bonusLevel', this.value)" style="padding: 0.34rem 0.55rem; border-radius: 7px; font-size: 0.76rem; font-weight: 700; background: #0f172a; color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); cursor: pointer;">
+            <option value="ALL" ${fs.bonusLevel === 'ALL' ? 'selected' : ''}>Tất cả Level</option>
+            <option value="ALERT_123" ${fs.bonusLevel === 'ALERT_123' ? 'selected' : ''}>⚠️ Cảnh báo Level 1–2–3 (${data.l123PeopleCount} người)</option>
+            ${data.levels.map(lv => `<option value="${escProd5Html(lv)}" ${fs.bonusLevel === lv ? 'selected' : ''}>${escProd5Html(lv)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div style="flex: 1; min-width: 220px;">
+          <input
+            type="text"
+            id="kpiProd5SearchInput"
+            value="${escProd5Html(fs.search || '')}"
+            oninput="window.handleKpiProd5Search(this.value)"
+            placeholder="🔎 Tìm theo Họ tên (VD: Duong Dinh Can), Bộ phận, Chỉ số..."
+            style="width: 100%; box-sizing: border-box; padding: 0.38rem 0.72rem; border-radius: 7px; font-size: 0.78rem; font-weight: 600; background: #020617; color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.5);"
+          />
+        </div>
+      </div>
+
+      <!-- Bảng Tổng Hợp Kết Quả KPI (Khớp cấu trúc 14 cột Ảnh số 3) -->
+      <div style="overflow-x: auto; max-height: 680px; overflow-y: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.77rem;">
+          <thead style="position: sticky; top: 0; z-index: 15;">
+            <tr style="background: #0b1224; border-bottom: 1px solid rgba(71, 85, 105, 0.5);">
+              <th colspan="11" style="padding: 0.25rem 0.5rem; text-align: left; font-size: 0.7rem; color: #94a3b8; font-weight: 700;">
+                ${escProd5Html(targetMonthLabel)}
+              </th>
+              <th style="padding: 0.3rem 0.5rem; text-align: center; background: #facc15; color: #0f172a; font-weight: 900; font-size: 0.75rem; border: 1.5px solid #2563eb; white-space: nowrap;">
+                ${escProd5Html(periodLabel)}
+              </th>
+              <th colspan="2" style="padding: 0.25rem 0.5rem; text-align: center; font-size: 0.7rem; color: #94a3b8; font-weight: 700;">
+                Đánh Giá Mức Thưởng KPI
+              </th>
+            </tr>
+            <tr style="background: #0f172a; border-bottom: 2px solid rgba(56, 189, 248, 0.45); color: #cbd5e1; font-size: 0.73rem;">
+              <th style="padding: 0.52rem 0.55rem; text-align: left; white-space: nowrap;">Department</th>
+              <th style="padding: 0.52rem 0.55rem; text-align: left; white-space: nowrap;">District</th>
+              <th style="padding: 0.52rem 0.55rem; text-align: left; white-space: nowrap;">Position</th>
+              <th style="padding: 0.52rem 0.6rem; text-align: left; color: #f8fafc; white-space: nowrap;">Full name</th>
+              <th style="padding: 0.52rem 0.6rem; text-align: left; color: #fde047; white-space: nowrap;">Indicator</th>
+              <th style="padding: 0.52rem 0.45rem; text-align: center; white-space: nowrap;">Unit of target</th>
+              <th style="padding: 0.52rem 0.45rem; text-align: right; color: #fca5a5; white-space: nowrap;">1 border</th>
+              <th style="padding: 0.52rem 0.45rem; text-align: right; color: #fdba74; white-space: nowrap;">2 border</th>
+              <th style="padding: 0.52rem 0.45rem; text-align: right; color: #fde047; white-space: nowrap;">3 border</th>
+              <th style="padding: 0.52rem 0.45rem; text-align: right; color: #7dd3fc; white-space: nowrap;">4 border</th>
+              <th style="padding: 0.52rem 0.45rem; text-align: right; color: #6ee7b7; white-space: nowrap;">5 border</th>
+              <th style="padding: 0.52rem 0.55rem; text-align: right; color: #fde047; background: rgba(250, 204, 21, 0.14); white-space: nowrap;">Fact</th>
+              <th style="padding: 0.52rem 0.5rem; text-align: center; color: #38bdf8; white-space: nowrap;">Bonus level for<br>each indicator</th>
+              <th style="padding: 0.52rem 0.6rem; text-align: center; color: #34d399; white-space: nowrap;">Adjusted % of<br>premium for<br>ALL indicators</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tbodyHtml}
+          </tbody>
+        </table>
+      </div>
+
+      ${hiddenCount > 0 ? `
+        <div style="padding: 0.65rem 1rem; background: rgba(15, 23, 42, 0.85); border-top: 1px solid rgba(71, 85, 105, 0.45); display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <span style="font-size: 0.76rem; color: #94a3b8;">
+            Đang hiển thị <strong>${displayRows.length}</strong> / <strong>${data.filtered.length.toLocaleString('vi-VN')}</strong> dòng (hãy chọn Workcell / gõ Họ tên để tra cứu tức thì hoặc bấm nút bên cạnh):
+          </span>
+          <button type="button" onclick="window.toggleKpiProd5ShowAll()" style="padding: 0.32rem 0.85rem; border-radius: 7px; font-size: 0.76rem; font-weight: 800; cursor: pointer; background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.5);">
+            📂 Hiển thị tất cả ${data.filtered.length.toLocaleString('vi-VN')} dòng (+${hiddenCount})
+          </button>
+        </div>
+      ` : ''}
+      </div>
+    `;
+  }
+
+  function rerenderKpiProd5Only(preserveSearchFocus = false) {
+    let caret = null;
+    if (preserveSearchFocus) {
+      const inp = document.getElementById('kpiProd5SearchInput');
+      if (inp) caret = typeof inp.selectionStart === 'number' ? inp.selectionStart : inp.value.length;
+    }
+    const secEl = document.getElementById('kpiSecProd5Summary');
+    if (secEl) {
+      secEl.innerHTML = renderKpiProd5SummaryInnerHtml();
+    }
+    if (preserveSearchFocus) {
+      const inp2 = document.getElementById('kpiProd5SearchInput');
+      if (inp2) {
+        inp2.focus();
+        if (caret !== null) {
+          try { inp2.setSelectionRange(caret, caret); } catch (e) {}
+        }
+      }
+    }
+  }
+
+  window.updateKpiProd5Filter = function(key, val) {
+    window.KpiProd5FilterState[key] = val;
+    window.KpiProd5FilterState.matrixFilter = null;
+    if (key === 'department') {
+      window.KpiProd5FilterState.district = 'ALL';
+    }
+    rerenderKpiProd5Only(false);
+  };
+
+  window.toggleKpiProd5MatrixCell = function(type, rowKey, lvlKey) {
+    const cur = window.KpiProd5FilterState.matrixFilter;
+    if (cur && cur.type === type && cur.key === rowKey && cur.level === lvlKey) {
+      window.KpiProd5FilterState.matrixFilter = null;
+    } else {
+      window.KpiProd5FilterState.matrixFilter = { type, key: rowKey, level: lvlKey };
+      window.KpiProd5FilterState.bonusLevel = 'ALL';
+    }
+    rerenderKpiProd5Only(false);
+  };
+
+  window.clearKpiProd5MatrixAndAlert = function() {
+    window.KpiProd5FilterState.matrixFilter = null;
+    window.KpiProd5FilterState.bonusLevel = 'ALL';
+    rerenderKpiProd5Only(false);
+  };
+
+  window.toggleKpiProd5LevelAlert = function(targetLvl) {
+    window.KpiProd5FilterState.matrixFilter = null;
+    const cur = window.KpiProd5FilterState.bonusLevel;
+    if (targetLvl === 'ALL' || cur === targetLvl) {
+      window.KpiProd5FilterState.bonusLevel = 'ALL';
+    } else {
+      window.KpiProd5FilterState.bonusLevel = targetLvl;
+    }
+    rerenderKpiProd5Only(false);
+  };
+
+  window.selectKpiProd5AlertPerson = function(fullName) {
+    if (!fullName) return;
+    window.KpiProd5FilterState.search = fullName;
+    window.KpiProd5FilterState.bonusLevel = 'ALL';
+    window.KpiProd5FilterState.matrixFilter = null;
+    rerenderKpiProd5Only(false);
+  };
+
+  window.copyKpiProd5AlertPeople = function() {
+    const data = getFilteredProd5Data();
+    const lines = ['STT\tFull name\tDepartment\tDistrict\tPosition\tAdjusted %\tCác chỉ số'];
+    data.alertPeopleList.forEach((p, idx) => {
+      const inds = p.items.map(it => `${it.indicator}=${it.fact} (${it.bonusLevel})`).join(' | ');
+      lines.push([
+        idx + 1,
+        p.fullName,
+        Array.from(p.departments).join(', '),
+        Array.from(p.districts).join(', '),
+        p.position,
+        p.adjPremium ? `${p.adjPremium}%` : '',
+        inds
+      ].join('\t'));
+    });
+    const tsv = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tsv).then(() => {
+        if (window.showToast) window.showToast('success', `📋 Đã copy danh sách ${data.alertPeopleList.length} Full name vào bộ nhớ tạm!`);
+      }).catch(() => {});
+    }
+  };
+
+  window.handleKpiProd5Search = function(val) {
+    window.KpiProd5FilterState.search = val || '';
+    rerenderKpiProd5Only(true);
+  };
+
+  window.resetKpiProd5Filters = function() {
+    window.KpiProd5FilterState = {
+      department: 'PRODUCTION',
+      district: 'ALL',
+      position: 'ALL',
+      indicator: 'ALL',
+      bonusLevel: 'ALL',
+      matrixFilter: null,
+      search: '',
+      showAllRows: false
+    };
+    rerenderKpiProd5Only(false);
+  };
+
+  window.toggleKpiProd5ShowAll = function() {
+    window.KpiProd5FilterState.showAllRows = !window.KpiProd5FilterState.showAllRows;
+    rerenderKpiProd5Only(false);
+  };
+
+  window.copyKpiProd5ToSheet = function() {
+    const data = getFilteredProd5Data();
+    const header = [
+      'Department', 'District', 'Position', 'Full name', 'Indicator', 'Unit of target',
+      '1 border', '2 border', '3 border', '4 border', '5 border',
+      `Fact (${(data.tm && data.tm.period) || ''})`,
+      'Bonus level for each indicator', 'Adjusted % of premium for ALL indicators'
+    ];
+    const lines = [header.join('\t')];
+    data.filtered.forEach(r => {
+      lines.push([
+        r.department, r.district, r.position, r.fullName, r.indicator, r.unit,
+        r.b1, r.b2, r.b3, r.b4, r.b5, r.fact, r.bonusLevel,
+        r.adjustedPremium || r.personAdjustedPremium || ''
+      ].join('\t'));
+    });
+    const tsv = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tsv).then(() => {
+        if (window.showToast) window.showToast('success', `📋 Đã copy ${data.filtered.length} dòng Tổng Hợp Kết Quả KPI vào bộ nhớ tạm!`);
+      }).catch(() => {});
+    }
+  };
 
 })();

@@ -67,10 +67,10 @@
       tabKey: 'wip',
       icon: '📦',
       name: 'Kiểm Soát Tồn Chuyền (WIP Control)',
-      purpose: 'Kiểm soát Tồn kho 1C theo ngày, kiểm tra BOM-Plan từng Model & tồn kho SFG / linh kiện theo từng kho.',
-      ktv: '👁️ Tra cứu tồn 1C / BOM',
-      planner: '✅ Kiểm soát tồn 1C, đối chiếu BOM & xuất báo cáo',
-      viewer: '👁️ Xem tồn kho & BOM'
+      purpose: 'Kiểm soát Tồn kho 1C theo ngày (hiển thị ngày/giờ Update 1C tự động), tìm theo Tên 1C / Model hoặc ô riêng theo Specification Code, đối chiếu BOM-Plan & tồn kho theo kho WCA/WCB.',
+      ktv: '👁️ Tra cứu tồn 1C / BOM / Spec Code',
+      planner: '✅ Kiểm soát tồn 1C, lọc Specification Code, đối chiếu BOM & xuất báo cáo',
+      viewer: '👁️ Xem tồn kho 1C, Spec Code & BOM'
     },
     {
       tabKey: 'clips-all-plan',
@@ -85,10 +85,10 @@
       tabKey: 'kpi-result',
       icon: '🏆',
       name: 'Báo Cáo KPI Kết Quả (KPI Result)',
-      purpose: 'Theo dõi 8 chỉ số vận hành KPI nhà máy theo ngày / tuần / công đoạn.',
-      ktv: '👁️ Xem KPI',
-      planner: '✅ Phân tích 8 chỉ số KPI & xuất báo cáo',
-      viewer: '👁️ Xem 8 chỉ số KPI'
+      purpose: 'Bảng Tổng Hợp Chỉ Số Vận Hành Trọng Yếu & TỔNG HỢP KẾT QUẢ KPI (PROD5 VTP: nhóm Production vs Tham khảo, 2 bảng ma trận Indicators/Workcell × Level 1–5 bấm xem Full name, đủ cột Fact & Adjusted %, hỗ trợ Thu gọn/Mở rộng).',
+      ktv: '👁️ Xem KPI & tra cứu theo Full name',
+      planner: '✅ Phân tích KPI, ma trận Level 1–5 theo Indicator/Workcell & xuất Sheet',
+      viewer: '👁️ Xem KPI, ma trận Level 1–5 & lọc theo Full name'
     },
     {
       tabKey: 'prod-history',
@@ -121,10 +121,10 @@
       tabKey: 'material-mgmt',
       icon: '🧱',
       name: 'Quản Lý Nguyên Vật Liệu',
-      purpose: '1. Tra cứu Nguyên Vật Liệu bằng Quét QR / Chụp ảnh / Chọn ảnh: đọc Mã 1C, Tên NVL, Tồn kho 1C & dùng cho Model/Công đoạn nào.',
-      ktv: '✅ Quét QR / Chụp ảnh / Chọn ảnh tra cứu NVL 1C & BOM',
-      planner: '✅ Tra cứu NVL 1C, tồn kho từng kho & danh sách Model sử dụng',
-      viewer: '✅ Tra cứu NVL 1C & BOM-Plan'
+      purpose: '1. Tra cứu NVL (Camera QR / Barcode Reader / Nhập nhiều mã) & 2. Đánh Giá Kế Hoạch Sản Xuất (chọn Workcell A/B, chọn nhiều Công đoạn & nhiều Kho, so sánh nhu cầu BOM với tồn 1C; giữ nguyên mục khi nhấn F5).',
+      ktv: '✅ Quét QR / Barcode Reader / Chọn ảnh tra cứu NVL 1C & BOM',
+      planner: '✅ Tra cứu NVL 1C & Đánh giá đủ/thừa/thiếu NVL theo KH SX (WCA/WCB)',
+      viewer: '✅ Tra cứu NVL 1C & xem Đánh giá KH SX theo Workcell / Kho'
     },
     {
       tabKey: 'settings',
@@ -160,9 +160,9 @@
           title: '2. Tab "Quản Lý Nguyên Vật Liệu" — Tra cứu nhanh 1 mã hoặc nhiều mã NVL',
           steps: [
             'Mở tab <strong>Quản Lý Nguyên Vật Liệu</strong> ➔ chọn <strong>1. Tra cứu Nguyên Vật Liệu</strong>.',
-            '<strong>Tra cứu 1 mã:</strong> Bấm <strong>📷 Mở Camera Quét Mã QR</strong> (quét trực tiếp), <strong>📸 Chụp Ảnh QR</strong> (mở camera chụp ảnh tem NVL), <strong>🖼️ Chọn Ảnh Từ Thư Viện</strong> (chọn ảnh lưu sẵn), hoặc gõ trực tiếp <strong>Mã 1C</strong> (VD: <code>000129738</code>) / <strong>Tên nguyên liệu</strong>.',
+            '<strong>Tra cứu 1 mã:</strong> Bấm <strong>📷 Mở Camera Quét Mã QR</strong> (quét trực tiếp), <strong>🔌 Quét bằng Barcode Reader</strong> (máy quét USB / Bluetooth), <strong>📸 Chụp Ảnh QR</strong> (mở camera chụp ảnh tem NVL), <strong>🖼️ Chọn Ảnh Từ Thư Viện</strong> (chọn ảnh lưu sẵn), hoặc gõ trực tiếp <strong>Mã 1C</strong> (VD: <code>000129738</code>) / <strong>Tên nguyên liệu</strong>.',
             '<strong>Tra cứu nhiều mã cùng lúc (Batch):</strong> Bật nút <strong>📦 Quét Nhiều Mã</strong> để camera tự giữ mở quét liên tiếp nhiều mã QR; hoặc chọn nhiều ảnh cùng lúc trong <strong>🖼️ Chọn Ảnh Từ Thư Viện</strong>; hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> để dán nguyên danh sách mã 1C (mỗi dòng 1 mã hoặc cách nhau dấu phẩy/khoảng trắng) ➔ bấm <strong>🔎 Tra Cứu Tất Cả</strong>.',
-            '<strong>Đọc kết quả nhanh:</strong> Hệ thống tự động đưa <strong>⭐ Kho của Công đoạn đang dùng</strong> lên đầu danh sách và làm nổi bật kèm thẻ <strong>⭐ Tồn Kho Công Đoạn</strong>, đồng thời liệt kê đầy đủ <strong>Mã 1C Code</strong>, <strong>Tên NVL (Nomenclature)</strong>, <strong>Tổng tồn 1C</strong> và bảng <strong>Dùng cho Model nào? Công đoạn nào?</strong> (có nút <strong>📋 Copy Bảng</strong> sang Excel/Sheet).'
+            '<strong>Đọc kết quả nhanh:</strong> Hệ thống tự động đưa <strong>⭐ Kho của Công đoạn đang dùng</strong> lên đầu danh sách và làm nổi bật kèm thẻ <strong>⭐ Tồn Kho Công Đoạn</strong>, đồng thời liệt kê đầy đủ <strong>Mã 1C Code</strong>, <strong>Tên NVL (Nomenclature)</strong>, <strong>Tổng tồn 1C</strong> và bảng <strong>Dùng cho Model nào? Công đoạn nào?</strong> (có nút <strong>📋 Copy Bảng</strong> sang Excel/Sheet và <strong>⛶ Mở rộng toàn màn hình</strong>).'
           ]
         },
         {
@@ -170,7 +170,8 @@
           title: '3. Các tab hỗ trợ xem nhanh cho KTV',
           steps: [
             '<strong>Kế Hoạch Tổng Thể (Data_Mass) & Năng Lực Sản Xuất:</strong> Xem lịch chạy chuyền Ca Ngày / Ca Đêm và sản lượng mục tiêu theo từng Line.',
-            '<strong>Kiểm Soát Tồn Chuyền (WIP Control):</strong> Tra cứu cấu trúc BOM của từng Model (hàng màu vàng là bán thành phẩm SFG <code>Ajax...</code>) và số lượng tồn kho tại kho chuyền.'
+            '<strong>Kiểm Soát Tồn Chuyền (WIP Control):</strong> Tra cứu cấu trúc BOM của từng Model bằng ô tìm theo <strong>Tên 1C / Model</strong> hoặc ô tìm riêng theo <strong>Specification Code</strong> (hàng màu vàng là bán thành phẩm SFG <code>Ajax...</code>) và số lượng tồn kho tại kho chuyền.',
+            '<strong>Báo Cáo KPI Kết Quả (KPI Result):</strong> Tra cứu kết quả KPI cá nhân tại mục <strong>🏆 TỔNG HỢP KẾT QUẢ KPI</strong> bằng ô tìm theo <strong>Full name</strong> hoặc bấm vào bảng ma trận <code>Workcell × Level 1–5</code>.'
           ]
         }
       ]
@@ -203,16 +204,18 @@
           tabKey: 'wip',
           title: '3. Tab "Kiểm Soát Tồn Chuyền (WIP Control)" & "Quản Lý Nguyên Vật Liệu"',
           steps: [
-            '<strong>WIP Control:</strong> Đối chiếu tồn kho 1C theo ngày với BOM-Plan, lọc theo kho làm việc, xem nhanh linh kiện thiếu hụt hoặc tồn SFG (highlight vàng).',
-            '<strong>Quản Lý Nguyên Vật Liệu (1 mã & Hàng loạt):</strong> Quét QR đơn lẻ, bật <strong>📦 Quét Nhiều Mã</strong>, chọn nhiều ảnh cùng lúc, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán nguyên cột mã 1C từ Excel/Sheet để tra cứu đồng loạt. Kho của Công đoạn được ưu tiên nổi bật đầu tiên (<code>⭐ Tồn Kho Công Đoạn</code>), hỗ trợ lọc riêng Model <strong>📌 Đang có trong KH SX</strong> và <strong>📋 Copy Bảng</strong> sang Excel/Sheet.'
+            '<strong>WIP Control:</strong> Đối chiếu tồn kho 1C theo ngày với BOM-Plan, lọc theo kho WCA/WCB, tìm nhanh theo <strong>Tên 1C / Model</strong> hoặc ô tìm riêng theo <strong>Specification Code</strong>. Hiển thị trực tiếp <strong>ngày/giờ Update 1C mới nhất</strong> (tự động đồng bộ khi Sheet <code>Inventory 1C</code> đổi thời gian cập nhật).',
+            '<strong>Quản Lý Nguyên Vật Liệu — 1. Tra cứu NVL:</strong> Quét QR bằng Camera, <strong>🔌 Barcode Reader (USB / Bluetooth)</strong>, bật <strong>📦 Quét Nhiều Mã</strong>, chọn nhiều ảnh cùng lúc, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán nguyên cột mã 1C từ Excel/Sheet để tra cứu đồng loạt. Kho của Công đoạn được ưu tiên nổi bật đầu tiên (<code>⭐ Tồn Kho Công Đoạn</code>).',
+            '<strong>Quản Lý Nguyên Vật Liệu — 2. Đánh Giá Kế Hoạch Sản Xuất:</strong> Chọn <strong>Workcell (WCA / WCB)</strong>, tích chọn đồng thời nhiều <strong>Công đoạn</strong> và nhiều <strong>Kho 1C</strong> để đối chiếu nhu cầu NVL (theo chênh lệch kế hoạch lũy kế tuần từ WIP Control × BOM) với tồn kho 1C thực tế (đánh giá <code>Đủ / Thừa / Thiếu</code>). Hệ thống <strong>tự động giữ nguyên mục 1 hoặc mục 2 khi nhấn F5</strong>.'
           ]
         },
         {
-          tabKey: 'plan-fact-check',
-          title: '4. Các tab đối chiếu & phân tích (Clips All, KPI Result, Lịch Sử SX, Check Plan/Fact)',
+          tabKey: 'kpi-result',
+          title: '4. Tab "Báo Cáo KPI Kết Quả" & các tab đối chiếu (Clips All, Lịch Sử SX, Check Plan/Fact)',
           steps: [
-            '<strong>Check Tổng Thể Plan / Fact:</strong> Truy vết chi tiết theo từng ngày & ca để phát hiện nhanh ngày bị thiếu Fact hoặc chênh lệch âm/dương.',
-            '<strong>Báo Cáo KPI Kết Quả:</strong> Xem tổng hợp 8 chỉ số vận hành nhà máy; <strong>Tra Cứu Lịch Sử Sản Xuất:</strong> So sánh sản lượng giữa các công đoạn.'
+            '<strong>Báo Cáo KPI Kết Quả — Bảng Tổng Hợp Chỉ Số Vận Hành & 🏆 TỔNG HỢP KẾT QUẢ KPI:</strong> Lấy dữ liệu trực tiếp từ Sheet <code>KPI Data → Target measures PROD5 VTP</code> với đầy đủ 14 cột (gồm <code>Fact</code>, <code>Bonus level for each indicator</code> và <code>Adjusted % of premium for ALL indicators</code>). Cả 2 khu vực đều có nút <strong>▲ Thu gọn / ▼ Mở rộng</strong> (tự lưu trạng thái) và <strong>⛶ Mở rộng toàn màn hình</strong>.',
+            '<strong>Phân nhóm Production & 2 Bảng Ma Trận Tổng Hợp (Level 1–5):</strong> Bộ lọc <code>Department</code> mặc định ưu tiên khối <strong>🏭 Production (6 Workcell)</strong> và đưa <code>ETD / QD / WH</code> xuống nhóm <strong>Tham khảo</strong>. Phía trên bảng chi tiết hiển thị song song 2 bảng ma trận <strong>Indicators × Level 1–5</strong> và <strong>Workcell × Level 1–5</strong> (đếm số <code>Full name</code> duy nhất) — <strong>bấm trực tiếp vào từng ô số lượng</strong> để mở danh sách <code>Full name</code> và lọc đồng bộ bảng 14 cột bên dưới.',
+            '<strong>Check Tổng Thể Plan / Fact & Lịch Sử SX:</strong> Truy vết chi tiết theo từng ngày & ca để phát hiện nhanh ngày bị thiếu Fact hoặc chênh lệch âm/dương; so sánh sản lượng giữa các công đoạn.'
           ]
         },
         {
@@ -238,8 +241,8 @@
           title: '1. Theo dõi tiến độ sản xuất hàng ngày',
           steps: [
             '<strong>Kế Hoạch Tổng Thể (Data_Mass):</strong> Xem tiến độ Plan / Fact / Tỷ lệ hoàn thành theo Xưởng (WCA / WCB), theo Công đoạn và theo Tuần nhà máy.',
-            '<strong>Báo Cáo KPI Kết Quả & Check Plan/Fact:</strong> Theo dõi 8 chỉ số KPI và kiểm tra chi tiết từng ngày/ca.',
-            '<strong>Năng Lực Sản Xuất & WIP Control:</strong> Xem phân bổ Line chạy chuyền và kiểm tra tồn kho 1C / BOM-Plan (không thể sửa kế hoạch).'
+            '<strong>Báo Cáo KPI Kết Quả (KPI Result):</strong> Xem <strong>Bảng Tổng Hợp Chỉ Số Vận Hành Trọng Yếu</strong> và <strong>🏆 TỔNG HỢP KẾT QUẢ KPI</strong> (phân nhóm <code>Production</code> vs <code>Tham khảo</code>, bấm trực tiếp vào 2 bảng ma trận <code>Indicators × Level 1–5</code> & <code>Workcell × Level 1–5</code> để xem danh sách <code>Full name</code>, có nút <strong>▲ Thu gọn / ▼ Mở rộng</strong> và <strong>⛶ Mở rộng toàn màn hình</strong>).',
+            '<strong>Năng Lực Sản Xuất & WIP Control:</strong> Xem phân bổ Line chạy chuyền, tra cứu tồn kho 1C / BOM-Plan theo <strong>Tên 1C / Model</strong> hoặc ô riêng theo <strong>Specification Code</strong> (không thể sửa kế hoạch).'
           ]
         },
         {
@@ -253,9 +256,10 @@
         },
         {
           tabKey: 'material-mgmt',
-          title: '3. Tra cứu Nguyên Vật Liệu (1C & BOM-Plan)',
+          title: '3. Tra cứu Nguyên Vật Liệu & Đánh Giá Kế Hoạch Sản Xuất',
           steps: [
-            'Mở tab <strong>Quản Lý Nguyên Vật Liệu</strong> ➔ quét QR (đơn lẻ hoặc <strong>📦 Quét Nhiều Mã</strong>), chụp/chọn nhiều ảnh QR, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán danh sách mã 1C từ Excel để xem ngay tên chuẩn 1C, <strong>⭐ Tồn Kho Công Đoạn</strong> (ưu tiên nổi bật lên đầu) và danh sách Model + Công đoạn sử dụng nguyên vật liệu đó.'
+            '<strong>1. Tra cứu Nguyên Vật Liệu:</strong> Quét QR (Camera / <strong>🔌 Barcode Reader</strong> / <strong>📦 Quét Nhiều Mã</strong>), chụp/chọn nhiều ảnh QR, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán danh sách mã 1C từ Excel để xem ngay tên chuẩn 1C, <strong>⭐ Tồn Kho Công Đoạn</strong> (ưu tiên nổi bật lên đầu) và danh sách Model + Công đoạn sử dụng.',
+            '<strong>2. Đánh Giá Kế Hoạch Sản Xuất:</strong> Chọn <strong>Workcell (WCA / WCB)</strong>, tích chọn nhiều <strong>Công đoạn</strong> & nhiều <strong>Kho 1C</strong> để xem đánh giá đủ/thừa/thiếu NVL theo kế hoạch lũy kế tuần (hệ thống tự ghi nhớ mục đang xem khi nhấn <strong>F5</strong>).'
           ]
         },
         {

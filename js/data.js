@@ -4468,6 +4468,7 @@ class Store {
     gapFilter = 'ALL', // 'ALL' | 'NEGATIVE' (< 0) | 'POSITIVE' (> 0) | 'ZERO' (= 0)
     sortBy = 'DEFAULT', // 'DEFAULT' | 'GAP_ASC' (âm nhiều nhất) | 'GAP_DESC' | 'PLAN_DESC' | 'STOCK_DESC' | 'DEFICIT_1C'
     search = '',
+    specCodeSearch = '',
     date = null, // Ngày kiểm kê duy nhất (mặc định hôm nay)
     fromDate = null,
     toDate = null,
@@ -4476,6 +4477,14 @@ class Store {
   } = {}) {
     const rawItems = (this.dataMass && this.dataMass.items) ? this.dataMass.items : [];
     const searchLow = (search || '').toLowerCase().trim();
+    const specTokens = String(specCodeSearch || '')
+      .split(/[\s,;\n\r]+/)
+      .map(t => t.trim())
+      .filter(Boolean)
+      .map(t => ({
+        low: t.toLowerCase(),
+        norm: /^\d+$/.test(t) ? (t.replace(/^0+/, '') || '0') : t.toLowerCase()
+      }));
 
     // 1. Determine active dates for calculating Plan / Fact
     let dates = [];
@@ -4570,6 +4579,19 @@ class Store {
         }
         const str = `${it.stage} ${it.model} ${p1c} ${specCode} ${rawSpecCode} ${normKey} ${normKeyShort} ${lastStepVal} ${bomSearchText}`.toLowerCase();
         if (!str.includes(searchLow)) return;
+      }
+
+      // Dedicated Specification Code search (supports 000061999, 61999, or multiple comma/space-separated codes)
+      if (specTokens.length > 0) {
+        const scLow = specCode.toLowerCase();
+        const rawLow = rawSpecCode.toLowerCase();
+        const padLow = padSpecCode.toLowerCase();
+        const matchedSpec = specTokens.some(tok =>
+          (scLow && scLow.includes(tok.norm)) ||
+          (rawLow && rawLow.includes(tok.low)) ||
+          (padLow && padLow.includes(tok.low))
+        );
+        if (!matchedSpec) return;
       }
 
       // Calculate plan and fact in date range

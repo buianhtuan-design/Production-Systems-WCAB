@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.10.2212",
-  "updatedAt": "2026-12-10 22:12:00",
-  "note": "Khắc phục triệt để lỗi đồng bộ rỗng Ma Trận Line (Assembly) & CT Norm Total Hardtest giữa Local và GitHub bằng khiên bảo vệ chống ghi đè dữ liệu rỗng"
+  "version": "2026.12.16.1402",
+  "updatedAt": "2026-12-16 14:02:00",
+  "note": "Cập nhật Tìm theo Specification Code (WIP Control), Tổng hợp KPI PROD5 VTP + 2 ma trận Indicators/Workcell x Level 1-5 + Thu gọn/Mở rộng, Giữ nguyên mục Đánh Giá KH SX khi F5 và cập nhật Hướng Dẫn Sử Dụng Web"
 }

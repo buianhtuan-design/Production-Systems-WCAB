@@ -2654,6 +2654,178 @@ def fetch_and_parse_kpi_data(ctx):
                 'defectPct': r[47].strip() if len(r) > 47 else ''
             })
 
+    # 5. Bóc tách khối "Target measures PROD5 VTP" (Tổng hợp kết quả KPI theo nhân sự / bộ phận)
+    target_measures_prod5 = {
+        'period': '',
+        'targetMonth': '',
+        'departments': [],
+        'districts': [],
+        'positions': [],
+        'indicators': [],
+        'totalRows': 0,
+        'totalPeople': 0,
+        'rows': []
+    }
+    try:
+        tm_header_r = -1
+        tm_col_dept = -1
+        for ri in range(min(45, len(rows))):
+            r_scan = rows[ri]
+            for ci in range(len(r_scan)):
+                if (r_scan[ci] or '').strip().lower() == 'department':
+                    # Xác nhận đúng bảng Target measures PROD5 VTP (có cột Full name & Indicator bên cạnh)
+                    nearby = [(r_scan[k] or '').strip().lower() for k in range(ci, min(ci + 8, len(r_scan)))]
+                    if 'full name' in nearby and 'indicator' in nearby:
+                        tm_header_r = ri
+                        tm_col_dept = ci
+                        break
+            if tm_header_r != -1:
+                break
+
+        if tm_header_r != -1 and tm_col_dept != -1:
+            hdr = rows[tm_header_r]
+            def _find_tm_col(exact_names, contains_names=None, start_c=tm_col_dept, end_c=None):
+                lim = min(end_c or len(hdr), len(hdr))
+                for c_i in range(start_c, lim):
+                    v = (hdr[c_i] or '').strip().lower()
+                    if v in exact_names:
+                        return c_i
+                if contains_names:
+                    for c_i in range(start_c, lim):
+                        v = (hdr[c_i] or '').strip().lower()
+                        if any(cn in v for cn in contains_names):
+                            return c_i
+                return -1
+
+            c_dept = tm_col_dept
+            c_dist = _find_tm_col({'district'}, ['district'], start_c=c_dept, end_c=c_dept + 6)
+            c_pos = _find_tm_col({'position'}, ['position'], start_c=c_dept, end_c=c_dept + 6)
+            c_name = _find_tm_col({'full name'}, ['full name'], start_c=c_dept, end_c=c_dept + 8)
+            c_ind = _find_tm_col({'indicator'}, ['indicator'], start_c=c_dept, end_c=c_dept + 10)
+            c_unit = _find_tm_col({'unit of target'}, ['unit'], start_c=c_dept, end_c=c_dept + 12)
+            c_b1 = _find_tm_col({'1 border'}, ['1 border'], start_c=c_dept, end_c=c_dept + 15)
+            c_b2 = _find_tm_col({'2 border'}, ['2 border'], start_c=c_dept, end_c=c_dept + 15)
+            c_b3 = _find_tm_col({'3 border'}, ['3 border'], start_c=c_dept, end_c=c_dept + 15)
+            c_b4 = _find_tm_col({'4 border'}, ['4 border'], start_c=c_dept, end_c=c_dept + 15)
+            c_b5 = _find_tm_col({'5 border'}, ['5 border'], start_c=c_dept, end_c=c_dept + 15)
+
+            # Tìm cột Fact chuẩn cho cả export CSV lẫn gviz CSV (gviz có thể gộp "01-27.12.2026 Fact")
+            c_fact = _find_tm_col({'fact'}, start_c=c_dept + 10, end_c=c_dept + 45)
+            if c_fact == -1:
+                for c_i in range(c_dept + 10, min(c_dept + 45, len(hdr))):
+                    hv = (hdr[c_i] or '').strip().lower()
+                    if hv.endswith('fact') and 'old fact' not in hv and 'new fact' not in hv and 'changes' not in hv:
+                        c_fact = c_i
+                        break
+            if c_fact == -1 and (c_dept + 23) < len(hdr):
+                c_fact = c_dept + 23
+
+            c_lvl = _find_tm_col({'bonus level for each indicator'}, ['bonus level'], start_c=c_dept + 20)
+            c_adj = _find_tm_col({'adjusted % of premium for all indicators'}, ['adjusted % of premium', 'adjusted %'], start_c=c_dept + 20)
+            if c_adj == -1 and (c_dept + 50) < len(hdr):
+                c_adj = c_dept + 50
+
+            period_row = rows[tm_header_r - 1] if tm_header_r > 0 else []
+            tm_period = (period_row[c_fact].strip() if (c_fact != -1 and c_fact < len(period_row)) else '')
+            if not tm_period and c_fact != -1 and c_fact < len(hdr):
+                m_per = re.search(r'\d{2}[-./]\d{2}[-./]\d{2,4}(?:\.\d{4})?', hdr[c_fact] or '')
+                if m_per:
+                    tm_period = m_per.group(0)
+            tm_target_month = (period_row[c_b1].strip() if (c_b1 != -1 and c_b1 < len(period_row)) else '')
+
+            def _cell(row_arr, idx):
+                return row_arr[idx].strip() if (idx != -1 and idx < len(row_arr) and row_arr[idx]) else ''
+
+            tm_rows = []
+            dept_set, dist_set, pos_set, ind_set, people_set = set(), set(), set(), set(), set()
+            person_adj_map = {}
+
+            for ri in range(tm_header_r + 1, len(rows)):
+                rr = rows[ri]
+                d_val = _cell(rr, c_dept)
+                dist_val = _cell(rr, c_dist)
+                pos_val = _cell(rr, c_pos)
+                name_val = _cell(rr, c_name)
+                ind_val = _cell(rr, c_ind)
+
+                # Bỏ qua dòng tiêu đề phụ tiếng Ukraina (Деп., Дільниця, Посада, ПІБ)
+                if d_val.lower() in ('деп.', 'department') or name_val.lower() in ('піб', 'full name'):
+                    continue
+                if not ind_val or (not name_val and not d_val):
+                    continue
+
+                adj_raw = _cell(rr, c_adj)
+                p_key = f"{d_val}|||{name_val}"
+                if adj_raw:
+                    person_adj_map[p_key] = adj_raw
+
+                tm_rows.append({
+                    'department': d_val,
+                    'district': dist_val,
+                    'position': pos_val,
+                    'fullName': name_val,
+                    'indicator': ind_val,
+                    'unit': _cell(rr, c_unit),
+                    'b1': _cell(rr, c_b1),
+                    'b2': _cell(rr, c_b2),
+                    'b3': _cell(rr, c_b3),
+                    'b4': _cell(rr, c_b4),
+                    'b5': _cell(rr, c_b5),
+                    'fact': _cell(rr, c_fact),
+                    'bonusLevel': _cell(rr, c_lvl),
+                    'adjustedPremium': adj_raw
+                })
+                if d_val: dept_set.add(d_val)
+                if dist_val: dist_set.add(dist_val)
+                if pos_val: pos_set.add(pos_val)
+                if ind_val: ind_set.add(ind_val)
+                if name_val: people_set.add(name_val)
+
+            # Bổ sung giá trị Adjusted % theo từng người (ưu tiên theo dept+name, fallback theo name nếu người đó quản lý nhiều workcell)
+            name_only_adj_map = {}
+            for item in tm_rows:
+                if item['adjustedPremium'] and item['fullName']:
+                    name_only_adj_map[item['fullName']] = item['adjustedPremium']
+            for item in tm_rows:
+                p_key = f"{item['department']}|||{item['fullName']}"
+                item['personAdjustedPremium'] = person_adj_map.get(p_key) or name_only_adj_map.get(item['fullName']) or item['adjustedPremium']
+
+            fact_filled = sum(1 for x in tm_rows if x.get('fact'))
+            adj_filled = sum(1 for x in tm_rows if x.get('personAdjustedPremium'))
+
+            target_measures_prod5 = {
+                'period': tm_period,
+                'targetMonth': tm_target_month,
+                'departments': sorted(dept_set),
+                'districts': sorted(dist_set),
+                'positions': sorted(pos_set),
+                'indicators': sorted(ind_set),
+                'totalRows': len(tm_rows),
+                'totalPeople': len(people_set),
+                'rows': tm_rows
+            }
+            print(f"✅ Đã bóc tách Target measures PROD5 VTP: {len(tm_rows)} dòng, {len(people_set)} nhân sự, Fact={fact_filled}, Adj%={adj_filled}, kỳ {tm_period}")
+    except Exception as tm_err:
+        print(f"⚠️ Lỗi bóc tách Target measures PROD5 VTP: {tm_err}")
+
+    # Khiên bảo vệ: không cho phép ghi đè targetMeasuresProd5 bằng dữ liệu thiếu Fact / Adjusted %
+    if os.path.exists(KPI_JSON_FILE):
+        try:
+            cur_tm_rows = target_measures_prod5.get('rows') or []
+            cur_fact_cnt = sum(1 for x in cur_tm_rows if x.get('fact'))
+            cur_adj_cnt = sum(1 for x in cur_tm_rows if x.get('personAdjustedPremium'))
+            if len(cur_tm_rows) == 0 or cur_fact_cnt == 0 or cur_adj_cnt == 0:
+                with open(KPI_JSON_FILE, 'r', encoding='utf-8') as prev_kf:
+                    prev_kpi_obj = json.load(prev_kf)
+                prev_tm = prev_kpi_obj.get('targetMeasuresProd5') or {}
+                prev_tm_rows = prev_tm.get('rows') or []
+                prev_fact_cnt = sum(1 for x in prev_tm_rows if x.get('fact'))
+                if prev_fact_cnt > 0:
+                    print(f"🛡️ Bảo toàn Target measures PROD5 VTP cũ ({len(prev_tm_rows)} dòng, Fact={prev_fact_cnt}) thay vì bản thiếu Fact/Adj%")
+                    target_measures_prod5 = prev_tm
+        except Exception:
+            pass
+
     workcell_count = sum(
         1 for it in productivity
         if 'WORKCELL A' in it['team'].upper() or 'WORKCEL A' in it['team'].upper()
@@ -2665,6 +2837,7 @@ def fetch_and_parse_kpi_data(ctx):
         'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
         'version': int(time.strftime('%Y%m%d%H%M%S')),
         'kpiSummary': kpi_summary_rows,
+        'targetMeasuresProd5': target_measures_prod5,
         'productivity': productivity,
         'remarks': remarks,
         'ftt': ftt_items,

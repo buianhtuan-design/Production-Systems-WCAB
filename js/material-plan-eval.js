@@ -2062,6 +2062,7 @@
     exitMatEvalFullscreenSilently();
     if (window.MaterialMgmtState) {
       window.MaterialMgmtState.activeSubFunc = 'lookup';
+      try { localStorage.setItem('AJAX_MAT_ACTIVE_SUBFUNC_V1', 'lookup'); } catch (e) {}
     }
     if (typeof window.selectMaterialByCode === 'function') {
       window.selectMaterialByCode(code);

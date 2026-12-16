@@ -10,9 +10,18 @@
   'use strict';
 
   const RECENT_SCANS_KEY = 'AJAX_MAT_RECENT_SCANS_V1';
+  const SUBFUNC_STORAGE_KEY = 'AJAX_MAT_ACTIVE_SUBFUNC_V1';
+
+  function getSavedSubFunc() {
+    try {
+      const saved = localStorage.getItem(SUBFUNC_STORAGE_KEY);
+      if (saved === 'plan_eval' || saved === 'lookup') return saved;
+    } catch (e) {}
+    return 'lookup';
+  }
 
   const MaterialMgmtState = {
-    activeSubFunc: 'lookup', // 'lookup' = 1. Tra cứu Nguyên Vật Liệu
+    activeSubFunc: getSavedSubFunc(), // 'lookup' = 1. Tra cứu NVL | 'plan_eval' = 2. Đánh Giá KH SX (giữ nguyên khi F5)
     query: '',
     rawScannedText: '',
     selectedCode: '', // normalized unpadded code e.g. '3659'
@@ -1687,6 +1696,9 @@
       stopMaterialCamera(false);
     }
     MaterialMgmtState.activeSubFunc = next;
+    try {
+      localStorage.setItem(SUBFUNC_STORAGE_KEY, next);
+    } catch (e) {}
     renderMaterialManagementView();
   };
 

@@ -172,6 +172,7 @@
         sortBy: window.WipStore.sortBy,
         warehouseFilter: window.WipStore.warehouseFilter,
         search: window.WipStore.search,
+        specCodeSearch: window.WipStore.specCodeSearch || '',
         sfgSearch: window.WipStore.sfgSearch,
         sfgStageFilter: window.WipStore.sfgStageFilter,
         sfgGapFilter: window.WipStore.sfgGapFilter,
@@ -199,6 +200,7 @@
       warehouseFilter: 'ALL', // Bộ lọc kho 1C: ALL, WH ASSEMBLY_VTP, PKG_VTP, WH of Hard Test_VTP...
       activeStockWarehouses: getInitialActiveStockWarehouses(), // Danh sách cột kho đang mở rộng hiển thị
       search: '',
+      specCodeSearch: '',     // Tìm kiếm chuyên biệt theo Specification Code (0000... hoặc mã rút gọn)
       sfgSearch: '',          // Từ khóa tìm kiếm trong phần Tra cứu SFG
       sfgStageFilter: 'ALL',  // Công đoạn nguồn trong phần Tra cứu SFG
       sfgGapFilter: 'HAS_GAP',// Bộ lọc GAP trong phần Tra cứu SFG
@@ -794,7 +796,7 @@
   function captureWipSearchFocus() {
     if (typeof document === 'undefined' || !document.activeElement) return null;
     const el = document.activeElement;
-    if (el && (el.id === 'wipSearchInput' || el.id === 'wipSfgSearchInput')) {
+    if (el && (el.id === 'wipSearchInput' || el.id === 'wipSpecCodeSearchInput' || el.id === 'wipSfgSearchInput')) {
       return {
         id: el.id,
         start: typeof el.selectionStart === 'number' ? el.selectionStart : (el.value || '').length,
@@ -1267,6 +1269,7 @@
       gapFilter: window.WipStore.gapFilter || 'ALL',
       sortBy: window.WipStore.sortBy || 'DEFAULT',
       search: window.WipStore.search,
+      specCodeSearch: window.WipStore.specCodeSearch || '',
       fromDate: curFromDate,
       toDate: curToDate,
       date: curDate,
@@ -1615,12 +1618,19 @@
               </div>
             </div>
 
-            <!-- Row 2: Search, Quick Filter Buttons & Date Range Query Tool -->
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.85rem;">
-              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; flex: 1; max-width: 620px;">
-                <div class="search-wrap" style="flex: 1; min-width: 240px;">
+            <!-- Row 2: Search, Specification Code Search, Quick Filter Buttons & Date Range Query Tool -->
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; flex: 1; max-width: 820px;">
+                <div class="search-wrap" style="flex: 1; min-width: 215px;">
                   <span class="search-icon">🔍</span>
                   <input type="text" id="wipSearchInput" class="input-search" placeholder="Tìm theo Tên 1C, Model, Norm Key, Công Đoạn..." value="${window.WipStore.search}" oninput="window.handleWipSearch(this.value)">
+                </div>
+
+                <!-- Tìm kiếm theo Specification Code (hỗ trợ cả 000061999, 61999 hoặc nhiều mã cách dấu phẩy) -->
+                <div class="search-wrap" style="flex: 0.9; min-width: 215px; position: relative;">
+                  <span class="search-icon" style="color: #fbbf24;">🔖</span>
+                  <input type="text" id="wipSpecCodeSearchInput" class="input-search font-mono" placeholder="Tìm Specification Code (VD: 61999, 000061999)..." value="${window.WipStore.specCodeSearch || ''}" oninput="window.handleWipSpecCodeSearch(this.value)" style="border-color: ${(window.WipStore.specCodeSearch || '').trim() ? '#fbbf24' : 'rgba(245, 158, 11, 0.4)'}; padding-right: ${(window.WipStore.specCodeSearch || '').trim() ? '1.8rem' : '0.65rem'};" title="Tìm kiếm chính xác theo Specification Code (hỗ trợ gõ 61999, 000061999 hoặc nhiều mã cách nhau dấu phẩy / khoảng trắng)">
+                  ${(window.WipStore.specCodeSearch || '').trim() ? `<button type="button" onclick="window.handleWipSpecCodeSearch('')" title="Xóa tìm Specification Code" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: rgba(239,68,68,0.22); color: #fca5a5; border: none; border-radius: 4px; width: 18px; height: 18px; font-size: 0.68rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;">✕</button>` : ''}
                 </div>
 
                 <!-- Quick Filter Pill: Model < 0 -->
@@ -2697,6 +2707,17 @@
     }, 220);
   };
 
+  let wipSpecSearchDebounceTimer = null;
+  window.handleWipSpecCodeSearch = function(val) {
+    window.WipStore.specCodeSearch = val || '';
+    window.WipStore.pageIndex = 0;
+    saveWipStoreState();
+    clearTimeout(wipSpecSearchDebounceTimer);
+    wipSpecSearchDebounceTimer = setTimeout(() => {
+      window.renderWipControlView();
+    }, 200);
+  };
+
   function reloadWipScriptTag(basePath) {
     if (window.SyncService && typeof window.SyncService.reloadScriptFile === 'function') {
       return window.SyncService.reloadScriptFile(basePath);
@@ -2834,6 +2855,7 @@
     window.WipStore.warehouseFilter = 'ALL';
     window.WipStore.showSfgColumns = true;
     window.WipStore.search = '';
+    window.WipStore.specCodeSearch = '';
     window.WipStore.fromDate = defaultRange.fromDate;
     window.WipStore.toDate = defaultRange.toDate;
     window.WipStore.date = defaultRange.toDate;
@@ -2883,6 +2905,7 @@
       gapFilter: window.WipStore.gapFilter || 'ALL',
       sortBy: window.WipStore.sortBy || 'DEFAULT',
       search: window.WipStore.search,
+      specCodeSearch: window.WipStore.specCodeSearch || '',
       fromDate: fromDate,
       toDate: toDate,
       date: curDate,
@@ -3081,6 +3104,7 @@
       gapFilter: window.WipStore.gapFilter || 'ALL',
       sortBy: window.WipStore.sortBy || 'DEFAULT',
       search: window.WipStore.search,
+      specCodeSearch: window.WipStore.specCodeSearch || '',
       fromDate: fromDate,
       toDate: toDate,
       date: curDate,
