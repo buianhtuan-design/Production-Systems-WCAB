@@ -226,9 +226,9 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP black датчик температури та чадного газу",
       "plan": 212.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 208.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -236,9 +236,9 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP white датчик температури та чадного газу",
       "plan": 360.0,
-      "sheetFact": 147.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 360.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -276,7 +276,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
       "plan": 7197.0,
-      "sheetFact": 2427.0,
+      "sheetFact": 3169.0,
       "done": 0,
       "isDone": false
     },
@@ -316,7 +316,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
       "plan": 510.0,
-      "sheetFact": 326.0,
+      "sheetFact": 394.0,
       "done": 0,
       "isDone": false
     },
@@ -536,7 +536,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 18221.0,
-      "sheetFact": 8753.0,
+      "sheetFact": 9806.0,
       "done": 0,
       "isDone": false
     },
@@ -576,7 +576,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 14087.0,
-      "sheetFact": 5232.0,
+      "sheetFact": 5258.0,
       "done": 0,
       "isDone": false
     },
@@ -2346,7 +2346,7 @@
       "agg": "",
       "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 2784.0,
-      "sheetFact": 1206.0,
+      "sheetFact": 1739.0,
       "done": 0,
       "isDone": false
     },
@@ -2456,7 +2456,7 @@
       "agg": "",
       "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
       "plan": 1845.0,
-      "sheetFact": 956.0,
+      "sheetFact": 1355.0,
       "done": 0,
       "isDone": false
     },
@@ -2768,9 +2768,9 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP black датчик температури та чадного газу",
       "plan": 212.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 208.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP white датчик температури та чадного газу": {
       "category": "",
@@ -2778,9 +2778,9 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP white датчик температури та чадного газу",
       "plan": 360.0,
-      "sheetFact": 147.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 360.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP black датчик диму та температури": {
       "category": "",
@@ -2818,7 +2818,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
       "plan": 7197.0,
-      "sheetFact": 2427.0,
+      "sheetFact": 3169.0,
       "done": 0,
       "isDone": false
     },
@@ -2858,7 +2858,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
       "plan": 510.0,
-      "sheetFact": 326.0,
+      "sheetFact": 394.0,
       "done": 0,
       "isDone": false
     },
@@ -3078,7 +3078,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 18221.0,
-      "sheetFact": 8753.0,
+      "sheetFact": 9806.0,
       "done": 0,
       "isDone": false
     },
@@ -3118,7 +3118,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 14087.0,
-      "sheetFact": 5232.0,
+      "sheetFact": 5258.0,
       "done": 0,
       "isDone": false
     },
@@ -4888,7 +4888,7 @@
       "agg": "",
       "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 2784.0,
-      "sheetFact": 1206.0,
+      "sheetFact": 1739.0,
       "done": 0,
       "isDone": false
     },
@@ -4998,7 +4998,7 @@
       "agg": "",
       "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
       "plan": 1845.0,
-      "sheetFact": 956.0,
+      "sheetFact": 1355.0,
       "done": 0,
       "isDone": false
     },
@@ -5085,15 +5085,15 @@
   },
   "totalItems": 254,
   "qtyAllDevice": 254,
-  "qtyDoneDevice": 126,
-  "qtyNotDoneDevice": 128,
-  "clipAllPlant": "49.6%",
-  "clipAllPlantPct": 49.6,
+  "qtyDoneDevice": 128,
+  "qtyNotDoneDevice": 126,
+  "clipAllPlant": "50.4%",
+  "clipAllPlantPct": 50.4,
   "totalPlan": 404967.0,
-  "totalSheetFact": 228397.0,
+  "totalSheetFact": 231639.0,
   "hasPlanCount": 226,
-  "gt90Count": 126,
-  "lt90Count": 128,
+  "gt90Count": 128,
+  "lt90Count": 126,
   "history": {
     "months": [
       "2026-10",
@@ -10760,14 +10760,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-16 13:42:46",
+        "archivedAt": "2026-12-16 13:49:42",
         "totalItems": 254,
         "totalPlan": 404967.0,
-        "totalSheetFact": 228397.0,
+        "totalSheetFact": 231639.0,
         "qtyAllDevice": 254,
-        "qtyDoneDevice": 126,
-        "qtyNotDoneDevice": 128,
-        "clipAllPlant": "49.6%",
+        "qtyDoneDevice": 128,
+        "qtyNotDoneDevice": 126,
+        "clipAllPlant": "50.4%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -10995,9 +10995,9 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP black датчик температури та чадного газу",
             "plan": 212.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 208.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -11005,9 +11005,9 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP white датчик температури та чадного газу",
             "plan": 360.0,
-            "sheetFact": 147.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 360.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -11045,7 +11045,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
             "plan": 7197.0,
-            "sheetFact": 2427.0,
+            "sheetFact": 3169.0,
             "done": 0,
             "isDone": false
           },
@@ -11085,7 +11085,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
             "plan": 510.0,
-            "sheetFact": 326.0,
+            "sheetFact": 394.0,
             "done": 0,
             "isDone": false
           },
@@ -11305,7 +11305,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 18221.0,
-            "sheetFact": 8753.0,
+            "sheetFact": 9806.0,
             "done": 0,
             "isDone": false
           },
@@ -11345,7 +11345,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 14087.0,
-            "sheetFact": 5232.0,
+            "sheetFact": 5258.0,
             "done": 0,
             "isDone": false
           },
@@ -13115,7 +13115,7 @@
             "agg": "",
             "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 2784.0,
-            "sheetFact": 1206.0,
+            "sheetFact": 1739.0,
             "done": 0,
             "isDone": false
           },
@@ -13225,7 +13225,7 @@
             "agg": "",
             "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
             "plan": 1845.0,
-            "sheetFact": 956.0,
+            "sheetFact": 1355.0,
             "done": 0,
             "isDone": false
           },
@@ -13537,9 +13537,9 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP black датчик температури та чадного газу",
             "plan": 212.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 208.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP white датчик температури та чадного газу": {
             "category": "",
@@ -13547,9 +13547,9 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/CO) (8EU) ASP white датчик температури та чадного газу",
             "plan": 360.0,
-            "sheetFact": 147.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 360.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP black датчик диму та температури": {
             "category": "",
@@ -13587,7 +13587,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
             "plan": 7197.0,
-            "sheetFact": 2427.0,
+            "sheetFact": 3169.0,
             "done": 0,
             "isDone": false
           },
@@ -13627,7 +13627,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8MA) white датчик диму та температури",
             "plan": 510.0,
-            "sheetFact": 326.0,
+            "sheetFact": 394.0,
             "done": 0,
             "isDone": false
           },
@@ -13847,7 +13847,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 18221.0,
-            "sheetFact": 8753.0,
+            "sheetFact": 9806.0,
             "done": 0,
             "isDone": false
           },
@@ -13887,7 +13887,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 14087.0,
-            "sheetFact": 5232.0,
+            "sheetFact": 5258.0,
             "done": 0,
             "isDone": false
           },
@@ -15657,7 +15657,7 @@
             "agg": "",
             "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 2784.0,
-            "sheetFact": 1206.0,
+            "sheetFact": 1739.0,
             "done": 0,
             "isDone": false
           },
@@ -15767,7 +15767,7 @@
             "agg": "",
             "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
             "plan": 1845.0,
-            "sheetFact": 956.0,
+            "sheetFact": 1355.0,
             "done": 0,
             "isDone": false
           },
