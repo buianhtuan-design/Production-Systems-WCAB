@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-16 17:54:24",
-  "version": 20261216175424,
+  "timestamp": "2026-12-16 20:29:54",
+  "version": 20261216202954,
   "totalItems": 558,
   "items": [
     {
@@ -15762,7 +15762,7 @@
       "category": "Quality - Chất lượng",
       "fourM": "Method - Phương Pháp",
       "issueName": "Bảo quản linh kiện không đúng quy định",
-      "description": "Linh kiện SMT msl6 rất nhạy cảm nhưng hiện trạng hàng cấp lẻ còn lại không được hút và hàn lại miệng túi. Các linh kiện lẻ ngoài không được cho vào túi và thiếc để bảo quản",
+      "description": "Linh kiện SMT msl6 rất nhạy cảm nhưng hiện trạng hàng cấp lẻ còn lại không được hút và hàn lại miệng túi. Các linh kiện lẻ ngoài không được cho vào túi  thiếc để bảo quản",
       "impact": "Ảnh hưởng đến chất lượng linh kiện khí đưa vào sx",
       "impactDate": "12/13/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",

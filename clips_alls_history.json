@@ -5664,10 +5664,10 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-16 17:54:13",
+      "archivedAt": "2026-12-16 20:29:44",
       "totalItems": 254,
       "totalPlan": 404967.0,
-      "totalSheetFact": 246463.0,
+      "totalSheetFact": 246911.0,
       "qtyAllDevice": 254,
       "qtyDoneDevice": 129,
       "qtyNotDoneDevice": 125,
@@ -6469,7 +6469,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (9AU) AR WL Prosegur white брелок",
           "plan": 4.0,
-          "sheetFact": 0.0,
+          "sheetFact": 1.0,
           "done": 0,
           "isDone": false
         },
@@ -7319,7 +7319,7 @@
           "agg": "MotionProtect",
           "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
           "plan": 2466.0,
-          "sheetFact": 2439.0,
+          "sheetFact": 2459.0,
           "done": 1,
           "isDone": true
         },
@@ -7329,7 +7329,7 @@
           "agg": "",
           "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
           "plan": 40644.0,
-          "sheetFact": 30755.0,
+          "sheetFact": 30845.0,
           "done": 0,
           "isDone": false
         },
@@ -7399,7 +7399,7 @@
           "agg": "",
           "device": "Ajax MotionProtect (9SA) white датчик руху",
           "plan": 233.0,
-          "sheetFact": 235.0,
+          "sheetFact": 237.0,
           "done": 1,
           "isDone": true
         },
@@ -7519,7 +7519,7 @@
           "agg": "",
           "device": "Ajax DoorProtect (8EU) ASP white датчик відкриття",
           "plan": 32653.0,
-          "sheetFact": 29324.0,
+          "sheetFact": 29329.0,
           "done": 0,
           "isDone": false
         },
@@ -7849,7 +7849,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 9215.0,
+          "sheetFact": 9545.0,
           "done": 0,
           "isDone": false
         },
@@ -9011,7 +9011,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (9AU) AR WL Prosegur white брелок",
           "plan": 4.0,
-          "sheetFact": 0.0,
+          "sheetFact": 1.0,
           "done": 0,
           "isDone": false
         },
@@ -9861,7 +9861,7 @@
           "agg": "MotionProtect",
           "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
           "plan": 2466.0,
-          "sheetFact": 2439.0,
+          "sheetFact": 2459.0,
           "done": 1,
           "isDone": true
         },
@@ -9871,7 +9871,7 @@
           "agg": "",
           "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
           "plan": 40644.0,
-          "sheetFact": 30755.0,
+          "sheetFact": 30845.0,
           "done": 0,
           "isDone": false
         },
@@ -9941,7 +9941,7 @@
           "agg": "",
           "device": "Ajax MotionProtect (9SA) white датчик руху",
           "plan": 233.0,
-          "sheetFact": 235.0,
+          "sheetFact": 237.0,
           "done": 1,
           "isDone": true
         },
@@ -10061,7 +10061,7 @@
           "agg": "",
           "device": "Ajax DoorProtect (8EU) ASP white датчик відкриття",
           "plan": 32653.0,
-          "sheetFact": 29324.0,
+          "sheetFact": 29329.0,
           "done": 0,
           "isDone": false
         },
@@ -10391,7 +10391,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 9215.0,
+          "sheetFact": 9545.0,
           "done": 0,
           "isDone": false
         },
