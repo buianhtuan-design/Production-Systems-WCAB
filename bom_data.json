@@ -372581,6 +372581,60 @@
       }
     ]
   },
+  "82947": {
+    "productCode": "82947",
+    "specCode": "82947",
+    "productName": "Ajax, PBD.002.MBR.001v0_DBTJ_9AU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000071628",
+        "nomenclature": "Ajax, PBD.002.MBR.001v0 (9XX)_DIP",
+        "spec": "Ajax, PBD.002.MBR.001v0 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056929",
+        "nomenclature": "[Sticker][4b]_DBTJ_QR_white_v1",
+        "spec": "[Sticker][4b]_DBTJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000082947": {
+    "productCode": "82947",
+    "specCode": "82947",
+    "productName": "Ajax, PBD.002.MBR.001v0_DBTJ_9AU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000071628",
+        "nomenclature": "Ajax, PBD.002.MBR.001v0 (9XX)_DIP",
+        "spec": "Ajax, PBD.002.MBR.001v0 (9XX)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000056929",
+        "nomenclature": "[Sticker][4b]_DBTJ_QR_white_v1",
+        "spec": "[Sticker][4b]_DBTJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
