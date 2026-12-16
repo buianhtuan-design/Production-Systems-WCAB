@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-16 17:37:54",
-  "version": 20261216173754,
+  "timestamp": "2026-12-16 17:50:19",
+  "version": 20261216175019,
   "totalItems": 558,
   "items": [
     {
@@ -13970,9 +13970,9 @@
       "reporter": "vu.xuan.vo@ajax.systems",
       "department": "ETD - Kĩ Thuật",
       "corrective": "Tạm thời sửa chữa.\nThiết kế lại khuôn",
-      "status": "Đang tiến hành",
-      "correctiveOwner": "phan.tiendung@ajax.systems",
-      "correctiveDate": "",
+      "status": "Hoàn thành",
+      "correctiveOwner": "do.van.thoi@ajax.systems",
+      "correctiveDate": "12/16/2026",
       "preventive": "",
       "preventiveStatus": "",
       "agingTime": "",
