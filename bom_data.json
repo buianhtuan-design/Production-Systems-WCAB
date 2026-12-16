@@ -371591,6 +371591,114 @@
       }
     ]
   },
+  "84019": {
+    "productCode": "84019",
+    "specCode": "84019",
+    "productName": "Ajax, DB.001.IRL.001v7_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000194264",
+        "nomenclature": "Ajax, DB.001.IRL.001v7_[Mass_SFH_4716B]_DIP",
+        "spec": "Ajax, DB.001.IRL.001v7_[Mass_SFH_4716B]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000092394",
+        "nomenclature": "QR sticker DB.001.IRL",
+        "spec": "QR sticker DB.001.IRL",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000084019": {
+    "productCode": "84019",
+    "specCode": "84019",
+    "productName": "Ajax, DB.001.IRL.001v7_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000194264",
+        "nomenclature": "Ajax, DB.001.IRL.001v7_[Mass_SFH_4716B]_DIP",
+        "spec": "Ajax, DB.001.IRL.001v7_[Mass_SFH_4716B]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000092394",
+        "nomenclature": "QR sticker DB.001.IRL",
+        "spec": "QR sticker DB.001.IRL",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "80108": {
+    "productCode": "80108",
+    "specCode": "80108",
+    "productName": "Ajax, CP_M_v4c_Combi_Motion Plus_MPPJ_9AU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029482",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000057016",
+        "nomenclature": "[Sticker][4b]_MPPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_MPPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000080108": {
+    "productCode": "80108",
+    "specCode": "80108",
+    "productName": "Ajax, CP_M_v4c_Combi_Motion Plus_MPPJ_9AU_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000029482",
+        "nomenclature": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "spec": "Ajax, CP_M_v4c_Combi_Motion Plus (9XX)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000057016",
+        "nomenclature": "[Sticker][4b]_MPPJ_QR_white_v1",
+        "spec": "[Sticker][4b]_MPPJ_QR_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
