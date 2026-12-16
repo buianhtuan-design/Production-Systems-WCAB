@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-16 09:08:50",
-  "version": 20261216090850,
-  "totalItems": 556,
+  "timestamp": "2026-12-16 10:21:00",
+  "version": 20261216102100,
+  "totalItems": 557,
   "items": [
     {
       "id": "9c12697c",
@@ -16127,6 +16127,35 @@
       "dateOnly": "12/15/2026",
       "deptScope": "FPD",
       "stageGroup": "QC"
+    },
+    {
+      "id": "79755384",
+      "date": "12/16/2026 9:10:19",
+      "shift": "Shift D",
+      "workcell": "Workcell B",
+      "location": "ASSEMBLY",
+      "product": "DCO",
+      "priority": "Major - Chính",
+      "category": "Quality - Chất lượng",
+      "fourM": "Material - NVL",
+      "issueName": "Nguyên vật liệu đầu vào",
+      "description": "Zoang nguyên vật liệu đầu vào mã 1C 21368 phát sinh tình trạng dinh 2 mép vào nhau ảnh hưởng đến năng suất line",
+      "impact": "Ảnh hưởng đến năng suất của line",
+      "impactDate": "12/16/2026",
+      "reporter": "pham.van.chinh@ajax.systems",
+      "department": "SCM - Cung ứng",
+      "corrective": "Liên lạc IQC xác nhận phản hồi nhà cung cấp",
+      "status": "Chưa bắt đầu",
+      "correctiveOwner": "pham.van.chinh@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/16/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
     }
   ]
 }
