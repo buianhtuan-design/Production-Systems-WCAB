@@ -371537,6 +371537,60 @@
       }
     ]
   },
+  "84029": {
+    "productCode": "84029",
+    "specCode": "84029",
+    "productName": "Ajax, DB.001.LED.001v14_8EU_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000161560",
+        "nomenclature": "Ajax, DB.001.LED.001v14_[8XX]_DIP",
+        "spec": "Ajax, DB.001.LED.001v14_[8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000092393",
+        "nomenclature": "QR sticker DB.001.LED",
+        "spec": "QR sticker DB.001.LED",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000084029": {
+    "productCode": "84029",
+    "specCode": "84029",
+    "productName": "Ajax, DB.001.LED.001v14_8EU_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000161560",
+        "nomenclature": "Ajax, DB.001.LED.001v14_[8XX]_DIP",
+        "spec": "Ajax, DB.001.LED.001v14_[8XX]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000092393",
+        "nomenclature": "QR sticker DB.001.LED",
+        "spec": "QR sticker DB.001.LED",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
