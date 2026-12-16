@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-16 15:26:13",
-  "version": 20261216152613,
-  "totalItems": 557,
+  "timestamp": "2026-12-16 15:30:00",
+  "version": 20261216153000,
+  "totalItems": 558,
   "items": [
     {
       "id": "9c12697c",
@@ -16156,6 +16156,35 @@
       "dateOnly": "12/16/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "02a36abd",
+      "date": "12/16/2026 15:26:53",
+      "shift": "Shift D",
+      "workcell": "Workcell A",
+      "location": "HARD TEST",
+      "product": "Combi Protect",
+      "priority": "Critial - Quan trọng",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "MPP",
+      "description": "1TB lỗi đi lỗi lại dù kỹ thuật khắc phục nhưng không triệt để, lỗi MCU phát sinh rất nhiều lần. Lỗi này bên QD vẫn đang điều tra và nghỉ do OP quên bật công tắc trước khi chạy, nhưng lỗi này do Tb",
+      "impact": "KHSX",
+      "impactDate": "12/16/2026",
+      "reporter": "le.thi.kim.hue@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "Chưa khắc phục được triệt để",
+      "status": "Đang tiến hành",
+      "correctiveOwner": "le.thi.kim.hue@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "Sửa vẫn bị lại",
+      "preventiveStatus": "Đang tiến hành",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/16/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "HARD TEST"
     }
   ]
 }
