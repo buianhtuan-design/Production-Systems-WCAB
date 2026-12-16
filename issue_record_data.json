@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-16 16:18:43",
-  "version": 20261216161843,
+  "timestamp": "2026-12-16 16:28:47",
+  "version": 20261216162847,
   "totalItems": 558,
   "items": [
     {
@@ -15651,7 +15651,7 @@
       "impactDate": "12/12/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
       "department": "QD - Chất lượng",
-      "corrective": "Kiểm tra trên Confluence không thấy tài liệu lưu trữ phân vùng tại ASM. Khi xác nhận vấn đề có yêu cầu QI tại thời điểm đó cung cấp tài liệu để đào tạo lại công nhân, nhưng QI trả lời là tại sao phải cung cấp. Sản xuất tự đi tìm",
+      "corrective": "",
       "status": "",
       "correctiveOwner": "",
       "correctiveDate": "",
