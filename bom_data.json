@@ -371699,6 +371699,60 @@
       }
     ]
   },
+  "84027": {
+    "productCode": "84027",
+    "specCode": "84027",
+    "productName": "Ajax, DB.001.PWR.001v13_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000161513",
+        "nomenclature": "Ajax, DB.001.PWR.001v13_плата з компонентами",
+        "spec": "Ajax, DB.001.PWR.001v13_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000092392",
+        "nomenclature": "QR sticker DB.001.PWR",
+        "spec": "QR sticker DB.001.PWR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000084027": {
+    "productCode": "84027",
+    "specCode": "84027",
+    "productName": "Ajax, DB.001.PWR.001v13_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000161513",
+        "nomenclature": "Ajax, DB.001.PWR.001v13_плата з компонентами",
+        "spec": "Ajax, DB.001.PWR.001v13_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000092392",
+        "nomenclature": "QR sticker DB.001.PWR",
+        "spec": "QR sticker DB.001.PWR",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
