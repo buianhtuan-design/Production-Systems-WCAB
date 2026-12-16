@@ -372239,6 +372239,186 @@
       }
     ]
   },
+  "79854": {
+    "productCode": "79854",
+    "specCode": "79854",
+    "productName": "Ajax, MTR.001.MBR.000v1b_MTRJ_9NA_UPC_2/3ЕОL_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000042267",
+        "nomenclature": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "spec": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020349",
+        "nomenclature": "MTR_220V_Cover_front",
+        "spec": "MTR_220V_Cover_front",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020350",
+        "nomenclature": "MTR_220V_Cover_bottom",
+        "spec": "MTR_220V_Cover_bottom",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000197009",
+        "nomenclature": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_black_UPC_ASV_v1",
+        "spec": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_black_UPC_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000079854": {
+    "productCode": "79854",
+    "specCode": "79854",
+    "productName": "Ajax, MTR.001.MBR.000v1b_MTRJ_9NA_UPC_2/3ЕОL_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000042267",
+        "nomenclature": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "spec": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020349",
+        "nomenclature": "MTR_220V_Cover_front",
+        "spec": "MTR_220V_Cover_front",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020350",
+        "nomenclature": "MTR_220V_Cover_bottom",
+        "spec": "MTR_220V_Cover_bottom",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000197009",
+        "nomenclature": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_black_UPC_ASV_v1",
+        "spec": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_black_UPC_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "79856": {
+    "productCode": "79856",
+    "specCode": "79856",
+    "productName": "Ajax, MTR.001.MBR.000v1b_MTRJ_9NA_UPC_2/3ЕОL_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000042267",
+        "nomenclature": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "spec": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020349",
+        "nomenclature": "MTR_220V_Cover_front",
+        "spec": "MTR_220V_Cover_front",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020350",
+        "nomenclature": "MTR_220V_Cover_bottom",
+        "spec": "MTR_220V_Cover_bottom",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000197011",
+        "nomenclature": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_white_UPC_ASV_v1",
+        "spec": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_white_UPC_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000079856": {
+    "productCode": "79856",
+    "specCode": "79856",
+    "productName": "Ajax, MTR.001.MBR.000v1b_MTRJ_9NA_UPC_2/3ЕОL_white_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000042267",
+        "nomenclature": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "spec": "Ajax, MTR.001.MBR.000v1b (9XX_3EOL)_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020349",
+        "nomenclature": "MTR_220V_Cover_front",
+        "spec": "MTR_220V_Cover_front",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000020350",
+        "nomenclature": "MTR_220V_Cover_bottom",
+        "spec": "MTR_220V_Cover_bottom",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000197011",
+        "nomenclature": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_white_UPC_ASV_v1",
+        "spec": "[Sticker][3b]_MTRJ_FCC_UL_QR_[301]_white_UPC_ASV_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
