@@ -26,7 +26,7 @@
       "agg": "",
       "device": "Ajax LeaksProtect (8EU) WL Standard ASP white датчик затоплення",
       "plan": 3748.0,
-      "sheetFact": 3630.0,
+      "sheetFact": 3656.0,
       "done": 1,
       "isDone": true
     },
@@ -256,7 +256,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
       "plan": 18326.0,
-      "sheetFact": 14651.0,
+      "sheetFact": 14728.0,
       "done": 0,
       "isDone": false
     },
@@ -276,7 +276,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
       "plan": 7197.0,
-      "sheetFact": 3169.0,
+      "sheetFact": 3502.0,
       "done": 0,
       "isDone": false
     },
@@ -536,7 +536,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 18221.0,
-      "sheetFact": 9806.0,
+      "sheetFact": 10726.0,
       "done": 0,
       "isDone": false
     },
@@ -566,7 +566,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 597.0,
-      "sheetFact": 26.0,
+      "sheetFact": 355.0,
       "done": 0,
       "isDone": false
     },
@@ -576,7 +576,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 14087.0,
-      "sheetFact": 5258.0,
+      "sheetFact": 5487.0,
       "done": 0,
       "isDone": false
     },
@@ -736,7 +736,7 @@
       "agg": "SpaceControl",
       "device": "Ajax SpaceControl (8EU) ASP black брелок",
       "plan": 4741.0,
-      "sheetFact": 0.0,
+      "sheetFact": 2537.0,
       "done": 0,
       "isDone": false
     },
@@ -1366,7 +1366,7 @@
       "agg": "",
       "device": "Ajax Keypad (8EU) ASP white клавіатура",
       "plan": 6767.0,
-      "sheetFact": 1866.0,
+      "sheetFact": 2527.0,
       "done": 0,
       "isDone": false
     },
@@ -1516,7 +1516,7 @@
       "agg": "",
       "device": "Ajax MotionCam HDR (8EU) ASP white датчик руху з камерою",
       "plan": 6215.0,
-      "sheetFact": 6009.0,
+      "sheetFact": 6079.0,
       "done": 1,
       "isDone": true
     },
@@ -1536,7 +1536,7 @@
       "agg": "",
       "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
       "plan": 8825.0,
-      "sheetFact": 1654.0,
+      "sheetFact": 2412.0,
       "done": 0,
       "isDone": false
     },
@@ -1556,7 +1556,7 @@
       "agg": "",
       "device": "Ajax MotionCam Outdoor (8EU) WL Standard ASP white датчик руху з камерою",
       "plan": 231.0,
-      "sheetFact": 82.0,
+      "sheetFact": 89.0,
       "done": 0,
       "isDone": false
     },
@@ -1646,7 +1646,7 @@
       "agg": "MotionProtect",
       "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
       "plan": 2466.0,
-      "sheetFact": 2435.0,
+      "sheetFact": 2439.0,
       "done": 1,
       "isDone": true
     },
@@ -1656,7 +1656,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
       "plan": 40644.0,
-      "sheetFact": 24669.0,
+      "sheetFact": 30755.0,
       "done": 0,
       "isDone": false
     },
@@ -1666,7 +1666,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (8EU) WL Standard ASP white датчик руху",
       "plan": 1969.0,
-      "sheetFact": 1971.0,
+      "sheetFact": 1994.0,
       "done": 1,
       "isDone": true
     },
@@ -1686,7 +1686,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (8MA) white датчик руху",
       "plan": 2074.0,
-      "sheetFact": 2072.0,
+      "sheetFact": 2074.0,
       "done": 1,
       "isDone": true
     },
@@ -1726,7 +1726,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (9SA) white датчик руху",
       "plan": 233.0,
-      "sheetFact": 229.0,
+      "sheetFact": 235.0,
       "done": 1,
       "isDone": true
     },
@@ -1796,7 +1796,7 @@
       "agg": "MotionProtect Plus",
       "device": "Ajax MotionProtect Plus (8EU) ASP black датчик руху",
       "plan": 988.0,
-      "sheetFact": 531.0,
+      "sheetFact": 573.0,
       "done": 0,
       "isDone": false
     },
@@ -1806,7 +1806,7 @@
       "agg": "",
       "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
       "plan": 9274.0,
-      "sheetFact": 1620.0,
+      "sheetFact": 1636.0,
       "done": 0,
       "isDone": false
     },
@@ -2106,7 +2106,7 @@
       "agg": "HomeSiren",
       "device": "Ajax HomeSiren (8EU) ASP black сирена",
       "plan": 4573.0,
-      "sheetFact": 0.0,
+      "sheetFact": 1114.0,
       "done": 0,
       "isDone": false
     },
@@ -2116,7 +2116,7 @@
       "agg": "",
       "device": "Ajax HomeSiren (8EU) ASP white сирена",
       "plan": 20776.0,
-      "sheetFact": 14285.0,
+      "sheetFact": 14630.0,
       "done": 0,
       "isDone": false
     },
@@ -2176,7 +2176,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
       "plan": 23086.0,
-      "sheetFact": 8164.0,
+      "sheetFact": 9215.0,
       "done": 0,
       "isDone": false
     },
@@ -2516,9 +2516,9 @@
       "agg": "",
       "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
       "plan": 1885.0,
-      "sheetFact": 1519.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 1707.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -2568,7 +2568,7 @@
       "agg": "",
       "device": "Ajax LeaksProtect (8EU) WL Standard ASP white датчик затоплення",
       "plan": 3748.0,
-      "sheetFact": 3630.0,
+      "sheetFact": 3656.0,
       "done": 1,
       "isDone": true
     },
@@ -2798,7 +2798,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
       "plan": 18326.0,
-      "sheetFact": 14651.0,
+      "sheetFact": 14728.0,
       "done": 0,
       "isDone": false
     },
@@ -2818,7 +2818,7 @@
       "agg": "",
       "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
       "plan": 7197.0,
-      "sheetFact": 3169.0,
+      "sheetFact": 3502.0,
       "done": 0,
       "isDone": false
     },
@@ -3078,7 +3078,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 18221.0,
-      "sheetFact": 9806.0,
+      "sheetFact": 10726.0,
       "done": 0,
       "isDone": false
     },
@@ -3108,7 +3108,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 597.0,
-      "sheetFact": 26.0,
+      "sheetFact": 355.0,
       "done": 0,
       "isDone": false
     },
@@ -3118,7 +3118,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 14087.0,
-      "sheetFact": 5258.0,
+      "sheetFact": 5487.0,
       "done": 0,
       "isDone": false
     },
@@ -3278,7 +3278,7 @@
       "agg": "SpaceControl",
       "device": "Ajax SpaceControl (8EU) ASP black брелок",
       "plan": 4741.0,
-      "sheetFact": 0.0,
+      "sheetFact": 2537.0,
       "done": 0,
       "isDone": false
     },
@@ -3908,7 +3908,7 @@
       "agg": "",
       "device": "Ajax Keypad (8EU) ASP white клавіатура",
       "plan": 6767.0,
-      "sheetFact": 1866.0,
+      "sheetFact": 2527.0,
       "done": 0,
       "isDone": false
     },
@@ -4058,7 +4058,7 @@
       "agg": "",
       "device": "Ajax MotionCam HDR (8EU) ASP white датчик руху з камерою",
       "plan": 6215.0,
-      "sheetFact": 6009.0,
+      "sheetFact": 6079.0,
       "done": 1,
       "isDone": true
     },
@@ -4078,7 +4078,7 @@
       "agg": "",
       "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
       "plan": 8825.0,
-      "sheetFact": 1654.0,
+      "sheetFact": 2412.0,
       "done": 0,
       "isDone": false
     },
@@ -4098,7 +4098,7 @@
       "agg": "",
       "device": "Ajax MotionCam Outdoor (8EU) WL Standard ASP white датчик руху з камерою",
       "plan": 231.0,
-      "sheetFact": 82.0,
+      "sheetFact": 89.0,
       "done": 0,
       "isDone": false
     },
@@ -4188,7 +4188,7 @@
       "agg": "MotionProtect",
       "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
       "plan": 2466.0,
-      "sheetFact": 2435.0,
+      "sheetFact": 2439.0,
       "done": 1,
       "isDone": true
     },
@@ -4198,7 +4198,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
       "plan": 40644.0,
-      "sheetFact": 24669.0,
+      "sheetFact": 30755.0,
       "done": 0,
       "isDone": false
     },
@@ -4208,7 +4208,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (8EU) WL Standard ASP white датчик руху",
       "plan": 1969.0,
-      "sheetFact": 1971.0,
+      "sheetFact": 1994.0,
       "done": 1,
       "isDone": true
     },
@@ -4228,7 +4228,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (8MA) white датчик руху",
       "plan": 2074.0,
-      "sheetFact": 2072.0,
+      "sheetFact": 2074.0,
       "done": 1,
       "isDone": true
     },
@@ -4268,7 +4268,7 @@
       "agg": "",
       "device": "Ajax MotionProtect (9SA) white датчик руху",
       "plan": 233.0,
-      "sheetFact": 229.0,
+      "sheetFact": 235.0,
       "done": 1,
       "isDone": true
     },
@@ -4338,7 +4338,7 @@
       "agg": "MotionProtect Plus",
       "device": "Ajax MotionProtect Plus (8EU) ASP black датчик руху",
       "plan": 988.0,
-      "sheetFact": 531.0,
+      "sheetFact": 573.0,
       "done": 0,
       "isDone": false
     },
@@ -4348,7 +4348,7 @@
       "agg": "",
       "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
       "plan": 9274.0,
-      "sheetFact": 1620.0,
+      "sheetFact": 1636.0,
       "done": 0,
       "isDone": false
     },
@@ -4648,7 +4648,7 @@
       "agg": "HomeSiren",
       "device": "Ajax HomeSiren (8EU) ASP black сирена",
       "plan": 4573.0,
-      "sheetFact": 0.0,
+      "sheetFact": 1114.0,
       "done": 0,
       "isDone": false
     },
@@ -4658,7 +4658,7 @@
       "agg": "",
       "device": "Ajax HomeSiren (8EU) ASP white сирена",
       "plan": 20776.0,
-      "sheetFact": 14285.0,
+      "sheetFact": 14630.0,
       "done": 0,
       "isDone": false
     },
@@ -4718,7 +4718,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
       "plan": 23086.0,
-      "sheetFact": 8164.0,
+      "sheetFact": 9215.0,
       "done": 0,
       "isDone": false
     },
@@ -5058,9 +5058,9 @@
       "agg": "",
       "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
       "plan": 1885.0,
-      "sheetFact": 1519.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 1707.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax NVR (8ch) (8EU) plug type G black мережевий відеореєстратор": {
       "category": "",
@@ -5085,15 +5085,15 @@
   },
   "totalItems": 254,
   "qtyAllDevice": 254,
-  "qtyDoneDevice": 128,
-  "qtyNotDoneDevice": 126,
-  "clipAllPlant": "50.4%",
-  "clipAllPlantPct": 50.4,
+  "qtyDoneDevice": 129,
+  "qtyNotDoneDevice": 125,
+  "clipAllPlant": "50.8%",
+  "clipAllPlantPct": 50.8,
   "totalPlan": 404967.0,
-  "totalSheetFact": 231639.0,
+  "totalSheetFact": 246463.0,
   "hasPlanCount": 226,
-  "gt90Count": 128,
-  "lt90Count": 126,
+  "gt90Count": 129,
+  "lt90Count": 125,
   "history": {
     "months": [
       "2026-10",
@@ -10760,14 +10760,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-16 15:46:08",
+        "archivedAt": "2026-12-16 15:55:50",
         "totalItems": 254,
         "totalPlan": 404967.0,
-        "totalSheetFact": 231639.0,
+        "totalSheetFact": 246463.0,
         "qtyAllDevice": 254,
-        "qtyDoneDevice": 128,
-        "qtyNotDoneDevice": 126,
-        "clipAllPlant": "50.4%",
+        "qtyDoneDevice": 129,
+        "qtyNotDoneDevice": 125,
+        "clipAllPlant": "50.8%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -10795,7 +10795,7 @@
             "agg": "",
             "device": "Ajax LeaksProtect (8EU) WL Standard ASP white датчик затоплення",
             "plan": 3748.0,
-            "sheetFact": 3630.0,
+            "sheetFact": 3656.0,
             "done": 1,
             "isDone": true
           },
@@ -11025,7 +11025,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
             "plan": 18326.0,
-            "sheetFact": 14651.0,
+            "sheetFact": 14728.0,
             "done": 0,
             "isDone": false
           },
@@ -11045,7 +11045,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
             "plan": 7197.0,
-            "sheetFact": 3169.0,
+            "sheetFact": 3502.0,
             "done": 0,
             "isDone": false
           },
@@ -11305,7 +11305,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 18221.0,
-            "sheetFact": 9806.0,
+            "sheetFact": 10726.0,
             "done": 0,
             "isDone": false
           },
@@ -11335,7 +11335,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 597.0,
-            "sheetFact": 26.0,
+            "sheetFact": 355.0,
             "done": 0,
             "isDone": false
           },
@@ -11345,7 +11345,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 14087.0,
-            "sheetFact": 5258.0,
+            "sheetFact": 5487.0,
             "done": 0,
             "isDone": false
           },
@@ -11505,7 +11505,7 @@
             "agg": "SpaceControl",
             "device": "Ajax SpaceControl (8EU) ASP black брелок",
             "plan": 4741.0,
-            "sheetFact": 0.0,
+            "sheetFact": 2537.0,
             "done": 0,
             "isDone": false
           },
@@ -12135,7 +12135,7 @@
             "agg": "",
             "device": "Ajax Keypad (8EU) ASP white клавіатура",
             "plan": 6767.0,
-            "sheetFact": 1866.0,
+            "sheetFact": 2527.0,
             "done": 0,
             "isDone": false
           },
@@ -12285,7 +12285,7 @@
             "agg": "",
             "device": "Ajax MotionCam HDR (8EU) ASP white датчик руху з камерою",
             "plan": 6215.0,
-            "sheetFact": 6009.0,
+            "sheetFact": 6079.0,
             "done": 1,
             "isDone": true
           },
@@ -12305,7 +12305,7 @@
             "agg": "",
             "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
             "plan": 8825.0,
-            "sheetFact": 1654.0,
+            "sheetFact": 2412.0,
             "done": 0,
             "isDone": false
           },
@@ -12325,7 +12325,7 @@
             "agg": "",
             "device": "Ajax MotionCam Outdoor (8EU) WL Standard ASP white датчик руху з камерою",
             "plan": 231.0,
-            "sheetFact": 82.0,
+            "sheetFact": 89.0,
             "done": 0,
             "isDone": false
           },
@@ -12415,7 +12415,7 @@
             "agg": "MotionProtect",
             "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
             "plan": 2466.0,
-            "sheetFact": 2435.0,
+            "sheetFact": 2439.0,
             "done": 1,
             "isDone": true
           },
@@ -12425,7 +12425,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
             "plan": 40644.0,
-            "sheetFact": 24669.0,
+            "sheetFact": 30755.0,
             "done": 0,
             "isDone": false
           },
@@ -12435,7 +12435,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (8EU) WL Standard ASP white датчик руху",
             "plan": 1969.0,
-            "sheetFact": 1971.0,
+            "sheetFact": 1994.0,
             "done": 1,
             "isDone": true
           },
@@ -12455,7 +12455,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (8MA) white датчик руху",
             "plan": 2074.0,
-            "sheetFact": 2072.0,
+            "sheetFact": 2074.0,
             "done": 1,
             "isDone": true
           },
@@ -12495,7 +12495,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (9SA) white датчик руху",
             "plan": 233.0,
-            "sheetFact": 229.0,
+            "sheetFact": 235.0,
             "done": 1,
             "isDone": true
           },
@@ -12565,7 +12565,7 @@
             "agg": "MotionProtect Plus",
             "device": "Ajax MotionProtect Plus (8EU) ASP black датчик руху",
             "plan": 988.0,
-            "sheetFact": 531.0,
+            "sheetFact": 573.0,
             "done": 0,
             "isDone": false
           },
@@ -12575,7 +12575,7 @@
             "agg": "",
             "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
             "plan": 9274.0,
-            "sheetFact": 1620.0,
+            "sheetFact": 1636.0,
             "done": 0,
             "isDone": false
           },
@@ -12875,7 +12875,7 @@
             "agg": "HomeSiren",
             "device": "Ajax HomeSiren (8EU) ASP black сирена",
             "plan": 4573.0,
-            "sheetFact": 0.0,
+            "sheetFact": 1114.0,
             "done": 0,
             "isDone": false
           },
@@ -12885,7 +12885,7 @@
             "agg": "",
             "device": "Ajax HomeSiren (8EU) ASP white сирена",
             "plan": 20776.0,
-            "sheetFact": 14285.0,
+            "sheetFact": 14630.0,
             "done": 0,
             "isDone": false
           },
@@ -12945,7 +12945,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
             "plan": 23086.0,
-            "sheetFact": 8164.0,
+            "sheetFact": 9215.0,
             "done": 0,
             "isDone": false
           },
@@ -13285,9 +13285,9 @@
             "agg": "",
             "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
             "plan": 1885.0,
-            "sheetFact": 1519.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 1707.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -13337,7 +13337,7 @@
             "agg": "",
             "device": "Ajax LeaksProtect (8EU) WL Standard ASP white датчик затоплення",
             "plan": 3748.0,
-            "sheetFact": 3630.0,
+            "sheetFact": 3656.0,
             "done": 1,
             "isDone": true
           },
@@ -13567,7 +13567,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
             "plan": 18326.0,
-            "sheetFact": 14651.0,
+            "sheetFact": 14728.0,
             "done": 0,
             "isDone": false
           },
@@ -13587,7 +13587,7 @@
             "agg": "",
             "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
             "plan": 7197.0,
-            "sheetFact": 3169.0,
+            "sheetFact": 3502.0,
             "done": 0,
             "isDone": false
           },
@@ -13847,7 +13847,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 18221.0,
-            "sheetFact": 9806.0,
+            "sheetFact": 10726.0,
             "done": 0,
             "isDone": false
           },
@@ -13877,7 +13877,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 597.0,
-            "sheetFact": 26.0,
+            "sheetFact": 355.0,
             "done": 0,
             "isDone": false
           },
@@ -13887,7 +13887,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 14087.0,
-            "sheetFact": 5258.0,
+            "sheetFact": 5487.0,
             "done": 0,
             "isDone": false
           },
@@ -14047,7 +14047,7 @@
             "agg": "SpaceControl",
             "device": "Ajax SpaceControl (8EU) ASP black брелок",
             "plan": 4741.0,
-            "sheetFact": 0.0,
+            "sheetFact": 2537.0,
             "done": 0,
             "isDone": false
           },
@@ -14677,7 +14677,7 @@
             "agg": "",
             "device": "Ajax Keypad (8EU) ASP white клавіатура",
             "plan": 6767.0,
-            "sheetFact": 1866.0,
+            "sheetFact": 2527.0,
             "done": 0,
             "isDone": false
           },
@@ -14827,7 +14827,7 @@
             "agg": "",
             "device": "Ajax MotionCam HDR (8EU) ASP white датчик руху з камерою",
             "plan": 6215.0,
-            "sheetFact": 6009.0,
+            "sheetFact": 6079.0,
             "done": 1,
             "isDone": true
           },
@@ -14847,7 +14847,7 @@
             "agg": "",
             "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
             "plan": 8825.0,
-            "sheetFact": 1654.0,
+            "sheetFact": 2412.0,
             "done": 0,
             "isDone": false
           },
@@ -14867,7 +14867,7 @@
             "agg": "",
             "device": "Ajax MotionCam Outdoor (8EU) WL Standard ASP white датчик руху з камерою",
             "plan": 231.0,
-            "sheetFact": 82.0,
+            "sheetFact": 89.0,
             "done": 0,
             "isDone": false
           },
@@ -14957,7 +14957,7 @@
             "agg": "MotionProtect",
             "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
             "plan": 2466.0,
-            "sheetFact": 2435.0,
+            "sheetFact": 2439.0,
             "done": 1,
             "isDone": true
           },
@@ -14967,7 +14967,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
             "plan": 40644.0,
-            "sheetFact": 24669.0,
+            "sheetFact": 30755.0,
             "done": 0,
             "isDone": false
           },
@@ -14977,7 +14977,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (8EU) WL Standard ASP white датчик руху",
             "plan": 1969.0,
-            "sheetFact": 1971.0,
+            "sheetFact": 1994.0,
             "done": 1,
             "isDone": true
           },
@@ -14997,7 +14997,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (8MA) white датчик руху",
             "plan": 2074.0,
-            "sheetFact": 2072.0,
+            "sheetFact": 2074.0,
             "done": 1,
             "isDone": true
           },
@@ -15037,7 +15037,7 @@
             "agg": "",
             "device": "Ajax MotionProtect (9SA) white датчик руху",
             "plan": 233.0,
-            "sheetFact": 229.0,
+            "sheetFact": 235.0,
             "done": 1,
             "isDone": true
           },
@@ -15107,7 +15107,7 @@
             "agg": "MotionProtect Plus",
             "device": "Ajax MotionProtect Plus (8EU) ASP black датчик руху",
             "plan": 988.0,
-            "sheetFact": 531.0,
+            "sheetFact": 573.0,
             "done": 0,
             "isDone": false
           },
@@ -15117,7 +15117,7 @@
             "agg": "",
             "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
             "plan": 9274.0,
-            "sheetFact": 1620.0,
+            "sheetFact": 1636.0,
             "done": 0,
             "isDone": false
           },
@@ -15417,7 +15417,7 @@
             "agg": "HomeSiren",
             "device": "Ajax HomeSiren (8EU) ASP black сирена",
             "plan": 4573.0,
-            "sheetFact": 0.0,
+            "sheetFact": 1114.0,
             "done": 0,
             "isDone": false
           },
@@ -15427,7 +15427,7 @@
             "agg": "",
             "device": "Ajax HomeSiren (8EU) ASP white сирена",
             "plan": 20776.0,
-            "sheetFact": 14285.0,
+            "sheetFact": 14630.0,
             "done": 0,
             "isDone": false
           },
@@ -15487,7 +15487,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
             "plan": 23086.0,
-            "sheetFact": 8164.0,
+            "sheetFact": 9215.0,
             "done": 0,
             "isDone": false
           },
@@ -15827,9 +15827,9 @@
             "agg": "",
             "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
             "plan": 1885.0,
-            "sheetFact": 1519.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 1707.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax NVR (8ch) (8EU) plug type G black мережевий відеореєстратор": {
             "category": "",
