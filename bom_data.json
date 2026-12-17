@@ -372905,6 +372905,114 @@
       }
     ]
   },
+  "61274": {
+    "productCode": "61274",
+    "specCode": "61274",
+    "productName": "StreetSiren_Bracket_Plastic_v6_Black_IMM",
+    "stage": "IMM",
+    "process": "IMM",
+    "materials": [
+      {
+        "materialCode": "000150323",
+        "nomenclature": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "spec": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "quantity": 35.2,
+        "category": "Material",
+        "process": "IMM",
+        "stage": "IMM"
+      }
+    ]
+  },
+  "000061274": {
+    "productCode": "61274",
+    "specCode": "61274",
+    "productName": "StreetSiren_Bracket_Plastic_v6_Black_IMM",
+    "stage": "IMM",
+    "process": "IMM",
+    "materials": [
+      {
+        "materialCode": "000150323",
+        "nomenclature": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "spec": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "quantity": 35.2,
+        "category": "Material",
+        "process": "IMM",
+        "stage": "IMM"
+      }
+    ]
+  },
+  "61276": {
+    "productCode": "61276",
+    "specCode": "61276",
+    "productName": "StreetSiren_Button_Plastic_v3_Black_IMM",
+    "stage": "IMM",
+    "process": "IMM",
+    "materials": [
+      {
+        "materialCode": "000150323",
+        "nomenclature": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "spec": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "quantity": 0.7,
+        "category": "Material",
+        "process": "IMM",
+        "stage": "IMM"
+      }
+    ]
+  },
+  "000061276": {
+    "productCode": "61276",
+    "specCode": "61276",
+    "productName": "StreetSiren_Button_Plastic_v3_Black_IMM",
+    "stage": "IMM",
+    "process": "IMM",
+    "materials": [
+      {
+        "materialCode": "000150323",
+        "nomenclature": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "spec": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "quantity": 0.7,
+        "category": "Material",
+        "process": "IMM",
+        "stage": "IMM"
+      }
+    ]
+  },
+  "61268": {
+    "productCode": "61268",
+    "specCode": "61268",
+    "productName": "StreetSiren_Frontside_Plastic_v5_Black_IMM",
+    "stage": "IMM",
+    "process": "IMM",
+    "materials": [
+      {
+        "materialCode": "000150323",
+        "nomenclature": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "spec": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "quantity": 95.46,
+        "category": "Material",
+        "process": "IMM",
+        "stage": "IMM"
+      }
+    ]
+  },
+  "000061268": {
+    "productCode": "61268",
+    "specCode": "61268",
+    "productName": "StreetSiren_Frontside_Plastic_v5_Black_IMM",
+    "stage": "IMM",
+    "process": "IMM",
+    "materials": [
+      {
+        "materialCode": "000150323",
+        "nomenclature": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "spec": "Granules Lupoy EU5000FS V-0 (KA02), g",
+        "quantity": 95.46,
+        "category": "Material",
+        "process": "IMM",
+        "stage": "IMM"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
