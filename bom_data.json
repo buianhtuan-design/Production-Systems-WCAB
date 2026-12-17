@@ -375911,6 +375911,1410 @@
       }
     ]
   },
+  "86470": {
+    "productCode": "86470",
+    "specCode": "86470",
+    "productName": "Ajax Manual Call Point (Blue) (9NA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000085155",
+        "nomenclature": "Ajax Manual Call Point (Blue) (9NA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Blue) (9NA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083795",
+        "nomenclature": "[Manual]_MCP_B_FCC_v3",
+        "spec": "[Manual]_MCP_B_FCC_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083796",
+        "nomenclature": "[Package]_MCP_B_FCC_blue_v3",
+        "spec": "[Package]_MCP_B_FCC_blue_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000070627",
+        "nomenclature": "MCP_plastic_Bracket_RAL5005_v1",
+        "spec": "MCP_plastic_Bracket_RAL5005_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086470": {
+    "productCode": "86470",
+    "specCode": "86470",
+    "productName": "Ajax Manual Call Point (Blue) (9NA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000085155",
+        "nomenclature": "Ajax Manual Call Point (Blue) (9NA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Blue) (9NA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083795",
+        "nomenclature": "[Manual]_MCP_B_FCC_v3",
+        "spec": "[Manual]_MCP_B_FCC_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083796",
+        "nomenclature": "[Package]_MCP_B_FCC_blue_v3",
+        "spec": "[Package]_MCP_B_FCC_blue_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000070627",
+        "nomenclature": "MCP_plastic_Bracket_RAL5005_v1",
+        "spec": "MCP_plastic_Bracket_RAL5005_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86472": {
+    "productCode": "86472",
+    "specCode": "86472",
+    "productName": "Ajax Manual Call Point (Blue) (9SA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000085157",
+        "nomenclature": "Ajax Manual Call Point (Blue) (9SA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Blue) (9SA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083793",
+        "nomenclature": "[Manual]_MCP_B_CE_v4",
+        "spec": "[Manual]_MCP_B_CE_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074485",
+        "nomenclature": "[Package]_MCP_B_CE_blue_v3",
+        "spec": "[Package]_MCP_B_CE_blue_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000070627",
+        "nomenclature": "MCP_plastic_Bracket_RAL5005_v1",
+        "spec": "MCP_plastic_Bracket_RAL5005_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086472": {
+    "productCode": "86472",
+    "specCode": "86472",
+    "productName": "Ajax Manual Call Point (Blue) (9SA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000085157",
+        "nomenclature": "Ajax Manual Call Point (Blue) (9SA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Blue) (9SA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083793",
+        "nomenclature": "[Manual]_MCP_B_CE_v4",
+        "spec": "[Manual]_MCP_B_CE_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000074485",
+        "nomenclature": "[Package]_MCP_B_CE_blue_v3",
+        "spec": "[Package]_MCP_B_CE_blue_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000070627",
+        "nomenclature": "MCP_plastic_Bracket_RAL5005_v1",
+        "spec": "MCP_plastic_Bracket_RAL5005_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86490": {
+    "productCode": "86490",
+    "specCode": "86490",
+    "productName": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088679",
+        "nomenclature": "Ajax Manual Call Point (Yellow) (8EU) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Yellow) (8EU) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086227",
+        "nomenclature": "MCP_plastic_Bracket_signal_yellow_RAL1003_v1",
+        "spec": "MCP_plastic_Bracket_signal_yellow_RAL1003_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127829",
+        "nomenclature": "[Manual]_MCP_CE_GPSR_v1",
+        "spec": "[Manual]_MCP_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086335",
+        "nomenclature": "[Package]_MCP_Y_CE_yellow_v1",
+        "spec": "[Package]_MCP_Y_CE_yellow_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086490": {
+    "productCode": "86490",
+    "specCode": "86490",
+    "productName": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088679",
+        "nomenclature": "Ajax Manual Call Point (Yellow) (8EU) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Yellow) (8EU) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086227",
+        "nomenclature": "MCP_plastic_Bracket_signal_yellow_RAL1003_v1",
+        "spec": "MCP_plastic_Bracket_signal_yellow_RAL1003_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127829",
+        "nomenclature": "[Manual]_MCP_CE_GPSR_v1",
+        "spec": "[Manual]_MCP_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086335",
+        "nomenclature": "[Package]_MCP_Y_CE_yellow_v1",
+        "spec": "[Package]_MCP_Y_CE_yellow_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86480": {
+    "productCode": "86480",
+    "specCode": "86480",
+    "productName": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088645",
+        "nomenclature": "Ajax Manual Call Point (Green) (9NA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Green) (9NA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086230",
+        "nomenclature": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "spec": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086329",
+        "nomenclature": "[Manual]_MCP_FCC_v3",
+        "spec": "[Manual]_MCP_FCC_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086332",
+        "nomenclature": "[Package]_MCP_G_FCC_green_v1",
+        "spec": "[Package]_MCP_G_FCC_green_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086480": {
+    "productCode": "86480",
+    "specCode": "86480",
+    "productName": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088645",
+        "nomenclature": "Ajax Manual Call Point (Green) (9NA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Green) (9NA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086230",
+        "nomenclature": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "spec": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086329",
+        "nomenclature": "[Manual]_MCP_FCC_v3",
+        "spec": "[Manual]_MCP_FCC_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086332",
+        "nomenclature": "[Package]_MCP_G_FCC_green_v1",
+        "spec": "[Package]_MCP_G_FCC_green_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86483": {
+    "productCode": "86483",
+    "specCode": "86483",
+    "productName": "Ajax Manual Call Point (Green) (9SA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088644",
+        "nomenclature": "Ajax Manual Call Point (Green) (9SA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Green) (9SA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086230",
+        "nomenclature": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "spec": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127829",
+        "nomenclature": "[Manual]_MCP_CE_GPSR_v1",
+        "spec": "[Manual]_MCP_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000093224",
+        "nomenclature": "[Package]_MCP_G_CE_green_v2",
+        "spec": "[Package]_MCP_G_CE_green_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086483": {
+    "productCode": "86483",
+    "specCode": "86483",
+    "productName": "Ajax Manual Call Point (Green) (9SA) ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088644",
+        "nomenclature": "Ajax Manual Call Point (Green) (9SA) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (Green) (9SA) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086230",
+        "nomenclature": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "spec": "MCP_plastic_Bracket_signal_green_RAL6032_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127829",
+        "nomenclature": "[Manual]_MCP_CE_GPSR_v1",
+        "spec": "[Manual]_MCP_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000093224",
+        "nomenclature": "[Package]_MCP_G_CE_green_v2",
+        "spec": "[Package]_MCP_G_CE_green_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86485": {
+    "productCode": "86485",
+    "specCode": "86485",
+    "productName": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088654",
+        "nomenclature": "Ajax Manual Call Point (White) (8EU) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (White) (8EU) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086231",
+        "nomenclature": "MCP_plastic_Bracket_signal_white_RAL9003_v1",
+        "spec": "MCP_plastic_Bracket_signal_white_RAL9003_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127829",
+        "nomenclature": "[Manual]_MCP_CE_GPSR_v1",
+        "spec": "[Manual]_MCP_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086338",
+        "nomenclature": "[Package]_MCP_W_CE_white_v1",
+        "spec": "[Package]_MCP_W_CE_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086485": {
+    "productCode": "86485",
+    "specCode": "86485",
+    "productName": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000088654",
+        "nomenclature": "Ajax Manual Call Point (White) (8EU) (напівфабрикат)",
+        "spec": "Ajax Manual Call Point (White) (8EU) (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086231",
+        "nomenclature": "MCP_plastic_Bracket_signal_white_RAL9003_v1",
+        "spec": "MCP_plastic_Bracket_signal_white_RAL9003_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000127829",
+        "nomenclature": "[Manual]_MCP_CE_GPSR_v1",
+        "spec": "[Manual]_MCP_CE_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000086338",
+        "nomenclature": "[Package]_MCP_W_CE_white_v1",
+        "spec": "[Package]_MCP_W_CE_white_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
