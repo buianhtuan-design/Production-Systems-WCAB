@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-17 20:33:21",
+      "archivedAt": "2026-12-18 03:39:22",
       "totalItems": 254,
       "totalPlan": 404967.0,
-      "totalSheetFact": 278787.0,
+      "totalSheetFact": 282037.0,
       "qtyAllDevice": 254,
-      "qtyDoneDevice": 137,
-      "qtyNotDoneDevice": 117,
-      "clipAllPlant": "53.9%",
+      "qtyDoneDevice": 138,
+      "qtyNotDoneDevice": 116,
+      "clipAllPlant": "54.3%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6539,7 +6539,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 3734.0,
+          "sheetFact": 4154.0,
           "done": 0,
           "isDone": false
         },
@@ -6569,7 +6569,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь",
           "plan": 364.0,
-          "sheetFact": 4.0,
+          "sheetFact": 149.0,
           "done": 0,
           "isDone": false
         },
@@ -7039,7 +7039,7 @@
           "agg": "",
           "device": "Ajax Keypad (8EU) ASP white клавіатура",
           "plan": 6767.0,
-          "sheetFact": 3164.0,
+          "sheetFact": 3970.0,
           "done": 0,
           "isDone": false
         },
@@ -7129,7 +7129,7 @@
           "agg": "DualCurtain Outdoor",
           "device": "Ajax DualCurtain Outdoor (8EU) ASP white датчик руху",
           "plan": 6434.0,
-          "sheetFact": 5272.0,
+          "sheetFact": 5592.0,
           "done": 0,
           "isDone": false
         },
@@ -7209,7 +7209,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 4358.0,
+          "sheetFact": 5027.0,
           "done": 0,
           "isDone": false
         },
@@ -7219,9 +7219,9 @@
           "agg": "MotionCam Outdoor",
           "device": "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою",
           "plan": 6054.0,
-          "sheetFact": 5226.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 5843.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -7849,7 +7849,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 13460.0,
+          "sheetFact": 13725.0,
           "done": 0,
           "isDone": false
         },
@@ -8189,7 +8189,7 @@
           "agg": "",
           "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
           "plan": 1885.0,
-          "sheetFact": 1856.0,
+          "sheetFact": 1864.0,
           "done": 1,
           "isDone": true
         },
@@ -9081,7 +9081,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 3734.0,
+          "sheetFact": 4154.0,
           "done": 0,
           "isDone": false
         },
@@ -9111,7 +9111,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь",
           "plan": 364.0,
-          "sheetFact": 4.0,
+          "sheetFact": 149.0,
           "done": 0,
           "isDone": false
         },
@@ -9581,7 +9581,7 @@
           "agg": "",
           "device": "Ajax Keypad (8EU) ASP white клавіатура",
           "plan": 6767.0,
-          "sheetFact": 3164.0,
+          "sheetFact": 3970.0,
           "done": 0,
           "isDone": false
         },
@@ -9671,7 +9671,7 @@
           "agg": "DualCurtain Outdoor",
           "device": "Ajax DualCurtain Outdoor (8EU) ASP white датчик руху",
           "plan": 6434.0,
-          "sheetFact": 5272.0,
+          "sheetFact": 5592.0,
           "done": 0,
           "isDone": false
         },
@@ -9751,7 +9751,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 4358.0,
+          "sheetFact": 5027.0,
           "done": 0,
           "isDone": false
         },
@@ -9761,9 +9761,9 @@
           "agg": "MotionCam Outdoor",
           "device": "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою",
           "plan": 6054.0,
-          "sheetFact": 5226.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 5843.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax MotionCam Outdoor (8EU) WL Standard ASP white датчик руху з камерою": {
           "category": "",
@@ -10391,7 +10391,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 13460.0,
+          "sheetFact": 13725.0,
           "done": 0,
           "isDone": false
         },
@@ -10731,7 +10731,7 @@
           "agg": "",
           "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
           "plan": 1885.0,
-          "sheetFact": 1856.0,
+          "sheetFact": 1864.0,
           "done": 1,
           "isDone": true
         },
