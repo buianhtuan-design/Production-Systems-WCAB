@@ -374540,6 +374540,105 @@
         "category": "SFG",
         "process": "PKG",
         "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000077338",
+        "nomenclature": "[Manual]_MCP_B_CE_v3",
+        "spec": "[Manual]_MCP_B_CE_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000071632",
+        "nomenclature": "[Package]_MCP_B_CE_blue_v1",
+        "spec": "[Package]_MCP_B_CE_blue_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000070627",
+        "nomenclature": "MCP_plastic_Bracket_RAL5005_v1",
+        "spec": "MCP_plastic_Bracket_RAL5005_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
       }
     ]
   },
@@ -374556,6 +374655,393 @@
         "spec": "Ajax Manual Call Point (Blue) (8EU) DACH (напівфабрикат)",
         "quantity": 1.0,
         "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170910",
+        "nomenclature": "Ajax, Installation kit (FireProtect 2) (film)",
+        "spec": "Ajax, Installation kit (FireProtect 2) (film)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000061479",
+        "nomenclature": "MCP_plastic_Key_AJ_black_v1",
+        "spec": "MCP_plastic_Key_AJ_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000077338",
+        "nomenclature": "[Manual]_MCP_B_CE_v3",
+        "spec": "[Manual]_MCP_B_CE_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000071632",
+        "nomenclature": "[Package]_MCP_B_CE_blue_v1",
+        "spec": "[Package]_MCP_B_CE_blue_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064051",
+        "nomenclature": "Sticker 140х30_v1",
+        "spec": "Sticker 140х30_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000081356",
+        "nomenclature": "CPE package 185x144 (polyet)",
+        "spec": "CPE package 185x144 (polyet)",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068084",
+        "nomenclature": "MCP_package_liner",
+        "spec": "MCP_package_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000068088",
+        "nomenclature": "MCP_key_liner",
+        "spec": "MCP_key_liner",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000070627",
+        "nomenclature": "MCP_plastic_Bracket_RAL5005_v1",
+        "spec": "MCP_plastic_Bracket_RAL5005_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000064039",
+        "nomenclature": "MCP_plastic_Hood_clear_v1",
+        "spec": "MCP_plastic_Hood_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000190575",
+        "nomenclature": "[MiniManual]_safety_instruction_RED_v1",
+        "spec": "[MiniManual]_safety_instruction_RED_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86605": {
+    "productCode": "86605",
+    "specCode": "86605",
+    "productName": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084578",
+        "nomenclature": "Ajax BulletCam (8 Mp/4 mm) white відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/4 mm) white відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170921",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156940",
+        "nomenclature": "[Package]_BC_CE_FCC_white_v4",
+        "spec": "[Package]_BC_CE_FCC_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144403",
+        "nomenclature": "[Sticker for Package]_8Mp/4mm_v2",
+        "spec": "[Sticker for Package]_8Mp/4mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152447",
+        "nomenclature": "Plastic details for IPС Cable White 4 pcs kit",
+        "spec": "Plastic details for IPС Cable White 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086605": {
+    "productCode": "86605",
+    "specCode": "86605",
+    "productName": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084578",
+        "nomenclature": "Ajax BulletCam (8 Mp/4 mm) white відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/4 mm) white відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170921",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156940",
+        "nomenclature": "[Package]_BC_CE_FCC_white_v4",
+        "spec": "[Package]_BC_CE_FCC_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144403",
+        "nomenclature": "[Sticker for Package]_8Mp/4mm_v2",
+        "spec": "[Sticker for Package]_8Mp/4mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152447",
+        "nomenclature": "Plastic details for IPС Cable White 4 pcs kit",
+        "spec": "Plastic details for IPС Cable White 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
         "process": "PKG",
         "stage": "PKG"
       }
