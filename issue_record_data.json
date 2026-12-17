@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-17 08:35:19",
-  "version": 20261217083519,
-  "totalItems": 558,
+  "timestamp": "2026-12-17 08:38:59",
+  "version": 20261217083859,
+  "totalItems": 559,
   "items": [
     {
       "id": "9c12697c",
@@ -16185,6 +16185,35 @@
       "dateOnly": "12/16/2026",
       "deptScope": "SFPD",
       "stageGroup": "HARD TEST"
+    },
+    {
+      "id": "7d8f1883",
+      "date": "12/17/2026 8:36:16",
+      "shift": "Shift A",
+      "workcell": "Mass",
+      "location": "ASSEMBLY",
+      "product": "DP/DPP",
+      "priority": "Major - Chính",
+      "category": "Quality - Chất lượng",
+      "fourM": "Material - NVL",
+      "issueName": "Không có màng bảo vệ",
+      "description": "Thiếu màng bảo vệ vỏ trước",
+      "impact": "Chất lượng sp",
+      "impactDate": "12/17/2026",
+      "reporter": "chu.thi.thanh.thanh@ajax.systems",
+      "department": "QD - Chất lượng",
+      "corrective": "",
+      "status": "Đang tiến hành",
+      "correctiveOwner": "chu.thi.thanh.thanh@ajax.systems",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "Đang tiến hành",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/17/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
     }
   ]
 }
