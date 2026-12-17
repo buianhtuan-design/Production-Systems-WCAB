@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-17 17:45:54",
+      "archivedAt": "2026-12-17 17:49:47",
       "totalItems": 254,
       "totalPlan": 404967.0,
-      "totalSheetFact": 274329.0,
+      "totalSheetFact": 278787.0,
       "qtyAllDevice": 254,
-      "qtyDoneDevice": 136,
-      "qtyNotDoneDevice": 118,
-      "clipAllPlant": "53.5%",
+      "qtyDoneDevice": 137,
+      "qtyNotDoneDevice": 117,
+      "clipAllPlant": "53.9%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -7209,7 +7209,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 4017.0,
+          "sheetFact": 4358.0,
           "done": 0,
           "isDone": false
         },
@@ -7329,9 +7329,9 @@
           "agg": "",
           "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
           "plan": 40644.0,
-          "sheetFact": 35533.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 39645.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -8189,7 +8189,7 @@
           "agg": "",
           "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
           "plan": 1885.0,
-          "sheetFact": 1851.0,
+          "sheetFact": 1856.0,
           "done": 1,
           "isDone": true
         },
@@ -9751,7 +9751,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 4017.0,
+          "sheetFact": 4358.0,
           "done": 0,
           "isDone": false
         },
@@ -9871,9 +9871,9 @@
           "agg": "",
           "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
           "plan": 40644.0,
-          "sheetFact": 35533.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 39645.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax MotionProtect (8EU) WL Standard ASP white датчик руху": {
           "category": "",
@@ -10731,7 +10731,7 @@
           "agg": "",
           "device": "Ajax NVR (8ch) (8EU) ASP white мережевий відеореєстратор",
           "plan": 1885.0,
-          "sheetFact": 1851.0,
+          "sheetFact": 1856.0,
           "done": 1,
           "isDone": true
         },
