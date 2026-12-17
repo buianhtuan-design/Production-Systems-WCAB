@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-17 17:53:52",
-  "version": 20261217175352,
+  "timestamp": "2026-12-17 17:57:49",
+  "version": 20261217175749,
   "totalItems": 562,
   "items": [
     {
@@ -15914,10 +15914,10 @@
       "department": "ETD - Kĩ Thuật",
       "corrective": "Liên lạc kỹ thuật hỗ trợ",
       "status": "Hoàn thành",
-      "correctiveOwner": "pham.van.chinh@ajax.systems",
-      "correctiveDate": "12/14/2026",
-      "preventive": "",
-      "preventiveStatus": "",
+      "correctiveOwner": "nguyen.dinh.khanh@ajax.systems",
+      "correctiveDate": "12/17/2026",
+      "preventive": "đã kiểm tra và tối ưu toàn bộ dây kết nối đến máy",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
