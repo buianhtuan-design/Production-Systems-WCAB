@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-17 09:38:10",
-  "version": 20261217093810,
-  "totalItems": 559,
+  "timestamp": "2026-12-17 09:42:03",
+  "version": 20261217094203,
+  "totalItems": 560,
   "items": [
     {
       "id": "9c12697c",
@@ -16214,6 +16214,35 @@
       "dateOnly": "12/17/2026",
       "deptScope": "SFPD",
       "stageGroup": "ASSEMBLY"
+    },
+    {
+      "id": "739cc027",
+      "date": "12/17/2026 9:36:19",
+      "shift": "Shift A",
+      "workcell": "Workcell A",
+      "location": "HARD TEST",
+      "product": "Home Siren",
+      "priority": "Critial - Quan trọng",
+      "category": "Techinical - Kĩ thuật",
+      "fourM": "Machine - Máy",
+      "issueName": "TB báo lỗi liên tục",
+      "description": "TB báo lỗi nhiều ( xem hình ảnh lỗi )",
+      "impact": "Chậm khsx",
+      "impactDate": "12/17/2026",
+      "reporter": "nguyen.thanh.long@ajax.systems",
+      "department": "ETD - Kĩ Thuật",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/17/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "HARD TEST"
     }
   ]
 }
