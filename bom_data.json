@@ -375047,6 +375047,870 @@
       }
     ]
   },
+  "86603": {
+    "productCode": "86603",
+    "specCode": "86603",
+    "productName": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084577",
+        "nomenclature": "Ajax BulletCam (8 Mp/4 mm) black відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/4 mm) black відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170920",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156939",
+        "nomenclature": "[Package]_BC_CE_FCC_black_v4",
+        "spec": "[Package]_BC_CE_FCC_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144403",
+        "nomenclature": "[Sticker for Package]_8Mp/4mm_v2",
+        "spec": "[Sticker for Package]_8Mp/4mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152457",
+        "nomenclature": "Plastic details for IPС Cable Black 4 pcs kit",
+        "spec": "Plastic details for IPС Cable Black 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086603": {
+    "productCode": "86603",
+    "specCode": "86603",
+    "productName": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084577",
+        "nomenclature": "Ajax BulletCam (8 Mp/4 mm) black відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/4 mm) black відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170920",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156939",
+        "nomenclature": "[Package]_BC_CE_FCC_black_v4",
+        "spec": "[Package]_BC_CE_FCC_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144403",
+        "nomenclature": "[Sticker for Package]_8Mp/4mm_v2",
+        "spec": "[Sticker for Package]_8Mp/4mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152457",
+        "nomenclature": "Plastic details for IPС Cable Black 4 pcs kit",
+        "spec": "Plastic details for IPС Cable Black 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86601": {
+    "productCode": "86601",
+    "specCode": "86601",
+    "productName": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084576",
+        "nomenclature": "Ajax BulletCam (8 Mp/2.8mm) white відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/2.8mm) white відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170921",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156940",
+        "nomenclature": "[Package]_BC_CE_FCC_white_v4",
+        "spec": "[Package]_BC_CE_FCC_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144402",
+        "nomenclature": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "spec": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152447",
+        "nomenclature": "Plastic details for IPС Cable White 4 pcs kit",
+        "spec": "Plastic details for IPС Cable White 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086601": {
+    "productCode": "86601",
+    "specCode": "86601",
+    "productName": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084576",
+        "nomenclature": "Ajax BulletCam (8 Mp/2.8mm) white відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/2.8mm) white відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170921",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam white)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156940",
+        "nomenclature": "[Package]_BC_CE_FCC_white_v4",
+        "spec": "[Package]_BC_CE_FCC_white_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144402",
+        "nomenclature": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "spec": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152447",
+        "nomenclature": "Plastic details for IPС Cable White 4 pcs kit",
+        "spec": "Plastic details for IPС Cable White 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "86599": {
+    "productCode": "86599",
+    "specCode": "86599",
+    "productName": "Ajax BulletCam (8 Mp/2.8 mm) ASP black відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084575",
+        "nomenclature": "Ajax BulletCam (8 Mp/2.8 mm) black відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/2.8 mm) black відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170920",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156939",
+        "nomenclature": "[Package]_BC_CE_FCC_black_v4",
+        "spec": "[Package]_BC_CE_FCC_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144402",
+        "nomenclature": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "spec": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152457",
+        "nomenclature": "Plastic details for IPС Cable Black 4 pcs kit",
+        "spec": "Plastic details for IPС Cable Black 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
+  "000086599": {
+    "productCode": "86599",
+    "specCode": "86599",
+    "productName": "Ajax BulletCam (8 Mp/2.8 mm) ASP black відеокамера спостереження (Vietnam)",
+    "stage": "PKG",
+    "process": "PKG",
+    "materials": [
+      {
+        "materialCode": "000084575",
+        "nomenclature": "Ajax BulletCam (8 Mp/2.8 mm) black відеокамера спостереження (напівфабрикат)",
+        "spec": "Ajax BulletCam (8 Mp/2.8 mm) black відеокамера спостереження (напівфабрикат)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000170920",
+        "nomenclature": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "spec": "Ajax, Монтажний комплект (BulletCam Vietnam black)",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111236",
+        "nomenclature": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "spec": "Screw_AntiDrop7985_M3x10_stainless_PH1",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000175602",
+        "nomenclature": "BulletCam mounting template_2",
+        "spec": "BulletCam mounting template_2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088829",
+        "nomenclature": "Рackage_liner_1_BulletCam_v2",
+        "spec": "Рackage_liner_1_BulletCam_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000088830",
+        "nomenclature": "Рackage_liner_2_BulletCam_v3",
+        "spec": "Рackage_liner_2_BulletCam_v3",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000082553",
+        "nomenclature": "CPE Package 310x124",
+        "spec": "CPE Package 310x124",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000156939",
+        "nomenclature": "[Package]_BC_CE_FCC_black_v4",
+        "spec": "[Package]_BC_CE_FCC_black_v4",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000144402",
+        "nomenclature": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "spec": "[Sticker for Package]_8Mp/2.8mm_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000124405",
+        "nomenclature": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "spec": "[Manual]_BC_CE_FCC_GPSR_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000152457",
+        "nomenclature": "Plastic details for IPС Cable Black 4 pcs kit",
+        "spec": "Plastic details for IPС Cable Black 4 pcs kit",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000113613",
+        "nomenclature": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "spec": "[Sticker]_BulletCam_114*90mm_print_v2",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000111106",
+        "nomenclature": "CMB_film_GlassFilm_AJ_clear_v1",
+        "spec": "CMB_film_GlassFilm_AJ_clear_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000083743",
+        "nomenclature": "Screw M3x5 DIN967",
+        "spec": "Screw M3x5 DIN967",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      },
+      {
+        "materialCode": "000120942",
+        "nomenclature": "CMB_rubber_SDCoverNoose_black_v1",
+        "spec": "CMB_rubber_SDCoverNoose_black_v1",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "PKG",
+        "stage": "PKG"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
