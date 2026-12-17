@@ -374057,6 +374057,78 @@
       }
     ]
   },
+  "81911": {
+    "productCode": "81911",
+    "specCode": "81911",
+    "productName": "Ajax, SS.005.MBR.001v2_[8ХХ]_AFM_H11_DIP",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000203452",
+        "nomenclature": "Ajax, SS.005.MBR.001v2_[8XX]_AFM_H11_плата з компонентами",
+        "spec": "Ajax, SS.005.MBR.001v2_[8XX]_AFM_H11_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000021816",
+        "nomenclature": "22uF 20% 100V 8x11.5 PKRM-100V220MF115 Koshin Electrolytic Capacitors",
+        "spec": "22uF 20% 100V 8x11.5 PKRM-100V220MF115 Koshin Electrolytic Capacitors",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000094621",
+        "nomenclature": "Inductor RB1010153JLA",
+        "spec": "Inductor RB1010153JLA",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000081911": {
+    "productCode": "81911",
+    "specCode": "81911",
+    "productName": "Ajax, SS.005.MBR.001v2_[8ХХ]_AFM_H11_DIP",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000203452",
+        "nomenclature": "Ajax, SS.005.MBR.001v2_[8XX]_AFM_H11_плата з компонентами",
+        "spec": "Ajax, SS.005.MBR.001v2_[8XX]_AFM_H11_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000021816",
+        "nomenclature": "22uF 20% 100V 8x11.5 PKRM-100V220MF115 Koshin Electrolytic Capacitors",
+        "spec": "22uF 20% 100V 8x11.5 PKRM-100V220MF115 Koshin Electrolytic Capacitors",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000094621",
+        "nomenclature": "Inductor RB1010153JLA",
+        "spec": "Inductor RB1010153JLA",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
