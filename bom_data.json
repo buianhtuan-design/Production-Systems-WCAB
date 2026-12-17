@@ -291621,8 +291621,8 @@
         "spec": "TY-6073 Lens with IR-CUT Y13-0735-D Toyo",
         "quantity": 1.0,
         "category": "Material",
-        "process": "OPTICS ASM",
-        "stage": "OPTICS ASM"
+        "process": "DIP",
+        "stage": "DIP"
       },
       {
         "materialCode": "000095105",
@@ -291657,8 +291657,8 @@
         "spec": "TY-6073 Lens with IR-CUT Y13-0735-D Toyo",
         "quantity": 1.0,
         "category": "Material",
-        "process": "OPTICS ASM",
-        "stage": "OPTICS ASM"
+        "process": "DIP",
+        "stage": "DIP"
       },
       {
         "materialCode": "000095105",
@@ -314211,8 +314211,8 @@
         "spec": "KLS1-XL1-2.00-03-S  Horizontal SMT Wafer Pitch 2.00mm, straight",
         "quantity": 1.0,
         "category": "Material",
-        "process": "DIP. Selectiv",
-        "stage": "DIP. Selectiv"
+        "process": "DIP",
+        "stage": "DIP"
       },
       {
         "materialCode": "000029496",
@@ -314229,8 +314229,8 @@
         "spec": "KLS1-208B-4.3-1-08-S (PBS2-8) Female Header Connector, PIN:8 , 2.0mm Pitch, Straight, Through hole mount, 2.5mm lenght",
         "quantity": 2.0,
         "category": "Material",
-        "process": "DIP. Selectiv",
-        "stage": "DIP. Selectiv"
+        "process": "DIP",
+        "stage": "DIP"
       }
     ]
   },
@@ -314274,8 +314274,8 @@
         "spec": "KLS1-XL1-2.00-03-S  Horizontal SMT Wafer Pitch 2.00mm, straight",
         "quantity": 1.0,
         "category": "Material",
-        "process": "DIP. Selectiv",
-        "stage": "DIP. Selectiv"
+        "process": "DIP",
+        "stage": "DIP"
       },
       {
         "materialCode": "000029496",
@@ -314292,8 +314292,8 @@
         "spec": "KLS1-208B-4.3-1-08-S (PBS2-8) Female Header Connector, PIN:8 , 2.0mm Pitch, Straight, Through hole mount, 2.5mm lenght",
         "quantity": 2.0,
         "category": "Material",
-        "process": "DIP. Selectiv",
-        "stage": "DIP. Selectiv"
+        "process": "DIP",
+        "stage": "DIP"
       }
     ]
   },

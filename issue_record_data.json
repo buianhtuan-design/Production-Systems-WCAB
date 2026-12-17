@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-17 15:17:09",
-  "version": 20261217151709,
-  "totalItems": 561,
+  "timestamp": "2026-12-17 15:56:41",
+  "version": 20261217155641,
+  "totalItems": 562,
   "items": [
     {
       "id": "9c12697c",
@@ -16272,6 +16272,35 @@
       "dateOnly": "12/17/2026",
       "deptScope": "SFPD",
       "stageGroup": "HARD TEST"
+    },
+    {
+      "id": "4208e1c6",
+      "date": "12/17/2026 15:33:58",
+      "shift": "Shift A",
+      "workcell": "Workcell B",
+      "location": "ASSEMBLY",
+      "product": "MotionProtect",
+      "priority": "Critial - Quan trọng",
+      "category": "Quality - Chất lượng",
+      "fourM": "Man - Con Người",
+      "issueName": "Không bóc tem vàng trên cảm biến",
+      "description": "op kgong tuân thủ theo SOP , bỏ qua thao tác bóc tem vàng trên cảm biến khi lắp ráp",
+      "impact": "Cảm biến không hoạt động",
+      "impactDate": "12/17/2026",
+      "reporter": "nguyen.thi.huong@ajax.systems",
+      "department": "Production",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W51",
+      "dateOnly": "12/17/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
     }
   ]
 }
