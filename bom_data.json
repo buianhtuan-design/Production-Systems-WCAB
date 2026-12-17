@@ -374201,6 +374201,204 @@
       }
     ]
   },
+  "85183": {
+    "productCode": "85183",
+    "specCode": "85183",
+    "productName": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000077495",
+        "nomenclature": "Ajax, CMB.001.SDS.001v1_DIP",
+        "spec": "Ajax, CMB.001.SDS.001v1_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000193899",
+        "nomenclature": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_плата з компонентами",
+        "spec": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000110687",
+        "nomenclature": "Battery (rechargeable battery) ML621-TZ1 Li 3V 5.8 mAh",
+        "spec": "Battery (rechargeable battery) ML621-TZ1 Li 3V 5.8 mAh",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000085183": {
+    "productCode": "85183",
+    "specCode": "85183",
+    "productName": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_DIP (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000077495",
+        "nomenclature": "Ajax, CMB.001.SDS.001v1_DIP",
+        "spec": "Ajax, CMB.001.SDS.001v1_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000193899",
+        "nomenclature": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_плата з компонентами",
+        "spec": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_плата з компонентами",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000110687",
+        "nomenclature": "Battery (rechargeable battery) ML621-TZ1 Li 3V 5.8 mAh",
+        "spec": "Battery (rechargeable battery) ML621-TZ1 Li 3V 5.8 mAh",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "86112": {
+    "productCode": "86112",
+    "specCode": "86112",
+    "productName": "Ajax, CMB.001.MBR.001v11_(8 Mp/4 mm)_DIP2 (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000193902",
+        "nomenclature": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_DIP",
+        "spec": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000107093",
+        "nomenclature": "Lens YT0W4E11-8MP+H238+IR0146",
+        "spec": "Lens YT0W4E11-8MP+H238+IR0146",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "000086112": {
+    "productCode": "86112",
+    "specCode": "86112",
+    "productName": "Ajax, CMB.001.MBR.001v11_(8 Mp/4 mm)_DIP2 (Vietnam)",
+    "stage": "DIP",
+    "process": "DIP",
+    "materials": [
+      {
+        "materialCode": "000193902",
+        "nomenclature": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_DIP",
+        "spec": "Ajax, CMB.001.MBR.001v11_[C5-33Q_MASS_DA262]_DIP",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000007339",
+        "nomenclature": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "spec": "Self-tapping screw M2*6 nickel-plated SUS304",
+        "quantity": 2.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      },
+      {
+        "materialCode": "000107093",
+        "nomenclature": "Lens YT0W4E11-8MP+H238+IR0146",
+        "spec": "Lens YT0W4E11-8MP+H238+IR0146",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "DIP",
+        "stage": "DIP"
+      }
+    ]
+  },
+  "86110": {
+    "productCode": "86110",
+    "specCode": "86110",
+    "productName": "Ajax, CMB.001.MBR.001v11_8 Mp/2.8 mm_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000191788",
+        "nomenclature": "Ajax, CMB.001.MBR.001v11_(8 Mp/2.8 mm)_DIP2",
+        "spec": "Ajax, CMB.001.MBR.001v11_(8 Mp/2.8 mm)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000120961",
+        "nomenclature": "[Sticker][4b]_BC_[8Mp/2.8mm]_CE_FCC_QR_black_v5",
+        "spec": "[Sticker][4b]_BC_[8Mp/2.8mm]_CE_FCC_QR_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
+  "000086110": {
+    "productCode": "86110",
+    "specCode": "86110",
+    "productName": "Ajax, CMB.001.MBR.001v11_8 Mp/2.8 mm_black_HRD (Vietnam)",
+    "stage": "HARD TEST",
+    "process": "HARD TEST",
+    "materials": [
+      {
+        "materialCode": "000191788",
+        "nomenclature": "Ajax, CMB.001.MBR.001v11_(8 Mp/2.8 mm)_DIP2",
+        "spec": "Ajax, CMB.001.MBR.001v11_(8 Mp/2.8 mm)_DIP2",
+        "quantity": 1.0,
+        "category": "SFG",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      },
+      {
+        "materialCode": "000120961",
+        "nomenclature": "[Sticker][4b]_BC_[8Mp/2.8mm]_CE_FCC_QR_black_v5",
+        "spec": "[Sticker][4b]_BC_[8Mp/2.8mm]_CE_FCC_QR_black_v5",
+        "quantity": 1.0,
+        "category": "Material",
+        "process": "HARD TEST",
+        "stage": "HARD TEST"
+      }
+    ]
+  },
   "63399": {
     "productCode": "63399",
     "specCode": "63399",
