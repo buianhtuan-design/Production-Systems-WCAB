@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-18 03:39:22",
+      "archivedAt": "2026-12-18 07:58:04",
       "totalItems": 254,
       "totalPlan": 404967.0,
-      "totalSheetFact": 282037.0,
+      "totalSheetFact": 292387.0,
       "qtyAllDevice": 254,
-      "qtyDoneDevice": 138,
-      "qtyNotDoneDevice": 116,
-      "clipAllPlant": "54.3%",
+      "qtyDoneDevice": 141,
+      "qtyNotDoneDevice": 113,
+      "clipAllPlant": "55.5%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6159,7 +6159,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
           "plan": 1398.0,
-          "sheetFact": 1386.0,
+          "sheetFact": 1388.0,
           "done": 1,
           "isDone": true
         },
@@ -6209,7 +6209,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 18221.0,
-          "sheetFact": 12885.0,
+          "sheetFact": 13956.0,
           "done": 0,
           "isDone": false
         },
@@ -6249,7 +6249,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 14087.0,
-          "sheetFact": 6564.0,
+          "sheetFact": 7274.0,
           "done": 0,
           "isDone": false
         },
@@ -6419,7 +6419,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (8EU) ASP white брелок",
           "plan": 12065.0,
-          "sheetFact": 0.0,
+          "sheetFact": 2186.0,
           "done": 0,
           "isDone": false
         },
@@ -7129,9 +7129,9 @@
           "agg": "DualCurtain Outdoor",
           "device": "Ajax DualCurtain Outdoor (8EU) ASP white датчик руху",
           "plan": 6434.0,
-          "sheetFact": 5592.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 5867.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -7259,7 +7259,7 @@
           "agg": "",
           "device": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 3196.0,
-          "sheetFact": 2961.0,
+          "sheetFact": 3059.0,
           "done": 1,
           "isDone": true
         },
@@ -7329,7 +7329,7 @@
           "agg": "",
           "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
           "plan": 40644.0,
-          "sheetFact": 39645.0,
+          "sheetFact": 39930.0,
           "done": 1,
           "isDone": true
         },
@@ -7479,7 +7479,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
           "plan": 9274.0,
-          "sheetFact": 1686.0,
+          "sheetFact": 2181.0,
           "done": 0,
           "isDone": false
         },
@@ -7649,9 +7649,9 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
           "plan": 10619.0,
-          "sheetFact": 7589.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 10373.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -7709,7 +7709,7 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (8MA) white датчик відкриття",
           "plan": 720.0,
-          "sheetFact": 0.0,
+          "sheetFact": 441.0,
           "done": 0,
           "isDone": false
         },
@@ -7779,7 +7779,7 @@
           "agg": "HomeSiren",
           "device": "Ajax HomeSiren (8EU) ASP black сирена",
           "plan": 4573.0,
-          "sheetFact": 3854.0,
+          "sheetFact": 3964.0,
           "done": 0,
           "isDone": false
         },
@@ -7849,7 +7849,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 13725.0,
+          "sheetFact": 15170.0,
           "done": 0,
           "isDone": false
         },
@@ -7879,9 +7879,9 @@
           "agg": "",
           "device": "Ajax StreetSiren (9AU) AR WL Prosegur white вулична сирена",
           "plan": 6.0,
-          "sheetFact": 2.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 6.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -8009,7 +8009,7 @@
           "agg": "BulletCam",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 893.0,
-          "sheetFact": 266.0,
+          "sheetFact": 288.0,
           "done": 0,
           "isDone": false
         },
@@ -8019,7 +8019,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2784.0,
-          "sheetFact": 2013.0,
+          "sheetFact": 2113.0,
           "done": 0,
           "isDone": false
         },
@@ -8029,7 +8029,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 318.0,
-          "sheetFact": 17.0,
+          "sheetFact": 21.0,
           "done": 0,
           "isDone": false
         },
@@ -8039,7 +8039,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 302.0,
-          "sheetFact": 116.0,
+          "sheetFact": 128.0,
           "done": 0,
           "isDone": false
         },
@@ -8049,7 +8049,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 52.0,
-          "sheetFact": 6.0,
+          "sheetFact": 11.0,
           "done": 0,
           "isDone": false
         },
@@ -8059,7 +8059,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 1276.0,
-          "sheetFact": 35.0,
+          "sheetFact": 82.0,
           "done": 0,
           "isDone": false
         },
@@ -8069,7 +8069,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 78.0,
-          "sheetFact": 10.0,
+          "sheetFact": 18.0,
           "done": 0,
           "isDone": false
         },
@@ -8079,7 +8079,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 102.0,
-          "sheetFact": 34.0,
+          "sheetFact": 36.0,
           "done": 0,
           "isDone": false
         },
@@ -8089,7 +8089,7 @@
           "agg": "TurretCam",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 869.0,
-          "sheetFact": 821.0,
+          "sheetFact": 829.0,
           "done": 1,
           "isDone": true
         },
@@ -8099,7 +8099,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 4605.0,
-          "sheetFact": 3308.0,
+          "sheetFact": 3358.0,
           "done": 0,
           "isDone": false
         },
@@ -8109,7 +8109,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 135.0,
-          "sheetFact": 123.0,
+          "sheetFact": 132.0,
           "done": 1,
           "isDone": true
         },
@@ -8129,7 +8129,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 1845.0,
-          "sheetFact": 1593.0,
+          "sheetFact": 1644.0,
           "done": 0,
           "isDone": false
         },
@@ -8139,7 +8139,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2624.0,
-          "sheetFact": 1789.0,
+          "sheetFact": 1818.0,
           "done": 0,
           "isDone": false
         },
@@ -8149,7 +8149,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 237.0,
-          "sheetFact": 56.0,
+          "sheetFact": 110.0,
           "done": 0,
           "isDone": false
         },
@@ -8159,7 +8159,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 352.0,
-          "sheetFact": 81.0,
+          "sheetFact": 124.0,
           "done": 0,
           "isDone": false
         },
@@ -8701,7 +8701,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
           "plan": 1398.0,
-          "sheetFact": 1386.0,
+          "sheetFact": 1388.0,
           "done": 1,
           "isDone": true
         },
@@ -8751,7 +8751,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 18221.0,
-          "sheetFact": 12885.0,
+          "sheetFact": 13956.0,
           "done": 0,
           "isDone": false
         },
@@ -8791,7 +8791,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 14087.0,
-          "sheetFact": 6564.0,
+          "sheetFact": 7274.0,
           "done": 0,
           "isDone": false
         },
@@ -8961,7 +8961,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (8EU) ASP white брелок",
           "plan": 12065.0,
-          "sheetFact": 0.0,
+          "sheetFact": 2186.0,
           "done": 0,
           "isDone": false
         },
@@ -9671,9 +9671,9 @@
           "agg": "DualCurtain Outdoor",
           "device": "Ajax DualCurtain Outdoor (8EU) ASP white датчик руху",
           "plan": 6434.0,
-          "sheetFact": 5592.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 5867.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax DualCurtain Outdoor (8EU) WL Standard ASP white датчик руху": {
           "category": "",
@@ -9801,7 +9801,7 @@
           "agg": "",
           "device": "Ajax MotionCam Outdoor (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 3196.0,
-          "sheetFact": 2961.0,
+          "sheetFact": 3059.0,
           "done": 1,
           "isDone": true
         },
@@ -9871,7 +9871,7 @@
           "agg": "",
           "device": "Ajax MotionProtect (8EU) ASP white датчик руху",
           "plan": 40644.0,
-          "sheetFact": 39645.0,
+          "sheetFact": 39930.0,
           "done": 1,
           "isDone": true
         },
@@ -10021,7 +10021,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
           "plan": 9274.0,
-          "sheetFact": 1686.0,
+          "sheetFact": 2181.0,
           "done": 0,
           "isDone": false
         },
@@ -10191,9 +10191,9 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
           "plan": 10619.0,
-          "sheetFact": 7589.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 10373.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax DoorProtect Plus (8EU) WL Standard ASP black датчик відкриття": {
           "category": "",
@@ -10251,7 +10251,7 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (8MA) white датчик відкриття",
           "plan": 720.0,
-          "sheetFact": 0.0,
+          "sheetFact": 441.0,
           "done": 0,
           "isDone": false
         },
@@ -10321,7 +10321,7 @@
           "agg": "HomeSiren",
           "device": "Ajax HomeSiren (8EU) ASP black сирена",
           "plan": 4573.0,
-          "sheetFact": 3854.0,
+          "sheetFact": 3964.0,
           "done": 0,
           "isDone": false
         },
@@ -10391,7 +10391,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 13725.0,
+          "sheetFact": 15170.0,
           "done": 0,
           "isDone": false
         },
@@ -10421,9 +10421,9 @@
           "agg": "",
           "device": "Ajax StreetSiren (9AU) AR WL Prosegur white вулична сирена",
           "plan": 6.0,
-          "sheetFact": 2.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 6.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax StreetSiren (9AU) BR white вулична сирена": {
           "category": "",
@@ -10551,7 +10551,7 @@
           "agg": "BulletCam",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 893.0,
-          "sheetFact": 266.0,
+          "sheetFact": 288.0,
           "done": 0,
           "isDone": false
         },
@@ -10561,7 +10561,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2784.0,
-          "sheetFact": 2013.0,
+          "sheetFact": 2113.0,
           "done": 0,
           "isDone": false
         },
@@ -10571,7 +10571,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 318.0,
-          "sheetFact": 17.0,
+          "sheetFact": 21.0,
           "done": 0,
           "isDone": false
         },
@@ -10581,7 +10581,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 302.0,
-          "sheetFact": 116.0,
+          "sheetFact": 128.0,
           "done": 0,
           "isDone": false
         },
@@ -10591,7 +10591,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 52.0,
-          "sheetFact": 6.0,
+          "sheetFact": 11.0,
           "done": 0,
           "isDone": false
         },
@@ -10601,7 +10601,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 1276.0,
-          "sheetFact": 35.0,
+          "sheetFact": 82.0,
           "done": 0,
           "isDone": false
         },
@@ -10611,7 +10611,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 78.0,
-          "sheetFact": 10.0,
+          "sheetFact": 18.0,
           "done": 0,
           "isDone": false
         },
@@ -10621,7 +10621,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 102.0,
-          "sheetFact": 34.0,
+          "sheetFact": 36.0,
           "done": 0,
           "isDone": false
         },
@@ -10631,7 +10631,7 @@
           "agg": "TurretCam",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 869.0,
-          "sheetFact": 821.0,
+          "sheetFact": 829.0,
           "done": 1,
           "isDone": true
         },
@@ -10641,7 +10641,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 4605.0,
-          "sheetFact": 3308.0,
+          "sheetFact": 3358.0,
           "done": 0,
           "isDone": false
         },
@@ -10651,7 +10651,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 135.0,
-          "sheetFact": 123.0,
+          "sheetFact": 132.0,
           "done": 1,
           "isDone": true
         },
@@ -10671,7 +10671,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 1845.0,
-          "sheetFact": 1593.0,
+          "sheetFact": 1644.0,
           "done": 0,
           "isDone": false
         },
@@ -10681,7 +10681,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2624.0,
-          "sheetFact": 1789.0,
+          "sheetFact": 1818.0,
           "done": 0,
           "isDone": false
         },
@@ -10691,7 +10691,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 237.0,
-          "sheetFact": 56.0,
+          "sheetFact": 110.0,
           "done": 0,
           "isDone": false
         },
@@ -10701,7 +10701,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 352.0,
-          "sheetFact": 81.0,
+          "sheetFact": 124.0,
           "done": 0,
           "isDone": false
         },
