@@ -856,7 +856,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
       "plan": 7628.0,
-      "sheetFact": 4161.0,
+      "sheetFact": 4526.0,
       "done": 0,
       "isDone": false
     },
@@ -876,9 +876,9 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) white plug type G охоронна централь",
       "plan": 280.0,
-      "sheetFact": 195.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 280.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -1026,7 +1026,7 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
       "plan": 280.0,
-      "sheetFact": 275.0,
+      "sheetFact": 279.0,
       "done": 1,
       "isDone": true
     },
@@ -1056,9 +1056,9 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (9AU/AUX) white охоронна централь",
       "plan": 287.0,
-      "sheetFact": 255.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 273.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -3388,7 +3388,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
       "plan": 7628.0,
-      "sheetFact": 4161.0,
+      "sheetFact": 4526.0,
       "done": 0,
       "isDone": false
     },
@@ -3408,9 +3408,9 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) white plug type G охоронна централь",
       "plan": 280.0,
-      "sheetFact": 195.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 280.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь": {
       "category": "",
@@ -3558,7 +3558,7 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
       "plan": 280.0,
-      "sheetFact": 275.0,
+      "sheetFact": 279.0,
       "done": 1,
       "isDone": true
     },
@@ -3588,9 +3588,9 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (9AU/AUX) white охоронна централь",
       "plan": 287.0,
-      "sheetFact": 255.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 273.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax Hub 2 Plus (9NA/AFA) UPC with SIM black охоронна централь": {
       "category": "",
@@ -5065,15 +5065,15 @@
   },
   "totalItems": 253,
   "qtyAllDevice": 253,
-  "qtyDoneDevice": 150,
-  "qtyNotDoneDevice": 103,
-  "clipAllPlant": "59.3%",
-  "clipAllPlantPct": 59.3,
+  "qtyDoneDevice": 152,
+  "qtyNotDoneDevice": 101,
+  "clipAllPlant": "60.1%",
+  "clipAllPlantPct": 60.1,
   "totalPlan": 404667.0,
-  "totalSheetFact": 303797.0,
+  "totalSheetFact": 304269.0,
   "hasPlanCount": 225,
-  "gt90Count": 150,
-  "lt90Count": 103,
+  "gt90Count": 152,
+  "lt90Count": 101,
   "history": {
     "months": [
       "2026-10",
@@ -10740,14 +10740,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-18 18:00:03",
+        "archivedAt": "2026-12-18 20:39:19",
         "totalItems": 253,
         "totalPlan": 404667.0,
-        "totalSheetFact": 303797.0,
+        "totalSheetFact": 304269.0,
         "qtyAllDevice": 253,
-        "qtyDoneDevice": 150,
-        "qtyNotDoneDevice": 103,
-        "clipAllPlant": "59.3%",
+        "qtyDoneDevice": 152,
+        "qtyNotDoneDevice": 101,
+        "clipAllPlant": "60.1%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -11605,7 +11605,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
             "plan": 7628.0,
-            "sheetFact": 4161.0,
+            "sheetFact": 4526.0,
             "done": 0,
             "isDone": false
           },
@@ -11625,9 +11625,9 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) white plug type G охоронна централь",
             "plan": 280.0,
-            "sheetFact": 195.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 280.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -11775,7 +11775,7 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
             "plan": 280.0,
-            "sheetFact": 275.0,
+            "sheetFact": 279.0,
             "done": 1,
             "isDone": true
           },
@@ -11805,9 +11805,9 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (9AU/AUX) white охоронна централь",
             "plan": 287.0,
-            "sheetFact": 255.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 273.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -14137,7 +14137,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
             "plan": 7628.0,
-            "sheetFact": 4161.0,
+            "sheetFact": 4526.0,
             "done": 0,
             "isDone": false
           },
@@ -14157,9 +14157,9 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) white plug type G охоронна централь",
             "plan": 280.0,
-            "sheetFact": 195.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 280.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь": {
             "category": "",
@@ -14307,7 +14307,7 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (8MA/ECG) white охоронна централь",
             "plan": 280.0,
-            "sheetFact": 275.0,
+            "sheetFact": 279.0,
             "done": 1,
             "isDone": true
           },
@@ -14337,9 +14337,9 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (9AU/AUX) white охоронна централь",
             "plan": 287.0,
-            "sheetFact": 255.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 273.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax Hub 2 Plus (9NA/AFA) UPC with SIM black охоронна централь": {
             "category": "",
