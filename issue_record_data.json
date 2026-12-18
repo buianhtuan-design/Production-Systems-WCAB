@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-18 17:56:23",
-  "version": 20261218175623,
+  "timestamp": "2026-12-18 18:00:11",
+  "version": 20261218180011,
   "totalItems": 568,
   "items": [
     {
@@ -16173,12 +16173,12 @@
       "impactDate": "12/16/2026",
       "reporter": "le.thi.kim.hue@ajax.systems",
       "department": "ETD - Kĩ Thuật",
-      "corrective": "Chưa khắc phục được triệt để",
-      "status": "Đang tiến hành",
-      "correctiveOwner": "le.thi.kim.hue@ajax.systems",
-      "correctiveDate": "",
-      "preventive": "Sửa vẫn bị lại",
-      "preventiveStatus": "Đang tiến hành",
+      "corrective": "Lỗi do vấn đề tiếp xúc của kim test đã được cải thiện",
+      "status": "Hoàn thành",
+      "correctiveOwner": "doan.quyet.thang@ajax.systems",
+      "correctiveDate": "12/18/2026",
+      "preventive": "Vệ sinh kim thường xuyên",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
