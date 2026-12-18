@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-18 08:53:40",
-  "version": 20261218085340,
+  "timestamp": "2026-12-18 08:57:31",
+  "version": 20261218085731,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6565,7 +6565,7 @@
         "b3": ">= 95,06",
         "b4": ">= 97,5",
         "b5": ">= 100",
-        "fact": "98.78",
+        "fact": "99.33",
         "bonusLevel": "level 4",
         "adjustedPremium": "74",
         "personAdjustedPremium": "74"
@@ -11563,7 +11563,7 @@
         "b3": ">= 95,06",
         "b4": ">= 97,5",
         "b5": ">= 100",
-        "fact": "99.21",
+        "fact": "99.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "74",
         "personAdjustedPremium": "74"
@@ -12515,7 +12515,7 @@
         "b3": ">= 95,06",
         "b4": ">= 97,5",
         "b5": ">= 100",
-        "fact": "99.49",
+        "fact": "99.76",
         "bonusLevel": "level 4",
         "adjustedPremium": "",
         "personAdjustedPremium": "52"
@@ -12685,7 +12685,7 @@
         "b3": ">= 95,06",
         "b4": ">= 97,5",
         "b5": ">= 100",
-        "fact": "99.49",
+        "fact": "99.76",
         "bonusLevel": "level 4",
         "adjustedPremium": "74",
         "personAdjustedPremium": "74"
@@ -17632,7 +17632,7 @@
         "b3": ">= 95,06",
         "b4": ">= 97,5",
         "b5": ">= 100",
-        "fact": "99.49",
+        "fact": "99.76",
         "bonusLevel": "level 4",
         "adjustedPremium": "",
         "personAdjustedPremium": "55"
@@ -24296,7 +24296,7 @@
         "b3": ">= 95,06",
         "b4": ">= 97,5",
         "b5": ">= 100",
-        "fact": "99.21",
+        "fact": "99.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "",
         "personAdjustedPremium": ""
