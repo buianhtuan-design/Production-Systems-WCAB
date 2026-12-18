@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-18 20:47:35",
-  "version": 20261218204735,
+  "timestamp": "2026-12-18 20:54:00",
+  "version": 20261218205400,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6693,10 +6693,10 @@
         "b3": ">= 93,1",
         "b4": ">= 95,49",
         "b5": ">= 97,88",
-        "fact": "98.08",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "85",
-        "personAdjustedPremium": "85"
+        "fact": "97.11",
+        "bonusLevel": "level 4",
+        "adjustedPremium": "78",
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -6713,7 +6713,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -6730,7 +6730,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -6747,7 +6747,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -6764,7 +6764,7 @@
         "fact": "0.0887",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -11946,7 +11946,7 @@
         "b3": ">= 93,1",
         "b4": ">= 95,49",
         "b5": ">= 97,88",
-        "fact": "97.24",
+        "fact": "97",
         "bonusLevel": "level 4",
         "adjustedPremium": "",
         "personAdjustedPremium": "54"
@@ -18780,10 +18780,10 @@
         "b3": ">= 93,1",
         "b4": ">= 95,49",
         "b5": ">= 97,88",
-        "fact": "98.08",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "85",
-        "personAdjustedPremium": "85"
+        "fact": "97.11",
+        "bonusLevel": "level 4",
+        "adjustedPremium": "78",
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -18800,7 +18800,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -18817,7 +18817,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -18834,7 +18834,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -18851,7 +18851,7 @@
         "fact": "0.0887",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "85"
+        "personAdjustedPremium": "78"
       },
       {
         "department": "Workcell UEA",
@@ -24256,8 +24256,8 @@
         "b5": ">= 98,51",
         "fact": "96.71",
         "bonusLevel": "level 4",
-        "adjustedPremium": "56",
-        "personAdjustedPremium": "56"
+        "adjustedPremium": "54",
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24274,7 +24274,7 @@
         "fact": "55.1",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24291,7 +24291,7 @@
         "fact": "2",
         "bonusLevel": "level 3",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24308,7 +24308,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24325,7 +24325,7 @@
         "fact": "0.0887",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24342,7 +24342,7 @@
         "fact": "91.82",
         "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24359,7 +24359,7 @@
         "fact": "55.1",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24376,7 +24376,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24393,7 +24393,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24410,7 +24410,7 @@
         "fact": "0.0887",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24509,10 +24509,10 @@
         "b3": ">= 93,1",
         "b4": ">= 95,49",
         "b5": ">= 97,88",
-        "fact": "98.08",
-        "bonusLevel": "level 5",
+        "fact": "97.11",
+        "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24529,7 +24529,7 @@
         "fact": "55.1",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24546,7 +24546,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24563,7 +24563,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -24580,7 +24580,7 @@
         "fact": "0.0887",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "56"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "ETD",
