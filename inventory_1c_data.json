@@ -360971,13 +360971,13 @@
   "meta": {
     "updateDate": "18/12/2026",
     "updateDateRaw": "12/18/2026",
-    "updateTime": "10:04:34 PM",
-    "updateTime24": "22:04:34",
-    "updateStamp": "12/18/2026|10:04:34 PM",
-    "displayText": "18/12/2026 • 22:04:34 (10:04:34 PM)",
+    "updateTime": "1:03:34 PM",
+    "updateTime24": "13:03:34",
+    "updateStamp": "12/18/2026|1:03:34 PM",
+    "displayText": "18/12/2026 • 13:03:34 (1:03:34 PM)",
     "totalItems": 4576,
     "totalStock": 174149821.37,
-    "lastSyncedAt": "2026-12-18 13:39:19"
+    "lastSyncedAt": "2026-12-18 13:43:28"
   },
   "byNomen": {
     "[Sticker]_100x150_finger_en_v1": {
@@ -729116,9 +729116,9 @@
   "totalStock": 174149821.37,
   "sheetUpdateDate": "18/12/2026",
   "sheetUpdateDateRaw": "12/18/2026",
-  "sheetUpdateTime": "10:04:34 PM",
-  "sheetUpdateTime24": "22:04:34",
-  "sheetUpdateStamp": "12/18/2026|10:04:34 PM",
-  "sheetUpdateDisplay": "18/12/2026 • 22:04:34 (10:04:34 PM)",
-  "lastUpdated": "2026-12-18 13:39:19"
+  "sheetUpdateTime": "1:03:34 PM",
+  "sheetUpdateTime24": "13:03:34",
+  "sheetUpdateStamp": "12/18/2026|1:03:34 PM",
+  "sheetUpdateDisplay": "18/12/2026 • 13:03:34 (1:03:34 PM)",
+  "lastUpdated": "2026-12-18 13:43:28"
 }
