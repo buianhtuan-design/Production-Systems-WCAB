@@ -722,16 +722,6 @@
     },
     {
       "category": "Intrusion protection",
-      "group": "",
-      "agg": "SolarPanel",
-      "device": "Ajax SolarPanel (5W) ASP white сонячна панель",
-      "plan": 300.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
       "group": "Buttons&Keyfobs",
       "agg": "SpaceControl",
       "device": "Ajax SpaceControl (8EU) ASP black брелок",
@@ -1646,7 +1636,7 @@
       "agg": "MotionProtect",
       "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
       "plan": 2466.0,
-      "sheetFact": 2459.0,
+      "sheetFact": 2460.0,
       "done": 1,
       "isDone": true
     },
@@ -1966,7 +1956,7 @@
       "agg": "DoorProtect Plus",
       "device": "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття",
       "plan": 353.0,
-      "sheetFact": 509.0,
+      "sheetFact": 510.0,
       "done": 1,
       "isDone": true
     },
@@ -1976,7 +1966,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
       "plan": 10619.0,
-      "sheetFact": 10494.0,
+      "sheetFact": 10498.0,
       "done": 1,
       "isDone": true
     },
@@ -2406,7 +2396,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
       "plan": 102.0,
-      "sheetFact": 36.0,
+      "sheetFact": 46.0,
       "done": 0,
       "isDone": false
     },
@@ -2426,7 +2416,7 @@
       "agg": "",
       "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 4605.0,
-      "sheetFact": 3358.0,
+      "sheetFact": 3365.0,
       "done": 0,
       "isDone": false
     },
@@ -2526,9 +2516,9 @@
       "agg": "",
       "device": "Ajax NVR (8ch) (8EU) plug type G black мережевий відеореєстратор",
       "plan": 10.0,
-      "sheetFact": 7.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 11.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -3262,18 +3252,8 @@
       "done": 1,
       "isDone": true
     },
-    "Ajax SolarPanel (5W) ASP white сонячна панель": {
-      "category": "Intrusion protection",
-      "group": "",
-      "agg": "SolarPanel",
-      "device": "Ajax SolarPanel (5W) ASP white сонячна панель",
-      "plan": 300.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
-    },
     "Ajax SpaceControl (8EU) ASP black брелок": {
-      "category": "",
+      "category": "Intrusion protection",
       "group": "Buttons&Keyfobs",
       "agg": "SpaceControl",
       "device": "Ajax SpaceControl (8EU) ASP black брелок",
@@ -4188,7 +4168,7 @@
       "agg": "MotionProtect",
       "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
       "plan": 2466.0,
-      "sheetFact": 2459.0,
+      "sheetFact": 2460.0,
       "done": 1,
       "isDone": true
     },
@@ -4508,7 +4488,7 @@
       "agg": "DoorProtect Plus",
       "device": "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття",
       "plan": 353.0,
-      "sheetFact": 509.0,
+      "sheetFact": 510.0,
       "done": 1,
       "isDone": true
     },
@@ -4518,7 +4498,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
       "plan": 10619.0,
-      "sheetFact": 10494.0,
+      "sheetFact": 10498.0,
       "done": 1,
       "isDone": true
     },
@@ -4948,7 +4928,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
       "plan": 102.0,
-      "sheetFact": 36.0,
+      "sheetFact": 46.0,
       "done": 0,
       "isDone": false
     },
@@ -4968,7 +4948,7 @@
       "agg": "",
       "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 4605.0,
-      "sheetFact": 3358.0,
+      "sheetFact": 3365.0,
       "done": 0,
       "isDone": false
     },
@@ -5068,9 +5048,9 @@
       "agg": "",
       "device": "Ajax NVR (8ch) (8EU) plug type G black мережевий відеореєстратор",
       "plan": 10.0,
-      "sheetFact": 7.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 11.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax NVR (8ch) (9AU) white мережевий відеореєстратор": {
       "category": "",
@@ -5083,17 +5063,17 @@
       "isDone": true
     }
   },
-  "totalItems": 254,
-  "qtyAllDevice": 254,
-  "qtyDoneDevice": 149,
-  "qtyNotDoneDevice": 105,
-  "clipAllPlant": "58.7%",
-  "clipAllPlantPct": 58.7,
-  "totalPlan": 404967.0,
-  "totalSheetFact": 303770.0,
-  "hasPlanCount": 226,
-  "gt90Count": 149,
-  "lt90Count": 105,
+  "totalItems": 253,
+  "qtyAllDevice": 253,
+  "qtyDoneDevice": 150,
+  "qtyNotDoneDevice": 103,
+  "clipAllPlant": "59.3%",
+  "clipAllPlantPct": 59.3,
+  "totalPlan": 404667.0,
+  "totalSheetFact": 303797.0,
+  "hasPlanCount": 225,
+  "gt90Count": 150,
+  "lt90Count": 103,
   "history": {
     "months": [
       "2026-10",
@@ -10760,14 +10740,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-18 17:32:23",
-        "totalItems": 254,
-        "totalPlan": 404967.0,
-        "totalSheetFact": 303770.0,
-        "qtyAllDevice": 254,
-        "qtyDoneDevice": 149,
-        "qtyNotDoneDevice": 105,
-        "clipAllPlant": "58.7%",
+        "archivedAt": "2026-12-18 17:49:09",
+        "totalItems": 253,
+        "totalPlan": 404667.0,
+        "totalSheetFact": 303797.0,
+        "qtyAllDevice": 253,
+        "qtyDoneDevice": 150,
+        "qtyNotDoneDevice": 103,
+        "clipAllPlant": "59.3%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -11491,16 +11471,6 @@
           },
           {
             "category": "Intrusion protection",
-            "group": "",
-            "agg": "SolarPanel",
-            "device": "Ajax SolarPanel (5W) ASP white сонячна панель",
-            "plan": 300.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
             "group": "Buttons&Keyfobs",
             "agg": "SpaceControl",
             "device": "Ajax SpaceControl (8EU) ASP black брелок",
@@ -12415,7 +12385,7 @@
             "agg": "MotionProtect",
             "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
             "plan": 2466.0,
-            "sheetFact": 2459.0,
+            "sheetFact": 2460.0,
             "done": 1,
             "isDone": true
           },
@@ -12735,7 +12705,7 @@
             "agg": "DoorProtect Plus",
             "device": "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття",
             "plan": 353.0,
-            "sheetFact": 509.0,
+            "sheetFact": 510.0,
             "done": 1,
             "isDone": true
           },
@@ -12745,7 +12715,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
             "plan": 10619.0,
-            "sheetFact": 10494.0,
+            "sheetFact": 10498.0,
             "done": 1,
             "isDone": true
           },
@@ -13175,7 +13145,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
             "plan": 102.0,
-            "sheetFact": 36.0,
+            "sheetFact": 46.0,
             "done": 0,
             "isDone": false
           },
@@ -13195,7 +13165,7 @@
             "agg": "",
             "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 4605.0,
-            "sheetFact": 3358.0,
+            "sheetFact": 3365.0,
             "done": 0,
             "isDone": false
           },
@@ -13295,9 +13265,9 @@
             "agg": "",
             "device": "Ajax NVR (8ch) (8EU) plug type G black мережевий відеореєстратор",
             "plan": 10.0,
-            "sheetFact": 7.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 11.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -14031,18 +14001,8 @@
             "done": 1,
             "isDone": true
           },
-          "Ajax SolarPanel (5W) ASP white сонячна панель": {
-            "category": "Intrusion protection",
-            "group": "",
-            "agg": "SolarPanel",
-            "device": "Ajax SolarPanel (5W) ASP white сонячна панель",
-            "plan": 300.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
-          },
           "Ajax SpaceControl (8EU) ASP black брелок": {
-            "category": "",
+            "category": "Intrusion protection",
             "group": "Buttons&Keyfobs",
             "agg": "SpaceControl",
             "device": "Ajax SpaceControl (8EU) ASP black брелок",
@@ -14957,7 +14917,7 @@
             "agg": "MotionProtect",
             "device": "Ajax MotionProtect (8EU) ASP black датчик руху",
             "plan": 2466.0,
-            "sheetFact": 2459.0,
+            "sheetFact": 2460.0,
             "done": 1,
             "isDone": true
           },
@@ -15277,7 +15237,7 @@
             "agg": "DoorProtect Plus",
             "device": "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття",
             "plan": 353.0,
-            "sheetFact": 509.0,
+            "sheetFact": 510.0,
             "done": 1,
             "isDone": true
           },
@@ -15287,7 +15247,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (8EU) ASP white датчик відкриття",
             "plan": 10619.0,
-            "sheetFact": 10494.0,
+            "sheetFact": 10498.0,
             "done": 1,
             "isDone": true
           },
@@ -15717,7 +15677,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/4 mm) ASP white відеокамера спостереження",
             "plan": 102.0,
-            "sheetFact": 36.0,
+            "sheetFact": 46.0,
             "done": 0,
             "isDone": false
           },
@@ -15737,7 +15697,7 @@
             "agg": "",
             "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 4605.0,
-            "sheetFact": 3358.0,
+            "sheetFact": 3365.0,
             "done": 0,
             "isDone": false
           },
@@ -15837,9 +15797,9 @@
             "agg": "",
             "device": "Ajax NVR (8ch) (8EU) plug type G black мережевий відеореєстратор",
             "plan": 10.0,
-            "sheetFact": 7.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 11.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax NVR (8ch) (9AU) white мережевий відеореєстратор": {
             "category": "",
