@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-19 03:44:44",
+      "archivedAt": "2026-12-19 07:02:14",
       "totalItems": 253,
       "totalPlan": 404667.0,
-      "totalSheetFact": 318997.0,
+      "totalSheetFact": 320363.0,
       "qtyAllDevice": 253,
-      "qtyDoneDevice": 156,
-      "qtyNotDoneDevice": 97,
-      "clipAllPlant": "61.7%",
+      "qtyDoneDevice": 157,
+      "qtyNotDoneDevice": 96,
+      "clipAllPlant": "62.1%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6239,7 +6239,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 597.0,
-          "sheetFact": 421.0,
+          "sheetFact": 424.0,
           "done": 0,
           "isDone": false
         },
@@ -6249,7 +6249,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 14087.0,
-          "sheetFact": 7665.0,
+          "sheetFact": 8055.0,
           "done": 0,
           "isDone": false
         },
@@ -6259,9 +6259,9 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 112.0,
-          "sheetFact": 100.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 101.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -7199,7 +7199,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 6187.0,
+          "sheetFact": 6824.0,
           "done": 0,
           "isDone": false
         },
@@ -8049,7 +8049,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 1276.0,
-          "sheetFact": 82.0,
+          "sheetFact": 359.0,
           "done": 0,
           "isDone": false
         },
@@ -8089,7 +8089,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 4605.0,
-          "sheetFact": 3365.0,
+          "sheetFact": 3371.0,
           "done": 0,
           "isDone": false
         },
@@ -8099,7 +8099,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 135.0,
-          "sheetFact": 132.0,
+          "sheetFact": 133.0,
           "done": 1,
           "isDone": true
         },
@@ -8119,7 +8119,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 1845.0,
-          "sheetFact": 1644.0,
+          "sheetFact": 1654.0,
           "done": 0,
           "isDone": false
         },
@@ -8129,7 +8129,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2624.0,
-          "sheetFact": 1818.0,
+          "sheetFact": 1839.0,
           "done": 0,
           "isDone": false
         },
@@ -8149,7 +8149,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 352.0,
-          "sheetFact": 124.0,
+          "sheetFact": 144.0,
           "done": 0,
           "isDone": false
         },
@@ -8771,7 +8771,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 597.0,
-          "sheetFact": 421.0,
+          "sheetFact": 424.0,
           "done": 0,
           "isDone": false
         },
@@ -8781,7 +8781,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 14087.0,
-          "sheetFact": 7665.0,
+          "sheetFact": 8055.0,
           "done": 0,
           "isDone": false
         },
@@ -8791,9 +8791,9 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 112.0,
-          "sheetFact": 100.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 101.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
           "category": "",
@@ -9731,7 +9731,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 6187.0,
+          "sheetFact": 6824.0,
           "done": 0,
           "isDone": false
         },
@@ -10581,7 +10581,7 @@
           "agg": "",
           "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 1276.0,
-          "sheetFact": 82.0,
+          "sheetFact": 359.0,
           "done": 0,
           "isDone": false
         },
@@ -10621,7 +10621,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 4605.0,
-          "sheetFact": 3365.0,
+          "sheetFact": 3371.0,
           "done": 0,
           "isDone": false
         },
@@ -10631,7 +10631,7 @@
           "agg": "",
           "device": "Ajax TurretCam (5 Mp/4 mm) ASP black відеокамера спостереження",
           "plan": 135.0,
-          "sheetFact": 132.0,
+          "sheetFact": 133.0,
           "done": 1,
           "isDone": true
         },
@@ -10651,7 +10651,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 1845.0,
-          "sheetFact": 1644.0,
+          "sheetFact": 1654.0,
           "done": 0,
           "isDone": false
         },
@@ -10661,7 +10661,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2624.0,
-          "sheetFact": 1818.0,
+          "sheetFact": 1839.0,
           "done": 0,
           "isDone": false
         },
@@ -10681,7 +10681,7 @@
           "agg": "",
           "device": "Ajax TurretCam (8 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 352.0,
-          "sheetFact": 124.0,
+          "sheetFact": 144.0,
           "done": 0,
           "isDone": false
         },
