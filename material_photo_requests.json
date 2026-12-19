@@ -28,7 +28,9 @@
         }
       }
     ],
-    "status": "PENDING",
-    "submittedAt": "2026-12-19 17:11:38"
+    "status": "APPROVED",
+    "submittedAt": "2026-12-19 17:11:38",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-19 17:11:38"
   }
 ]

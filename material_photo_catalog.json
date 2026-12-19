@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-19 17:11:38",
+  "items": {
+    "3659": {
+      "normCode": "3659",
+      "code9": "000003659",
+      "nomenclature": "Test Battery",
+      "isSfg": false,
+      "note": "Test",
+      "updatedBy": "KTV Test (Duyệt: Bùi Anh Tuấn (Admin))",
+      "updatedAt": "2026-12-19 17:11:38",
+      "photos": [
+        {
+          "id": "ph_1",
+          "label": "Front",
+          "dataUrl": "data:image/jpeg;base64,/9j/",
+          "sig": {
+            "h": [
+              1
+            ],
+            "ch": [
+              1
+            ],
+            "g": [
+              1
+            ],
+            "e": [
+              1
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
