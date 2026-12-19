@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-19 23:40:02",
+      "archivedAt": "2026-12-19 23:52:43",
       "totalItems": 254,
       "totalPlan": 404667.0,
-      "totalSheetFact": 331733.0,
+      "totalSheetFact": 333127.0,
       "qtyAllDevice": 254,
-      "qtyDoneDevice": 168,
-      "qtyNotDoneDevice": 86,
-      "clipAllPlant": "66.1%",
+      "qtyDoneDevice": 169,
+      "qtyNotDoneDevice": 85,
+      "clipAllPlant": "66.5%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6529,9 +6529,9 @@
           "agg": "Hub 2 4G",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP black охоронна централь",
           "plan": 768.0,
-          "sheetFact": 420.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 749.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -6539,7 +6539,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 4622.0,
+          "sheetFact": 5167.0,
           "done": 0,
           "isDone": false
         },
@@ -6959,7 +6959,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 61.0,
+          "sheetFact": 260.0,
           "done": 0,
           "isDone": false
         },
@@ -7439,7 +7439,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Outdoor (9AU) white датчик руху",
           "plan": 258.0,
-          "sheetFact": 172.0,
+          "sheetFact": 229.0,
           "done": 0,
           "isDone": false
         },
@@ -7459,7 +7459,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Outdoor (9NA) white датчик руху",
           "plan": 617.0,
-          "sheetFact": 601.0,
+          "sheetFact": 616.0,
           "done": 1,
           "isDone": true
         },
@@ -7479,7 +7479,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
           "plan": 9274.0,
-          "sheetFact": 4941.0,
+          "sheetFact": 5161.0,
           "done": 0,
           "isDone": false
         },
@@ -8039,7 +8039,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 302.0,
-          "sheetFact": 128.0,
+          "sheetFact": 157.0,
           "done": 0,
           "isDone": false
         },
@@ -9071,9 +9071,9 @@
           "agg": "Hub 2 4G",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP black охоронна централь",
           "plan": 768.0,
-          "sheetFact": 420.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 749.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь": {
           "category": "",
@@ -9081,7 +9081,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 4622.0,
+          "sheetFact": 5167.0,
           "done": 0,
           "isDone": false
         },
@@ -9501,7 +9501,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 61.0,
+          "sheetFact": 260.0,
           "done": 0,
           "isDone": false
         },
@@ -9981,7 +9981,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Outdoor (9AU) white датчик руху",
           "plan": 258.0,
-          "sheetFact": 172.0,
+          "sheetFact": 229.0,
           "done": 0,
           "isDone": false
         },
@@ -10001,7 +10001,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Outdoor (9NA) white датчик руху",
           "plan": 617.0,
-          "sheetFact": 601.0,
+          "sheetFact": 616.0,
           "done": 1,
           "isDone": true
         },
@@ -10021,7 +10021,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
           "plan": 9274.0,
-          "sheetFact": 4941.0,
+          "sheetFact": 5161.0,
           "done": 0,
           "isDone": false
         },
@@ -10581,7 +10581,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 302.0,
-          "sheetFact": 128.0,
+          "sheetFact": 157.0,
           "done": 0,
           "isDone": false
         },
