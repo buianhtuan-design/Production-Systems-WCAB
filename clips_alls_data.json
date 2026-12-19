@@ -876,9 +876,9 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) black plug type G охоронна централь",
       "plan": 20.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 21.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -1126,9 +1126,9 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (9SA/ECG) TH white охоронна централь",
       "plan": 20.0,
-      "sheetFact": 17.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -1366,7 +1366,7 @@
       "agg": "",
       "device": "Ajax Keypad (8EU) ASP white клавіатура",
       "plan": 6767.0,
-      "sheetFact": 4871.0,
+      "sheetFact": 4960.0,
       "done": 0,
       "isDone": false
     },
@@ -2386,7 +2386,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 1276.0,
-      "sheetFact": 359.0,
+      "sheetFact": 468.0,
       "done": 0,
       "isDone": false
     },
@@ -2396,7 +2396,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
       "plan": 78.0,
-      "sheetFact": 18.0,
+      "sheetFact": 19.0,
       "done": 0,
       "isDone": false
     },
@@ -2466,7 +2466,7 @@
       "agg": "",
       "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 2624.0,
-      "sheetFact": 1839.0,
+      "sheetFact": 1841.0,
       "done": 0,
       "isDone": false
     },
@@ -3418,9 +3418,9 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) black plug type G охоронна централь",
       "plan": 20.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 21.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax Hub 2 4G (8EU/ECG) white plug type G охоронна централь": {
       "category": "",
@@ -3668,9 +3668,9 @@
       "agg": "",
       "device": "Ajax Hub 2 Plus (9SA/ECG) TH white охоронна централь",
       "plan": 20.0,
-      "sheetFact": 17.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax Hub 4G (8EU/UEU) ASP black охоронна централь": {
       "category": "",
@@ -3908,7 +3908,7 @@
       "agg": "",
       "device": "Ajax Keypad (8EU) ASP white клавіатура",
       "plan": 6767.0,
-      "sheetFact": 4871.0,
+      "sheetFact": 4960.0,
       "done": 0,
       "isDone": false
     },
@@ -4928,7 +4928,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 1276.0,
-      "sheetFact": 359.0,
+      "sheetFact": 468.0,
       "done": 0,
       "isDone": false
     },
@@ -4938,7 +4938,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
       "plan": 78.0,
-      "sheetFact": 18.0,
+      "sheetFact": 19.0,
       "done": 0,
       "isDone": false
     },
@@ -5008,7 +5008,7 @@
       "agg": "",
       "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 2624.0,
-      "sheetFact": 1839.0,
+      "sheetFact": 1841.0,
       "done": 0,
       "isDone": false
     },
@@ -5085,15 +5085,15 @@
   },
   "totalItems": 254,
   "qtyAllDevice": 254,
-  "qtyDoneDevice": 166,
-  "qtyNotDoneDevice": 88,
-  "clipAllPlant": "65.4%",
-  "clipAllPlantPct": 65.4,
+  "qtyDoneDevice": 168,
+  "qtyNotDoneDevice": 86,
+  "clipAllPlant": "66.1%",
+  "clipAllPlantPct": 66.1,
   "totalPlan": 404667.0,
-  "totalSheetFact": 331508.0,
+  "totalSheetFact": 331733.0,
   "hasPlanCount": 225,
-  "gt90Count": 166,
-  "lt90Count": 88,
+  "gt90Count": 168,
+  "lt90Count": 86,
   "history": {
     "months": [
       "2026-10",
@@ -10760,14 +10760,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-19 18:46:56",
+        "archivedAt": "2026-12-19 21:33:51",
         "totalItems": 254,
         "totalPlan": 404667.0,
-        "totalSheetFact": 331508.0,
+        "totalSheetFact": 331733.0,
         "qtyAllDevice": 254,
-        "qtyDoneDevice": 166,
-        "qtyNotDoneDevice": 88,
-        "clipAllPlant": "65.4%",
+        "qtyDoneDevice": 168,
+        "qtyNotDoneDevice": 86,
+        "clipAllPlant": "66.1%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -11645,9 +11645,9 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) black plug type G охоронна централь",
             "plan": 20.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 21.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -11895,9 +11895,9 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (9SA/ECG) TH white охоронна централь",
             "plan": 20.0,
-            "sheetFact": 17.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -12135,7 +12135,7 @@
             "agg": "",
             "device": "Ajax Keypad (8EU) ASP white клавіатура",
             "plan": 6767.0,
-            "sheetFact": 4871.0,
+            "sheetFact": 4960.0,
             "done": 0,
             "isDone": false
           },
@@ -13155,7 +13155,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 1276.0,
-            "sheetFact": 359.0,
+            "sheetFact": 468.0,
             "done": 0,
             "isDone": false
           },
@@ -13165,7 +13165,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
             "plan": 78.0,
-            "sheetFact": 18.0,
+            "sheetFact": 19.0,
             "done": 0,
             "isDone": false
           },
@@ -13235,7 +13235,7 @@
             "agg": "",
             "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 2624.0,
-            "sheetFact": 1839.0,
+            "sheetFact": 1841.0,
             "done": 0,
             "isDone": false
           },
@@ -14187,9 +14187,9 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) black plug type G охоронна централь",
             "plan": 20.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 21.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax Hub 2 4G (8EU/ECG) white plug type G охоронна централь": {
             "category": "",
@@ -14437,9 +14437,9 @@
             "agg": "",
             "device": "Ajax Hub 2 Plus (9SA/ECG) TH white охоронна централь",
             "plan": 20.0,
-            "sheetFact": 17.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax Hub 4G (8EU/UEU) ASP black охоронна централь": {
             "category": "",
@@ -14677,7 +14677,7 @@
             "agg": "",
             "device": "Ajax Keypad (8EU) ASP white клавіатура",
             "plan": 6767.0,
-            "sheetFact": 4871.0,
+            "sheetFact": 4960.0,
             "done": 0,
             "isDone": false
           },
@@ -15697,7 +15697,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 1276.0,
-            "sheetFact": 359.0,
+            "sheetFact": 468.0,
             "done": 0,
             "isDone": false
           },
@@ -15707,7 +15707,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/4 mm) ASP black відеокамера спостереження",
             "plan": 78.0,
-            "sheetFact": 18.0,
+            "sheetFact": 19.0,
             "done": 0,
             "isDone": false
           },
@@ -15777,7 +15777,7 @@
             "agg": "",
             "device": "Ajax TurretCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 2624.0,
-            "sheetFact": 1839.0,
+            "sheetFact": 1841.0,
             "done": 0,
             "isDone": false
           },
