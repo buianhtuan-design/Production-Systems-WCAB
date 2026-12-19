@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.19.1715",
-  "updatedAt": "2026-12-19 17:15:00",
-  "note": "Bổ sung Mục 3 Tra cứu BOM theo Specification Code, Mục 4 Tra cứu SFG/Material thực tế kèm luồng User gửi ảnh -> Admin phê duyệt lưu tệp lịch sử, tối ưu giao diện Smartphone & cập nhật Hướng Dẫn Sử Dụng"
+  "version": "2026.12.19.1825",
+  "updatedAt": "2026-12-19 18:25:00",
+  "note": "Khắc phục nút Mở Camera Chụp Trực Tiếp (getUserMedia + nút Đổi Camera Trước/Sau + fallback tự động) tách biệt hoàn toàn với nút Chọn Ảnh Từ Thư Viện tại Mục 4 Quản Lý Nguyên Vật Liệu"
 }

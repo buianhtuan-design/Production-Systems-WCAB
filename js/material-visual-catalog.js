@@ -35,6 +35,7 @@
     scanStatusText: '',
     isInspectCamOpen: false,
     inspectCamStream: null,
+    camFacingMode: 'environment', // 'environment' (camera sau) | 'user' (camera trước)
     // Mode 2: Register (gắn ảnh thực tế)
     regQuery: '',
     regSelectedCode: '',
@@ -953,25 +954,25 @@
               Chụp trực tiếp hoặc chọn ảnh vật tư để đối chiếu với <strong>${savedItems.length} mã (${totalSavedPhotos} ảnh mẫu)</strong> (kiêm tự đọc QR).
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
-              <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.85rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; flex: 1 1 140px; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399;">
-                📱 Chụp Camera ĐT
-                <input id="matVisualScanMobileCamInput" type="file" accept="image/*" capture="environment" onchange="window.handleMatVisualScanFile(this)" style="display: none;" />
-              </label>
-              <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.85rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; flex: 1 1 130px; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);">
-                🖼️ Chọn Ảnh Check
+              <button type="button" onclick="window.toggleMatVisualInspectCamera()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex: 1 1 165px; background: ${VisualState.isInspectCamOpen ? 'rgba(239,68,68,0.22)' : 'linear-gradient(135deg, #059669, #10b981)'}; color: ${VisualState.isInspectCamOpen ? '#fca5a5' : '#fff'}; border: 1px solid ${VisualState.isInspectCamOpen ? '#ef4444' : '#34d399'};">
+                ${VisualState.isInspectCamOpen ? '⏹️ Đóng Camera' : '📷 Mở Camera Chụp Nhận Dạng'}
+              </button>
+              <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex: 1 1 155px; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);">
+                🖼️ Chọn Ảnh Từ Thư Viện
                 <input id="matVisualScanFileInput" type="file" accept="image/*" onchange="window.handleMatVisualScanFile(this)" style="display: none;" />
               </label>
-              <button type="button" onclick="window.toggleMatVisualInspectCamera()" style="padding: 0.5rem 0.8rem; min-height: 44px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer; flex: 0 1 auto; background: ${VisualState.isInspectCamOpen ? 'rgba(239,68,68,0.2)' : 'rgba(30,41,59,0.9)'}; color: ${VisualState.isInspectCamOpen ? '#fca5a5' : '#cbd5e1'}; border: 1px solid ${VisualState.isInspectCamOpen ? '#ef4444' : 'rgba(100,116,139,0.5)'};">
-                ${VisualState.isInspectCamOpen ? '⏹️ Tắt Webcam' : '💻 Webcam'}
-              </button>
+              <input id="matVisualScanNativeCamFallback" type="file" accept="image/*" capture="environment" onchange="window.handleMatVisualScanFile(this)" style="display: none;" />
             </div>
 
             ${VisualState.isInspectCamOpen ? `
-              <div style="margin-top: 0.7rem; background: #020617; border: 1px solid rgba(16,185,129,0.5); border-radius: 10px; padding: 0.55rem; text-align: center;">
-                <video id="matVisualInspectVideo" autoplay playsinline muted style="width: 100%; max-height: 230px; border-radius: 8px; background: #000; object-fit: cover;"></video>
-                <div style="margin-top: 0.5rem;">
-                  <button type="button" onclick="window.captureMatVisualInspectFrame()" style="padding: 0.5rem 1.2rem; min-height: 42px; border-radius: 9px; font-size: 0.84rem; font-weight: 900; cursor: pointer; background: #10b981; color: #fff; border: none;">
+              <div style="margin-top: 0.7rem; background: #020617; border: 1.5px solid rgba(16,185,129,0.55); border-radius: 10px; padding: 0.6rem; text-align: center;">
+                <video id="matVisualInspectVideo" autoplay playsinline muted style="width: 100%; max-height: 280px; border-radius: 8px; background: #000; object-fit: cover;"></video>
+                <div style="margin-top: 0.55rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;">
+                  <button type="button" onclick="window.captureMatVisualInspectFrame()" style="padding: 0.52rem 1.2rem; min-height: 44px; border-radius: 9px; font-size: 0.84rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399;">
                     📸 Chụp &amp; Nhận Dạng Ngay
+                  </button>
+                  <button type="button" onclick="window.switchMatVisualCameraFacing('inspect')" style="padding: 0.52rem 0.85rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);">
+                    🔄 Đổi Camera
                   </button>
                 </div>
               </div>
@@ -1117,25 +1118,25 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
-              <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.52rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex: 1 1 160px; background: rgba(16,185,129,0.22); color: #34d399; border: 1px solid rgba(16,185,129,0.55);">
-                📱 Chụp Ảnh Camera ĐT
-                <input id="matVisualRegMobileCamInput" type="file" accept="image/*" capture="environment" onchange="window.handleMatVisualRegFiles(this)" style="display: none;" />
-              </label>
-              <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.52rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex: 1 1 160px; background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.48);">
-                🖼️ Chọn Ảnh Từ Máy
+              <button type="button" onclick="window.toggleMatVisualRegCamera()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.52rem 0.95rem; min-height: 44px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex: 1 1 170px; background: ${VisualState.isRegCamOpen ? 'rgba(239,68,68,0.22)' : 'linear-gradient(135deg, #059669, #10b981)'}; color: ${VisualState.isRegCamOpen ? '#fca5a5' : '#fff'}; border: 1px solid ${VisualState.isRegCamOpen ? '#ef4444' : '#34d399'};">
+                ${VisualState.isRegCamOpen ? '⏹️ Đóng Camera' : '📷 Mở Camera Chụp Ảnh'}
+              </button>
+              <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.52rem 0.95rem; min-height: 44px; border-radius: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex: 1 1 170px; background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.48);">
+                🖼️ Chọn Ảnh Từ Máy / Thư Viện
                 <input id="matVisualRegFileInput" type="file" accept="image/*" multiple onchange="window.handleMatVisualRegFiles(this)" style="display: none;" />
               </label>
-              <button type="button" onclick="window.toggleMatVisualRegCamera()" style="padding: 0.52rem 0.85rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: ${VisualState.isRegCamOpen ? 'rgba(239,68,68,0.2)' : 'rgba(30,41,59,0.9)'}; color: ${VisualState.isRegCamOpen ? '#fca5a5' : '#cbd5e1'}; border: 1px solid ${VisualState.isRegCamOpen ? '#ef4444' : 'rgba(100,116,139,0.5)'};">
-                ${VisualState.isRegCamOpen ? '⏹️ Tắt Webcam' : '💻 Webcam'}
-              </button>
+              <input id="matVisualRegNativeCamFallback" type="file" accept="image/*" capture="environment" onchange="window.handleMatVisualRegFiles(this)" style="display: none;" />
             </div>
 
             ${VisualState.isRegCamOpen ? `
-              <div style="margin-bottom: 0.85rem; background: #020617; border: 1px solid rgba(16,185,129,0.5); border-radius: 10px; padding: 0.6rem; text-align: center; max-width: 440px;">
-                <video id="matVisualRegVideo" autoplay playsinline muted style="width: 100%; max-height: 230px; border-radius: 8px; background: #000; object-fit: cover;"></video>
-                <div style="margin-top: 0.5rem;">
-                  <button type="button" onclick="window.captureMatVisualRegFrame()" style="padding: 0.48rem 1.15rem; min-height: 42px; border-radius: 8px; font-size: 0.82rem; font-weight: 900; cursor: pointer; background: #10b981; color: #fff; border: none;">
+              <div style="margin-bottom: 0.85rem; background: #020617; border: 1.5px solid rgba(16,185,129,0.55); border-radius: 10px; padding: 0.6rem; text-align: center; max-width: 460px;">
+                <video id="matVisualRegVideo" autoplay playsinline muted style="width: 100%; max-height: 280px; border-radius: 8px; background: #000; object-fit: cover;"></video>
+                <div style="margin-top: 0.55rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;">
+                  <button type="button" onclick="window.captureMatVisualRegFrame()" style="padding: 0.5rem 1.15rem; min-height: 44px; border-radius: 8px; font-size: 0.82rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399;">
                     📸 Chụp Thêm Ảnh Này
+                  </button>
+                  <button type="button" onclick="window.switchMatVisualCameraFacing('reg')" style="padding: 0.5rem 0.85rem; min-height: 44px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);">
+                    🔄 Đổi Camera
                   </button>
                 </div>
               </div>
@@ -1544,6 +1545,35 @@
     rerender();
   };
 
+  async function openCameraStreamWithFallback(facingMode) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return null;
+    }
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: facingMode || 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
+      });
+    } catch (e1) {
+      try {
+        return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } catch (e2) {
+        return null;
+      }
+    }
+  }
+
+  window.switchMatVisualCameraFacing = async function (which) {
+    VisualState.camFacingMode = VisualState.camFacingMode === 'environment' ? 'user' : 'environment';
+    if (which === 'reg') {
+      VisualState.isRegCamOpen = false;
+      await window.toggleMatVisualRegCamera();
+    } else {
+      VisualState.isInspectCamOpen = false;
+      await window.toggleMatVisualInspectCamera();
+    }
+  };
+
   window.toggleMatVisualRegCamera = async function () {
     if (VisualState.isRegCamOpen) {
       stopAllVisualCameras();
@@ -1551,22 +1581,25 @@
       return;
     }
     stopAllVisualCameras();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (window.showToast) window.showToast('warning', 'Trình duyệt không hỗ trợ mở Webcam. Hãy dùng nút Chụp Ảnh Camera ĐT hoặc Chọn Ảnh Từ Máy.');
+    const stream = await openCameraStreamWithFallback(VisualState.camFacingMode);
+    if (!stream) {
+      // Fallback sang camera gốc trên thiết bị không hỗ trợ getUserMedia (VD: HTTP LAN trên iOS)
+      const fb = document.getElementById('matVisualRegNativeCamFallback');
+      if (fb) {
+        if (window.showToast) window.showToast('info', '📱 Mở giao diện chụp ảnh thiết bị...');
+        fb.click();
+      } else if (window.showToast) {
+        window.showToast('error', 'Không mở được Camera (kiểm tra quyền Camera của trình duyệt).');
+      }
       return;
     }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-      VisualState.regCamStream = stream;
-      VisualState.isRegCamOpen = true;
-      rerender();
-      setTimeout(() => {
-        const v = document.getElementById('matVisualRegVideo');
-        if (v) { v.srcObject = stream; v.play().catch(() => {}); }
-      }, 60);
-    } catch (e) {
-      if (window.showToast) window.showToast('error', 'Không mở được Webcam (kiểm tra quyền Camera).');
-    }
+    VisualState.regCamStream = stream;
+    VisualState.isRegCamOpen = true;
+    rerender();
+    setTimeout(() => {
+      const v = document.getElementById('matVisualRegVideo');
+      if (v) { v.srcObject = stream; v.play().catch(() => {}); }
+    }, 60);
   };
 
   window.captureMatVisualRegFrame = async function () {
@@ -1762,22 +1795,24 @@
       return;
     }
     stopAllVisualCameras();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      if (window.showToast) window.showToast('warning', 'Trình duyệt không hỗ trợ Webcam. Hãy dùng nút 📱 Chụp Camera ĐT hoặc 🖼️ Chọn Ảnh Check.');
+    const stream = await openCameraStreamWithFallback(VisualState.camFacingMode);
+    if (!stream) {
+      const fb = document.getElementById('matVisualScanNativeCamFallback');
+      if (fb) {
+        if (window.showToast) window.showToast('info', '📱 Mở giao diện chụp ảnh thiết bị...');
+        fb.click();
+      } else if (window.showToast) {
+        window.showToast('error', 'Không mở được Camera (kiểm tra quyền Camera của trình duyệt).');
+      }
       return;
     }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-      VisualState.inspectCamStream = stream;
-      VisualState.isInspectCamOpen = true;
-      rerender();
-      setTimeout(() => {
-        const v = document.getElementById('matVisualInspectVideo');
-        if (v) { v.srcObject = stream; v.play().catch(() => {}); }
-      }, 60);
-    } catch (e) {
-      if (window.showToast) window.showToast('error', 'Không mở được Webcam (kiểm tra quyền Camera).');
-    }
+    VisualState.inspectCamStream = stream;
+    VisualState.isInspectCamOpen = true;
+    rerender();
+    setTimeout(() => {
+      const v = document.getElementById('matVisualInspectVideo');
+      if (v) { v.srcObject = stream; v.play().catch(() => {}); }
+    }, 60);
   };
 
   window.captureMatVisualInspectFrame = async function () {
