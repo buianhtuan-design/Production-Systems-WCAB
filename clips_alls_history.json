@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-19 17:45:22",
+      "archivedAt": "2026-12-19 17:48:58",
       "totalItems": 254,
       "totalPlan": 404667.0,
-      "totalSheetFact": 331014.0,
+      "totalSheetFact": 331508.0,
       "qtyAllDevice": 254,
-      "qtyDoneDevice": 165,
-      "qtyNotDoneDevice": 89,
-      "clipAllPlant": "65.0%",
+      "qtyDoneDevice": 166,
+      "qtyNotDoneDevice": 88,
+      "clipAllPlant": "65.4%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6219,9 +6219,9 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 18221.0,
-          "sheetFact": 16204.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 16680.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -7409,7 +7409,7 @@
           "agg": "MotionProtect Outdoor",
           "device": "Ajax MotionProtect Outdoor (8EU) ASP white датчик руху",
           "plan": 3963.0,
-          "sheetFact": 3910.0,
+          "sheetFact": 3927.0,
           "done": 1,
           "isDone": true
         },
@@ -7419,7 +7419,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Outdoor (8EU) WL Standard ASP white датчик руху",
           "plan": 113.0,
-          "sheetFact": 108.0,
+          "sheetFact": 109.0,
           "done": 1,
           "isDone": true
         },
@@ -8761,9 +8761,9 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 18221.0,
-          "sheetFact": 16204.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 16680.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий": {
           "category": "",
@@ -9951,7 +9951,7 @@
           "agg": "MotionProtect Outdoor",
           "device": "Ajax MotionProtect Outdoor (8EU) ASP white датчик руху",
           "plan": 3963.0,
-          "sheetFact": 3910.0,
+          "sheetFact": 3927.0,
           "done": 1,
           "isDone": true
         },
@@ -9961,7 +9961,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Outdoor (8EU) WL Standard ASP white датчик руху",
           "plan": 113.0,
-          "sheetFact": 108.0,
+          "sheetFact": 109.0,
           "done": 1,
           "isDone": true
         },
