@@ -121,10 +121,10 @@
       tabKey: 'material-mgmt',
       icon: '🧱',
       name: 'Quản Lý Nguyên Vật Liệu',
-      purpose: '1. Tra cứu NVL (Camera QR / Barcode Reader / Nhập nhiều mã) & 2. Đánh Giá Kế Hoạch Sản Xuất (chọn Workcell A/B, chọn nhiều Công đoạn & nhiều Kho, so sánh nhu cầu BOM với tồn 1C; giữ nguyên mục khi nhấn F5).',
-      ktv: '✅ Quét QR / Barcode Reader / Chọn ảnh tra cứu NVL 1C & BOM',
-      planner: '✅ Tra cứu NVL 1C & Đánh giá đủ/thừa/thiếu NVL theo KH SX (WCA/WCB)',
-      viewer: '✅ Tra cứu NVL 1C & xem Đánh giá KH SX theo Workcell / Kho'
+      purpose: '1. Tra cứu NVL (QR/Barcode Reader/Nhiều mã) • 2. Đánh Giá KH SX (WCA/WCB, nhiều CĐ & Kho) • 3. Tra cứu BOM theo Specification Code (Model 1C, Công đoạn, Workcell) • 4. Tra cứu SFG/Material thực tế (User gửi ảnh ➔ Admin phê duyệt vào Tệp Lịch Sử & Scan nhận dạng hình ảnh).',
+      ktv: '✅ Tra NVL, Tra BOM, Scan ảnh thực tế & gửi đề xuất gắn ảnh cho Admin duyệt',
+      planner: '✅ Toàn quyền Tra NVL, Đánh giá KH SX, Tra BOM & Admin phê duyệt tệp lịch sử ảnh',
+      viewer: '✅ Tra NVL, Đánh giá KH SX, Tra BOM & Tra cứu / Scan ảnh thực tế (gửi ảnh chờ Admin duyệt)'
     },
     {
       tabKey: 'settings',
@@ -206,7 +206,9 @@
           steps: [
             '<strong>WIP Control:</strong> Đối chiếu tồn kho 1C theo ngày với BOM-Plan, lọc theo kho WCA/WCB, tìm nhanh theo <strong>Tên 1C / Model</strong> hoặc ô tìm riêng theo <strong>Specification Code</strong>. Hiển thị trực tiếp <strong>ngày/giờ Update 1C mới nhất</strong> (tự động đồng bộ khi Sheet <code>Inventory 1C</code> đổi thời gian cập nhật).',
             '<strong>Quản Lý Nguyên Vật Liệu — 1. Tra cứu NVL:</strong> Quét QR bằng Camera, <strong>🔌 Barcode Reader (USB / Bluetooth)</strong>, bật <strong>📦 Quét Nhiều Mã</strong>, chọn nhiều ảnh cùng lúc, hoặc bấm <strong>📋 Nhập Nhiều Mã</strong> dán nguyên cột mã 1C từ Excel/Sheet để tra cứu đồng loạt. Kho của Công đoạn được ưu tiên nổi bật đầu tiên (<code>⭐ Tồn Kho Công Đoạn</code>).',
-            '<strong>Quản Lý Nguyên Vật Liệu — 2. Đánh Giá Kế Hoạch Sản Xuất:</strong> Chọn <strong>Workcell (WCA / WCB)</strong>, tích chọn đồng thời nhiều <strong>Công đoạn</strong> và nhiều <strong>Kho 1C</strong> để đối chiếu nhu cầu NVL (theo chênh lệch kế hoạch lũy kế tuần từ WIP Control × BOM) với tồn kho 1C thực tế (đánh giá <code>Đủ / Thừa / Thiếu</code>). Hệ thống <strong>tự động giữ nguyên mục 1 hoặc mục 2 khi nhấn F5</strong>.'
+            '<strong>Quản Lý Nguyên Vật Liệu — 2. Đánh Giá Kế Hoạch Sản Xuất:</strong> Chọn <strong>Workcell (WCA / WCB)</strong>, tích chọn đồng thời nhiều <strong>Công đoạn</strong> và nhiều <strong>Kho 1C</strong> để đối chiếu nhu cầu NVL (theo chênh lệch kế hoạch lũy kế tuần từ WIP Control × BOM) với tồn kho 1C thực tế (đánh giá <code>Đủ / Thừa / Thiếu</code>). Hệ thống <strong>tự động giữ nguyên mục đang xem khi nhấn F5</strong>.',
+            '<strong>Quản Lý Nguyên Vật Liệu — 3. Tra cứu BOM:</strong> Nhập <strong>Specification Code</strong> (VD: <code>62000</code>, <code>61999</code>) để nạp ngay toàn bộ BOM kèm <strong>Tên Model 1C</strong>, <strong>Công Đoạn</strong>, <strong>Workcell (WCA/WCB)</strong>, định mức &amp; tồn 1C (hỗ trợ lọc SFG/Material, Copy Google Sheet &amp; Mở rộng toàn màn hình).',
+            '<strong>Quản Lý Nguyên Vật Liệu — 4. Tra cứu SFG/Material thực tế:</strong> User chụp/chọn ảnh thực tế gắn cho Mã 1C và bấm <strong>📨 Gửi Admin Phê Duyệt</strong> ➔ Admin vào mục <strong>🛡️ Chờ Admin Duyệt</strong> bấm <strong>✅ Phê Duyệt</strong> để chuyển ảnh vào <strong>Tệp Lịch Sử Ảnh</strong> chính thức (Admin cũng có thể gắn &amp; lưu trực tiếp). Khi kiểm tra thực tế có thể nhập <strong>Mã 1C</strong> hoặc bấm <strong>📱 Chụp Camera ĐT / Chọn Ảnh</strong> để nhận dạng ngay Tên 1C, Mã 1C &amp; Danh sách Model sử dụng.'
           ]
         },
         {

@@ -98,6 +98,10 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_get_ot_planning_permission()
         elif clean_path == '/api/repair-delete-requests':
             self.handle_api_get_repair_delete_requests()
+        elif clean_path == '/api/material-photo-catalog':
+            self.handle_api_get_material_photo_catalog()
+        elif clean_path == '/api/material-photo-requests':
+            self.handle_api_get_material_photo_requests()
         else:
             super().do_GET()
 
@@ -119,6 +123,10 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_post_ot_planning_permission()
         elif clean_path == '/api/repair-delete-requests':
             self.handle_api_post_repair_delete_requests()
+        elif clean_path == '/api/material-photo-catalog':
+            self.handle_api_post_material_photo_catalog()
+        elif clean_path == '/api/material-photo-requests':
+            self.handle_api_post_material_photo_requests()
         else:
             self.send_response(404)
             self.end_headers()
@@ -1511,6 +1519,308 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 'success': True,
                 'message': 'Đã cập nhật danh sách người dùng thành công!',
                 'users': current_users
+            }
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            err_data = {'success': False, 'error': str(e)}
+            self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_material_photo_catalog(self):
+        catalog_file = os.path.join(WORKSPACE_DIR, 'material_photo_catalog.json')
+        catalog = {'version': 1, 'updatedAt': '', 'items': {}}
+        if os.path.exists(catalog_file):
+            try:
+                with open(catalog_file, 'r', encoding='utf-8') as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    catalog['version'] = loaded.get('version', 1)
+                    catalog['updatedAt'] = loaded.get('updatedAt', '')
+                    catalog['items'] = loaded.get('items', {}) if isinstance(loaded.get('items'), dict) else {}
+            except Exception as e:
+                print(f"[Error reading material_photo_catalog.json]: {e}")
+
+        res = {
+            'success': True,
+            'catalog': catalog,
+            'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_material_photo_catalog(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            action = str(payload.get('action', 'upsert_item')).strip()
+
+            catalog_file = os.path.join(WORKSPACE_DIR, 'material_photo_catalog.json')
+            catalog = {'version': 1, 'updatedAt': '', 'items': {}}
+            if os.path.exists(catalog_file):
+                try:
+                    with open(catalog_file, 'r', encoding='utf-8') as f:
+                        loaded = json.load(f)
+                    if isinstance(loaded, dict) and isinstance(loaded.get('items'), dict):
+                        catalog = loaded
+                except Exception:
+                    catalog = {'version': 1, 'updatedAt': '', 'items': {}}
+
+            items = catalog.setdefault('items', {})
+            now_str = time.strftime('%Y-%m-%d %H:%M:%S')
+
+            if action == 'upsert_item':
+                item = payload.get('item')
+                if not isinstance(item, dict) or not str(item.get('normCode', '')).strip():
+                    raise ValueError('Thiếu mã 1C (normCode) để lưu ảnh thực tế.')
+                norm_code = str(item.get('normCode')).strip()
+                existing = items.get(norm_code) if isinstance(items.get(norm_code), dict) else None
+                if existing and payload.get('mergePhotos', True):
+                    existing_photos = existing.get('photos') if isinstance(existing.get('photos'), list) else []
+                    new_photos = item.get('photos') if isinstance(item.get('photos'), list) else []
+                    seen_ids = set(p.get('id') for p in existing_photos if isinstance(p, dict) and p.get('id'))
+                    merged_photos = list(existing_photos)
+                    for np_item in new_photos:
+                        if isinstance(np_item, dict):
+                            pid = np_item.get('id')
+                            if not pid or pid not in seen_ids:
+                                merged_photos.append(np_item)
+                                if pid:
+                                    seen_ids.add(pid)
+                    merged = dict(existing)
+                    merged.update({
+                        'normCode': norm_code,
+                        'code9': item.get('code9') or existing.get('code9') or norm_code,
+                        'nomenclature': item.get('nomenclature') or existing.get('nomenclature') or '',
+                        'isSfg': bool(item.get('isSfg', existing.get('isSfg', False))),
+                        'note': item.get('note') if item.get('note') is not None else existing.get('note', ''),
+                        'updatedBy': item.get('updatedBy') or existing.get('updatedBy') or 'User',
+                        'updatedAt': now_str,
+                        'photos': merged_photos[:20]
+                    })
+                    items[norm_code] = merged
+                else:
+                    clean_item = dict(item)
+                    clean_item['normCode'] = norm_code
+                    clean_item['updatedAt'] = now_str
+                    if not isinstance(clean_item.get('photos'), list):
+                        clean_item['photos'] = []
+                    clean_item['photos'] = clean_item['photos'][:20]
+                    items[norm_code] = clean_item
+
+            elif action == 'delete_photo':
+                norm_code = str(payload.get('normCode', '')).strip()
+                photo_id = str(payload.get('photoId', '')).strip()
+                if norm_code in items and isinstance(items[norm_code], dict):
+                    photos = items[norm_code].get('photos') or []
+                    items[norm_code]['photos'] = [p for p in photos if isinstance(p, dict) and p.get('id') != photo_id]
+                    items[norm_code]['updatedAt'] = now_str
+                    if len(items[norm_code]['photos']) == 0 and payload.get('removeIfEmpty', False):
+                        items.pop(norm_code, None)
+
+            elif action == 'delete_item':
+                norm_code = str(payload.get('normCode', '')).strip()
+                if norm_code in items:
+                    items.pop(norm_code, None)
+
+            elif action == 'update_note':
+                norm_code = str(payload.get('normCode', '')).strip()
+                if norm_code in items and isinstance(items[norm_code], dict):
+                    items[norm_code]['note'] = str(payload.get('note', '')).strip()
+                    items[norm_code]['updatedAt'] = now_str
+                    if payload.get('updatedBy'):
+                        items[norm_code]['updatedBy'] = str(payload.get('updatedBy')).strip()
+
+            catalog['updatedAt'] = now_str
+            tmp_file = catalog_file + '.tmp'
+            with open(tmp_file, 'w', encoding='utf-8') as f:
+                json.dump(catalog, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_file, catalog_file)
+
+            try:
+                from github_sync_helper import push_files_via_github_api
+                threading.Thread(
+                    target=push_files_via_github_api,
+                    args=(['material_photo_catalog.json'],),
+                    kwargs={'commit_msg': f"Cập nhật tệp lịch sử ảnh SFG/Material [{action}]"},
+                    daemon=True
+                ).start()
+            except Exception as e:
+                print(f"[material_photo_catalog github sync error]: {e}")
+
+            res = {
+                'success': True,
+                'message': 'Đã lưu tệp lịch sử ảnh SFG/Material thành công!',
+                'catalog': catalog
+            }
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            err_data = {'success': False, 'error': str(e)}
+            self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_material_photo_requests(self):
+        req_file = os.path.join(WORKSPACE_DIR, 'material_photo_requests.json')
+        requests_list = []
+        if os.path.exists(req_file):
+            try:
+                with open(req_file, 'r', encoding='utf-8') as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, list):
+                    requests_list = loaded
+            except Exception as e:
+                print(f"[Error reading material_photo_requests.json]: {e}")
+
+        res = {
+            'success': True,
+            'requests': requests_list,
+            'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_material_photo_requests(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            action = str(payload.get('action', 'submit')).strip()
+
+            req_file = os.path.join(WORKSPACE_DIR, 'material_photo_requests.json')
+            catalog_file = os.path.join(WORKSPACE_DIR, 'material_photo_catalog.json')
+            requests_list = []
+            if os.path.exists(req_file):
+                try:
+                    with open(req_file, 'r', encoding='utf-8') as f:
+                        loaded = json.load(f)
+                    if isinstance(loaded, list):
+                        requests_list = loaded
+                except Exception:
+                    requests_list = []
+
+            now_str = time.strftime('%Y-%m-%d %H:%M:%S')
+            updated_catalog = None
+            files_to_push = ['material_photo_requests.json']
+
+            if action == 'submit':
+                req_item = payload.get('request')
+                if not isinstance(req_item, dict) or not str(req_item.get('normCode', '')).strip():
+                    raise ValueError('Thiếu thông tin mã 1C cho yêu cầu phê duyệt ảnh.')
+                clean_req = dict(req_item)
+                clean_req['id'] = clean_req.get('id') or f"mpr_{int(time.time()*1000)}"
+                clean_req['status'] = 'PENDING'
+                clean_req['submittedAt'] = clean_req.get('submittedAt') or now_str
+                if not isinstance(clean_req.get('photos'), list):
+                    clean_req['photos'] = []
+                clean_req['photos'] = clean_req['photos'][:10]
+                requests_list.insert(0, clean_req)
+                requests_list = requests_list[:200]
+
+            elif action == 'approve':
+                req_id = str(payload.get('requestId', '')).strip()
+                reviewer = str(payload.get('reviewedBy', 'Admin')).strip()
+                target = None
+                for r in requests_list:
+                    if isinstance(r, dict) and r.get('id') == req_id:
+                        target = r
+                        break
+                if not target:
+                    raise ValueError('Không tìm thấy yêu cầu phê duyệt cần duyệt.')
+                target['status'] = 'APPROVED'
+                target['reviewedBy'] = reviewer
+                target['reviewedAt'] = now_str
+
+                # Hợp nhất ảnh đã duyệt vào material_photo_catalog.json
+                catalog = {'version': 1, 'updatedAt': now_str, 'items': {}}
+                if os.path.exists(catalog_file):
+                    try:
+                        with open(catalog_file, 'r', encoding='utf-8') as f:
+                            loaded_cat = json.load(f)
+                        if isinstance(loaded_cat, dict) and isinstance(loaded_cat.get('items'), dict):
+                            catalog = loaded_cat
+                    except Exception:
+                        pass
+                items = catalog.setdefault('items', {})
+                norm_code = str(target.get('normCode', '')).strip()
+                existing = items.get(norm_code) if isinstance(items.get(norm_code), dict) else None
+                existing_photos = (existing.get('photos') if existing and isinstance(existing.get('photos'), list) else [])
+                seen_ids = set(p.get('id') for p in existing_photos if isinstance(p, dict) and p.get('id'))
+                merged_photos = list(existing_photos)
+                for p in (target.get('photos') or []):
+                    if isinstance(p, dict):
+                        pid = p.get('id')
+                        if not pid or pid not in seen_ids:
+                            merged_photos.append(p)
+                            if pid:
+                                seen_ids.add(pid)
+                items[norm_code] = {
+                    'normCode': norm_code,
+                    'code9': target.get('code9') or (existing.get('code9') if existing else norm_code),
+                    'nomenclature': target.get('nomenclature') or (existing.get('nomenclature') if existing else ''),
+                    'isSfg': bool(target.get('isSfg', existing.get('isSfg', False) if existing else False)),
+                    'note': target.get('note') or (existing.get('note', '') if existing else ''),
+                    'updatedBy': f"{target.get('submittedBy', 'User')} (Duyệt: {reviewer})",
+                    'updatedAt': now_str,
+                    'photos': merged_photos[:20]
+                }
+                catalog['updatedAt'] = now_str
+                tmp_cat = catalog_file + '.tmp'
+                with open(tmp_cat, 'w', encoding='utf-8') as f:
+                    json.dump(catalog, f, ensure_ascii=False, indent=2)
+                os.replace(tmp_cat, catalog_file)
+                updated_catalog = catalog
+                files_to_push.append('material_photo_catalog.json')
+
+            elif action == 'reject':
+                req_id = str(payload.get('requestId', '')).strip()
+                reviewer = str(payload.get('reviewedBy', 'Admin')).strip()
+                reason = str(payload.get('rejectReason', '')).strip()
+                for r in requests_list:
+                    if isinstance(r, dict) and r.get('id') == req_id:
+                        r['status'] = 'REJECTED'
+                        r['reviewedBy'] = reviewer
+                        r['reviewedAt'] = now_str
+                        r['rejectReason'] = reason
+                        break
+
+            elif action == 'delete':
+                req_id = str(payload.get('requestId', '')).strip()
+                requests_list = [r for r in requests_list if not (isinstance(r, dict) and r.get('id') == req_id)]
+
+            tmp_req = req_file + '.tmp'
+            with open(tmp_req, 'w', encoding='utf-8') as f:
+                json.dump(requests_list, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_req, req_file)
+
+            try:
+                from github_sync_helper import push_files_via_github_api
+                threading.Thread(
+                    target=push_files_via_github_api,
+                    args=(files_to_push,),
+                    kwargs={'commit_msg': f"Phê duyệt ảnh thực tế SFG/Material [{action}]"},
+                    daemon=True
+                ).start()
+            except Exception as e:
+                print(f"[material_photo_requests github sync error]: {e}")
+
+            res = {
+                'success': True,
+                'requests': requests_list,
+                'catalog': updated_catalog
             }
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')

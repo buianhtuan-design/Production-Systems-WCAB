@@ -12,10 +12,12 @@
   const RECENT_SCANS_KEY = 'AJAX_MAT_RECENT_SCANS_V1';
   const SUBFUNC_STORAGE_KEY = 'AJAX_MAT_ACTIVE_SUBFUNC_V1';
 
+  const VALID_SUBFUNCS = ['lookup', 'plan_eval', 'bom_lookup', 'visual_catalog'];
+
   function getSavedSubFunc() {
     try {
       const saved = localStorage.getItem(SUBFUNC_STORAGE_KEY);
-      if (saved === 'plan_eval' || saved === 'lookup') return saved;
+      if (VALID_SUBFUNCS.includes(saved)) return saved;
     } catch (e) {}
     return 'lookup';
   }
@@ -1061,21 +1063,36 @@
     const total1CMaterials = matMap.size;
     const totalBomModels = Object.keys(window.BOM_MASTER_DATA || {}).length;
 
-    const isPlanEval = MaterialMgmtState.activeSubFunc === 'plan_eval';
+    const activeSub = MaterialMgmtState.activeSubFunc || 'lookup';
+    const isLookup = activeSub === 'lookup';
+    const isPlanEval = activeSub === 'plan_eval';
+    const isBomLookup = activeSub === 'bom_lookup';
+    const isVisualCatalog = activeSub === 'visual_catalog';
     const activeSubBtnStyle = 'background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);';
     const inactiveSubBtnStyle = 'background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.45);';
+    const pendingVisualCnt = (window.MatVisualCatalog && typeof window.MatVisualCatalog.getPendingCount === 'function')
+      ? window.MatVisualCatalog.getPendingCount()
+      : 0;
+    const isAdminForBadge = Boolean(window.UserAuth && typeof window.UserAuth.isAdmin === 'function' && window.UserAuth.isAdmin());
     const subTabBarHtml = `
       <!-- THANH SUB-TAB CHỨC NĂNG QUẢN LÝ NGUYÊN VẬT LIỆU -->
-      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 0.85rem 1.15rem; margin-bottom: 1rem;">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
-          <button type="button" onclick="window.setMatSubFunc('lookup')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${!isPlanEval ? activeSubBtnStyle : inactiveSubBtnStyle}">
+      <div class="mat-subtab-bar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 0.85rem 1.15rem; margin-bottom: 1rem;">
+        <div class="mat-subtab-grid" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('lookup')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isLookup ? activeSubBtnStyle : inactiveSubBtnStyle}">
             <span>🔍</span> 1. Tra cứu Nguyên Vật Liệu
           </button>
-          <button type="button" onclick="window.setMatSubFunc('plan_eval')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isPlanEval ? activeSubBtnStyle : inactiveSubBtnStyle}">
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('plan_eval')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isPlanEval ? activeSubBtnStyle : inactiveSubBtnStyle}">
             <span>📊</span> 2. Đánh Giá Kế Hoạch Sản Xuất
           </button>
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('bom_lookup')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isBomLookup ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>📋</span> 3. Tra cứu BOM
+          </button>
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('visual_catalog')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isVisualCatalog ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>📸</span> 4. Tra cứu SFG/Material thực tế
+            ${isAdminForBadge && pendingVisualCnt > 0 ? `<span style="background: #f59e0b; color: #0f172a; padding: 0.08rem 0.42rem; border-radius: 999px; font-size: 0.7rem; font-weight: 900;">${pendingVisualCnt}</span>` : ''}
+          </button>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-size: 0.76rem; color: #94a3b8;">
+        <div class="mat-subtab-badges" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-size: 0.76rem; color: #94a3b8;">
           <span style="background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;">
             📦 ${formatNumber(total1CMaterials)} mã 1C
           </span>
@@ -1088,6 +1105,14 @@
 
     if (isPlanEval && typeof window.renderMaterialPlanEvalSection === 'function') {
       container.innerHTML = window.renderMaterialPlanEvalSection(subTabBarHtml);
+      return;
+    }
+    if (isBomLookup && typeof window.renderMaterialBomLookupSection === 'function') {
+      container.innerHTML = window.renderMaterialBomLookupSection(subTabBarHtml);
+      return;
+    }
+    if (isVisualCatalog && typeof window.renderMaterialVisualCatalogSection === 'function') {
+      container.innerHTML = window.renderMaterialVisualCatalogSection(subTabBarHtml);
       return;
     }
 
@@ -1680,6 +1705,7 @@
   }
 
   // Handlers gắn lên window
+  window.ensureMaterialIndex = ensureMaterialIndex;
   window.renderMaterialManagementView = renderMaterialManagementView;
   window.startMaterialCamera = startMaterialCamera;
   window.stopMaterialCamera = stopMaterialCamera;
@@ -1691,9 +1717,12 @@
   window.copyMaterialText = copyMaterialText;
 
   window.setMatSubFunc = function (subFunc) {
-    const next = subFunc === 'plan_eval' ? 'plan_eval' : 'lookup';
+    const next = VALID_SUBFUNCS.includes(subFunc) ? subFunc : 'lookup';
     if (next !== 'lookup' && MaterialMgmtState.isCameraScanning) {
       stopMaterialCamera(false);
+    }
+    if (next !== 'visual_catalog' && typeof window.stopMatVisualCameras === 'function') {
+      window.stopMatVisualCameras();
     }
     MaterialMgmtState.activeSubFunc = next;
     try {
