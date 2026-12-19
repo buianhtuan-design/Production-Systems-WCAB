@@ -736,7 +736,7 @@
       "agg": "",
       "device": "Ajax SpaceControl (8EU) ASP white брелок",
       "plan": 12065.0,
-      "sheetFact": 7302.0,
+      "sheetFact": 7444.0,
       "done": 0,
       "isDone": false
     },
@@ -3268,7 +3268,7 @@
       "agg": "",
       "device": "Ajax SpaceControl (8EU) ASP white брелок",
       "plan": 12065.0,
-      "sheetFact": 7302.0,
+      "sheetFact": 7444.0,
       "done": 0,
       "isDone": false
     },
@@ -5070,7 +5070,7 @@
   "clipAllPlant": "62.1%",
   "clipAllPlantPct": 62.1,
   "totalPlan": 404667.0,
-  "totalSheetFact": 320363.0,
+  "totalSheetFact": 320505.0,
   "hasPlanCount": 225,
   "gt90Count": 157,
   "lt90Count": 96,
@@ -10740,10 +10740,10 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-19 13:45:10",
+        "archivedAt": "2026-12-19 13:48:39",
         "totalItems": 253,
         "totalPlan": 404667.0,
-        "totalSheetFact": 320363.0,
+        "totalSheetFact": 320505.0,
         "qtyAllDevice": 253,
         "qtyDoneDevice": 157,
         "qtyNotDoneDevice": 96,
@@ -11485,7 +11485,7 @@
             "agg": "",
             "device": "Ajax SpaceControl (8EU) ASP white брелок",
             "plan": 12065.0,
-            "sheetFact": 7302.0,
+            "sheetFact": 7444.0,
             "done": 0,
             "isDone": false
           },
@@ -14017,7 +14017,7 @@
             "agg": "",
             "device": "Ajax SpaceControl (8EU) ASP white брелок",
             "plan": 12065.0,
-            "sheetFact": 7302.0,
+            "sheetFact": 7444.0,
             "done": 0,
             "isDone": false
           },
