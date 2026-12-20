@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-20 15:42:11",
-      "totalItems": 254,
+      "archivedAt": "2026-12-20 15:47:15",
+      "totalItems": 255,
       "totalPlan": 404667.0,
-      "totalSheetFact": 333127.0,
-      "qtyAllDevice": 254,
-      "qtyDoneDevice": 169,
+      "totalSheetFact": 333185.0,
+      "qtyAllDevice": 255,
+      "qtyDoneDevice": 170,
       "qtyNotDoneDevice": 85,
-      "clipAllPlant": "66.5%",
+      "clipAllPlant": "66.7%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6119,7 +6119,7 @@
           "agg": "FireProtect EN54",
           "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
           "plan": 196.0,
-          "sheetFact": 196.0,
+          "sheetFact": 202.0,
           "done": 1,
           "isDone": true
         },
@@ -6159,7 +6159,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
           "plan": 0.0,
-          "sheetFact": 2.0,
+          "sheetFact": 3.0,
           "done": 1,
           "isDone": true
         },
@@ -6419,7 +6419,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (8EU) ASP white брелок",
           "plan": 12065.0,
-          "sheetFact": 8649.0,
+          "sheetFact": 8668.0,
           "done": 0,
           "isDone": false
         },
@@ -6529,7 +6529,7 @@
           "agg": "Hub 2 4G",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP black охоронна централь",
           "plan": 768.0,
-          "sheetFact": 749.0,
+          "sheetFact": 756.0,
           "done": 1,
           "isDone": true
         },
@@ -6539,7 +6539,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 5167.0,
+          "sheetFact": 5177.0,
           "done": 0,
           "isDone": false
         },
@@ -6857,6 +6857,16 @@
           "category": "",
           "group": "GlassBreakDetectors",
           "agg": "CombiProtect",
+          "device": "Ajax CombiProtect (8EU) ASP black датчик руху та розбиття",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax CombiProtect (8EU) ASP white датчик руху та розбиття",
           "plan": 98.0,
           "sheetFact": 79.0,
@@ -7089,7 +7099,7 @@
           "agg": "",
           "device": "Ajax KeyPad TouchScreen (8EU) ASP white клавіатура",
           "plan": 1797.0,
-          "sheetFact": 1257.0,
+          "sheetFact": 1264.0,
           "done": 0,
           "isDone": false
         },
@@ -7179,7 +7189,7 @@
           "agg": "MotionCam",
           "device": "Ajax MotionCam HDR (8EU) ASP black датчик руху з камерою",
           "plan": 314.0,
-          "sheetFact": 311.0,
+          "sheetFact": 313.0,
           "done": 1,
           "isDone": true
         },
@@ -7209,7 +7219,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 7849.0,
+          "sheetFact": 7850.0,
           "done": 0,
           "isDone": false
         },
@@ -7479,7 +7489,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
           "plan": 9274.0,
-          "sheetFact": 5161.0,
+          "sheetFact": 5162.0,
           "done": 0,
           "isDone": false
         },
@@ -7789,7 +7799,7 @@
           "agg": "",
           "device": "Ajax HomeSiren (8EU) ASP white сирена",
           "plan": 20776.0,
-          "sheetFact": 16430.0,
+          "sheetFact": 16431.0,
           "done": 0,
           "isDone": false
         },
@@ -7849,7 +7859,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 19430.0,
+          "sheetFact": 19432.0,
           "done": 0,
           "isDone": false
         },
@@ -8661,7 +8671,7 @@
           "agg": "FireProtect EN54",
           "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
           "plan": 196.0,
-          "sheetFact": 196.0,
+          "sheetFact": 202.0,
           "done": 1,
           "isDone": true
         },
@@ -8701,7 +8711,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
           "plan": 0.0,
-          "sheetFact": 2.0,
+          "sheetFact": 3.0,
           "done": 1,
           "isDone": true
         },
@@ -8961,7 +8971,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (8EU) ASP white брелок",
           "plan": 12065.0,
-          "sheetFact": 8649.0,
+          "sheetFact": 8668.0,
           "done": 0,
           "isDone": false
         },
@@ -9071,7 +9081,7 @@
           "agg": "Hub 2 4G",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP black охоронна централь",
           "plan": 768.0,
-          "sheetFact": 749.0,
+          "sheetFact": 756.0,
           "done": 1,
           "isDone": true
         },
@@ -9081,7 +9091,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 5167.0,
+          "sheetFact": 5177.0,
           "done": 0,
           "isDone": false
         },
@@ -9395,10 +9405,20 @@
           "done": 0,
           "isDone": false
         },
-        "Ajax CombiProtect (8EU) ASP white датчик руху та розбиття": {
+        "Ajax CombiProtect (8EU) ASP black датчик руху та розбиття": {
           "category": "",
           "group": "GlassBreakDetectors",
           "agg": "CombiProtect",
+          "device": "Ajax CombiProtect (8EU) ASP black датчик руху та розбиття",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        "Ajax CombiProtect (8EU) ASP white датчик руху та розбиття": {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax CombiProtect (8EU) ASP white датчик руху та розбиття",
           "plan": 98.0,
           "sheetFact": 79.0,
@@ -9631,7 +9651,7 @@
           "agg": "",
           "device": "Ajax KeyPad TouchScreen (8EU) ASP white клавіатура",
           "plan": 1797.0,
-          "sheetFact": 1257.0,
+          "sheetFact": 1264.0,
           "done": 0,
           "isDone": false
         },
@@ -9721,7 +9741,7 @@
           "agg": "MotionCam",
           "device": "Ajax MotionCam HDR (8EU) ASP black датчик руху з камерою",
           "plan": 314.0,
-          "sheetFact": 311.0,
+          "sheetFact": 313.0,
           "done": 1,
           "isDone": true
         },
@@ -9751,7 +9771,7 @@
           "agg": "",
           "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
           "plan": 8825.0,
-          "sheetFact": 7849.0,
+          "sheetFact": 7850.0,
           "done": 0,
           "isDone": false
         },
@@ -10021,7 +10041,7 @@
           "agg": "",
           "device": "Ajax MotionProtect Plus (8EU) ASP white датчик руху",
           "plan": 9274.0,
-          "sheetFact": 5161.0,
+          "sheetFact": 5162.0,
           "done": 0,
           "isDone": false
         },
@@ -10331,7 +10351,7 @@
           "agg": "",
           "device": "Ajax HomeSiren (8EU) ASP white сирена",
           "plan": 20776.0,
-          "sheetFact": 16430.0,
+          "sheetFact": 16431.0,
           "done": 0,
           "isDone": false
         },
@@ -10391,7 +10411,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 19430.0,
+          "sheetFact": 19432.0,
           "done": 0,
           "isDone": false
         },
