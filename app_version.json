@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.20.2055",
-  "updatedAt": "2026-12-20 20:55:00",
-  "note": "Khắc phục triệt để lỗi F5 hồi sinh lịch sử sửa chữa đã xóa tại Tab Quản Lý Lịch Sử Sản Phẩm (loại bỏ hồi sinh từ archive tĩnh + đồng bộ sạch Local & GitHub)"
+  "version": "2026.12.20.2136",
+  "updatedAt": "2026-12-20 21:36:00",
+  "note": "Khắc phục triệt để lỗi F5 hồi sinh lịch sử sửa chữa đã xóa tại Tab Quản Lý Lịch Sử Sản Phẩm (loại bỏ hồi sinh từ archive tĩnh + tự dọn Outbox quá 48h & dấu vết xóa bền vững trên Local & GitHub)"
 }

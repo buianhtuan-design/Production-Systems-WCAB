@@ -925,7 +925,21 @@
     try {
       const raw = localStorage.getItem(PENDING_OUTBOX_STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed.filter(r => r && r.id) : [];
+      if (!Array.isArray(parsed)) return [];
+      const tombstones = readDeletedRepairTombstones();
+      const maxAgeMs = 48 * 60 * 60 * 1000;
+      const now = Date.now();
+      const valid = parsed.filter(r => {
+        if (!r || !r.id) return false;
+        if (tombstones.has(String(r.id))) return false;
+        const ts = getRecordPrimaryTimeMs(r);
+        if (ts > 0 && (now - ts) > maxAgeMs) return false;
+        return true;
+      });
+      if (valid.length !== parsed.length) {
+        writePendingRepairOutbox(valid);
+      }
+      return valid;
     } catch (e) {
       return [];
     }
