@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-20 18:37:15",
-  "version": 20261220183715,
+  "timestamp": "2026-12-20 20:34:16",
+  "version": 20261220203416,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6948,7 +6948,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "94.66",
+        "fact": "94.95",
         "bonusLevel": "level 3",
         "adjustedPremium": "65",
         "personAdjustedPremium": "65"
@@ -10637,7 +10637,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "96.28",
+        "fact": "96.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "75",
         "personAdjustedPremium": "75"
@@ -11419,7 +11419,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "96.28",
+        "fact": "96.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "75",
         "personAdjustedPremium": "75"
@@ -11691,7 +11691,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "96.28",
+        "fact": "96.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "54",
         "personAdjustedPremium": "54"
@@ -14428,7 +14428,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "94.66",
+        "fact": "94.95",
         "bonusLevel": "level 3",
         "adjustedPremium": "65",
         "personAdjustedPremium": "65"
@@ -16026,7 +16026,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "96.28",
+        "fact": "96.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "75",
         "personAdjustedPremium": "75"
@@ -17420,7 +17420,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "94.66",
+        "fact": "94.95",
         "bonusLevel": "level 3",
         "adjustedPremium": "56",
         "personAdjustedPremium": "56"
@@ -24152,7 +24152,7 @@
         "b3": ">= 93,71",
         "b4": ">= 96,11",
         "b5": ">= 98,51",
-        "fact": "96.28",
+        "fact": "96.35",
         "bonusLevel": "level 4",
         "adjustedPremium": "75",
         "personAdjustedPremium": "75"

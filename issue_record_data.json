@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-20 17:53:28",
-  "version": 20261220175328,
+  "timestamp": "2026-12-20 20:34:26",
+  "version": 20261220203426,
   "totalItems": 569,
   "items": [
     {
@@ -15767,12 +15767,12 @@
       "impactDate": "12/13/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
       "department": "Warehouse",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Hút lại chân không",
+      "status": "Hoàn thành",
+      "correctiveOwner": "mai.dong.hai@ajax.systems",
+      "correctiveDate": "12/20/2026",
+      "preventive": "Đào tạo lại các bạn picker trong buổi họp sáng về việc bắt buộc hút chân không cho hàng SMT có bao bì đóng gói.",
+      "preventiveStatus": "Đang tiến hành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
