@@ -976,22 +976,61 @@
     }
   }
 
-  let _cachedRepairArchiveRecords = null;
-  let _archiveFetchAttempted = false;
+  const DELETED_TOMBSTONES_STORAGE_KEY = 'AJAX_PRODUCT_REPAIR_DELETED_TOMBSTONES_V1';
+  const DELETED_TOMBSTONE_TTL_MS = 24 * 60 * 60 * 1000;
 
-  async function loadRepairArchiveOnce() {
-    if (_archiveFetchAttempted) return _cachedRepairArchiveRecords || [];
-    _archiveFetchAttempted = true;
+  function readDeletedRepairTombstones() {
+    const out = new Set();
     try {
-      const res = await fetch('./product_repair_history_archive.json?v=20261207_arch1', { cache: 'no-store' });
-      if (res && res.ok) {
-        const parsed = await res.json();
-        if (Array.isArray(parsed)) {
-          _cachedRepairArchiveRecords = parsed;
-          return parsed;
+      const raw = localStorage.getItem(DELETED_TOMBSTONES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      const now = Date.now();
+      let changed = false;
+      if (parsed && typeof parsed === 'object') {
+        Object.keys(parsed).forEach(id => {
+          const ts = Number(parsed[id]) || 0;
+          if (ts > 0 && (now - ts) < DELETED_TOMBSTONE_TTL_MS) {
+            out.add(id);
+          } else {
+            delete parsed[id];
+            changed = true;
+          }
+        });
+        if (changed) {
+          localStorage.setItem(DELETED_TOMBSTONES_STORAGE_KEY, JSON.stringify(parsed));
         }
       }
     } catch (e) {}
+    return out;
+  }
+
+  function addDeletedRepairTombstones(ids) {
+    const list = (Array.isArray(ids) ? ids : [ids]).map(x => String(x || '').trim()).filter(Boolean);
+    if (list.length === 0) return;
+    try {
+      const raw = localStorage.getItem(DELETED_TOMBSTONES_STORAGE_KEY);
+      const parsed = (raw ? JSON.parse(raw) : {}) || {};
+      const now = Date.now();
+      list.forEach(id => { parsed[id] = now; });
+      localStorage.setItem(DELETED_TOMBSTONES_STORAGE_KEY, JSON.stringify(parsed));
+    } catch (e) {}
+  }
+
+  function removeDeletedRepairTombstone(id) {
+    const key = String(id || '').trim();
+    if (!key) return;
+    try {
+      const raw = localStorage.getItem(DELETED_TOMBSTONES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === 'object' && key in parsed) {
+        delete parsed[key];
+        localStorage.setItem(DELETED_TOMBSTONES_STORAGE_KEY, JSON.stringify(parsed));
+      }
+    } catch (e) {}
+  }
+
+  async function loadRepairArchiveOnce() {
+    // Không tự động nạp lại file archive tĩnh để tránh hồi sinh các bản ghi Admin đã xóa khi F5
     return [];
   }
 
@@ -1016,11 +1055,6 @@
           scannedAt: cleanRec.scannedAt || existing.scannedAt || existing.createdAt || ''
         });
       }
-    }
-
-    // Lớp nền bảo vệ lịch sử chỉ đọc (product_repair_history_archive.json) — miễn nhiễm với trình duyệt cache cũ
-    if (Array.isArray(_cachedRepairArchiveRecords)) {
-      _cachedRepairArchiveRecords.forEach(upsert);
     }
 
     if (Array.isArray(localApiRecords)) {
@@ -1088,6 +1122,7 @@
     const hasAuthoritative = (localApiRecords !== null || ghApiRecords !== null || fallbackStatic !== null);
     if (hasAuthoritative) {
       const deletedSet = new Set(window._sessionDeletedRepairIds || []);
+      readDeletedRepairTombstones().forEach(id => deletedSet.add(id));
       (window.ProductHistoryState.deleteRequests || []).forEach(req => {
         if (req && req.status === 'APPROVED' && req.recordId) {
           deletedSet.add(req.recordId);
@@ -1319,6 +1354,8 @@
     if (window._sessionDeletedRepairIds instanceof Set) {
       ids.forEach(id => window._sessionDeletedRepairIds.add(id));
     }
+    addDeletedRepairTombstones(ids);
+    removeIdsFromPendingOutbox(ids);
     if (window._sessionSavedRepairMap instanceof Map) {
       ids.forEach(id => window._sessionSavedRepairMap.delete(id));
     }

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.19.1825",
-  "updatedAt": "2026-12-19 18:25:00",
-  "note": "Khắc phục nút Mở Camera Chụp Trực Tiếp (getUserMedia + nút Đổi Camera Trước/Sau + fallback tự động) tách biệt hoàn toàn với nút Chọn Ảnh Từ Thư Viện tại Mục 4 Quản Lý Nguyên Vật Liệu"
+  "version": "2026.12.20.2055",
+  "updatedAt": "2026-12-20 20:55:00",
+  "note": "Khắc phục triệt để lỗi F5 hồi sinh lịch sử sửa chữa đã xóa tại Tab Quản Lý Lịch Sử Sản Phẩm (loại bỏ hồi sinh từ archive tĩnh + đồng bộ sạch Local & GitHub)"
 }
