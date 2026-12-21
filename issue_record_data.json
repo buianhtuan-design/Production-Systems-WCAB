@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-21 13:01:31",
-  "version": 20261221130131,
+  "timestamp": "2026-12-21 13:11:05",
+  "version": 20261221131105,
   "totalItems": 569,
   "items": [
     {
@@ -15651,7 +15651,7 @@
       "impactDate": "12/12/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
       "department": "QD - Chất lượng",
-      "corrective": "",
+      "corrective": "Sản xuất đã kiểm tra trên Confluence nhưng không có tiêu chuẩn lưu trữ bảng mạch của ASM. Khi xác nhận vấn đề với QI có yêu cầu QI cung cấp tài liệu để đào tạo OP ngay tại thời điểm đó thì được QI phản hồi \"Tại sao phải cung cấp, sản xuất tự đi tìm\"",
       "status": "",
       "correctiveOwner": "",
       "correctiveDate": "",
