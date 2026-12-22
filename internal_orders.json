@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "io_1797929737230_xr8z",
+    "name": "IO-20261222-1555",
+    "workcell": "WCB",
+    "stage": "ASSEMBLY",
+    "receiver": "Bùi Anh Tuấn (Admin)",
+    "receiverUsername": "admin",
+    "receivedAt": "2026-12-22 15:55:37",
+    "workDate": "2026-12-22",
+    "shift": "DAY",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-22 15:55:37",
+    "status": "DRAFT",
+    "confirmedBy": "",
+    "confirmedAt": "",
+    "approvedBy": "",
+    "approvedAt": "",
+    "note": "",
+    "items": []
+  }
+]
