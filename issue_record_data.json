@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-22 15:35:55",
-  "version": 20261222153555,
+  "timestamp": "2026-12-22 15:37:38",
+  "version": 20261222153738,
   "totalItems": 569,
   "items": [
     {
@@ -15941,12 +15941,12 @@
       "impactDate": "12/14/2026",
       "reporter": "nguyen.thanh.long@ajax.systems",
       "department": "ETD - Kĩ Thuật",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Chỉnh lại scan code",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.dinh.khanh@ajax.systems",
+      "correctiveDate": "12/22/2026",
+      "preventive": "Cố định lại scan code dễ quét hơn",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
