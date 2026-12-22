@@ -11407,4 +11407,169 @@ body[data-user-role="viewer"] .sim-line-input {
     font-size: 0.76rem !important;
     padding: 0.5rem 0.7rem !important;
   }
+
+  /* =====================================================================
+   * TOÀN DIỆN SMARTPHONE (ANDROID & iOS) — TỐI ƯU 11 TAB, HEADER, BẢNG & MODAL
+   * ===================================================================== */
+
+  /* 1. Chống tràn ngang tuyệt đối trên toàn trang & mọi card/container */
+  html, body, .app-layout, .main-wrapper, .main-content, .content-area, .tab-content, .tab-pane {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .content-area,
+  .tab-content,
+  .tab-pane {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .card, .card-glass, .glass-card, .panel-card, .filter-bar, .kpi-bar,
+  #reportIssueContainer, #ldGldConfirmToolbar {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Thu gọn Header trên Smartphone (từ 159px -> ~72px), không tràn phải */
+  header, .top-nav, .top-header, .main-header {
+    padding: 0.38rem 0.5rem !important;
+    gap: 0.35rem !important;
+    min-height: 48px !important;
+    max-width: 100vw !important;
+    overflow: hidden !important;
+    flex-wrap: wrap !important;
+  }
+
+  #viewTitle, .current-view-title {
+    font-size: 0.88rem !important;
+    line-height: 1.2 !important;
+    max-width: calc(100vw - 110px) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .top-nav-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    flex-wrap: nowrap !important;
+    gap: 0.35rem !important;
+    padding-bottom: 2px !important;
+    scrollbar-width: none !important;
+  }
+  .top-nav-actions::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* Ẩn các nút chỉ dành cho màn hình máy tính để Header điện thoại thoáng & dễ bấm */
+  #scaleSwitcherGroup,
+  #fontScaleSwitcherGroup,
+  #btnTabCustomizer,
+  #btnVisualInspectorToggle,
+  #liveEditModeBanner {
+    display: none !important;
+  }
+
+  /* 3. Thanh điều hướng dưới iOS Safe-Area (Home Indicator) */
+  #mobileBottomNav {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    min-height: 54px !important;
+    z-index: 10005 !important;
+  }
+
+  /* 4. Đóng băng tiêu đề cột (Sticky Header) & cuộn mượt cho TẤT CẢ bảng rộng trên Smartphone */
+  .table-responsive,
+  .table-wrapper,
+  .table-container,
+  [style*="overflow-x: auto"],
+  [style*="overflow: auto"] {
+    max-width: 100% !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  table thead th,
+  .table thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* 5. Tab 4 (Clips All Plan): Gói gọn KPI & sửa lỗi kính lúp đè chữ ô tìm kiếm */
+  .clips-summary-banner.clips-summary-single-line {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0.45rem !important;
+    padding: 0.6rem 0.65rem !important;
+  }
+  .clips-sum-metrics-col,
+  .clips-sum-pills-col {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 0.35rem !important;
+  }
+  .clips-search-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+  }
+  #clipsSearchInput {
+    padding-left: 2.25rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 6. Tab 7 (Check Plan / Fact): Xếp dọc 2 nút sub-tab gọn trong 100% màn hình */
+  .pfc-subtab-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 0.42rem !important;
+  }
+  .pfc-subtab-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    text-align: left !important;
+    line-height: 1.3 !important;
+    min-height: 44px !important;
+    padding: 0.5rem 0.7rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* 7. Tab 8 (Lịch Sử Sản Phẩm): Modal Tra cứu QR & Thanh LD/GLD vừa khít 390px */
+  #summaryQrLookupContent {
+    width: min(94vw, 370px) !important;
+    max-width: 94vw !important;
+    padding: 0.85rem 0.75rem !important;
+    box-sizing: border-box !important;
+  }
+  #ldGldConfirmToolbar {
+    width: 100% !important;
+    padding: 0.55rem 0.65rem !important;
+    gap: 0.4rem !important;
+  }
+
+  /* 8. Tab 1 (DataMass), Tab 5 (KPI), Tab 6 (Lịch Sử SX): Gói gọn bộ lọc ngày & nút */
+  #datamassContainer [style*="display: flex"],
+  #kpiResultContainer [style*="display: flex"],
+  #prodHistoryContainer [style*="display: flex"],
+  #wipContainer [style*="display: flex"] {
+    flex-wrap: wrap !important;
+  }
+
+  /* 9. Cảm giác chạm mượt trên Android & iOS (bỏ độ trễ 300ms & highlight xanh) + Date input gọn */
+  input[type="date"] {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  button, a, label, select, input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 }

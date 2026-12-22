@@ -2852,7 +2852,7 @@
           ${(() => {
             const pendingToday = getPendingUnconfirmedTodayRecords();
             const overdueList = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
-            const isLockedByLd2h = !d.editingRecordId && overdueList.length > 0;
+            const isLockedByLd2h = !(draft && draft.editingRecordId) && overdueList.length > 0;
             if (isLockedByLd2h) {
               const oldestAgeMin = Math.max(...overdueList.map(r => Math.floor(getRecordAgeMsForLdGate(r) / 60000)));
               const oldestHrs = (oldestAgeMin / 60).toFixed(1);
@@ -2898,7 +2898,7 @@
           <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
             ${(() => {
               const batchSuffix = isBatchMode ? ` (${batchItems.length} MÃ QR)` : '';
-              const isLockedByLd2h = !d.editingRecordId && getOverdueUnconfirmedRepairRecords().length > 0;
+              const isLockedByLd2h = !(draft && draft.editingRecordId) && getOverdueUnconfirmedRepairRecords().length > 0;
               const disabledAttr = isLockedByLd2h ? 'disabled' : '';
               const lockOpacity = isLockedByLd2h ? 'opacity: 0.45; cursor: not-allowed;' : 'cursor: pointer;';
               return `

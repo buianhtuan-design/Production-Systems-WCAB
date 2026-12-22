@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.22.1410",
-  "updatedAt": "2026-12-22 14:10:00",
-  "note": "Đồng bộ GitHub/Smartphone: Mục 5 Tra cứu tồn kho đóng băng tiêu đề, Mục 6 Internal Order gộp danh sách theo Mã 1C & Tổng SL (chặn trùng RECID, khóa tạo khi chưa có GLD xác nhận, tối ưu Camera ĐT multi-pass QR), phân cấp quyền Support/GLD/LD/KTV/Nhận IO, thông báo cập nhật hồ sơ & khóa nhập Lịch sử SP sau 2h chưa có LD/GLD xác nhận"
+  "version": "2026.12.22.1455",
+  "updatedAt": "2026-12-22 14:55:00",
+  "note": "Tối ưu toàn diện giao diện Smartphone (Android & iOS) cho cả 11 tab: thu gọn Header, đóng băng tiêu đề bảng, chống tràn ngang, sửa lỗi nút Người Nhập Data (Điện Thoại) tab Lịch Sử SP, gói gọn KPI Clips All & Sub-tab Check Plan/Fact, Safe-Area iOS"
 }

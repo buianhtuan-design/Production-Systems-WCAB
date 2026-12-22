@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="format-detection" content="telephone=no">
   <title>Ajax ProPlan MES - Kế Hoạch Sản Xuất & Điều Độ Chuyền</title>
   <meta name="description" content="Hệ thống điều độ sản xuất, tính toán năng suất chuyền, tối ưu hóa phân bổ lắp ráp và đồng bộ dữ liệu thời gian thực từ Google Sheets.">
 
@@ -16,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet (Dark Theme Gốc 100% - Bảo Toàn Chuẩn Web Render) -->
-  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261222_mobile_cam_v2">
+  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261222_smartphone_alltabs_v3">
   <script>
     (function() {
       try {
@@ -33,14 +38,15 @@
     })();
   </script>
   <style>
-    body:not([data-user-role="admin"]) .sidebar .nav-link.nav-link-admin-only,
-    body:not([data-user-role="admin"]) .sidebar .nav-link#navLinkSettings,
-    body:not([data-user-role="admin"]) .nav-link-admin-only,
-    body:not([data-user-role="admin"]) #navLinkSettings,
-    body:not([data-user-role="admin"]) [data-tab="settings"] {
+    body:not([data-user-role="admin"]):not([data-user-role="support"]) .sidebar .nav-link.nav-link-admin-only,
+    body:not([data-user-role="admin"]):not([data-user-role="support"]) .sidebar .nav-link#navLinkSettings,
+    body:not([data-user-role="admin"]):not([data-user-role="support"]) .nav-link-admin-only,
+    body:not([data-user-role="admin"]):not([data-user-role="support"]) #navLinkSettings,
+    body:not([data-user-role="admin"]):not([data-user-role="support"]) [data-tab="settings"] {
       display: none !important;
     }
-    body[data-user-role="admin"] .nav-link-admin-only {
+    body[data-user-role="admin"] .nav-link-admin-only,
+    body[data-user-role="support"] .nav-link-admin-only {
       display: flex !important;
     }
     body:not([data-user-role="admin"]) .role-admin-only {
@@ -2794,7 +2800,7 @@
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261210_cap_fix_v1"></script>
   <script src="js/data.js?v=20261215_spec_kpi_v1"></script>
-  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.22.1410';</script>
+  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.22.1455';</script>
   <script src="js/app.js?v=20261222_roles_hierarchy_v2"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
@@ -2811,7 +2817,7 @@
   <script src="js/jsQR.min.js?v=20261201_v1"></script>
   <script src="js/zxing.min.js?v=20261201_v1"></script>
   <script src="js/barcode-reader-helper.js?v=20261210_mac_hid_v3"></script>
-  <script src="js/product-history.js?v=20261222_ld_confirm_2h_v1"></script>
+  <script src="js/product-history.js?v=20261222_ld_confirm_fix_v2"></script>
   <script src="js/material-management.js?v=20261222_io_sticky_v2"></script>
   <script src="js/material-plan-eval.js?v=20261216_subfunc_persist_v2"></script>
   <script src="js/material-bom-lookup.js?v=20261219_approval_mobile_v1"></script>
