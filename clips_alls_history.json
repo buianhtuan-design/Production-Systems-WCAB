@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-22 15:44:39",
-      "totalItems": 255,
+      "archivedAt": "2026-12-22 15:47:58",
+      "totalItems": 259,
       "totalPlan": 404667.0,
-      "totalSheetFact": 333195.0,
-      "qtyAllDevice": 255,
-      "qtyDoneDevice": 170,
-      "qtyNotDoneDevice": 85,
-      "clipAllPlant": "66.7%",
+      "totalSheetFact": 333173.0,
+      "qtyAllDevice": 259,
+      "qtyDoneDevice": 173,
+      "qtyNotDoneDevice": 86,
+      "clipAllPlant": "66.8%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -5887,9 +5887,19 @@
           "category": "",
           "group": "",
           "agg": "",
+          "device": "Ajax FireProtect 2 RB (Heat) (8EU) ASP black датчик температури",
+          "plan": 0.0,
+          "sheetFact": -1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat) (8EU) ASP white датчик температури",
           "plan": 0.0,
-          "sheetFact": 4.0,
+          "sheetFact": 2.0,
           "done": 1,
           "isDone": true
         },
@@ -5929,7 +5939,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP black датчик диму та температури",
           "plan": 2666.0,
-          "sheetFact": 2538.0,
+          "sheetFact": 2534.0,
           "done": 1,
           "isDone": true
         },
@@ -5939,7 +5949,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
           "plan": 18326.0,
-          "sheetFact": 14728.0,
+          "sheetFact": 14735.0,
           "done": 0,
           "isDone": false
         },
@@ -5959,7 +5969,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
           "plan": 7197.0,
-          "sheetFact": 4998.0,
+          "sheetFact": 5002.0,
           "done": 0,
           "isDone": false
         },
@@ -6029,7 +6039,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9NA) white датчик диму та температури",
           "plan": 61.0,
-          "sheetFact": 46.0,
+          "sheetFact": 45.0,
           "done": 0,
           "isDone": false
         },
@@ -6049,7 +6059,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9SA) white датчик диму та температури",
           "plan": 0.0,
-          "sheetFact": 13.0,
+          "sheetFact": -3.0,
           "done": 1,
           "isDone": true
         },
@@ -6089,7 +6099,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP white датчик диму, температури та чадного газу",
           "plan": 3000.0,
-          "sheetFact": 1300.0,
+          "sheetFact": 1303.0,
           "done": 0,
           "isDone": false
         },
@@ -6107,9 +6117,19 @@
           "category": "",
           "group": "",
           "agg": "",
+          "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (9NA) white датчик диму, температури та чадного газу",
+          "plan": 0.0,
+          "sheetFact": -1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу",
           "plan": 23.0,
-          "sheetFact": 0.0,
+          "sheetFact": -10.0,
           "done": 0,
           "isDone": false
         },
@@ -6219,7 +6239,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 18221.0,
-          "sheetFact": 16680.0,
+          "sheetFact": 16686.0,
           "done": 1,
           "isDone": true
         },
@@ -6259,7 +6279,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 14087.0,
-          "sheetFact": 8304.0,
+          "sheetFact": 8307.0,
           "done": 0,
           "isDone": false
         },
@@ -6279,7 +6299,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 457.0,
-          "sheetFact": 478.0,
+          "sheetFact": 479.0,
           "done": 1,
           "isDone": true
         },
@@ -6299,7 +6319,7 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
           "plan": 8.0,
-          "sheetFact": 16.0,
+          "sheetFact": 10.0,
           "done": 1,
           "isDone": true
         },
@@ -6309,9 +6329,9 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
           "plan": 20.0,
-          "sheetFact": 20.0,
-          "done": 1,
-          "isDone": true
+          "sheetFact": 18.0,
+          "done": 0,
+          "isDone": false
         },
         {
           "category": "",
@@ -6380,6 +6400,16 @@
           "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
           "plan": 59.0,
           "sheetFact": 59.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
+          "plan": 0.0,
+          "sheetFact": -1.0,
           "done": 1,
           "isDone": true
         },
@@ -6519,7 +6549,7 @@
           "agg": "Hub 2",
           "device": "Ajax Hub 2 (8MA) white охоронна централь",
           "plan": 16.0,
-          "sheetFact": 16.0,
+          "sheetFact": 15.0,
           "done": 1,
           "isDone": true
         },
@@ -6570,6 +6600,16 @@
           "device": "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь",
           "plan": 364.0,
           "sheetFact": 333.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax Hub 2 4G (8IN/ECG) black охоронна централь",
+          "plan": 0.0,
+          "sheetFact": -1.0,
           "done": 1,
           "isDone": true
         },
@@ -8435,13 +8475,23 @@
           "done": 1,
           "isDone": true
         },
+        "Ajax FireProtect 2 RB (Heat) (8EU) ASP black датчик температури": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax FireProtect 2 RB (Heat) (8EU) ASP black датчик температури",
+          "plan": 0.0,
+          "sheetFact": -1.0,
+          "done": 1,
+          "isDone": true
+        },
         "Ajax FireProtect 2 RB (Heat) (8EU) ASP white датчик температури": {
           "category": "",
           "group": "",
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat) (8EU) ASP white датчик температури",
           "plan": 0.0,
-          "sheetFact": 4.0,
+          "sheetFact": 2.0,
           "done": 1,
           "isDone": true
         },
@@ -8481,7 +8531,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP black датчик диму та температури",
           "plan": 2666.0,
-          "sheetFact": 2538.0,
+          "sheetFact": 2534.0,
           "done": 1,
           "isDone": true
         },
@@ -8491,7 +8541,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) ASP white датчик диму та температури",
           "plan": 18326.0,
-          "sheetFact": 14728.0,
+          "sheetFact": 14735.0,
           "done": 0,
           "isDone": false
         },
@@ -8511,7 +8561,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (8EU) WL Standard ASP white датчик диму та температури",
           "plan": 7197.0,
-          "sheetFact": 4998.0,
+          "sheetFact": 5002.0,
           "done": 0,
           "isDone": false
         },
@@ -8581,7 +8631,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9NA) white датчик диму та температури",
           "plan": 61.0,
-          "sheetFact": 46.0,
+          "sheetFact": 45.0,
           "done": 0,
           "isDone": false
         },
@@ -8601,7 +8651,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke) (9SA) white датчик диму та температури",
           "plan": 0.0,
-          "sheetFact": 13.0,
+          "sheetFact": -3.0,
           "done": 1,
           "isDone": true
         },
@@ -8641,7 +8691,7 @@
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (8EU) ASP white датчик диму, температури та чадного газу",
           "plan": 3000.0,
-          "sheetFact": 1300.0,
+          "sheetFact": 1303.0,
           "done": 0,
           "isDone": false
         },
@@ -8655,13 +8705,23 @@
           "done": 0,
           "isDone": false
         },
+        "Ajax FireProtect 2 RB (Heat/Smoke/CO) (9NA) white датчик диму, температури та чадного газу": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) (9NA) white датчик диму, температури та чадного газу",
+          "plan": 0.0,
+          "sheetFact": -1.0,
+          "done": 1,
+          "isDone": true
+        },
         "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу": {
           "category": "",
           "group": "",
           "agg": "",
           "device": "Ajax FireProtect 2 RB (Heat/Smoke/CO) UL (9NA) white датчик диму, температури та чадного газу",
           "plan": 23.0,
-          "sheetFact": 0.0,
+          "sheetFact": -10.0,
           "done": 0,
           "isDone": false
         },
@@ -8771,7 +8831,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
           "plan": 18221.0,
-          "sheetFact": 16680.0,
+          "sheetFact": 16686.0,
           "done": 1,
           "isDone": true
         },
@@ -8811,7 +8871,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 14087.0,
-          "sheetFact": 8304.0,
+          "sheetFact": 8307.0,
           "done": 0,
           "isDone": false
         },
@@ -8831,7 +8891,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 457.0,
-          "sheetFact": 478.0,
+          "sheetFact": 479.0,
           "done": 1,
           "isDone": true
         },
@@ -8851,7 +8911,7 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
           "plan": 8.0,
-          "sheetFact": 16.0,
+          "sheetFact": 10.0,
           "done": 1,
           "isDone": true
         },
@@ -8861,9 +8921,9 @@
           "agg": "",
           "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
           "plan": 20.0,
-          "sheetFact": 20.0,
-          "done": 1,
-          "isDone": true
+          "sheetFact": 18.0,
+          "done": 0,
+          "isDone": false
         },
         "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
           "category": "",
@@ -8932,6 +8992,16 @@
           "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
           "plan": 59.0,
           "sheetFact": 59.0,
+          "done": 1,
+          "isDone": true
+        },
+        "Ajax Manual Call Point (White) (9NA) ручний сповіщувач": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
+          "plan": 0.0,
+          "sheetFact": -1.0,
           "done": 1,
           "isDone": true
         },
@@ -9071,7 +9141,7 @@
           "agg": "Hub 2",
           "device": "Ajax Hub 2 (8MA) white охоронна централь",
           "plan": 16.0,
-          "sheetFact": 16.0,
+          "sheetFact": 15.0,
           "done": 1,
           "isDone": true
         },
@@ -9122,6 +9192,16 @@
           "device": "Ajax Hub 2 4G (8EU/ECG) WL Standard ASP white охоронна централь",
           "plan": 364.0,
           "sheetFact": 333.0,
+          "done": 1,
+          "isDone": true
+        },
+        "Ajax Hub 2 4G (8IN/ECG) black охоронна централь": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax Hub 2 4G (8IN/ECG) black охоронна централь",
+          "plan": 0.0,
+          "sheetFact": -1.0,
           "done": 1,
           "isDone": true
         },
