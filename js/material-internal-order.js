@@ -294,23 +294,43 @@
 
   loadLocalCache();
 
+  const GH_IO_ORDERS_API_URL = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/internal_orders.json';
+
   async function loadAllFromServer(force = false) {
     if (IoState.loading) return;
     if (IoState.loaded && !force) return;
     IoState.loading = true;
     try {
-      const [ordRes, roleRes] = await Promise.all([
-        fetch(`/api/internal-orders?_t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-        fetch(`/api/internal-order-roles?_t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      const t = Date.now();
+      const [ordApi, roleApi] = await Promise.all([
+        fetch(`/api/internal-orders?_t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch(`/api/internal-order-roles?_t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
       ]);
-      if (ordRes && ordRes.success && Array.isArray(ordRes.orders)) {
-        IoState.orders = ordRes.orders;
+      if (ordApi && ordApi.success && Array.isArray(ordApi.orders)) {
+        IoState.orders = ordApi.orders;
+      } else {
+        // Fallback cho GitHub Pages / Smartphone tĩnh: đọc trực tiếp ./internal_orders.json
+        const staticOrders = await fetch(`./internal_orders.json?_t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (Array.isArray(staticOrders) && staticOrders.length >= 0) {
+          if (staticOrders.length > 0 || IoState.orders.length === 0) {
+            IoState.orders = staticOrders;
+          }
+        }
       }
-      if (roleRes && roleRes.success && roleRes.rolesData) {
+
+      if (roleApi && roleApi.success && roleApi.rolesData) {
         IoState.rolesData = {
-          grants: roleRes.rolesData.grants || {},
-          requests: Array.isArray(roleRes.rolesData.requests) ? roleRes.rolesData.requests : []
+          grants: roleApi.rolesData.grants || {},
+          requests: Array.isArray(roleApi.rolesData.requests) ? roleApi.rolesData.requests : []
         };
+      } else {
+        const staticRoles = await fetch(`./internal_order_roles.json?_t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (staticRoles && typeof staticRoles === 'object') {
+          IoState.rolesData = {
+            grants: staticRoles.grants || {},
+            requests: Array.isArray(staticRoles.requests) ? staticRoles.requests : []
+          };
+        }
       }
       saveLocalCache();
     } catch (e) {}
@@ -338,6 +358,35 @@
         }
       }
     } catch (e) {}
+
+    // Fallback cho GitHub Pages / Smartphone: đồng bộ trực tiếp internal_orders.json lên GitHub Cloud
+    if (typeof window.githubUpdateJsonFileWithRetry === 'function') {
+      try {
+        const act = String((payload && payload.action) || 'upsert_order');
+        const res = await window.githubUpdateJsonFileWithRetry(
+          GH_IO_ORDERS_API_URL,
+          `Internal Order update [${act}]`,
+          (remoteList) => {
+            const list = Array.isArray(remoteList) ? remoteList.slice() : [];
+            if (act === 'delete_order' && payload.orderId) {
+              return list.filter(o => o && o.id !== payload.orderId);
+            }
+            if (payload && payload.order && payload.order.id) {
+              const idx = list.findIndex(o => o && o.id === payload.order.id);
+              if (idx >= 0) list[idx] = payload.order;
+              else list.unshift(payload.order);
+              return list;
+            }
+            return IoState.orders;
+          }
+        );
+        if (res && res.ok && Array.isArray(res.data)) {
+          IoState.orders = res.data;
+          saveLocalCache();
+          return true;
+        }
+      } catch (cloudErr) {}
+    }
     return false;
   }
 
