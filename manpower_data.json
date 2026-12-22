@@ -68,13 +68,13 @@
     "assyDirect": 40.0,
     "assyTotal": 55.0,
     "assyLinesDirect": {
-      "1C": 13.0,
-      "2C": 15.0,
+      "1C": 12.0,
+      "2C": 16.0,
       "3C": 12.0
     },
     "assyLinesTotal": {
-      "1C": 18.0,
-      "2C": 20.0,
+      "1C": 17.0,
+      "2C": 21.0,
       "3C": 17.0
     },
     "htDirect": 24.0,
