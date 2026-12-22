@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-22 17:51:52",
-  "version": 20261222175152,
+  "timestamp": "2026-12-22 17:53:25",
+  "version": 20261222175325,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -403,7 +403,7 @@
         "b3": "<= 74,48",
         "b4": "<= 65,33",
         "b5": "<= 58,8",
-        "fact": "68.33",
+        "fact": "67.75",
         "bonusLevel": "level 3",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -420,7 +420,7 @@
         "b3": "<= 49,66",
         "b4": "<= 43,56",
         "b5": "<= 39,2",
-        "fact": "52.35",
+        "fact": "52.47",
         "bonusLevel": "level 2",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
