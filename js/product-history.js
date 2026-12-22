@@ -432,8 +432,129 @@
     }
     const info = getCurrentUserInfo();
     const roles = Array.isArray(info.roles) ? info.roles : [info.role];
-    return roles.includes('admin') || roles.includes('ktv') || roles.includes('editor');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('ktv') || roles.includes('editor');
   }
+
+  function canUserConfirmRepair() {
+    if (window.UserAuth && typeof window.UserAuth.canConfirmRepair === 'function') {
+      return !!window.UserAuth.canConfirmRepair();
+    }
+    const info = getCurrentUserInfo();
+    const roles = Array.isArray(info.roles) ? info.roles : [info.role];
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld');
+  }
+
+  function isAdminOrSupportUser() {
+    if (window.UserAuth && typeof window.UserAuth.isAdminOrSupport === 'function') {
+      return !!window.UserAuth.isAdminOrSupport();
+    }
+    return getCurrentUserRole() === 'admin' || getCurrentUserRole() === 'support';
+  }
+
+  const LD_CONFIRM_WINDOW_MS = 2 * 60 * 60 * 1000; // 2 giờ làm việc
+
+  function getRecordAgeMsForLdGate(rec) {
+    if (!rec) return 0;
+    const ms = typeof getRecordPrimaryTimeMs === 'function' ? getRecordPrimaryTimeMs(rec) : 0;
+    if (!ms || ms <= 0) return 0;
+    return Math.max(0, Date.now() - ms);
+  }
+
+  function getTodayProdDateStrForLdGate() {
+    try {
+      const now = new Date();
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (now.getHours() < 8) d.setDate(d.getDate() - 1);
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    } catch (e) {
+      return getTodayDateString();
+    }
+  }
+
+  function getPendingUnconfirmedTodayRecords() {
+    const s = window.ProductHistoryState;
+    const todayProd = getTodayProdDateStrForLdGate();
+    return (s && Array.isArray(s.records) ? s.records : []).filter(r => {
+      if (!r || r.ldConfirmed) return false;
+      const pm = resolveRecordProductionDateShift(r);
+      return pm && pm.prodDate === todayProd;
+    });
+  }
+
+  function getOverdueUnconfirmedRepairRecords() {
+    return getPendingUnconfirmedTodayRecords().filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
+  }
+
+  function getLdGateRoleLabel() {
+    const roles = (window.UserAuth && typeof window.UserAuth.getRoles === 'function') ? window.UserAuth.getRoles() : [getCurrentUserRole()];
+    if (roles.includes('admin')) return 'Admin';
+    if (roles.includes('support')) return 'Support';
+    if (roles.includes('gld')) return 'GLD';
+    if (roles.includes('ld')) return 'LD';
+    return 'LD/GLD';
+  }
+
+  window.handleConfirmRepairByLdGld = async function(recordId) {
+    if (!canUserConfirmRepair()) {
+      const msg = '⛔ Chỉ tài khoản LD, GLD, Support hoặc Admin mới có quyền xác nhận sản phẩm lỗi!';
+      if (window.showToast) window.showToast('error', msg);
+      else alert(msg);
+      return;
+    }
+    const s = window.ProductHistoryState;
+    const rec = (s.records || []).find(r => r && r.id === recordId);
+    if (!rec) return;
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    const updated = {
+      ...rec,
+      ldConfirmed: true,
+      ldConfirmedBy: getCurrentUserName(),
+      ldConfirmedRole: getLdGateRoleLabel(),
+      ldConfirmedAt: nowStr
+    };
+    const idx = s.records.findIndex(r => r && r.id === recordId);
+    if (idx >= 0) s.records[idx] = updated;
+    await saveProductRepairRecord(updated);
+    if (window.showToast) window.showToast('success', `✅ ${updated.ldConfirmedRole} (${updated.ldConfirmedBy}) đã xác nhận sản phẩm QR "${rec.qrCode || rec.id}"!`);
+    window.renderProductHistoryView();
+  };
+
+  window.handleBulkConfirmRepairsByLdGld = async function(scope = 'TODAY') {
+    if (!canUserConfirmRepair()) {
+      const msg = '⛔ Chỉ tài khoản LD, GLD, Support hoặc Admin mới có quyền xác nhận hàng loạt!';
+      if (window.showToast) window.showToast('error', msg);
+      else alert(msg);
+      return;
+    }
+    const s = window.ProductHistoryState;
+    const targets = scope === 'FILTERED'
+      ? getFilteredRecords().filter(r => r && !r.ldConfirmed)
+      : getPendingUnconfirmedTodayRecords();
+
+    if (targets.length === 0) {
+      if (window.showToast) window.showToast('info', '✅ Tất cả sản phẩm lỗi trong phạm vi này đều đã được LD/GLD xác nhận.');
+      return;
+    }
+    if (!confirm(`Xác nhận ${getLdGateRoleLabel()} (${getCurrentUserName()}) PHÊ DUYỆT & XÁC NHẬN ${targets.length} sản phẩm lỗi chưa xác nhận?`)) {
+      return;
+    }
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    const confirmer = getCurrentUserName();
+    const roleLbl = getLdGateRoleLabel();
+    const updatedBatch = targets.map(r => ({
+      ...r,
+      ldConfirmed: true,
+      ldConfirmedBy: confirmer,
+      ldConfirmedRole: roleLbl,
+      ldConfirmedAt: nowStr
+    }));
+    const byId = new Map(updatedBatch.map(u => [u.id, u]));
+    s.records = (s.records || []).map(r => (r && byId.has(r.id) ? byId.get(r.id) : r));
+    await saveProductRepairRecordsBatch(updatedBatch);
+    if (window.showToast) window.showToast('success', `✅ ${roleLbl} (${confirmer}) đã xác nhận thành công ${updatedBatch.length} sản phẩm lỗi! Khung nhập liệu đã được mở khóa.`);
+    window.renderProductHistoryView();
+  };
 
   function showRequireAuthModal() {
     if (typeof window.openRoleSwitchModal === 'function') {
@@ -2727,20 +2848,70 @@
             />
           </div>
 
+          <!-- CẢNH BÁO & KHÓA NHẬP SAU 2 GIỜ NẾU CHƯA CÓ XÁC NHẬN CỦA LD / GLD -->
+          ${(() => {
+            const pendingToday = getPendingUnconfirmedTodayRecords();
+            const overdueList = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
+            const isLockedByLd2h = !d.editingRecordId && overdueList.length > 0;
+            if (isLockedByLd2h) {
+              const oldestAgeMin = Math.max(...overdueList.map(r => Math.floor(getRecordAgeMsForLdGate(r) / 60000)));
+              const oldestHrs = (oldestAgeMin / 60).toFixed(1);
+              return `
+                <div id="prhLd2hLockBanner" style="margin-top: 0.45rem; padding: 0.75rem 0.9rem; border-radius: 9px; background: rgba(239, 68, 68, 0.2); border: 1.5px solid #ef4444; color: #fecaca; font-size: 0.8rem;">
+                  <div style="font-weight: 900; color: #fca5a5; margin-bottom: 0.3rem;">
+                    🔒 ĐÃ KHÓA NHẬP SẢN PHẨM MỚI — QUÁ 2 GIỜ CHƯA CÓ XÁC NHẬN CỦA LD / GLD!
+                  </div>
+                  <div style="line-height: 1.45; margin-bottom: 0.5rem;">
+                    Hiện có <strong>${overdueList.length} sản phẩm lỗi</strong> trong ca/ngày hôm nay đã quá 2 giờ làm việc (lâu nhất <strong>${oldestHrs}h</strong>) nhưng chưa có xác nhận của <strong>LD / GLD</strong>. Vui lòng báo <strong>LD / GLD</strong> xác nhận để mở khóa nhập tiếp!
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                    ${canUserConfirmRepair() ? `
+                      <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('TODAY')" style="padding: 0.38rem 0.8rem; border-radius: 6px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 800; font-size: 0.76rem; cursor: pointer;">
+                        ✅ ${getLdGateRoleLabel()} Xác Nhận Ngay ${pendingToday.length} Sản Phẩm Hôm Nay
+                      </button>
+                    ` : ''}
+                    <button type="button" onclick="window.handleSwitchRepairSubTab('viewer')" style="padding: 0.38rem 0.8rem; border-radius: 6px; border: 1px solid #fca5a5; background: rgba(220,38,38,0.4); color: #fff; font-weight: 700; font-size: 0.76rem; cursor: pointer;">
+                      📋 Xem Danh Sách Chờ LD/GLD Xác Nhận
+                    </button>
+                  </div>
+                </div>
+              `;
+            }
+            if (pendingToday.length > 0) {
+              const oldestAgeMs = Math.max(...pendingToday.map(r => getRecordAgeMsForLdGate(r)));
+              const remainMin = Math.max(1, Math.ceil((LD_CONFIRM_WINDOW_MS - oldestAgeMs) / 60000));
+              return `
+                <div style="margin-top: 0.45rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; font-size: 0.76rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem;">
+                  <span>⏳ Hôm nay có <strong>${pendingToday.length} sản phẩm lỗi</strong> chờ LD/GLD xác nhận (còn <strong>~${remainMin} phút</strong> trước ngưỡng khóa 2h).</span>
+                  ${canUserConfirmRepair() ? `
+                    <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('TODAY')" style="padding: 0.26rem 0.65rem; border-radius: 5px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 800; font-size: 0.72rem; cursor: pointer;">
+                      ✅ ${getLdGateRoleLabel()} Xác Nhận (${pendingToday.length})
+                    </button>
+                  ` : ''}
+                </div>
+              `;
+            }
+            return '';
+          })()}
+
           <!-- CÁC NÚT BẤM HÀNH ĐỘNG TO BẢN (HỖ TRỢ LƯU ĐƠN LẺ & LƯU LOẠT NHIỀU QR) -->
           <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
             ${(() => {
               const batchSuffix = isBatchMode ? ` (${batchItems.length} MÃ QR)` : '';
+              const isLockedByLd2h = !d.editingRecordId && getOverdueUnconfirmedRepairRecords().length > 0;
+              const disabledAttr = isLockedByLd2h ? 'disabled' : '';
+              const lockOpacity = isLockedByLd2h ? 'opacity: 0.45; cursor: not-allowed;' : 'cursor: pointer;';
               return `
                 <!-- NÚT 1: LƯU TIẾP NHẬN (BƯỚC 1 - TRẠNG THÁI: ĐANG SỬA) -->
                 <button
                   type="button"
+                  ${disabledAttr}
                   onclick="window.handleSaveReceiptInProgress(false)"
-                  style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);"
+                  style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; ${lockOpacity} display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);"
                 >
                   <div style="display: flex; align-items: center; gap: 0.4rem;">
-                    <span style="font-size: 1.15rem;">🔧</span>
-                    <span>1. LƯU TIẾP NHẬN${batchSuffix} ➔ TRẠNG THÁI: ĐANG SỬA</span>
+                    <span style="font-size: 1.15rem;">${isLockedByLd2h ? '🔒' : '🔧'}</span>
+                    <span>${isLockedByLd2h ? 'BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU 2H)' : `1. LƯU TIẾP NHẬN${batchSuffix} ➔ TRẠNG THÁI: ĐANG SỬA`}</span>
                   </div>
                   <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">${isBatchMode ? '(Lưu toàn bộ loạt mã QR đã quét với cùng lỗi này vào danh sách Đang sửa)' : '(Quét QR & Nhập lỗi trước, lưu vào danh sách đang sửa)'}</div>
                 </button>
@@ -2748,12 +2919,13 @@
                 <!-- NÚT 2: HOÀN TẤT ĐÃ SỬA XONG (BƯỚC 2 - OK - INPUT LINE) -->
                 <button
                   type="button"
+                  ${disabledAttr}
                   onclick="window.handleSaveCompletedRepair('OK')"
-                  style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);"
+                  style="width: 100%; padding: 0.85rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #047857); color: #fff; font-size: 0.95rem; font-weight: 900; border: none; ${lockOpacity} display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);"
                 >
                   <div style="display: flex; align-items: center; gap: 0.4rem;">
-                    <span style="font-size: 1.15rem;">✅</span>
-                    <span>2. HOÀN TẤT${batchSuffix} ➔ ĐÃ SỬA XONG (OK - INPUT LINE)</span>
+                    <span style="font-size: 1.15rem;">${isLockedByLd2h ? '🔒' : '✅'}</span>
+                    <span>${isLockedByLd2h ? 'BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU 2H)' : `2. HOÀN TẤT${batchSuffix} ➔ ĐÃ SỬA XONG (OK - INPUT LINE)`}</span>
                   </div>
                   <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Đã tìm ra nguyên nhân &amp; cách xử lý đạt chuẩn, hồi phục về chuyền)</div>
                 </button>
@@ -2761,11 +2933,12 @@
                 <!-- NÚT 3: KHÔNG SỬA ĐƯỢC ➔ BÁO HỦY PHẾ PHẨM (SCRAP) -->
                 <button
                   type="button"
+                  ${disabledAttr}
                   onclick="window.handleSaveCompletedRepair('SCRAP')"
-                  style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.9rem; font-weight: 800; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);"
+                  style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.9rem; font-weight: 800; border: none; ${lockOpacity} display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);"
                 >
-                  <span>🗑️</span>
-                  <span>3. KHÔNG SỬA ĐƯỢC${batchSuffix} ➔ BÁO HỦY PHẾ PHẨM (SCRAP)</span>
+                  <span>${isLockedByLd2h ? '🔒' : '🗑️'}</span>
+                  <span>${isLockedByLd2h ? 'BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU 2H)' : `3. KHÔNG SỬA ĐƯỢC${batchSuffix} ➔ BÁO HỦY PHẾ PHẨM (SCRAP)`}</span>
                 </button>
               `;
             })()}
@@ -3924,6 +4097,39 @@
 
           ${currentUserRole === 'admin' ? renderAdminBatchEditToolbar(filtered, issueAreaFilterOptions, lineFilterOptions, repairersList) : ''}
 
+          <!-- THANH XÁC NHẬN SẢN PHẨM LỖI CỦA LD / GLD (CHU KỲ 2 GIỜ) -->
+          ${(() => {
+            const unconfFiltered = filtered.filter(r => r && !r.ldConfirmed);
+            const pendingToday = getPendingUnconfirmedTodayRecords();
+            const overdueToday = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
+            const canConfirm = canUserConfirmRepair();
+            return `
+              <div id="ldGldConfirmToolbar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; padding: 0.55rem 0.95rem; background: ${overdueToday.length > 0 ? 'rgba(239,68,68,0.14)' : 'rgba(15,23,42,0.85)'}; border-bottom: 1px solid ${overdueToday.length > 0 ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.22)'}; font-size: 0.78rem;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                  <span style="font-weight: 900; color: #38bdf8;">🎖️ XÁC NHẬN LD / GLD (QUY ĐỊNH 2 GIỜ):</span>
+                  <span style="padding: 0.14rem 0.55rem; border-radius: 999px; font-weight: 800; background: ${overdueToday.length > 0 ? 'rgba(239,68,68,0.25)' : 'rgba(16,185,129,0.16)'}; color: ${overdueToday.length > 0 ? '#fca5a5' : '#34d399'}; border: 1px solid ${overdueToday.length > 0 ? '#ef4444' : 'rgba(16,185,129,0.4)'};">
+                    ${overdueToday.length > 0 ? `🔴 ${overdueToday.length} SP quá 2h (Đang khóa nhập mới)` : '🟢 Không có SP quá 2h'}
+                  </span>
+                  <span style="color: #fbbf24; font-weight: 700;">⏳ Chờ XN hôm nay: ${pendingToday.length} • Trong bảng lọc: ${unconfFiltered.length}</span>
+                </div>
+                ${canConfirm && (pendingToday.length > 0 || unconfFiltered.length > 0) ? `
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                    ${pendingToday.length > 0 ? `
+                      <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('TODAY')" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
+                        ✅ ${getLdGateRoleLabel()} Xác Nhận Hôm Nay (${pendingToday.length})
+                      </button>
+                    ` : ''}
+                    ${unconfFiltered.length > 0 ? `
+                      <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('FILTERED')" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid #38bdf8; background: rgba(2,132,199,0.3); color: #e0f2fe; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
+                        ✅ Xác Nhận Bảng Lọc (${unconfFiltered.length})
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          })()}
+
           <datalist id="inlineIssueAreaDatalist">
             ${issueAreaFilterOptions.map(a => `<option value="${a.replace(/"/g, '&quot;')}">`).join('')}
           </datalist>
@@ -3975,13 +4181,14 @@
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 135px; color: #38bdf8;">TG Scan QR</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 155px; color: #34d399;">TG Sửa OK / Chuyển TT</th>
                   <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 120px; color: #f8fafc;">Người Sửa Chữa</th>
+                  <th style="padding: 0.6rem 0.55rem; text-align: center; min-width: 145px; color: #c084fc;">Xác Nhận LD/GLD</th>
                   <th style="padding: 0.6rem 0.45rem; text-align: center; min-width: 90px; color: #94a3b8;">Hành Động</th>
                 </tr>
               </thead>
               <tbody>
                 ${filtered.length === 0 ? `
                   <tr>
-                    <td colspan="${currentUserRole === 'admin' ? 19 : 18}" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                    <td colspan="${currentUserRole === 'admin' ? 20 : 19}" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
                       <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</div>
                       <div>Không tìm thấy bản ghi sửa chữa nào phù hợp</div>
                       <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">Thử điều chỉnh lại bộ lọc hoặc chuyển sang tab "Người Nhập Data" để ghi nhận mới</div>
@@ -4159,6 +4366,30 @@
 
                       <td ${cellEditAttr('repairer')} style="padding: 0.55rem 0.55rem; text-align: center; font-weight: 600; color: #f8fafc; ${cellEditCursor}">
                         ${r.repairer || '--'}
+                      </td>
+
+                      <td style="padding: 0.5rem 0.55rem; text-align: center;">
+                        ${r.ldConfirmed ? `
+                          <span style="display: inline-block; padding: 0.14rem 0.48rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.45);">
+                            ✅ ${r.ldConfirmedRole || 'LD/GLD'} Đã XN
+                          </span>
+                          <div style="font-size: 0.66rem; color: #94a3b8; margin-top: 0.12rem;">${r.ldConfirmedBy || ''}</div>
+                          ${r.ldConfirmedAt ? `<div style="font-size: 0.62rem; color: #64748b; font-family: monospace;">${r.ldConfirmedAt}</div>` : ''}
+                        ` : (() => {
+                          const isOver2h = getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS && resolveRecordProductionDateShift(r).prodDate === getTodayProdDateStrForLdGate();
+                          return `
+                            <div style="margin-bottom: 0.22rem;">
+                              <span style="display: inline-block; padding: 0.12rem 0.45rem; border-radius: 999px; font-size: 0.69rem; font-weight: 800; background: ${isOver2h ? 'rgba(239,68,68,0.22)' : 'rgba(245,158,11,0.16)'}; color: ${isOver2h ? '#fca5a5' : '#fbbf24'}; border: 1px solid ${isOver2h ? '#ef4444' : 'rgba(245,158,11,0.45)'};">
+                                ${isOver2h ? '🔴 Quá 2h • Chờ LD/GLD' : '⏳ Chờ LD/GLD'}
+                              </span>
+                            </div>
+                            ${canUserConfirmRepair() ? `
+                              <button type="button" onclick="window.handleConfirmRepairByLdGld('${r.id}')" style="padding: 0.18rem 0.5rem; border-radius: 5px; font-size: 0.7rem; font-weight: 800; cursor: pointer; background: rgba(16,185,129,0.22); color: #34d399; border: 1px solid rgba(16,185,129,0.55);">
+                                ✅ Xác nhận
+                              </button>
+                            ` : ''}
+                          `;
+                        })()}
                       </td>
 
                       <td style="padding: 0.55rem 0.45rem; text-align: center;">
@@ -4602,6 +4833,10 @@
 
         <td style="padding: 0.45rem;">
           <input type="text" id="inlineEdit_${rid}_repairer" list="inlineRepairerDatalist" value="${escapeHtmlAttrVal(dv.repairer)}" ${chgInp('repairer')} ${kdAttr} style="${inpStyle} min-width: 115px;" />
+        </td>
+
+        <td style="padding: 0.45rem; text-align: center; font-size: 0.7rem; color: ${r.ldConfirmed ? '#34d399' : '#fbbf24'};">
+          ${r.ldConfirmed ? `✅ ${r.ldConfirmedBy || 'Đã XN'}` : '⏳ Chờ LD/GLD'}
         </td>
 
         <td style="padding: 0.45rem; text-align: center;">
@@ -5821,6 +6056,16 @@
       showRequireAuthModal();
       return;
     }
+    const _dCheck = window.ProductHistoryState && window.ProductHistoryState.mobileDraft;
+    if (!(_dCheck && _dCheck.editingRecordId)) {
+      const overdue = getOverdueUnconfirmedRepairRecords();
+      if (overdue.length > 0) {
+        const msg = `🔒 KHÔNG THỂ NHẬP THÊM SẢN PHẨM MỚI! Hiện có ${overdue.length} sản phẩm lỗi hôm nay đã quá 2 giờ làm việc nhưng chưa được LD / GLD xác nhận. Vui lòng báo LD / GLD xác nhận để mở khóa!`;
+        if (window.showToast) window.showToast('error', msg);
+        alert(msg);
+        return;
+      }
+    }
     if (window._prhMobileSaveInFlight) {
       if (window.showToast) window.showToast('warning', '⏳ Đang lưu dữ liệu, vui lòng chờ giây lát để tránh nhập lặp (double)!');
       return;
@@ -5897,6 +6142,16 @@
     if (!canUserInputData()) {
       showRequireAuthModal();
       return;
+    }
+    const _dCheck2 = window.ProductHistoryState && window.ProductHistoryState.mobileDraft;
+    if (!(_dCheck2 && _dCheck2.editingRecordId)) {
+      const overdue = getOverdueUnconfirmedRepairRecords();
+      if (overdue.length > 0) {
+        const msg = `🔒 KHÔNG THỂ NHẬP THÊM SẢN PHẨM MỚI! Hiện có ${overdue.length} sản phẩm lỗi hôm nay đã quá 2 giờ làm việc nhưng chưa được LD / GLD xác nhận. Vui lòng báo LD / GLD xác nhận để mở khóa!`;
+        if (window.showToast) window.showToast('error', msg);
+        alert(msg);
+        return;
+      }
     }
     if (window._prhMobileSaveInFlight) {
       if (window.showToast) window.showToast('warning', '⏳ Đang lưu dữ liệu, vui lòng chờ giây lát để tránh nhập lặp (double)!');

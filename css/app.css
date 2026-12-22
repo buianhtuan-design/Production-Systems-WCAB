@@ -11359,4 +11359,52 @@ body[data-user-role="viewer"] .sim-line-input {
     font-size: 0.85rem !important;
     min-height: 44px !important;
   }
+
+  /* Tối ưu Smartphone cho Camera quét/chụp ảnh, Internal Order, Lịch sử SP & Modal */
+  #matIoCamVideo,
+  #matVisCamVideo,
+  #matQrVideo,
+  #mobileQrScannerVideo {
+    width: 100% !important;
+    max-height: 44vh !important;
+    object-fit: cover !important;
+    border-radius: 10px !important;
+  }
+
+  #matIoCreateOrderCard,
+  #matIoOrderDetailPanel {
+    padding: 0.78rem 0.72rem !important;
+  }
+
+  #matIoCreateOrderCard input,
+  #matIoCreateOrderCard select,
+  #matIoOrderDetailPanel input,
+  #matIoOrderDetailPanel select {
+    min-height: 44px !important;
+    font-size: 16px !important; /* Tránh iOS Safari tự zoom khi focus input */
+  }
+
+  #matIoItemsTable,
+  #matIoOrdersTable,
+  #matIoShiftSummaryTable,
+  #matWhSummaryTable,
+  #matWhDetailTable {
+    font-size: 0.74rem !important;
+  }
+
+  #userAccessRequestModal .modal-card,
+  #userProfileUpdateModal .modal-card {
+    padding: 1rem 0.9rem !important;
+    max-height: 92vh !important;
+  }
+
+  #formSubmitAccessRequest > div[style*="grid-template-columns: 1fr 1fr"],
+  #formUpdateUserProfile > div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  #userProfileUpdateNoticeBanner {
+    font-size: 0.76rem !important;
+    padding: 0.5rem 0.7rem !important;
+  }
 }

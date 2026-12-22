@@ -23,6 +23,164 @@ window.handleCloseAccessRequestModal = function() {
   if (form) form.reset();
 };
 
+// ========================================================
+// THÔNG BÁO CẬP NHẬT HỒ SƠ ĐẦY ĐỦ CHO TẤT CẢ USER ĐÃ DUYỆT
+// ========================================================
+window._profileUpdatePromptShownFor = window._profileUpdatePromptShownFor || '';
+
+window.checkAndPromptUserProfileUpdate = async function() {
+  try {
+    if (!window.UserAuth) return;
+    const u = window.UserAuth.getCurrentUser();
+    const role = window.UserAuth.getCurrentRole();
+    const roles = window.UserAuth.getRoles();
+    const uname = String(u && u.username || '').trim().toLowerCase();
+    const existingBanner = document.getElementById('userProfileUpdateNoticeBanner');
+
+    // Chỉ hiện với tài khoản đã đăng nhập (không phải khách Viewer và không phải root admin)
+    if (!uname || uname === 'admin' || uname === 'viewer' || uname === 'guest' || (role === 'viewer' && roles.length <= 1)) {
+      if (existingBanner) existingBanner.remove();
+      return;
+    }
+
+    const usersList = typeof window.loadUnifiedUsersList === 'function' ? await window.loadUnifiedUsersList() : [];
+    const matched = Array.isArray(usersList)
+      ? usersList.find(item => item && String(item.username || '').trim().toLowerCase() === uname)
+      : null;
+
+    if (!matched) {
+      if (existingBanner) existingBanner.remove();
+      return;
+    }
+
+    const isProfileComplete = !!(matched.profileUpdatedV2 && matched.fullName && matched.employeeId && matched.position && matched.team);
+    if (isProfileComplete) {
+      if (existingBanner) existingBanner.remove();
+      return;
+    }
+
+    // Hiển thị thanh thông báo nổi bật ở đầu màn hình
+    let banner = existingBanner;
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'userProfileUpdateNoticeBanner';
+      banner.style.cssText = 'position: sticky; top: 0; z-index: 99990; background: linear-gradient(90deg, rgba(180,83,9,0.96), rgba(217,119,6,0.96)); color: #fffbeb; padding: 0.55rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; border-bottom: 1.5px solid #fcd34d; box-shadow: 0 4px 14px rgba(0,0,0,0.35); font-size: 0.82rem;';
+      const mainHost = document.querySelector('.main-content') || document.body;
+      mainHost.insertBefore(banner, mainHost.firstChild);
+    }
+
+    banner.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 0.55rem; flex: 1; min-width: 240px;">
+        <span style="font-size: 1.15rem;">🔔</span>
+        <span><strong>Thông báo cập nhật hồ sơ bắt buộc:</strong> Xin chào <strong>${matched.fullName || matched.username}</strong>, hệ thống đã nâng cấp phân quyền mới (<strong>Support / GLD / LD / KTV / Nhận IO</strong>). Vui lòng cập nhật đầy đủ thông tin cá nhân giống Form Xin Quyền!</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.45rem;">
+        <button type="button" onclick="window.handleOpenProfileUpdateModal()" style="padding: 0.35rem 0.85rem; border-radius: 6px; border: 1.5px solid #fef3c7; background: #0f172a; color: #fcd34d; font-weight: 800; font-size: 0.78rem; cursor: pointer;">
+          📝 Cập Nhật Hồ Sơ Ngay
+        </button>
+      </div>
+    `;
+  } catch (err) {
+    console.warn('[checkAndPromptUserProfileUpdate]', err);
+  }
+};
+
+window.handleOpenProfileUpdateModal = async function() {
+  const modal = document.getElementById('userProfileUpdateModal');
+  if (!modal || !window.UserAuth) return;
+  const u = window.UserAuth.getCurrentUser();
+  const uname = String(u && u.username || '').trim().toLowerCase();
+  const usersList = typeof window.loadUnifiedUsersList === 'function' ? await window.loadUnifiedUsersList() : [];
+  const matched = Array.isArray(usersList)
+    ? usersList.find(item => item && String(item.username || '').trim().toLowerCase() === uname)
+    : null;
+
+  const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+  setVal('profFullName', (matched && matched.fullName) || (u && u.fullName) || '');
+  setVal('profEmployeeId', (matched && matched.employeeId) || '');
+  setVal('profPosition', (matched && matched.position) || '');
+  setVal('profTeam', (matched && matched.team) || '');
+  setVal('profNote', (matched && (matched.note || matched.description)) || '');
+  modal.style.display = 'flex';
+  setTimeout(() => document.getElementById('profFullName')?.focus(), 80);
+};
+
+window.handleCloseProfileUpdateModal = function() {
+  const modal = document.getElementById('userProfileUpdateModal');
+  if (modal) modal.style.display = 'none';
+};
+
+window.handleSubmitProfileUpdate = async function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (!window.UserAuth) return;
+  const u = window.UserAuth.getCurrentUser();
+  const username = String(u && u.username || '').trim();
+  if (!username || username.toLowerCase() === 'admin') return;
+
+  const fullName = (document.getElementById('profFullName')?.value || '').trim();
+  const employeeId = (document.getElementById('profEmployeeId')?.value || '').trim();
+  const position = (document.getElementById('profPosition')?.value || '').trim();
+  const team = (document.getElementById('profTeam')?.value || '').trim();
+  const note = (document.getElementById('profNote')?.value || '').trim();
+
+  if (!fullName || !employeeId || !position || !team) {
+    alert('Vui lòng điền đầy đủ Họ Tên, Mã Nhân Viên, Chức Vụ và Team / Xưởng / Bộ Phận!');
+    return;
+  }
+
+  const nowIso = new Date().toISOString();
+  const profilePayload = {
+    username,
+    fullName,
+    employeeId,
+    position,
+    team,
+    note,
+    description: `${position} - ${team}`,
+    profileUpdatedV2: true,
+    profileUpdatedAt: nowIso
+  };
+
+  try {
+    await fetch('/api/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'update_profile', profile: profilePayload })
+    });
+  } catch (err) {
+    console.warn('[handleSubmitProfileUpdate] API error:', err);
+  }
+
+  // Cập nhật local cache + session user info
+  const uKey = username.toLowerCase();
+  window._sessionUserOverrides = window._sessionUserOverrides || {};
+  const existingMem = (Array.isArray(window._serverUsersList) ? window._serverUsersList.find(x => x && x.username && x.username.toLowerCase() === uKey) : null) || {};
+  window._sessionUserOverrides[uKey] = { ...existingMem, ...profilePayload };
+
+  try {
+    const cached = JSON.parse(localStorage.getItem('AJAX_LOCAL_USERS_LIST') || '[]');
+    if (Array.isArray(cached)) {
+      const idx = cached.findIndex(x => x && x.username && x.username.toLowerCase() === uKey);
+      if (idx >= 0) cached[idx] = { ...cached[idx], ...profilePayload };
+      localStorage.setItem('AJAX_LOCAL_USERS_LIST', JSON.stringify(cached));
+    }
+    const curInfo = JSON.parse(localStorage.getItem('AJAX_CURRENT_USER_INFO') || sessionStorage.getItem('AJAX_CURRENT_USER_INFO') || '{}');
+    if (curInfo && curInfo.username) {
+      const updatedInfo = { ...curInfo, fullName, employeeId, position, team, profileUpdatedV2: true };
+      localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(updatedInfo));
+      sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(updatedInfo));
+    }
+  } catch (err) {}
+
+  window.handleCloseProfileUpdateModal();
+  const banner = document.getElementById('userProfileUpdateNoticeBanner');
+  if (banner) banner.remove();
+  if (window.showToast) window.showToast('success', `✅ Đã cập nhật đầy đủ thông tin hồ sơ cho ${fullName}!`);
+  if (window.UserAuth && typeof window.UserAuth.applyRoleToUI === 'function') {
+    window.UserAuth.applyRoleToUI();
+  }
+};
+
 window.handleSubmitAccessRequest = async function(e) {
   if (e && e.preventDefault) e.preventDefault();
 
@@ -283,7 +441,7 @@ window.syncRequestToGitHubCloud = async function(reqObj) {
   return !!res.ok;
 };
 
-window.VALID_USER_ROLE_KEYS = ['admin', 'planner', 'ktv', 'editor', 'viewer'];
+window.VALID_USER_ROLE_KEYS = ['admin', 'support', 'gld', 'ld', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer'];
 
 window.normalizeUserRolesList = function(rolesInput, fallbackRole = 'viewer') {
   let raw = [];
@@ -312,7 +470,7 @@ window.normalizeUserRolesList = function(rolesInput, fallbackRole = 'viewer') {
 
 window.getPrimaryRoleFromList = function(rolesInput, fallbackRole = 'viewer') {
   const roles = window.normalizeUserRolesList(rolesInput, fallbackRole);
-  const priority = ['admin', 'planner', 'ktv', 'editor', 'viewer'];
+  const priority = ['admin', 'support', 'gld', 'ld', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer'];
   for (let i = 0; i < priority.length; i++) {
     if (roles.includes(priority[i])) return priority[i];
   }
@@ -742,10 +900,16 @@ window.handleFetchAccessRequests = async function() {
   }
 
   let html = '';
+  const isStrictAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' ? window.UserAuth.isAdmin() : false;
   pendingList.forEach((r, idx) => {
     const reqRoleStr = (r.requestedRole || '').toLowerCase();
-    const isKtv = reqRoleStr.includes('ktv') || reqRoleStr.includes('kỹ thuật') || reqRoleStr.includes('sửa');
-    const isPlan = reqRoleStr.includes('kế hoạch') || reqRoleStr.includes('plan') || reqRoleStr.includes('lập');
+    const isSupport = reqRoleStr.includes('support');
+    const isGld = reqRoleStr.includes('gld') || reqRoleStr.includes('group leader');
+    const isLd = !isGld && (reqRoleStr.includes('ld (leader)') || reqRoleStr.startsWith('ld') || reqRoleStr.includes('leader'));
+    const isIoRecv = !isGld && !isLd && (reqRoleStr.includes('internal order') || reqRoleStr.includes('nhận io'));
+    const isKtv = !isGld && !isLd && !isSupport && (reqRoleStr.includes('ktv') || reqRoleStr.includes('kỹ thuật') || reqRoleStr.includes('sửa'));
+    const isPlan = !isGld && !isSupport && (reqRoleStr.includes('kế hoạch') || reqRoleStr.includes('plan') || reqRoleStr.includes('lập'));
+    const hasSpecific = isSupport || isGld || isLd || isIoRecv || isKtv || isPlan;
     const safeId = String(r.id || '').replace(/'/g, "\\'");
 
     html += `
@@ -776,23 +940,40 @@ window.handleFetchAccessRequests = async function() {
         </td>
         <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
         <td>
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(92px, 1fr)); gap: 0.25rem;">
-            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(98px, 1fr)); gap: 0.22rem;">
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #fbbf24; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="support" ${isSupport ? 'checked' : ''} style="accent-color: #f59e0b; cursor: pointer;">
+              <span>🛡️ Support</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #c084fc; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="gld" ${isGld ? 'checked' : ''} style="accent-color: #a855f7; cursor: pointer;">
+              <span>⭐ GLD</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #2dd4bf; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="ld" ${isLd ? 'checked' : ''} style="accent-color: #14b8a6; cursor: pointer;">
+              <span>🎖️ LD</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #34d399; cursor: pointer; margin: 0;">
               <input type="checkbox" name="assignReqRoles_${r.id}" value="ktv" ${isKtv ? 'checked' : ''} style="accent-color: #10b981; cursor: pointer;">
               <span>🔧 KTV</span>
             </label>
-            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #c084fc; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="planner" ${(!isKtv && isPlan) ? 'checked' : ''} style="accent-color: #38bdf8; cursor: pointer;">
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #60a5fa; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="io_receiver" ${isIoRecv ? 'checked' : ''} style="accent-color: #3b82f6; cursor: pointer;">
+              <span>📦 Nhận IO</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="planner" ${isPlan ? 'checked' : ''} style="accent-color: #38bdf8; cursor: pointer;">
               <span>📋 Lập KH</span>
             </label>
-            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #94a3b8; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="viewer" ${(!isKtv && !isPlan) ? 'checked' : ''} style="accent-color: #94a3b8; cursor: pointer;">
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #94a3b8; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="viewer" ${!hasSpecific ? 'checked' : ''} style="accent-color: #94a3b8; cursor: pointer;">
               <span>👁️ Chỉ xem</span>
             </label>
-            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; font-weight: 700; color: #f87171; cursor: pointer; margin: 0;">
+            ${isStrictAdmin ? `
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #f87171; cursor: pointer; margin: 0;">
               <input type="checkbox" name="assignReqRoles_${r.id}" value="admin" style="accent-color: #ef4444; cursor: pointer;">
               <span>👑 Admin</span>
-            </label>
+            </label>` : ''}
           </div>
         </td>
         <td style="text-align: center;">
@@ -1099,7 +1280,72 @@ window.USER_ROLES = {
     canSync: true,
     canManageUsers: true,
     canEditKtv: true,
-    desc: 'Toàn quyền cấu hình, phê duyệt người dùng, quản trị xóa sản phẩm lỗi, khôi phục dữ liệu gốc, phân bổ và điều độ chuyền.'
+    canEditCodeFeatures: true,
+    desc: 'Toàn quyền cấu hình, chỉnh sửa giao diện/tính năng, phê duyệt người dùng, quản trị xóa sản phẩm lỗi, khôi phục dữ liệu gốc, phân bổ và điều độ chuyền.'
+  },
+  SUPPORT: {
+    id: 'support',
+    name: 'Support (Quyền Cao Nhất Sau Admin)',
+    shortName: 'Support',
+    roleTag: 'Support',
+    icon: '🛡️',
+    passwords: [],
+    canEdit: true,
+    canPlan: true,
+    canReset: false,
+    canSync: true,
+    canManageUsers: true,
+    canEditKtv: true,
+    canEditCodeFeatures: false,
+    desc: 'Quyền cao nhất sau Admin: Có toàn quyền vận hành & phê duyệt giống Admin (quản lý user, lập KH, KTV, Internal Order, xác nhận & sửa/xóa dữ liệu), KHÔNG có quyền chỉnh sửa code / tính năng.'
+  },
+  GLD: {
+    id: 'gld',
+    name: 'Group Leader (GLD)',
+    shortName: 'GLD',
+    roleTag: 'Group LD',
+    icon: '⭐',
+    passwords: [],
+    canEdit: true,
+    canPlan: true,
+    canReset: false,
+    canSync: true,
+    canManageUsers: false,
+    canEditKtv: true,
+    canEditCodeFeatures: false,
+    desc: 'Group Leader: Lập KH / Xem / KTV / Nhận Internal Order / Xác nhận IO / Xác nhận lịch sử sửa chữa sản phẩm lỗi.'
+  },
+  LD: {
+    id: 'ld',
+    name: 'Leader (LD)',
+    shortName: 'LD',
+    roleTag: 'Leader',
+    icon: '🎖️',
+    passwords: [],
+    canEdit: false,
+    canPlan: false,
+    canReset: false,
+    canSync: false,
+    canManageUsers: false,
+    canEditKtv: true,
+    canEditCodeFeatures: false,
+    desc: 'Leader: Xem / KTV / Nhận Internal Order / Xác nhận lịch sử sửa chữa sản phẩm lỗi.'
+  },
+  IO_RECEIVER: {
+    id: 'io_receiver',
+    name: 'Nhận Internal Order',
+    shortName: 'Nhận IO',
+    roleTag: 'Nhận IO',
+    icon: '📦',
+    passwords: [],
+    canEdit: false,
+    canPlan: false,
+    canReset: false,
+    canSync: false,
+    canManageUsers: false,
+    canEditKtv: false,
+    canEditCodeFeatures: false,
+    desc: 'Nhận nguyên vật liệu theo Internal Order (quét tem nhãn, xác nhận mã 1C / RECID / số lượng).'
   },
   PLANNER: {
     id: 'planner',
@@ -1213,7 +1459,7 @@ window.UserAuth = {
       }
     } catch(e) {}
 
-    if (r === 'planner' || r === 'ktv' || r === 'admin' || r === 'editor') {
+    if (r === 'support' || r === 'gld' || r === 'ld' || r === 'io_receiver' || r === 'planner' || r === 'ktv' || r === 'admin' || r === 'editor') {
       return [r === 'editor' ? 'planner' : r];
     }
 
@@ -1225,6 +1471,7 @@ window.UserAuth = {
     if (!key) return false;
     const roles = this.getRoles();
     if (roles.includes('admin')) return true;
+    if (roles.includes('support') && key !== 'admin') return true;
     if (roles.includes(key)) return true;
     if ((key === 'planner' || key === 'ktv') && roles.includes('editor')) return true;
     return false;
@@ -1259,12 +1506,36 @@ window.UserAuth = {
 
   canEdit: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('planner') || roles.includes('editor');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('planner') || roles.includes('editor');
   },
 
   canEditKtv: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('ktv') || roles.includes('editor');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('ktv') || roles.includes('editor');
+  },
+
+  canConfirmRepair: function() {
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld');
+  },
+
+  canReceiveIO: function() {
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('io_receiver');
+  },
+
+  canConfirmIO: function() {
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld');
+  },
+
+  canApproveIO: function() {
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('support');
+  },
+
+  canEditCodeFeatures: function() {
+    return this.getRoles().includes('admin');
   },
 
   canReset: function() {
@@ -1273,11 +1544,17 @@ window.UserAuth = {
 
   canSync: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('planner') || roles.includes('editor');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('planner') || roles.includes('editor');
   },
 
   canManageUsers: function() {
-    return this.getRoles().includes('admin');
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('support');
+  },
+
+  isAdminOrSupport: function() {
+    const roles = this.getRoles();
+    return roles.includes('admin') || roles.includes('support');
   },
 
   isAdmin: function() {
@@ -1402,10 +1679,12 @@ window.UserAuth = {
       }
     }
 
-    // Toggle Tab Cài Đặt (Chỉ Admin mới thấy và truy cập được)
+    // Toggle Tab Cài Đặt (Admin & Support quản trị user/quyền — nhưng tính năng sửa code/giao diện chỉ dành riêng cho Admin)
+    const canManageUsersFlag = this.canManageUsers();
+    const canEditCodeFlag = this.canEditCodeFeatures();
     const settingsNavLink = document.getElementById('navLinkSettings') || document.querySelector('.nav-link[data-tab="settings"]');
     if (settingsNavLink) {
-      if (isAdminFlag) {
+      if (canManageUsersFlag) {
         settingsNavLink.style.setProperty('display', 'flex', 'important');
       } else {
         settingsNavLink.style.setProperty('display', 'none', 'important');
@@ -1418,10 +1697,10 @@ window.UserAuth = {
       }
     }
 
-    // Toggle Reset Data Button (Admin only)
+    // Toggle Reset Data Button (Strictly Admin only — Support không được chỉnh sửa code/tính năng gốc)
     const resetBtn = document.getElementById('btnResetDefaultData') || document.querySelector('button[onclick="handleResetDefaultData()"]');
     if (resetBtn) {
-      if (isAdminFlag) {
+      if (canEditCodeFlag) {
         resetBtn.style.display = 'inline-flex';
         if (typeof resetBtn.removeAttribute === 'function') {
           resetBtn.removeAttribute('disabled');
@@ -1451,17 +1730,22 @@ window.UserAuth = {
       versionGroup.title = 'Chuyển đổi phiên bản phần mềm (V00: Gốc, V01: Tách WCA/WCB từ 27/11/2026)';
     }
 
-    // Toggle Customizer Buttons (Admin only)
+    // Toggle Customizer Buttons (Strictly Admin only — Support không được sửa code/giao diện)
     const tabCustBtn = document.getElementById('btnTabCustomizer');
     if (tabCustBtn) {
-      tabCustBtn.style.setProperty('display', isAdminFlag ? 'inline-flex' : 'none', 'important');
+      tabCustBtn.style.setProperty('display', canEditCodeFlag ? 'inline-flex' : 'none', 'important');
     }
     const visualInspBtn = document.getElementById('btnVisualInspectorToggle');
     if (visualInspBtn) {
-      visualInspBtn.style.setProperty('display', isAdminFlag ? 'inline-flex' : 'none', 'important');
+      visualInspBtn.style.setProperty('display', canEditCodeFlag ? 'inline-flex' : 'none', 'important');
     }
-    if (!isAdminFlag && window.VisualElementStyler && window.VisualElementStyler.isActive) {
+    if (!canEditCodeFlag && window.VisualElementStyler && window.VisualElementStyler.isActive) {
       window.VisualElementStyler.toggleInspectorMode();
+    }
+
+    // Kiểm tra và hiển thị thông báo cập nhật hồ sơ đầy đủ cho các user đã phê duyệt
+    if (typeof window.checkAndPromptUserProfileUpdate === 'function') {
+      setTimeout(() => window.checkAndPromptUserProfileUpdate(), 250);
     }
 
     // Fetch OT Planning Permissions when role changes or UI initializes
@@ -2553,11 +2837,11 @@ window.toggleDevModules = function(forceOpen) {
 };
 
 window.switchToTab = function(tabId) {
-  if (tabId === 'settings' && !window.UserAuth.isAdmin()) {
+  if (tabId === 'settings' && !window.UserAuth.canManageUsers()) {
     if (window.showToast) {
-      window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+      window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
     } else {
-      alert('⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+      alert('⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
     }
     return;
   }
@@ -2620,11 +2904,11 @@ function initNavigation() {
       e.preventDefault();
       const targetTab = link.dataset.tab;
 
-      if (targetTab === 'settings' && !window.UserAuth.isAdmin()) {
+      if (targetTab === 'settings' && !window.UserAuth.canManageUsers()) {
         if (window.showToast) {
-          window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+          window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
         } else {
-          alert('⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+          alert('⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
         }
         window.switchToTab('datamass');
         return;
@@ -2705,11 +2989,11 @@ function initNavigation() {
       if (typeof window.scrollToReportIssueSection === 'function') window.scrollToReportIssueSection();
     }, 600);
   }
-  if (initialHash === 'settings' && !window.UserAuth.isAdmin()) {
+  if (initialHash === 'settings' && !window.UserAuth.canManageUsers()) {
     initialHash = 'datamass';
     setTimeout(() => {
       if (window.showToast) {
-        window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+        window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
       }
     }, 600);
   }
@@ -2729,9 +3013,9 @@ function initNavigation() {
   // Lắng nghe thay đổi hash để chặn truy cập trái phép vào Settings
   window.addEventListener('hashchange', () => {
     const hash = (window.location.hash || '').replace('#', '').split('/')[0];
-    if (hash === 'settings' && !window.UserAuth.isAdmin()) {
+    if (hash === 'settings' && !window.UserAuth.canManageUsers()) {
       if (window.showToast) {
-        window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành riêng cho Quản trị viên (Admin).');
+        window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
       }
       window.switchToTab('datamass');
     }
@@ -10099,12 +10383,19 @@ window.handleFetchUsersList = async function() {
       return;
     }
 
+    const isStrictAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' ? window.UserAuth.isAdmin() : false;
     const multiRoleOpts = [
-      { key: 'planner', label: '📋 Lập KH', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
+      { key: 'support', label: '🛡️ Support', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.55)' },
+      { key: 'gld', label: '⭐ GLD', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.16)', border: 'rgba(168, 85, 247, 0.55)' },
+      { key: 'ld', label: '🎖️ LD', color: '#2dd4bf', bg: 'rgba(20, 184, 166, 0.16)', border: 'rgba(20, 184, 166, 0.55)' },
       { key: 'ktv', label: '🔧 KTV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
-      { key: 'viewer', label: '👁️ Chỉ xem', color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' },
-      { key: 'admin', label: '👑 Admin', color: '#f87171', bg: 'rgba(239, 68, 68, 0.16)', border: 'rgba(239, 68, 68, 0.55)' }
+      { key: 'io_receiver', label: '📦 Nhận IO', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)' },
+      { key: 'planner', label: '📋 Lập KH', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
+      { key: 'viewer', label: '👁️ Chỉ xem', color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' }
     ];
+    if (isStrictAdmin) {
+      multiRoleOpts.push({ key: 'admin', label: '👑 Admin', color: '#f87171', bg: 'rgba(239, 68, 68, 0.16)', border: 'rgba(239, 68, 68, 0.55)' });
+    }
 
     let html = '';
     users.forEach((u, idx) => {
@@ -10117,6 +10408,18 @@ window.handleFetchUsersList = async function() {
       if (role === 'admin') {
         badgeClass = 'badge-role-admin';
         roleLabel = '👑 Admin';
+      } else if (role === 'support') {
+        badgeClass = 'badge-role-admin';
+        roleLabel = '🛡️ Support';
+      } else if (role === 'gld') {
+        badgeClass = 'badge-role-planner';
+        roleLabel = '⭐ GLD';
+      } else if (role === 'ld') {
+        badgeClass = 'badge-role-ktv';
+        roleLabel = '🎖️ LD';
+      } else if (role === 'io_receiver') {
+        badgeClass = 'badge-role-planner';
+        roleLabel = '📦 Nhận IO';
       } else if (role === 'planner') {
         badgeClass = 'badge-role-planner';
         roleLabel = '📋 Lập KH';
@@ -10446,8 +10749,12 @@ window.handleToggleUserMultiRole = function(encodedUsername, roleKey, isChecked,
       selectedRoles = ['viewer'];
     }
     const pillStyles = {
-      planner: { color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
+      support: { color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.55)' },
+      gld: { color: '#c084fc', bg: 'rgba(168, 85, 247, 0.16)', border: 'rgba(168, 85, 247, 0.55)' },
+      ld: { color: '#2dd4bf', bg: 'rgba(20, 184, 166, 0.16)', border: 'rgba(20, 184, 166, 0.55)' },
       ktv: { color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
+      io_receiver: { color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)' },
+      planner: { color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
       viewer: { color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' },
       admin: { color: '#f87171', bg: 'rgba(239, 68, 68, 0.16)', border: 'rgba(239, 68, 68, 0.55)' }
     };

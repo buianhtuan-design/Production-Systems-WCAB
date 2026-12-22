@@ -102,6 +102,10 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_get_material_photo_catalog()
         elif clean_path == '/api/material-photo-requests':
             self.handle_api_get_material_photo_requests()
+        elif clean_path == '/api/internal-orders':
+            self.handle_api_get_internal_orders()
+        elif clean_path == '/api/internal-order-roles':
+            self.handle_api_get_internal_order_roles()
         else:
             super().do_GET()
 
@@ -127,6 +131,12 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_post_material_photo_catalog()
         elif clean_path == '/api/material-photo-requests':
             self.handle_api_post_material_photo_requests()
+        elif clean_path == '/api/internal-orders':
+            self.handle_api_post_internal_orders()
+        elif clean_path == '/api/internal-order-roles':
+            self.handle_api_post_internal_order_roles()
+        elif clean_path == '/api/ocr-internal-label':
+            self.handle_api_post_ocr_internal_label()
         else:
             self.send_response(404)
             self.end_headers()
@@ -1332,7 +1342,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
 
     @staticmethod
     def _normalize_user_roles(raw_roles, fallback_role='viewer'):
-        valid_order = ('admin', 'planner', 'ktv', 'editor', 'viewer')
+        valid_order = ('admin', 'support', 'gld', 'ld', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer')
         items = []
         if isinstance(raw_roles, list):
             items = raw_roles
@@ -1357,7 +1367,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
     @staticmethod
     def _get_primary_user_role(roles_list):
         roles = AutoSyncHandler._normalize_user_roles(roles_list, 'viewer')
-        for candidate in ('admin', 'planner', 'ktv', 'editor', 'viewer'):
+        for candidate in ('admin', 'support', 'gld', 'ld', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer'):
             if candidate in roles:
                 return candidate
         return roles[0] if roles else 'viewer'
@@ -1486,12 +1496,40 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                         if 'employeeId' in updated_user: u['employeeId'] = str(updated_user['employeeId']).strip()
                         if 'position' in updated_user: u['position'] = str(updated_user['position']).strip()
                         if 'team' in updated_user: u['team'] = str(updated_user['team']).strip()
+                        if 'note' in updated_user: u['note'] = str(updated_user['note']).strip()
                         if 'description' in updated_user: u['description'] = updated_user['description'].strip()
+                        if 'profileUpdatedV2' in updated_user: u['profileUpdatedV2'] = bool(updated_user['profileUpdatedV2'])
+                        if 'profileUpdatedAt' in updated_user: u['profileUpdatedAt'] = str(updated_user['profileUpdatedAt']).strip()
                         u['updatedAt'] = time.strftime('%Y-%m-%dT%H:%M:%S.000Z')
                         found = True
                         break
                 if not found:
                     raise ValueError(f"Không tìm thấy người dùng '{updated_user['username']}'!")
+
+            elif action == 'update_profile':
+                prof = payload.get('profile') or payload.get('user') or {}
+                uname_target = str(prof.get('username', '')).strip().lower()
+                if not uname_target:
+                    raise ValueError("Thiếu tên đăng nhập (username) để cập nhật hồ sơ!")
+                now_iso = time.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+                found = False
+                for u in current_users:
+                    if u.get('username', '').strip().lower() == uname_target:
+                        if prof.get('fullName'): u['fullName'] = str(prof['fullName']).strip()
+                        if 'employeeId' in prof: u['employeeId'] = str(prof['employeeId']).strip()
+                        if 'position' in prof: u['position'] = str(prof['position']).strip()
+                        if 'team' in prof: u['team'] = str(prof['team']).strip()
+                        if 'note' in prof: u['note'] = str(prof['note']).strip()
+                        desc_str = f"{u.get('position', '')} - {u.get('team', '')}".strip(' -')
+                        if desc_str:
+                            u['description'] = desc_str
+                        u['profileUpdatedV2'] = True
+                        u['profileUpdatedAt'] = now_iso
+                        u['updatedAt'] = now_iso
+                        found = True
+                        break
+                if not found:
+                    raise ValueError(f"Không tìm thấy tài khoản '{uname_target}' trong danh sách đã duyệt!")
 
             elif action == 'delete':
                 uname_del = str(payload.get('username', '')).strip().lower()
@@ -1832,6 +1870,321 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             err_data = {'success': False, 'error': str(e)}
             self.wfile.write(json.dumps(err_data, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_internal_orders(self):
+        file_path = os.path.join(WORKSPACE_DIR, 'internal_orders.json')
+        orders = []
+        if os.path.exists(file_path):
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, list):
+                    orders = loaded
+            except Exception as e:
+                print(f"[Error reading internal_orders.json]: {e}")
+        res = {'success': True, 'orders': orders, 'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')}
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_internal_orders(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            action = str(payload.get('action', 'upsert_order')).strip()
+
+            file_path = os.path.join(WORKSPACE_DIR, 'internal_orders.json')
+            orders = []
+            if os.path.exists(file_path):
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        loaded = json.load(f)
+                    if isinstance(loaded, list):
+                        orders = loaded
+                except Exception:
+                    orders = []
+
+            now_str = time.strftime('%Y-%m-%d %H:%M:%S')
+
+            if action == 'upsert_order':
+                order = payload.get('order')
+                if not isinstance(order, dict) or not str(order.get('id', '')).strip():
+                    raise ValueError('Thiếu thông tin Internal Order.')
+                oid = str(order.get('id')).strip()
+                clean = dict(order)
+                clean['updatedAt'] = now_str
+                if not clean.get('receivedAt'):
+                    clean['receivedAt'] = now_str
+                if not isinstance(clean.get('items'), list):
+                    clean['items'] = []
+                idx = next((i for i, o in enumerate(orders) if isinstance(o, dict) and o.get('id') == oid), -1)
+                if idx >= 0:
+                    orders[idx] = clean
+                else:
+                    orders.insert(0, clean)
+
+            elif action == 'delete_order':
+                oid = str(payload.get('orderId', '')).strip()
+                orders = [o for o in orders if not (isinstance(o, dict) and o.get('id') == oid)]
+
+            tmp_file = file_path + '.tmp'
+            with open(tmp_file, 'w', encoding='utf-8') as f:
+                json.dump(orders, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_file, file_path)
+
+            res = {'success': True, 'orders': orders, 'serverTime': now_str}
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_internal_order_roles(self):
+        file_path = os.path.join(WORKSPACE_DIR, 'internal_order_roles.json')
+        data = {'grants': {}, 'requests': []}
+        if os.path.exists(file_path):
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    data['grants'] = loaded.get('grants') if isinstance(loaded.get('grants'), dict) else {}
+                    data['requests'] = loaded.get('requests') if isinstance(loaded.get('requests'), list) else []
+            except Exception as e:
+                print(f"[Error reading internal_order_roles.json]: {e}")
+        res = {'success': True, 'rolesData': data, 'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')}
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_internal_order_roles(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            action = str(payload.get('action', 'request_role')).strip()
+
+            file_path = os.path.join(WORKSPACE_DIR, 'internal_order_roles.json')
+            data = {'grants': {}, 'requests': []}
+            if os.path.exists(file_path):
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        loaded = json.load(f)
+                    if isinstance(loaded, dict):
+                        data['grants'] = loaded.get('grants') if isinstance(loaded.get('grants'), dict) else {}
+                        data['requests'] = loaded.get('requests') if isinstance(loaded.get('requests'), list) else []
+                except Exception:
+                    pass
+
+            grants = data['grants']
+            requests_list = data['requests']
+            now_str = time.strftime('%Y-%m-%d %H:%M:%S')
+
+            if action == 'request_role':
+                req_obj = payload.get('request') or {}
+                uname = str(req_obj.get('username') or '').strip().lower()
+                if not uname:
+                    raise ValueError('Thiếu username người yêu cầu.')
+                clean_req = {
+                    'id': req_obj.get('id') or f"ior_{int(time.time()*1000)}",
+                    'username': uname,
+                    'fullName': str(req_obj.get('fullName') or uname).strip(),
+                    'requestedRoles': [str(r) for r in (req_obj.get('requestedRoles') or []) if r in ('receiver', 'confirmer', 'approver')],
+                    'note': str(req_obj.get('note') or '').strip(),
+                    'status': 'PENDING',
+                    'submittedAt': now_str
+                }
+                if not clean_req['requestedRoles']:
+                    raise ValueError('Vui lòng chọn ít nhất 1 quyền cần đăng ký.')
+                requests_list.insert(0, clean_req)
+                data['requests'] = requests_list[:200]
+
+            elif action == 'approve_request':
+                req_id = str(payload.get('requestId') or '').strip()
+                reviewer = str(payload.get('reviewedBy') or 'Admin').strip()
+                for r in requests_list:
+                    if isinstance(r, dict) and r.get('id') == req_id:
+                        r['status'] = 'APPROVED'
+                        r['reviewedBy'] = reviewer
+                        r['reviewedAt'] = now_str
+                        uname = str(r.get('username') or '').strip().lower()
+                        cur = grants.get(uname) if isinstance(grants.get(uname), dict) else {'fullName': r.get('fullName', uname), 'roles': []}
+                        merged_roles = list(dict.fromkeys((cur.get('roles') or []) + (r.get('requestedRoles') or [])))
+                        grants[uname] = {'fullName': r.get('fullName', uname), 'roles': merged_roles, 'updatedBy': reviewer, 'updatedAt': now_str}
+                        break
+
+            elif action == 'reject_request':
+                req_id = str(payload.get('requestId') or '').strip()
+                reviewer = str(payload.get('reviewedBy') or 'Admin').strip()
+                reason = str(payload.get('rejectReason') or '').strip()
+                for r in requests_list:
+                    if isinstance(r, dict) and r.get('id') == req_id:
+                        r['status'] = 'REJECTED'
+                        r['reviewedBy'] = reviewer
+                        r['reviewedAt'] = now_str
+                        r['rejectReason'] = reason
+                        break
+
+            elif action == 'set_grant':
+                uname = str(payload.get('username') or '').strip().lower()
+                full_name = str(payload.get('fullName') or uname).strip()
+                roles = [str(x) for x in (payload.get('roles') or []) if x in ('receiver', 'confirmer', 'approver')]
+                reviewer = str(payload.get('reviewedBy') or 'Admin').strip()
+                if uname:
+                    if roles:
+                        grants[uname] = {'fullName': full_name, 'roles': roles, 'updatedBy': reviewer, 'updatedAt': now_str}
+                    else:
+                        grants.pop(uname, None)
+
+            tmp_file = file_path + '.tmp'
+            with open(tmp_file, 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_file, file_path)
+
+            res = {'success': True, 'rolesData': data, 'serverTime': now_str}
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_ocr_internal_label(self):
+        import base64 as _b64
+        import re as _re
+        import subprocess as _subproc
+        import tempfile as _tmp
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            data_url = str(payload.get('dataUrl', '')).strip()
+            if not data_url:
+                raise ValueError('Thiếu dữ liệu ảnh tem nhãn.')
+
+            b64_part = data_url.split(',', 1)[1] if ',' in data_url else data_url
+            img_bytes = _b64.b64decode(b64_part)
+
+            ocr_bin = os.path.join(WORKSPACE_DIR, 'label_ocr_tool')
+            if not os.path.isfile(ocr_bin):
+                raise RuntimeError('Chưa biên dịch công cụ OCR macOS Vision (label_ocr_tool).')
+
+            with _tmp.NamedTemporaryFile(suffix='.jpg', delete=False) as tf:
+                tf.write(img_bytes)
+                tmp_path = tf.name
+
+            try:
+                proc = _subproc.run([ocr_bin, tmp_path], capture_output=True, text=True, timeout=20)
+                if proc.returncode != 0:
+                    raise RuntimeError(proc.stderr or proc.stdout or 'OCR failed')
+                raw_ocr = json.loads(proc.stdout)
+            finally:
+                try:
+                    os.remove(tmp_path)
+                except Exception:
+                    pass
+
+            lines = raw_ocr.get('lines') or []
+            barcodes = raw_ocr.get('barcodes') or []
+
+            art_code = ''
+            recid = ''
+            quantity = ''
+            label_date = ''
+            nomenclature = ''
+            qr_raw = ''
+
+            # 1. Ưu tiên đọc chính xác 100% từ QR Ajax 1C dạng: 000026893$4004000557086$4
+            for bc in barcodes:
+                pl = str(bc.get('payload') or '').strip()
+                sym = str(bc.get('symbology') or '')
+                if '$' in pl:
+                    qr_raw = pl
+                    parts = [p.strip() for p in pl.split('$')]
+                    if len(parts) >= 1 and _re.match(r'^\d{4,12}$', parts[0]):
+                        art_code = parts[0].zfill(9)
+                    if len(parts) >= 2 and parts[1]:
+                        recid = parts[1]
+                    if len(parts) >= 3 and _re.match(r'^\d+(\.\d+)?$', parts[2]):
+                        quantity = parts[2]
+                elif 'Code128' in sym and _re.match(r'^\d{10,16}$', pl) and not recid:
+                    recid = pl
+
+            # 2. Bóc tách thêm từ dòng chữ OCR (Date, Art, Nomenclature, Quantity, RECID)
+            line_texts = [str(l.get('text') or '').strip() for l in lines if str(l.get('text') or '').strip()]
+            full_text = '\n'.join(line_texts)
+
+            if not art_code:
+                m_art = _re.search(r'(?:Art[:\s]*|639-)(\d{5,9})', full_text, _re.IGNORECASE)
+                if m_art:
+                    art_code = m_art.group(1).zfill(9)
+
+            m_date = _re.search(r'(\d{1,2}[./-]\d{1,2}[./-]\d{2,4})', full_text)
+            if m_date:
+                label_date = m_date.group(1)
+
+            if not quantity:
+                m_qty = _re.search(r'Quantity[:\s]*(\d+(?:[.,]\d+)?)', full_text, _re.IGNORECASE)
+                if m_qty:
+                    quantity = m_qty.group(1).replace(',', '.')
+
+            if not recid:
+                m_rec = _re.search(r'RECID[:\s]*(\d{8,18})', full_text, _re.IGNORECASE)
+                if m_rec:
+                    recid = m_rec.group(1)
+
+            # Dòng Nomenclature nằm ngay dưới dòng Art (y thấp hơn Art một chút, không phải Date/Quantity/RECID)
+            art_y = None
+            for l in lines:
+                t = str(l.get('text') or '')
+                if 'art' in t.lower() or (art_code and art_code.lstrip('0') in t):
+                    art_y = float(l.get('y') or 0)
+                    break
+            for l in lines:
+                t = str(l.get('text') or '').strip()
+                if not t:
+                    continue
+                low = t.lower()
+                if any(k in low for k in ('art:', 'date:', 'quantity:', 'data code:', 'recid:')):
+                    continue
+                if _re.match(r'^[\d\s\-./:]+$', t):
+                    continue
+                if art_code and art_code.lstrip('0') in t and len(t) <= 18:
+                    continue
+                if art_y is None or float(l.get('y') or 0) < art_y:
+                    nomenclature = t
+                    break
+
+            res = {
+                'success': True,
+                'parsed': {
+                    'artCode': art_code,
+                    'nomenclature': nomenclature,
+                    'labelDate': label_date,
+                    'quantity': quantity,
+                    'recid': recid,
+                    'qrRaw': qr_raw,
+                    'rawLines': line_texts
+                }
+            }
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
 
 def main():
     sync_thread = threading.Thread(target=background_sync_worker, daemon=True)

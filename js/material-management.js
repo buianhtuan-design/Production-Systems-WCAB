@@ -12,7 +12,7 @@
   const RECENT_SCANS_KEY = 'AJAX_MAT_RECENT_SCANS_V1';
   const SUBFUNC_STORAGE_KEY = 'AJAX_MAT_ACTIVE_SUBFUNC_V1';
 
-  const VALID_SUBFUNCS = ['lookup', 'plan_eval', 'bom_lookup', 'visual_catalog'];
+  const VALID_SUBFUNCS = ['lookup', 'plan_eval', 'bom_lookup', 'visual_catalog', 'warehouse_stock', 'internal_order'];
 
   function getSavedSubFunc() {
     try {
@@ -1068,6 +1068,8 @@
     const isPlanEval = activeSub === 'plan_eval';
     const isBomLookup = activeSub === 'bom_lookup';
     const isVisualCatalog = activeSub === 'visual_catalog';
+    const isWarehouseStock = activeSub === 'warehouse_stock';
+    const isInternalOrder = activeSub === 'internal_order';
     const activeSubBtnStyle = 'background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);';
     const inactiveSubBtnStyle = 'background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.45);';
     const pendingVisualCnt = (window.MatVisualCatalog && typeof window.MatVisualCatalog.getPendingCount === 'function')
@@ -1091,6 +1093,12 @@
             <span>📸</span> 4. Tra cứu SFG/Material thực tế
             ${isAdminForBadge && pendingVisualCnt > 0 ? `<span style="background: #f59e0b; color: #0f172a; padding: 0.08rem 0.42rem; border-radius: 999px; font-size: 0.7rem; font-weight: 900;">${pendingVisualCnt}</span>` : ''}
           </button>
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('warehouse_stock')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isWarehouseStock ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>🏬</span> 5. Tra cứu tồn kho
+          </button>
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('internal_order')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isInternalOrder ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>🧾</span> 6. Quản lý Internal Order
+          </button>
         </div>
         <div class="mat-subtab-badges" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-size: 0.76rem; color: #94a3b8;">
           <span style="background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 700;">
@@ -1113,6 +1121,14 @@
     }
     if (isVisualCatalog && typeof window.renderMaterialVisualCatalogSection === 'function') {
       container.innerHTML = window.renderMaterialVisualCatalogSection(subTabBarHtml);
+      return;
+    }
+    if (isWarehouseStock && typeof window.renderMaterialWarehouseStockSection === 'function') {
+      container.innerHTML = window.renderMaterialWarehouseStockSection(subTabBarHtml);
+      return;
+    }
+    if (isInternalOrder && typeof window.renderMaterialInternalOrderSection === 'function') {
+      container.innerHTML = window.renderMaterialInternalOrderSection(subTabBarHtml);
       return;
     }
 

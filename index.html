@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet (Dark Theme Gốc 100% - Bảo Toàn Chuẩn Web Render) -->
-  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261219_mobile_mat4_v1">
+  <link rel="stylesheet" id="app-core-stylesheet" href="css/app.css?v=20261222_mobile_cam_v2">
   <script>
     (function() {
       try {
@@ -1772,14 +1772,30 @@
                   <!-- Phân Quyền (Hỗ trợ chọn nhiều quyền) -->
                   <div class="form-group" style="margin: 0; grid-column: span 2;">
                     <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #a855f7;">Phân Quyền (Có thể chọn nhiều vai trò cho 1 user) *</label>
-                    <div id="newUserRolesGroup" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.45rem; background: #0b1329; padding: 0.5rem 0.65rem; border: 1.5px solid rgba(168, 85, 247, 0.5); border-radius: 6px;">
-                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
-                        <input type="checkbox" name="newUserRoles" value="planner" checked style="accent-color: #38bdf8; width: 15px; height: 15px; cursor: pointer;">
-                        <span>📋 Lập Kế Hoạch (Planner)</span>
+                    <div id="newUserRolesGroup" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.45rem; background: #0b1329; padding: 0.5rem 0.65rem; border: 1.5px solid rgba(168, 85, 247, 0.5); border-radius: 6px;">
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #f59e0b; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="support" style="accent-color: #f59e0b; width: 15px; height: 15px; cursor: pointer;">
+                        <span>🛡️ Support (Sau Admin)</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #c084fc; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="gld" style="accent-color: #a855f7; width: 15px; height: 15px; cursor: pointer;">
+                        <span>⭐ GLD (Group Leader)</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #2dd4bf; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="ld" style="accent-color: #14b8a6; width: 15px; height: 15px; cursor: pointer;">
+                        <span>🎖️ LD (Leader)</span>
                       </label>
                       <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #34d399; cursor: pointer; margin: 0;">
                         <input type="checkbox" name="newUserRoles" value="ktv" style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
-                        <span>🔧 KTV Sửa Chữa (KTV)</span>
+                        <span>🔧 KTV (Lịch sử SP)</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #60a5fa; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="io_receiver" style="accent-color: #3b82f6; width: 15px; height: 15px; cursor: pointer;">
+                        <span>📦 Nhận Internal Order</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
+                        <input type="checkbox" name="newUserRoles" value="planner" checked style="accent-color: #38bdf8; width: 15px; height: 15px; cursor: pointer;">
+                        <span>📋 Lập Kế Hoạch (Planner)</span>
                       </label>
                       <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; cursor: pointer; margin: 0;">
                         <input type="checkbox" name="newUserRoles" value="viewer" style="accent-color: #94a3b8; width: 15px; height: 15px; cursor: pointer;">
@@ -2778,8 +2794,8 @@
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261210_cap_fix_v1"></script>
   <script src="js/data.js?v=20261215_spec_kpi_v1"></script>
-  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.20.2136';</script>
-  <script src="js/app.js?v=20261209_wc_stage_v1"></script>
+  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.22.1400';</script>
+  <script src="js/app.js?v=20261222_roles_hierarchy_v2"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261204_ct_models_v1"></script>
@@ -2795,11 +2811,13 @@
   <script src="js/jsQR.min.js?v=20261201_v1"></script>
   <script src="js/zxing.min.js?v=20261201_v1"></script>
   <script src="js/barcode-reader-helper.js?v=20261210_mac_hid_v3"></script>
-  <script src="js/product-history.js?v=20261220_delete_fix_v2"></script>
-  <script src="js/material-management.js?v=20261219_approval_mobile_v1"></script>
+  <script src="js/product-history.js?v=20261222_ld_confirm_2h_v1"></script>
+  <script src="js/material-management.js?v=20261222_io_sticky_v2"></script>
   <script src="js/material-plan-eval.js?v=20261216_subfunc_persist_v2"></script>
   <script src="js/material-bom-lookup.js?v=20261219_approval_mobile_v1"></script>
   <script src="js/material-visual-catalog.js?v=20261219_live_camera_v2"></script>
+  <script src="js/material-warehouse-stock.js?v=20261222_io_sticky_v2"></script>
+  <script src="js/material-internal-order.js?v=20261222_io_grouped_mobile_v5"></script>
   <script src="js/global-fullscreen.js?v=20261209_fs_persist_v2"></script>
   <script src="js/user-guide.js?v=20261219_user_guide_v4"></script>
 
@@ -2863,9 +2881,22 @@
         <div class="form-group" style="margin-top: 0.75rem;">
           <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Chức Năng Yêu Cầu (Quyền Truy Cập) *</label>
           <select id="reqRequestedRole" class="form-control" required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; cursor: pointer;">
-            <option value="Lập Kế Hoạch Sản Xuất (Planner)">📋 Lập Kế Hoạch Sản Xuất (Điều độ ca kíp, chuyền, Simulator, WIP)</option>
-            <option value="KTV Sửa Chữa (Nhập lỗi QR)">🔧 Kỹ Thuật Viên Sửa Chữa (Quét QR, tiếp nhận &amp; sửa sản phẩm lỗi)</option>
+            <option value="Support (Quyền cao nhất sau Admin)">🛡️ Support — Quyền cao nhất sau Admin (Toàn quyền vận hành, không sửa code/tính năng)</option>
+            <option value="GLD (Group Leader - Lập KH / Xem / KTV / Nhận IO / Xác nhận IO / Xác nhận lịch sử SC)">⭐ GLD (Group Leader) — Lập KH / Xem / KTV / Nhận IO / Xác nhận IO / Xác nhận lịch sử sửa chữa</option>
+            <option value="LD (Leader - Xem / KTV / Nhận IO / Xác nhận lịch sử SC)">🎖️ LD (Leader) — Xem / KTV / Nhận Internal Order / Xác nhận lịch sử sửa chữa</option>
+            <option value="KTV Sửa Chữa (Nhập lịch sử sản phẩm)">🔧 KTV — Nhập lịch sử sản phẩm lỗi (Quét QR, tiếp nhận &amp; sửa chữa)</option>
+            <option value="Nhận Internal Order (Nhận NVL theo IO)">📦 Nhận Internal Order — Nhận nguyên liệu theo Internal Order</option>
+            <option value="Lập Kế Hoạch Sản Xuất (Planner)">📋 Lập Kế Hoạch Sản Xuất (Planner — Điều độ ca kíp, chuyền, Simulator, WIP)</option>
+            <option value="Chỉ Xem / Tra Cứu (Viewer)">👁️ Chỉ Xem / Tra Cứu (Viewer)</option>
           </select>
+          <div style="margin-top: 0.45rem; padding: 0.45rem 0.65rem; border-radius: 6px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.22); font-size: 0.72rem; color: #94a3b8; line-height: 1.45;">
+            <strong style="color: #38bdf8;">Phân cấp quyền hệ thống:</strong>
+            <span style="color: #fbbf24;">1. Support</span> (sau Admin, không sửa code) •
+            <span style="color: #c084fc;">2. GLD</span> (Lập KH + Xem + KTV + Nhận IO + Xác nhận IO + XN Lịch sử SC) •
+            <span style="color: #2dd4bf;">3. LD</span> (Xem + KTV + Nhận IO + XN Lịch sử SC) •
+            <span style="color: #34d399;">4. KTV</span> (Nhập lịch sử SP) •
+            <span style="color: #60a5fa;">5. Nhận IO</span> (Nhận NVL theo IO).
+          </div>
         </div>
 
         <!-- Ghi Chú -->
@@ -2880,6 +2911,56 @@
           </button>
           <button type="submit" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.45rem 1.25rem; font-weight: 800; background: #0284c7; color: #fff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);">
             🚀 Gửi Yêu Cầu Cho Admin (Submit)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL THÔNG BÁO CẬP NHẬT HỒ SƠ ĐẦY ĐỦ CHO USER ĐÃ DUYỆT -->
+  <!-- ======================================================== -->
+  <div id="userProfileUpdateModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000008; align-items: center; justify-content: center; padding: 1rem;">
+    <div class="modal-card" style="background: #1e293b; border: 1.5px solid #f59e0b; border-radius: 12px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 1.25rem 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.65); color: #f1f5f9;">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.75rem; margin-bottom: 0.9rem;">
+        <div style="font-weight: 900; font-size: 1.02rem; color: #fbbf24; display: flex; align-items: center; gap: 0.45rem;">
+          <span>🔔</span>
+          <span>Cập Nhật Đầy Đủ Thông Tin Hồ Sơ Tài Khoản</span>
+        </div>
+        <button type="button" onclick="window.handleCloseProfileUpdateModal()" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">✕</button>
+      </div>
+      <p style="font-size: 0.78rem; color: #cbd5e1; margin-bottom: 0.9rem; line-height: 1.45; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.55rem 0.75rem; border-radius: 8px;">
+        Hệ thống đã nâng cấp phân cấp quyền (<strong>Support / GLD / LD / KTV / Nhận Internal Order</strong>). Vui lòng kiểm tra và cập nhật đầy đủ thông tin nhân viên giống form đăng ký để <strong>Admin Bùi Anh Tuấn</strong> quản lý và phân quyền chính xác.
+      </p>
+      <form id="formUpdateUserProfile" onsubmit="window.handleSubmitProfileUpdate(event)">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: block;">Họ &amp; Tên Nhân Viên *</label>
+            <input id="profFullName" type="text" required placeholder="VD: Nguyễn Văn A..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Mã Nhân Viên (Mã NV) *</label>
+            <input id="profEmployeeId" type="text" required placeholder="VD: 00015738..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: block;">Chức Vụ *</label>
+            <input id="profPosition" type="text" required placeholder="VD: GLD, LD, KTV Sửa Chữa, Support..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #fbbf24; margin-bottom: 0.25rem; display: block;">Team / Xưởng / Bộ Phận *</label>
+            <input id="profTeam" type="text" required placeholder="VD: Assembly WCA, Hardtest WCB..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 6px;">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 0.75rem;">
+          <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem; display: block;">Ghi Chú / Phân Công Chuyền (Tùy chọn)</label>
+          <textarea id="profNote" rows="2" placeholder="VD: Phụ trách xác nhận lỗi &amp; Internal Order xưởng WCB..." style="width: 100%; box-sizing: border-box; font-size: 0.8rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;"></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.85rem;">
+          <button type="button" class="btn btn-secondary" onclick="window.handleCloseProfileUpdateModal()" style="font-size: 0.8rem; padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer;">
+            Để Sau
+          </button>
+          <button type="submit" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.45rem 1.25rem; font-weight: 800; background: #d97706; color: #fff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);">
+            💾 Lưu &amp; Xác Nhận Thông Tin Hồ Sơ
           </button>
         </div>
       </form>
