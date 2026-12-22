@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-22 17:08:17",
-  "version": 20261222170817,
+  "timestamp": "2026-12-22 17:10:02",
+  "version": 20261222171002,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -31571,6 +31571,19 @@
       "qty": "150",
       "detectedQty": "5",
       "defectPct": "3.33%"
+    },
+    {
+      "date": "11.12.2026",
+      "unblockDate": "11.12.2026",
+      "device": "Ajax TurretCam (5 Mp/2.8 mm) white",
+      "area": "FNI",
+      "cl": "",
+      "generator": "DIP",
+      "responsible": "[VTP] Workcell UEA-DIP-Team 1 B",
+      "nonConformance": "Wrong Lens: Correct is lens 8Mp/2.8 mm\n-> wrong: 8Mp/4mm",
+      "qty": "3933",
+      "detectedQty": "1",
+      "defectPct": "100.00%"
     }
   ],
   "summary": {
