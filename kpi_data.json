@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-22 16:57:31",
-  "version": 20261222165731,
+  "timestamp": "2026-12-22 16:58:55",
+  "version": 20261222165855,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -287,7 +287,7 @@
       "Unprocessed transfers by storage warehouse staff (Storage)"
     ],
     "totalRows": 1473,
-    "totalPeople": 212,
+    "totalPeople": 211,
     "rows": [
       {
         "department": "QD",
@@ -24943,7 +24943,7 @@
         "department": "Workcell UEA",
         "district": "LAQ.Line",
         "position": "Group Leader",
-        "fullName": "Vu xuan Vo",
+        "fullName": "Vu Xuan Vo",
         "indicator": "Productivity",
         "unit": "%",
         "b1": "< 92,63",
@@ -24954,13 +24954,13 @@
         "fact": "100.77",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": ""
+        "personAdjustedPremium": "58"
       },
       {
         "department": "Workcell UEA",
         "district": "LAQ.Line",
         "position": "Group Leader",
-        "fullName": "Vu xuan Vo",
+        "fullName": "Vu Xuan Vo",
         "indicator": "Clip (all plant)",
         "unit": "%",
         "b1": "< 85",
@@ -24971,13 +24971,13 @@
         "fact": "61.8",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": ""
+        "personAdjustedPremium": "58"
       },
       {
         "department": "Workcell UEA",
         "district": "LAQ.Line",
         "position": "Group Leader",
-        "fullName": "Vu xuan Vo",
+        "fullName": "Vu Xuan Vo",
         "indicator": "Blocked batches (v1)",
         "unit": "pcs",
         "b1": "> 3",
@@ -24988,13 +24988,13 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": ""
+        "personAdjustedPremium": "58"
       },
       {
         "department": "Workcell UEA",
         "district": "LAQ.Line",
         "position": "Group Leader",
-        "fullName": "Vu xuan Vo",
+        "fullName": "Vu Xuan Vo",
         "indicator": "Inspection remarks, %",
         "unit": "%",
         "b1": "< 93",
@@ -25005,13 +25005,13 @@
         "fact": "99",
         "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": ""
+        "personAdjustedPremium": "58"
       },
       {
         "department": "Workcell UEA",
         "district": "LAQ.Line",
         "position": "Group Leader",
-        "fullName": "Vu xuan Vo",
+        "fullName": "Vu Xuan Vo",
         "indicator": "Scrap, %",
         "unit": "%",
         "b1": "> 0,0427",
@@ -25022,7 +25022,7 @@
         "fact": "0.1266",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": ""
+        "personAdjustedPremium": "58"
       },
       {
         "department": "Workcell UEA",
