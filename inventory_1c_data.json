@@ -412685,13 +412685,13 @@
   "meta": {
     "updateDate": "21/12/2026",
     "updateDateRaw": "12/21/2026",
-    "updateTime": "https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-    "updateTime24": "https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-    "updateStamp": "12/21/2026|https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-    "displayText": "21/12/2026 • https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
+    "updateTime": "",
+    "updateTime24": "",
+    "updateStamp": "12/21/2026",
+    "displayText": "21/12/2026",
     "totalItems": 5150,
     "totalStock": 227508387.04,
-    "lastSyncedAt": "2026-12-22 08:48:19"
+    "lastSyncedAt": "2026-12-22 08:50:20"
   },
   "byNomen": {
     "[Sticker]_HSJ_CE_AU_v2": {
@@ -832771,6 +832771,7 @@
     "KHT-M3662-A2 ADAPTER 440 L",
     "Hilivn Metal Film Resistors for Electronic Components/Điện trở màng kim loại Hilivn dùng cho linh kiện điện tử",
     "1000pF Y1 400VAC ±20% Y5V P:10mm LL:4±1mm RoHS JYAA4102MDF065040B JB Capacitors",
+    "Stock",
     "Staedtler 134 Pencil/ Bút chì Staedtler 134",
     "Ajax BulletCam (5 Mp/2.8 mm) white відеокамера спостереження (напівфабрикат)",
     "Upper step",
@@ -833044,9 +833045,9 @@
   "totalStock": 227508387.04,
   "sheetUpdateDate": "21/12/2026",
   "sheetUpdateDateRaw": "12/21/2026",
-  "sheetUpdateTime": "https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-  "sheetUpdateTime24": "https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-  "sheetUpdateStamp": "12/21/2026|https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-  "sheetUpdateDisplay": "21/12/2026 • https://docs.google.com/spreadsheets/d/1eYXPwehzIGHJO-RaARZK6MiFegaaJK746g5LErg7ARU/edit?gid=2046715581#gid=2046715581",
-  "lastUpdated": "2026-12-22 08:48:19"
+  "sheetUpdateTime": "",
+  "sheetUpdateTime24": "",
+  "sheetUpdateStamp": "12/21/2026",
+  "sheetUpdateDisplay": "21/12/2026",
+  "lastUpdated": "2026-12-22 08:50:20"
 }
