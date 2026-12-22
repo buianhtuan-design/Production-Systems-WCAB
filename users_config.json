@@ -555,5 +555,20 @@
     "status": "active",
     "description": "KTV sửa chữa - Assembly",
     "createdAt": "2026-12-14T10:43:50.780Z"
+  },
+  {
+    "username": "Thuyen17503",
+    "fullName": "Mai Thi Thuyen",
+    "employeeId": "17503",
+    "position": "Leader",
+    "team": "Asembly",
+    "role": "ld",
+    "roles": [
+      "ld"
+    ],
+    "password": "thuyen12345",
+    "status": "active",
+    "description": "Leader - Asembly",
+    "createdAt": "2026-12-22T09:08:17.401Z"
   }
 ]
