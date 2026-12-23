@@ -45,7 +45,14 @@ DATA_FILE_PATHS = [
     'assembly_plan_history.json',
     'overtime_adjustment_latest.json',
     'overtime_adjustment_history.json',
-    'cloud_sync_config.json'
+    'cloud_sync_config.json',
+    'partial_materials.json',
+    'internal_orders.json',
+    'internal_order_roles.json',
+    'material_photo_catalog.json',
+    'material_photo_requests.json',
+    'product_repair_history.json',
+    'product_repair_history_archive.json'
 ]
 
 def load_credentials():
@@ -123,8 +130,33 @@ def push_files_via_github_api(file_paths, commit_msg=None, max_retries=3):
                 commit_data = _github_api_request(f"{api_base}/git/commits/{head_sha}", token)
                 base_tree_sha = commit_data['tree']['sha']
 
+                # So sánh SHA blob với cây GitHub hiện tại -> chỉ upload các file thực sự thay đổi
+                remote_sha_map = {}
+                try:
+                    remote_tree = _github_api_request(f"{api_base}/git/trees/{base_tree_sha}?recursive=1", token, timeout=20)
+                    for entry in (remote_tree.get('tree') or []):
+                        if entry.get('type') == 'blob' and entry.get('path') and entry.get('sha'):
+                            remote_sha_map[entry['path']] = entry['sha']
+                except Exception:
+                    remote_sha_map = {}
+
+                changed_files = [
+                    (norm_rel, raw, local_sha)
+                    for (norm_rel, raw, local_sha) in valid_files
+                    if remote_sha_map.get(norm_rel) != local_sha
+                ]
+                if not changed_files:
+                    print(f"[GitHub API Sync] ℹ️ {len(valid_files)} file trên GitHub đã khớp hoàn toàn bản mới nhất.")
+                    return {
+                        'pushed': True,
+                        'no_changes': True,
+                        'timestamp': now_str,
+                        'files_updated': 0,
+                        'sha': head_sha,
+                    }
+
                 tree_entries = []
-                for norm_rel, raw, _local_sha in valid_files:
+                for norm_rel, raw, _local_sha in changed_files:
                     blob_resp = _github_api_request(
                         f"{api_base}/git/blobs",
                         token,
@@ -186,11 +218,11 @@ def push_files_via_github_api(file_paths, commit_msg=None, max_retries=3):
                     },
                     timeout=25,
                 )
-                print(f"[GitHub API Sync] 🚀 ĐÃ ĐẨY {len(valid_files)} FILE LÊN GITHUB THÀNH CÔNG ({new_commit_sha[:8]}) [{now_str}]!")
+                print(f"[GitHub API Sync] 🚀 ĐÃ ĐẨY {len(changed_files)} FILE THAY ĐỔI LÊN GITHUB THÀNH CÔNG ({new_commit_sha[:8]}) [{now_str}]!")
                 return {
                     'pushed': True,
                     'timestamp': now_str,
-                    'files_updated': len(valid_files),
+                    'files_updated': len(changed_files),
                     'sha': new_commit_sha,
                     'method': 'github_api',
                 }
@@ -288,14 +320,8 @@ def auto_push_data_to_github():
 
         index_lock_exists = os.path.exists(os.path.join(WORKSPACE_DIR, '.git', 'index.lock'))
         if has_non_data_changes or index_lock_exists:
-            target_files = changed_data_files if changed_data_files else [
-                'overtime_adjustment_latest.json',
-                'overtime_adjustment_history.json',
-                'manpower_data.json',
-                'sync_status.json',
-            ]
-            print(f"[GitHub Auto-Sync] 🌐 Đẩy trực tiếp {len(target_files)} file dữ liệu qua GitHub API (bảo vệ nguyên vẹn UI Local)...")
-            return push_files_via_github_api(target_files)
+            print(f"[GitHub Auto-Sync] 🌐 Kiểm tra & đẩy các file dữ liệu thay đổi qua GitHub API (tổng {len(DATA_FILE_PATHS)} file data, bảo vệ nguyên vẹn UI Local)...")
+            return push_files_via_github_api(DATA_FILE_PATHS)
     except Exception as pre_err:
         print(f"[GitHub Auto-Sync] ⚠️ Fallback sang GitHub API do lỗi kiểm tra git ({pre_err})")
         return push_files_via_github_api(DATA_FILE_PATHS)

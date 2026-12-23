@@ -431,18 +431,48 @@
     PmState.loading = true;
     try {
       const t = Date.now();
-      const apiRes = await fetch(`/api/partial-materials?_t=${t}`, { cache: 'no-store' })
-        .then(r => r.ok ? r.json() : null)
-        .catch(() => null);
-      if (apiRes && apiRes.success && Array.isArray(apiRes.items)) {
-        PmState.items = apiRes.items;
-      } else {
+      const isGhPages = typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+      let loadedItems = null;
+
+      if (!isGhPages) {
+        const apiRes = await fetch(`/api/partial-materials?_t=${t}`, { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .catch(() => null);
+        if (apiRes && apiRes.success && Array.isArray(apiRes.items)) {
+          loadedItems = apiRes.items;
+        }
+      }
+
+      // Trên GitHub Pages (hoặc khi không có API local): ưu tiên đọc trực tiếp từ GitHub API (không bị trễ CDN) rồi fallback file tĩnh
+      if (!loadedItems) {
+        try {
+          const ghResp = await fetch(`${GH_PM_API_URL}?_t=${t}`, {
+            headers: { 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (ghResp && ghResp.ok) {
+            const ghData = await ghResp.json();
+            if (ghData && ghData.content) {
+              const b64 = String(ghData.content).replace(/\s+/g, '');
+              const bin = atob(b64);
+              const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+              const decoded = new TextDecoder('utf-8').decode(bytes);
+              const parsedGh = JSON.parse(decoded);
+              if (Array.isArray(parsedGh)) loadedItems = parsedGh;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!loadedItems) {
         const staticRes = await fetch(`./partial_materials.json?_t=${t}`, { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .catch(() => null);
-        if (Array.isArray(staticRes) && (staticRes.length > 0 || PmState.items.length === 0)) {
-          PmState.items = staticRes;
-        }
+        if (Array.isArray(staticRes)) loadedItems = staticRes;
+      }
+
+      if (Array.isArray(loadedItems) && (loadedItems.length > 0 || PmState.items.length === 0)) {
+        PmState.items = loadedItems;
       }
       saveLocalCache();
     } catch (e) {}
@@ -578,12 +608,199 @@
     });
   }
 
+  let _tesseractLoadPromise = null;
+  function ensureTesseractLoaded() {
+    if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+      return Promise.resolve(window.Tesseract);
+    }
+    if (_tesseractLoadPromise) return _tesseractLoadPromise;
+    _tesseractLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.async = true;
+      s.onload = () => {
+        if (window.Tesseract) resolve(window.Tesseract);
+        else reject(new Error('Tesseract loaded without global'));
+      };
+      s.onerror = () => reject(new Error('Không tải được thư viện OCR trình duyệt'));
+      document.head.appendChild(s);
+    });
+    return _tesseractLoadPromise;
+  }
+
+  function rotateAndEnhanceDataUrl(srcDataUrl, angleDeg) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w0 = img.naturalWidth || img.width || 1000;
+          const h0 = img.naturalHeight || img.height || 750;
+          const maxDim = 1500;
+          const scale = Math.min(1, maxDim / Math.max(w0, h0));
+          const w = Math.max(1, Math.round(w0 * scale));
+          const h = Math.max(1, Math.round(h0 * scale));
+          const rad = (angleDeg * Math.PI) / 180;
+          const swap = angleDeg === 90 || angleDeg === 270;
+          const c = document.createElement('canvas');
+          c.width = swap ? h : w;
+          c.height = swap ? w : h;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.translate(c.width / 2, c.height / 2);
+          ctx.rotate(rad);
+          ctx.drawImage(img, -w / 2, -h / 2, w, h);
+
+          // Tăng tương phản nhẹ giúp đọc tốt cả chữ viết tay lẫn số trên nền xám/xanh lá
+          try {
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+              const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              const boosted = Math.max(0, Math.min(255, (gray - 128) * 1.45 + 135));
+              d[i] = boosted;
+              d[i + 1] = boosted;
+              d[i + 2] = boosted;
+            }
+            ctx.putImageData(imgData, 0, 0);
+          } catch (e) {}
+
+          resolve({ dataUrl: c.toDataURL('image/jpeg', 0.9), width: w0, height: h0 });
+        } catch (err) { reject(err); }
+      };
+      img.onerror = () => reject(new Error('Image load failed'));
+      img.src = srcDataUrl;
+    });
+  }
+
+  function parseSfpdClientOcrText(rawText) {
+    const text = String(rawText || '');
+    const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const fullLower = text.toLowerCase();
+    const isCumUnit = /c[uụ]m\s*unit|linh\s*ki[eệ]n\s*[1-9]/i.test(text);
+    const isSfpdForm = /sfpd|1c\s*code|m[aã]\s*1c|feeder|leader|s[oốô]\s*l[uư][oợ]ng|q'?ty|ph[aâ]n\s*lo[aạ]i/i.test(text);
+
+    // Tìm tất cả ứng viên mã 1C (5-12 chữ số, kể cả dạng có khoảng trắng như "0000 128563")
+    const invIdx = getInv1CIndex();
+    const codeCandidates = [];
+    const seenNorm = new Set();
+
+    lines.forEach((ln, li) => {
+      if (/ph[eê]\s*duy[eệ]t|l[aậ]p\s*:|dec\.?\s*26/i.test(ln)) return;
+      const compact = ln.replace(/(\d)\s+(\d)/g, '$1$2').replace(/(\d)\s+(\d)/g, '$1$2');
+      const matches = compact.match(/\d{5,12}/g) || [];
+      matches.forEach(rawDigits => {
+        const norm = normalize1C(rawDigits);
+        if (!norm || norm.length < 4 || norm.length > 9) return;
+        if (seenNorm.has(norm)) return;
+        seenNorm.add(norm);
+        const inMaster = invIdx.has(norm);
+        codeCandidates.push({ code9: padCode9(norm), norm, inMaster, lineIdx: li, lineText: ln });
+      });
+    });
+
+    const masterHits = codeCandidates.filter(c => c.inMaster);
+    const chosenCodes = masterHits.length > 0 ? masterHits : codeCandidates;
+
+    // Tìm Số Lượng / Q'ty (ưu tiên dòng chứa "Số Lượng / Q'ty", "Phân loại", hoặc số kèm "PCS")
+    let qtyDetected = '';
+    const pcsMatch = text.match(/(\d+(?:[.,]\d+)?)\s*pcs\b/i);
+    if (pcsMatch) {
+      qtyDetected = pcsMatch[1].replace(',', '.');
+    }
+    if (!qtyDetected) {
+      for (let i = 0; i < lines.length; i++) {
+        const ln = lines[i];
+        if (/s[oốô]\s*l[uư][oợ]ng|q'?ty|ph[aâ]n\s*lo[aạ]i|wl\s*\//i.test(ln)) {
+          const cleaned = ln.replace(/1c|wl/gi, ' ');
+          const mSame = cleaned.match(/\b(\d{1,5})\b/);
+          if (mSame) { qtyDetected = mSame[1]; break; }
+          if (i + 1 < lines.length) {
+            const mNext = lines[i + 1].match(/\b(\d{1,4})\b/);
+            if (mNext) { qtyDetected = mNext[1]; break; }
+          }
+        }
+      }
+    }
+    if (!qtyDetected && chosenCodes.length > 0) {
+      // Nếu dòng ngay dưới dòng Mã 1C toàn các số nhỏ lặp lại (VD: "2 2 2 2 2 2 2" hoặc "45 45 45")
+      const codeLineIdx = chosenCodes[0].lineIdx;
+      for (let j = codeLineIdx + 1; j <= Math.min(lines.length - 1, codeLineIdx + 3); j++) {
+        const smallNums = lines[j].match(/\b\d{1,4}\b/g) || [];
+        if (smallNums.length >= 2) {
+          qtyDetected = smallNums[0];
+          break;
+        }
+      }
+    }
+
+    const slipStatus = /\b(ok|ng|pass|fail)\b/i.test(text) ? (text.match(/\b(ok|ng|pass|fail)\b/i)[1].toUpperCase()) : '';
+    const feederLine = lines.find(l => /feeder/i.test(l)) || '';
+    const leaderLine = lines.find(l => /leader/i.test(l)) || '';
+    const feederSigned = feederLine.replace(/feeder\s*(l[aậ]p\s*phi[eế]u|confirm)?[:\s]*/i, '').trim();
+    const leaderSigned = leaderLine.replace(/leader\s*(x[aá]c\s*nh[aậ]n|confirm)?[:\s]*/i, '').trim();
+
+    const unitItems = (isCumUnit || chosenCodes.length > 1)
+      ? chosenCodes.map(c => ({ artCode: c.code9, quantity: qtyDetected }))
+      : [];
+
+    const artCode = chosenCodes.length > 0 ? chosenCodes[0].code9 : '';
+    const missingFields = [];
+    if (!artCode) missingFields.push('Mã 1C [ 1C Code ]');
+    if (!qtyDetected) missingFields.push("Số Lượng / Q'ty");
+    if (!slipStatus) missingFields.push('Tình trạng / Status');
+    if (!feederSigned) missingFields.push('Feeder Lập Phiếu');
+    if (!leaderSigned) missingFields.push('Leader Xác Nhận');
+
+    return {
+      isSfpdForm: isSfpdForm || Boolean(artCode),
+      isCumUnit: isCumUnit || unitItems.length > 1,
+      unitItems,
+      artCode,
+      classification: qtyDetected,
+      slipStatus,
+      feederSigned,
+      leaderSigned,
+      missingFields,
+      masterHitCount: masterHits.length
+    };
+  }
+
+  async function runClientSideSfpdOcr(ocrDataUrl) {
+    try {
+      const Tess = await ensureTesseractLoaded();
+      const probe = await rotateAndEnhanceDataUrl(ocrDataUrl, 0);
+      // Ảnh chụp phiếu SFPD bằng ĐT thường là ảnh dọc (height > width) xoay 90° ngược chiều kim đồng hồ -> thử xoay +90° trước
+      const angles = (probe.height > probe.width * 1.12) ? [90, 0, 270] : [0, 90, 270];
+      let bestParsed = null;
+      let bestScore = -1;
+
+      for (let i = 0; i < angles.length; i++) {
+        const ang = angles[i];
+        const prep = ang === 0 ? probe : await rotateAndEnhanceDataUrl(ocrDataUrl, ang);
+        const res = await Tess.recognize(prep.dataUrl, 'eng');
+        const txt = (res && res.data && res.data.text) ? res.data.text : '';
+        const parsed = parseSfpdClientOcrText(txt);
+        const score = (parsed.masterHitCount * 20) + (parsed.unitItems.length * 5) + (parsed.artCode ? 10 : 0) + (parsed.classification ? 6 : 0) + (parsed.isSfpdForm ? 4 : 0);
+        if (score > bestScore) {
+          bestScore = score;
+          bestParsed = parsed;
+        }
+        if (parsed.masterHitCount >= 1 && parsed.classification) break;
+      }
+      return bestParsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
   async function analyzePartialSlipImage(fileOrDataUrl) {
     PmState.isScanning = true;
     rerender();
     try {
       const { ocrDataUrl, thumbDataUrl, qrParsed } = await readSlipImageAndQr(fileOrDataUrl);
       let slipParsed = null;
+      let usedClientOcr = false;
       try {
         const resp = await fetch('/api/ocr-partial-slip', {
           method: 'POST',
@@ -595,6 +812,13 @@
           if (data && data.success && data.parsed) slipParsed = data.parsed;
         }
       } catch (e) {}
+
+      // Fallback OCR trực tiếp trên trình duyệt (dành cho GitHub Pages / Smartphone khi không kết nối server local)
+      if (!slipParsed && !qrParsed.artCode) {
+        if (window.showToast) window.showToast('info', '🔎 Đang nhận diện chữ & mã 1C trên phiếu SFPD (tự xoay ảnh)...');
+        slipParsed = await runClientSideSfpdOcr(ocrDataUrl);
+        if (slipParsed) usedClientOcr = true;
+      }
 
       const artCode = (slipParsed && slipParsed.artCode) || qrParsed.artCode || '';
       const masterInfo = lookupNomenclatureByArt(artCode);
@@ -635,7 +859,8 @@
       }
 
       const sources = [];
-      if (slipParsed && slipParsed.isSfpdForm) sources.push('Form SFPD Vision OCR');
+      if (usedClientOcr) sources.push('Smartphone OCR (Tự xoay)');
+      else if (slipParsed && slipParsed.isSfpdForm) sources.push('Form SFPD Vision OCR');
       else if (slipParsed) sources.push('Vision OCR');
       if (qrParsed.qrRaw || (slipParsed && slipParsed.qrRaw)) sources.push('QR 1C');
       if (masterInfo.nomenclature) sources.push('Tự động tên 1C');
@@ -1516,6 +1741,7 @@
         if (v && PmState.camStream) {
           v.srcObject = PmState.camStream;
           v.play().catch(() => {});
+          try { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
         }
       }, 80);
     } catch (e) {

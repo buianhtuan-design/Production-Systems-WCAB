@@ -1940,6 +1940,17 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 json.dump(orders, f, ensure_ascii=False, indent=2)
             os.replace(tmp_file, file_path)
 
+            try:
+                from github_sync_helper import push_files_via_github_api
+                threading.Thread(
+                    target=push_files_via_github_api,
+                    args=(['internal_orders.json'],),
+                    kwargs={'commit_msg': f"Auto-sync: Cập nhật Internal Order [{action}] [{now_str}]"},
+                    daemon=True
+                ).start()
+            except Exception as _gh_err:
+                print(f"[internal_orders github sync error]: {_gh_err}")
+
             res = {'success': True, 'orders': orders, 'serverTime': now_str}
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -2052,6 +2063,17 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             with open(tmp_file, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             os.replace(tmp_file, file_path)
+
+            try:
+                from github_sync_helper import push_files_via_github_api
+                threading.Thread(
+                    target=push_files_via_github_api,
+                    args=(['internal_order_roles.json'],),
+                    kwargs={'commit_msg': f"Auto-sync: Cập nhật quyền Internal Order [{action}] [{now_str}]"},
+                    daemon=True
+                ).start()
+            except Exception as _gh_err:
+                print(f"[internal_order_roles github sync error]: {_gh_err}")
 
             res = {'success': True, 'rolesData': data, 'serverTime': now_str}
             self.send_response(200)
@@ -2179,6 +2201,17 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 json.dump(items, f, ensure_ascii=False, indent=2)
             os.replace(tmp_file, file_path)
 
+            try:
+                from github_sync_helper import push_files_via_github_api
+                threading.Thread(
+                    target=push_files_via_github_api,
+                    args=(['partial_materials.json'],),
+                    kwargs={'commit_msg': f"Auto-sync: Cập nhật NVL lẻ / Cụm unit [{action}] [{now_str}]"},
+                    daemon=True
+                ).start()
+            except Exception as _gh_err:
+                print(f"[partial_materials github sync error]: {_gh_err}")
+
             res = {'success': True, 'items': items, 'serverTime': now_str}
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
@@ -2305,8 +2338,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                     lx = float(ln.get('x') or 0)
                     ly = float(ln.get('y') or 0)
                     if is_rotated_90:
-                        if abs(lx - ax) <= 0.055:
-                            if (avg_anchor_y >= 0.5 and ly <= ay - 0.12) or (avg_anchor_y < 0.5 and ly >= ay + 0.12):
+                        if abs(lx - ax) <= 0.082:
+                            if (avg_anchor_y >= 0.5 and ly <= ay - 0.08) or (avg_anchor_y < 0.5 and ly >= ay + 0.08):
                                 vals.append((ly, txt))
                     else:
                         if lx >= max(0.22, ax + 0.14) and abs(ly - ay) <= 0.068:
@@ -2325,12 +2358,17 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             val_feeder = extract_field_value(anchor_feeder)
             val_leader = extract_field_value(anchor_leader)
 
+            def norm_code9(raw_digits):
+                stripped = str(raw_digits or '').lstrip('0') or '0'
+                return stripped.zfill(9)
+
             # Ghép cặp nhiều Mã 1C + SL cho FORM BIỂU THỊ CỤM UNIT SFPD (VD: 81550/45, 64536/2...)
             unit_items = []
             code_entries = []
             for pos, txt in code_tokens:
-                for m_c in _re.finditer(r'(\d{5,9})', txt):
-                    code_entries.append((pos, m_c.group(1).zfill(9)))
+                compact_txt = _re.sub(r'(?<=\d)\s+(?=\d)', '', txt)
+                for m_c in _re.finditer(r'(\d{5,12})', compact_txt):
+                    code_entries.append((pos, norm_code9(m_c.group(1))))
             if len(code_entries) > 1 or is_cum_unit_form:
                 is_cum_unit_form = True
                 qty_entries = []
@@ -2346,7 +2384,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                         if qi in used_qty_idx:
                             continue
                         dist = abs(q_pos - c_pos)
-                        if dist < best_dist and dist <= 0.12:
+                        if dist < best_dist and dist <= 0.14:
                             best_dist = dist
                             best_q = q_val
                             best_qi = qi
@@ -2362,12 +2400,16 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                         if not u.get('quantity'):
                             u['quantity'] = common_qty
 
-            # Trích xuất Mã 1C (ưu tiên ô Mã 1C trên phiếu, sau đó QR barcode, sau đó chuỗi số 5-9 chữ số)
+            # Trích xuất Mã 1C (ưu tiên unit_items[0] nếu là Cụm unit, sau đó ô Mã 1C, QR barcode)
             art_code = ''
             qr_raw = ''
-            m_code = _re.search(r'(\d{5,9})', val_code_raw)
-            if m_code:
-                art_code = m_code.group(1).zfill(9)
+            if unit_items:
+                art_code = unit_items[0]['artCode']
+            else:
+                val_code_compact = _re.sub(r'(?<=\d)\s+(?=\d)', '', val_code_raw)
+                m_code = _re.search(r'(\d{5,12})', val_code_compact)
+                if m_code:
+                    art_code = norm_code9(m_code.group(1))
 
             if not art_code:
                 for b in barcodes:

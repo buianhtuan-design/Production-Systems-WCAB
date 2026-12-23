@@ -716,6 +716,10 @@
     renderMaterialManagementView();
 
     await new Promise(r => setTimeout(r, 60));
+    const camBox = document.getElementById('matQrCameraLiveBox');
+    if (camBox) {
+      try { camBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
     const video = document.getElementById('matQrVideo');
     if (!video) {
       MaterialMgmtState.isCameraScanning = false;
@@ -735,6 +739,9 @@
       video.setAttribute('playsinline', 'true');
       video.muted = true;
       await video.play();
+      if (camBox) {
+        try { camBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
 
       try {
         const devices = await navigator.mediaDevices.enumerateDevices();
@@ -1537,6 +1544,34 @@
 
         <!-- KHỐI SCAN QR BẰNG ĐIỆN THOẠI + NHẬP MÃ TRA CỨU -->
         <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.9)); border: 1px solid rgba(71, 85, 105, 0.75); border-radius: 14px; padding: 1.05rem 1.15rem; margin-bottom: 1rem;">
+          <!-- KHUNG CAMERA LIVE ĐẨY LÊN ĐẦU KHI ĐANG BẬT (TỐI ƯU SMARTPHONE) -->
+          ${MaterialMgmtState.isCameraScanning ? `
+            <div id="matQrCameraLiveBox" style="margin-bottom: 0.9rem; background: #020617; border: 2px solid ${MaterialMgmtState.batchMode ? '#f59e0b' : '#10b981'}; border-radius: 12px; overflow: hidden; max-width: 520px; margin-left: auto; margin-right: auto;">
+              <div style="position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #000;">
+                <video id="matQrVideo" playsinline muted autoplay style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s;"></video>
+                <div style="position: absolute; inset: 18%; border: 2.5px solid ${MaterialMgmtState.batchMode ? '#fbbf24' : '#34d399'}; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.45); pointer-events: none;"></div>
+                ${MaterialMgmtState.batchMode ? `
+                  <div id="matCameraBatchBanner" style="position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(15, 23, 42, 0.9); border: 1px solid #fbbf24; color: #fde047; font-size: 0.76rem; font-weight: 800; padding: 0.35rem 0.6rem; border-radius: 8px; text-align: center;">
+                    ${escapeHtml(MaterialMgmtState.batchLastBanner || `📦 Chế độ Quét Nhiều Mã đang bật (${MaterialMgmtState.batchCodes.length} mã) — Đưa lần lượt từng mã QR vào khung`)}
+                  </div>
+                ` : ''}
+              </div>
+              <div style="padding: 0.6rem 0.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; background: rgba(15, 23, 42, 0.95);">
+                <div id="matCameraStatusText" style="font-size: 0.75rem; color: #34d399; font-weight: 600;">📷 Đang khởi động camera...</div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;">
+                  ${[1, 1.5, 2, 3].map(z => `
+                    <button type="button" class="mat-zoom-btn" data-zoom="${z}" onclick="window.applyMatCameraZoom(${z})" style="padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: ${MaterialMgmtState.cameraZoom === z ? '#0284c7' : 'rgba(15,23,42,0.75)'}; color: ${MaterialMgmtState.cameraZoom === z ? '#fff' : '#cbd5e1'}; border: 1px solid ${MaterialMgmtState.cameraZoom === z ? '#38bdf8' : 'rgba(148,163,184,0.35)'};">${z}x</button>
+                  `).join('')}
+                  <button type="button" onclick="window.switchMaterialCamera()" style="padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.4);">🔄 Đổi Cam</button>
+                  <button type="button" onclick="window.stopMaterialCamera(false)" style="padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: #dc2626; color: #fff; border: 1px solid #f87171;">⏹️ Tắt Cam</button>
+                  ${MaterialMgmtState.batchMode ? `
+                    <button type="button" onclick="window.stopMaterialCamera(false)" style="padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: #10b981; color: #0f172a; border: none;">✅ Xong (${MaterialMgmtState.batchCodes.length})</button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.8rem;">
             <button type="button" id="matScanCameraBtn" onclick="window.startMaterialCamera()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.68rem 1.15rem; border-radius: 10px; font-size: 0.88rem; font-weight: 800; cursor: pointer; ${MaterialMgmtState.isCameraScanning ? 'background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border: 1px solid #f87171;' : 'background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: 1px solid #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.3);'}">
               ${MaterialMgmtState.isCameraScanning ? '⏹️ Tắt Camera Quét' : '📷 Mở Camera Quét Mã QR'}
@@ -1674,33 +1709,6 @@
                     ⚠️ Không tìm thấy ${MaterialMgmtState.multiNotFoundCodes.length} mã: <code>${escapeHtml(MaterialMgmtState.multiNotFoundCodes.slice(0, 8).join(', '))}${MaterialMgmtState.multiNotFoundCodes.length > 8 ? '...' : ''}</code>
                   </div>
                 ` : ''}
-              </div>
-            </div>
-          ` : ''}
-
-          <!-- KHUNG CAMERA LIVE KHI ĐANG BẬT -->
-          ${MaterialMgmtState.isCameraScanning ? `
-            <div style="margin-bottom: 0.85rem; background: #020617; border: 2px solid ${MaterialMgmtState.batchMode ? '#f59e0b' : '#10b981'}; border-radius: 12px; overflow: hidden; max-width: 520px; margin-left: auto; margin-right: auto;">
-              <div style="position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; background: #000;">
-                <video id="matQrVideo" playsinline muted autoplay style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s;"></video>
-                <div style="position: absolute; inset: 18%; border: 2.5px solid ${MaterialMgmtState.batchMode ? '#fbbf24' : '#34d399'}; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.45); pointer-events: none;"></div>
-                ${MaterialMgmtState.batchMode ? `
-                  <div id="matCameraBatchBanner" style="position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(15, 23, 42, 0.9); border: 1px solid #fbbf24; color: #fde047; font-size: 0.76rem; font-weight: 800; padding: 0.35rem 0.6rem; border-radius: 8px; text-align: center;">
-                    ${escapeHtml(MaterialMgmtState.batchLastBanner || `📦 Chế độ Quét Nhiều Mã đang bật (${MaterialMgmtState.batchCodes.length} mã) — Đưa lần lượt từng mã QR vào khung`)}
-                  </div>
-                ` : ''}
-              </div>
-              <div style="padding: 0.6rem 0.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; background: rgba(15, 23, 42, 0.95);">
-                <div id="matCameraStatusText" style="font-size: 0.75rem; color: #34d399; font-weight: 600;">📷 Đang khởi động camera...</div>
-                <div style="display: flex; align-items: center; gap: 0.35rem;">
-                  ${[1, 1.5, 2, 3].map(z => `
-                    <button type="button" class="mat-zoom-btn" data-zoom="${z}" onclick="window.applyMatCameraZoom(${z})" style="padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: ${MaterialMgmtState.cameraZoom === z ? '#0284c7' : 'rgba(15,23,42,0.75)'}; color: ${MaterialMgmtState.cameraZoom === z ? '#fff' : '#cbd5e1'}; border: 1px solid ${MaterialMgmtState.cameraZoom === z ? '#38bdf8' : 'rgba(148,163,184,0.35)'};">${z}x</button>
-                  `).join('')}
-                  <button type="button" onclick="window.switchMaterialCamera()" style="padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: rgba(59,130,246,0.2); color: #60a5fa; border: 1px solid rgba(59,130,246,0.4);">🔄 Đổi Cam</button>
-                  ${MaterialMgmtState.batchMode ? `
-                    <button type="button" onclick="window.stopMaterialCamera(false)" style="padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: #10b981; color: #0f172a; border: none;">✅ Xong (${MaterialMgmtState.batchCodes.length})</button>
-                  ` : ''}
-                </div>
               </div>
             </div>
           ` : ''}

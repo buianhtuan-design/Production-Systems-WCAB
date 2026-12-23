@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.23.1440",
-  "updatedAt": "2026-12-23 14:40:00",
-  "note": "Đồng bộ Mục 6 & Mục 7 Quản lý NVL lẻ lên GitHub/Smartphone: thêm cột Model Sử Dụng (BOM), Check KH (Data_Mass), Xác Nhận Thực Tế (Support/Admin), Cụm unit nhiều Mã 1C đồng nhất số lượng (bỏ (SL) từng mã), nhận diện FORM BIỂU THỊ CỤM UNIT SFPD 7+ cột (Số Lượng / Q'ty), và mở rộng toàn bộ không gian hiển thị 100% chiều ngang cho các công cụ NVL."
+  "version": "2026.12.23.1545",
+  "updatedAt": "2026-12-23 15:45:00",
+  "note": "Đồng bộ tự động 100% dữ liệu Local <-> GitHub (bao gồm cả Mục 6 IO, Mục 7 NVL lẻ, Ảnh thực tế, Lịch sử SP); khắc phục giao diện Smartphone thực tế (sửa lỗi lệch zoom 85% gây trống phải, sửa ngăn kéo Menu Tất cả Tab xếp dọc chuẩn App); đẩy thẳng khung Camera QR lên đầu khi bật; bổ sung OCR tự xoay ảnh trên Smartphone/GitHub Pages cho phiếu NVL lẻ & Cụm unit."
 }
