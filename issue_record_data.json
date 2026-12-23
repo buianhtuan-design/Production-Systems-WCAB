@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-23 10:44:02",
-  "version": 20261223104402,
+  "timestamp": "2026-12-23 10:46:46",
+  "version": 20261223104646,
   "totalItems": 569,
   "items": [
     {
@@ -16493,11 +16493,11 @@
       "reporter": "do.thi.hong.thuong@ajax.systems",
       "department": "ETD - Kĩ Thuật",
       "corrective": "",
-      "status": "Đang tiến hành",
-      "correctiveOwner": "nguyen.dinh.khanh@ajax.systems",
-      "correctiveDate": "",
+      "status": "Hoàn thành",
+      "correctiveOwner": "do.thi.hong.thuong@ajax.systems",
+      "correctiveDate": "12/23/2026",
       "preventive": "",
-      "preventiveStatus": "Đang tiến hành",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
