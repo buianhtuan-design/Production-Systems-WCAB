@@ -585,5 +585,20 @@
     "status": "active",
     "description": "Leader - Assembly WC B",
     "createdAt": "2026-12-22T09:08:21.142Z"
+  },
+  {
+    "username": "Nguyễn Thảo",
+    "fullName": "Nguyễn Thị Thảo",
+    "employeeId": "000011886",
+    "position": "Leader",
+    "team": "Assembly WC A",
+    "role": "ld",
+    "roles": [
+      "ld"
+    ],
+    "password": "12345678",
+    "status": "active",
+    "description": "Leader - Assembly WC A",
+    "createdAt": "2026-12-23T02:48:58.453Z"
   }
 ]
