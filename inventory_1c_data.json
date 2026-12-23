@@ -5014,11 +5014,12 @@
     "Keypad case. bracket. v7.05 White": {
       "nomen": "Keypad case. bracket. v7.05 White",
       "code": "000008953",
-      "total": 24332.0,
+      "total": 35352.0,
       "warehouses": {
         "A workcell PKG VTP": 31.0,
         "Samples Quality Team VTP": 2.0,
-        "WH of components VTP": 24299.0
+        "WH of components VTP": 24299.0,
+        "Goods in transit (imported to VTP)": 11020.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -8259,7 +8260,7 @@
     "DCO_Side_Cover_L_v.2.14 White_2part_assembly": {
       "nomen": "DCO_Side_Cover_L_v.2.14 White_2part_assembly",
       "code": "000035580",
-      "total": 18421.0,
+      "total": 20921.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 30.0,
         "Samples Quality Team VTP": 1.0,
@@ -8267,7 +8268,7 @@
         "WH of defect (production) VTP": 7.0,
         "WH of components VTP": 12325.0,
         "WH of disposal (production)_VTP": 3.0,
-        "Goods in transit (imported to VTP)": 6050.0
+        "Goods in transit (imported to VTP)": 8550.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -8589,14 +8590,14 @@
     "DoorProtect_case_frontside_white_WL_2part_assembly": {
       "nomen": "DoorProtect_case_frontside_white_WL_2part_assembly",
       "code": "000034549",
-      "total": 46141.0,
+      "total": 50741.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 254.0,
         "WH of RTV VTP": 4.0,
         "WH of defect (production) VTP": 73.0,
         "WH of components VTP": 28791.0,
         "WH of disposal (production)_VTP": 19.0,
-        "Goods in transit (imported to VTP)": 17000.0
+        "Goods in transit (imported to VTP)": 21600.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -9965,7 +9966,7 @@
     "MotionProtect_Outdoor_case_mirror_v5.13_white": {
       "nomen": "MotionProtect_Outdoor_case_mirror_v5.13_white",
       "code": "000012898",
-      "total": 17075.0,
+      "total": 17193.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 127.0,
         "Samples Quality Team VTP": 1.0,
@@ -9973,7 +9974,7 @@
         "WH of components VTP": 12100.0,
         "WH of shortage stocktaking_VTP": 2.0,
         "WH of disposal (production)_VTP": 11.0,
-        "Goods in transit (imported to VTP)": 4832.0
+        "Goods in transit (imported to VTP)": 4950.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -20856,14 +20857,14 @@
     "MiniHUB_case_Holder_for_antennas_white_v3": {
       "nomen": "MiniHUB_case_Holder_for_antennas_white_v3",
       "code": "000129738",
-      "total": 44537.0,
+      "total": 56132.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 2.0,
         "WH of defect (production) VTP": 3.0,
         "WH of components VTP": 38909.0,
         "WH of shortage stocktaking_VTP": 64.0,
         "WH of disposal (production)_VTP": 54.0,
-        "Goods in transit (imported to VTP)": 5505.0
+        "Goods in transit (imported to VTP)": 17100.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -21011,7 +21012,7 @@
     "MotionProtect_case_frontside_white_v2": {
       "nomen": "MotionProtect_case_frontside_white_v2",
       "code": "000033085",
-      "total": 117079.0,
+      "total": 120379.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 4.0,
         "Samples Quality Team VTP": 2.0,
@@ -21021,7 +21022,8 @@
         "WH of components VTP": 112569.0,
         "WH of surplus stocktaking _VTP": 150.0,
         "WH of disposal (other)_VTP": 8.0,
-        "WH of disposal (production)_VTP": 521.0
+        "WH of disposal (production)_VTP": 521.0,
+        "Goods in transit (imported to VTP)": 3300.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -31130,7 +31132,7 @@
     "DoorProtect_case_backside_white": {
       "nomen": "DoorProtect_case_backside_white",
       "code": "000005279",
-      "total": 76593.0,
+      "total": 77793.0,
       "warehouses": {
         "UEA workcell Repair of board VTP": 29.0,
         "Samples Quality Team VTP": 2.0,
@@ -31141,7 +31143,7 @@
         "WH of lack VTP": 2772.0,
         "WH of disposal (other)_VTP": 4.0,
         "WH of disposal (production)_VTP": 1425.0,
-        "Goods in transit (imported to VTP)": 15432.0
+        "Goods in transit (imported to VTP)": 16632.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -65226,13 +65228,13 @@
     "DCO_Cover_PirBoard_v1.03": {
       "nomen": "DCO_Cover_PirBoard_v1.03",
       "code": "000021353",
-      "total": 46042.0,
+      "total": 53042.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of defect (production) VTP": 1.0,
         "WH of components VTP": 16591.0,
         "WH of lack VTP": 7000.0,
-        "Goods in transit (imported to VTP)": 22449.0
+        "Goods in transit (imported to VTP)": 29449.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -65428,13 +65430,13 @@
     "DCO_Swich_3_degree_v2.02": {
       "nomen": "DCO_Swich_3_degree_v2.02",
       "code": "000021355",
-      "total": 44796.0,
+      "total": 52296.0,
       "warehouses": {
         "Samples Quality Team VTP": 4.0,
         "WH of defect (production) VTP": 2.0,
         "WH of components VTP": 23786.0,
         "WH of surplus stocktaking _VTP": 4.0,
-        "Goods in transit (imported to VTP)": 21000.0
+        "Goods in transit (imported to VTP)": 28500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -65457,7 +65459,7 @@
     "DCO_Swich_3rd_array_v2.02": {
       "nomen": "DCO_Swich_3rd_array_v2.02",
       "code": "000021356",
-      "total": 38994.0,
+      "total": 48794.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of RTV VTP": 4.0,
@@ -65466,7 +65468,7 @@
         "WH of surplus stocktaking _VTP": 2.0,
         "WH of shortage stocktaking_VTP": 6.0,
         "WH of disposal (production)_VTP": 16.0,
-        "Goods in transit (imported to VTP)": 15400.0
+        "Goods in transit (imported to VTP)": 25200.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -106988,9 +106990,10 @@
     "Button_case_ frontside_3part_assembly_black": {
       "nomen": "Button_case_ frontside_3part_assembly_black",
       "code": "000036357",
-      "total": 2700.0,
+      "total": 8100.0,
       "warehouses": {
-        "WH of components VTP": 2700.0
+        "WH of components VTP": 2700.0,
+        "Goods in transit (imported to VTP)": 5400.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -107013,10 +107016,10 @@
     "Button_case_ frontside_3part_assembly_white": {
       "nomen": "Button_case_ frontside_3part_assembly_white",
       "code": "000036849",
-      "total": 10976.0,
+      "total": 24300.0,
       "warehouses": {
         "WH of components VTP": 10800.0,
-        "Goods in transit (imported to VTP)": 176.0
+        "Goods in transit (imported to VTP)": 13500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -136308,9 +136311,9 @@
     "MPCO_4p-ASM_Back_white_v3": {
       "nomen": "MPCO_4p-ASM_Back_white_v3",
       "code": "000104610",
-      "total": 10369.0,
+      "total": 13248.0,
       "warehouses": {
-        "Goods in transit (imported to VTP)": 10369.0
+        "Goods in transit (imported to VTP)": 13248.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -147784,11 +147787,12 @@
     "000008953": {
       "nomen": "Keypad case. bracket. v7.05 White",
       "code": "000008953",
-      "total": 24332.0,
+      "total": 35352.0,
       "warehouses": {
         "A workcell PKG VTP": 31.0,
         "Samples Quality Team VTP": 2.0,
-        "WH of components VTP": 24299.0
+        "WH of components VTP": 24299.0,
+        "Goods in transit (imported to VTP)": 11020.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -147811,11 +147815,12 @@
     "8953": {
       "nomen": "Keypad case. bracket. v7.05 White",
       "code": "000008953",
-      "total": 24332.0,
+      "total": 35352.0,
       "warehouses": {
         "A workcell PKG VTP": 31.0,
         "Samples Quality Team VTP": 2.0,
-        "WH of components VTP": 24299.0
+        "WH of components VTP": 24299.0,
+        "Goods in transit (imported to VTP)": 11020.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -154326,7 +154331,7 @@
     "35580": {
       "nomen": "DCO_Side_Cover_L_v.2.14 White_2part_assembly",
       "code": "000035580",
-      "total": 18421.0,
+      "total": 20921.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 30.0,
         "Samples Quality Team VTP": 1.0,
@@ -154334,7 +154339,7 @@
         "WH of defect (production) VTP": 7.0,
         "WH of components VTP": 12325.0,
         "WH of disposal (production)_VTP": 3.0,
-        "Goods in transit (imported to VTP)": 6050.0
+        "Goods in transit (imported to VTP)": 8550.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -154357,7 +154362,7 @@
     "000035580": {
       "nomen": "DCO_Side_Cover_L_v.2.14 White_2part_assembly",
       "code": "000035580",
-      "total": 18421.0,
+      "total": 20921.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 30.0,
         "Samples Quality Team VTP": 1.0,
@@ -154365,7 +154370,7 @@
         "WH of defect (production) VTP": 7.0,
         "WH of components VTP": 12325.0,
         "WH of disposal (production)_VTP": 3.0,
-        "Goods in transit (imported to VTP)": 6050.0
+        "Goods in transit (imported to VTP)": 8550.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -154986,14 +154991,14 @@
     "000034549": {
       "nomen": "DoorProtect_case_frontside_white_WL_2part_assembly",
       "code": "000034549",
-      "total": 46141.0,
+      "total": 50741.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 254.0,
         "WH of RTV VTP": 4.0,
         "WH of defect (production) VTP": 73.0,
         "WH of components VTP": 28791.0,
         "WH of disposal (production)_VTP": 19.0,
-        "Goods in transit (imported to VTP)": 17000.0
+        "Goods in transit (imported to VTP)": 21600.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -155016,14 +155021,14 @@
     "34549": {
       "nomen": "DoorProtect_case_frontside_white_WL_2part_assembly",
       "code": "000034549",
-      "total": 46141.0,
+      "total": 50741.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 254.0,
         "WH of RTV VTP": 4.0,
         "WH of defect (production) VTP": 73.0,
         "WH of components VTP": 28791.0,
         "WH of disposal (production)_VTP": 19.0,
-        "Goods in transit (imported to VTP)": 17000.0
+        "Goods in transit (imported to VTP)": 21600.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -157738,7 +157743,7 @@
     "12898": {
       "nomen": "MotionProtect_Outdoor_case_mirror_v5.13_white",
       "code": "000012898",
-      "total": 17075.0,
+      "total": 17193.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 127.0,
         "Samples Quality Team VTP": 1.0,
@@ -157746,7 +157751,7 @@
         "WH of components VTP": 12100.0,
         "WH of shortage stocktaking_VTP": 2.0,
         "WH of disposal (production)_VTP": 11.0,
-        "Goods in transit (imported to VTP)": 4832.0
+        "Goods in transit (imported to VTP)": 4950.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -157769,7 +157774,7 @@
     "000012898": {
       "nomen": "MotionProtect_Outdoor_case_mirror_v5.13_white",
       "code": "000012898",
-      "total": 17075.0,
+      "total": 17193.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 127.0,
         "Samples Quality Team VTP": 1.0,
@@ -157777,7 +157782,7 @@
         "WH of components VTP": 12100.0,
         "WH of shortage stocktaking_VTP": 2.0,
         "WH of disposal (production)_VTP": 11.0,
-        "Goods in transit (imported to VTP)": 4832.0
+        "Goods in transit (imported to VTP)": 4950.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -179568,14 +179573,14 @@
     "000129738": {
       "nomen": "MiniHUB_case_Holder_for_antennas_white_v3",
       "code": "000129738",
-      "total": 44537.0,
+      "total": 56132.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 2.0,
         "WH of defect (production) VTP": 3.0,
         "WH of components VTP": 38909.0,
         "WH of shortage stocktaking_VTP": 64.0,
         "WH of disposal (production)_VTP": 54.0,
-        "Goods in transit (imported to VTP)": 5505.0
+        "Goods in transit (imported to VTP)": 17100.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -179598,14 +179603,14 @@
     "129738": {
       "nomen": "MiniHUB_case_Holder_for_antennas_white_v3",
       "code": "000129738",
-      "total": 44537.0,
+      "total": 56132.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 2.0,
         "WH of defect (production) VTP": 3.0,
         "WH of components VTP": 38909.0,
         "WH of shortage stocktaking_VTP": 64.0,
         "WH of disposal (production)_VTP": 54.0,
-        "Goods in transit (imported to VTP)": 5505.0
+        "Goods in transit (imported to VTP)": 17100.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -179878,7 +179883,7 @@
     "33085": {
       "nomen": "MotionProtect_case_frontside_white_v2",
       "code": "000033085",
-      "total": 117079.0,
+      "total": 120379.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 4.0,
         "Samples Quality Team VTP": 2.0,
@@ -179888,7 +179893,8 @@
         "WH of components VTP": 112569.0,
         "WH of surplus stocktaking _VTP": 150.0,
         "WH of disposal (other)_VTP": 8.0,
-        "WH of disposal (production)_VTP": 521.0
+        "WH of disposal (production)_VTP": 521.0,
+        "Goods in transit (imported to VTP)": 3300.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -179911,7 +179917,7 @@
     "000033085": {
       "nomen": "MotionProtect_case_frontside_white_v2",
       "code": "000033085",
-      "total": 117079.0,
+      "total": 120379.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 4.0,
         "Samples Quality Team VTP": 2.0,
@@ -179921,7 +179927,8 @@
         "WH of components VTP": 112569.0,
         "WH of surplus stocktaking _VTP": 150.0,
         "WH of disposal (other)_VTP": 8.0,
-        "WH of disposal (production)_VTP": 521.0
+        "WH of disposal (production)_VTP": 521.0,
+        "Goods in transit (imported to VTP)": 3300.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -200158,7 +200165,7 @@
     "000005279": {
       "nomen": "DoorProtect_case_backside_white",
       "code": "000005279",
-      "total": 76593.0,
+      "total": 77793.0,
       "warehouses": {
         "UEA workcell Repair of board VTP": 29.0,
         "Samples Quality Team VTP": 2.0,
@@ -200169,7 +200176,7 @@
         "WH of lack VTP": 2772.0,
         "WH of disposal (other)_VTP": 4.0,
         "WH of disposal (production)_VTP": 1425.0,
-        "Goods in transit (imported to VTP)": 15432.0
+        "Goods in transit (imported to VTP)": 16632.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -200192,7 +200199,7 @@
     "5279": {
       "nomen": "DoorProtect_case_backside_white",
       "code": "000005279",
-      "total": 76593.0,
+      "total": 77793.0,
       "warehouses": {
         "UEA workcell Repair of board VTP": 29.0,
         "Samples Quality Team VTP": 2.0,
@@ -200203,7 +200210,7 @@
         "WH of lack VTP": 2772.0,
         "WH of disposal (other)_VTP": 4.0,
         "WH of disposal (production)_VTP": 1425.0,
-        "Goods in transit (imported to VTP)": 15432.0
+        "Goods in transit (imported to VTP)": 16632.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -268728,13 +268735,13 @@
     "000021353": {
       "nomen": "DCO_Cover_PirBoard_v1.03",
       "code": "000021353",
-      "total": 46042.0,
+      "total": 53042.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of defect (production) VTP": 1.0,
         "WH of components VTP": 16591.0,
         "WH of lack VTP": 7000.0,
-        "Goods in transit (imported to VTP)": 22449.0
+        "Goods in transit (imported to VTP)": 29449.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -268757,13 +268764,13 @@
     "21353": {
       "nomen": "DCO_Cover_PirBoard_v1.03",
       "code": "000021353",
-      "total": 46042.0,
+      "total": 53042.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of defect (production) VTP": 1.0,
         "WH of components VTP": 16591.0,
         "WH of lack VTP": 7000.0,
-        "Goods in transit (imported to VTP)": 22449.0
+        "Goods in transit (imported to VTP)": 29449.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -269132,13 +269139,13 @@
     "000021355": {
       "nomen": "DCO_Swich_3_degree_v2.02",
       "code": "000021355",
-      "total": 44796.0,
+      "total": 52296.0,
       "warehouses": {
         "Samples Quality Team VTP": 4.0,
         "WH of defect (production) VTP": 2.0,
         "WH of components VTP": 23786.0,
         "WH of surplus stocktaking _VTP": 4.0,
-        "Goods in transit (imported to VTP)": 21000.0
+        "Goods in transit (imported to VTP)": 28500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -269161,13 +269168,13 @@
     "21355": {
       "nomen": "DCO_Swich_3_degree_v2.02",
       "code": "000021355",
-      "total": 44796.0,
+      "total": 52296.0,
       "warehouses": {
         "Samples Quality Team VTP": 4.0,
         "WH of defect (production) VTP": 2.0,
         "WH of components VTP": 23786.0,
         "WH of surplus stocktaking _VTP": 4.0,
-        "Goods in transit (imported to VTP)": 21000.0
+        "Goods in transit (imported to VTP)": 28500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -269190,7 +269197,7 @@
     "21356": {
       "nomen": "DCO_Swich_3rd_array_v2.02",
       "code": "000021356",
-      "total": 38994.0,
+      "total": 48794.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of RTV VTP": 4.0,
@@ -269199,7 +269206,7 @@
         "WH of surplus stocktaking _VTP": 2.0,
         "WH of shortage stocktaking_VTP": 6.0,
         "WH of disposal (production)_VTP": 16.0,
-        "Goods in transit (imported to VTP)": 15400.0
+        "Goods in transit (imported to VTP)": 25200.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -269222,7 +269229,7 @@
     "000021356": {
       "nomen": "DCO_Swich_3rd_array_v2.02",
       "code": "000021356",
-      "total": 38994.0,
+      "total": 48794.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of RTV VTP": 4.0,
@@ -269231,7 +269238,7 @@
         "WH of surplus stocktaking _VTP": 2.0,
         "WH of shortage stocktaking_VTP": 6.0,
         "WH of disposal (production)_VTP": 16.0,
-        "Goods in transit (imported to VTP)": 15400.0
+        "Goods in transit (imported to VTP)": 25200.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -352610,9 +352617,10 @@
     "000036357": {
       "nomen": "Button_case_ frontside_3part_assembly_black",
       "code": "000036357",
-      "total": 2700.0,
+      "total": 8100.0,
       "warehouses": {
-        "WH of components VTP": 2700.0
+        "WH of components VTP": 2700.0,
+        "Goods in transit (imported to VTP)": 5400.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -352635,9 +352643,10 @@
     "36357": {
       "nomen": "Button_case_ frontside_3part_assembly_black",
       "code": "000036357",
-      "total": 2700.0,
+      "total": 8100.0,
       "warehouses": {
-        "WH of components VTP": 2700.0
+        "WH of components VTP": 2700.0,
+        "Goods in transit (imported to VTP)": 5400.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -352660,10 +352669,10 @@
     "36849": {
       "nomen": "Button_case_ frontside_3part_assembly_white",
       "code": "000036849",
-      "total": 10976.0,
+      "total": 24300.0,
       "warehouses": {
         "WH of components VTP": 10800.0,
-        "Goods in transit (imported to VTP)": 176.0
+        "Goods in transit (imported to VTP)": 13500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -352686,10 +352695,10 @@
     "000036849": {
       "nomen": "Button_case_ frontside_3part_assembly_white",
       "code": "000036849",
-      "total": 10976.0,
+      "total": 24300.0,
       "warehouses": {
         "WH of components VTP": 10800.0,
-        "Goods in transit (imported to VTP)": 176.0
+        "Goods in transit (imported to VTP)": 13500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -411846,9 +411855,9 @@
     "104610": {
       "nomen": "MPCO_4p-ASM_Back_white_v3",
       "code": "000104610",
-      "total": 10369.0,
+      "total": 13248.0,
       "warehouses": {
-        "Goods in transit (imported to VTP)": 10369.0
+        "Goods in transit (imported to VTP)": 13248.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -411871,9 +411880,9 @@
     "000104610": {
       "nomen": "MPCO_4p-ASM_Back_white_v3",
       "code": "000104610",
-      "total": 10369.0,
+      "total": 13248.0,
       "warehouses": {
-        "Goods in transit (imported to VTP)": 10369.0
+        "Goods in transit (imported to VTP)": 13248.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -414345,15 +414354,15 @@
     }
   },
   "meta": {
-    "updateDate": "22/12/2026",
-    "updateDateRaw": "12/22/2026",
-    "updateTime": "",
-    "updateTime24": "",
-    "updateStamp": "12/22/2026",
-    "displayText": "22/12/2026",
+    "updateDate": "23/12/2026",
+    "updateDateRaw": "12/23/2026",
+    "updateTime": "9:13:00 AM",
+    "updateTime24": "09:13:00",
+    "updateStamp": "12/23/2026|9:13:00 AM",
+    "displayText": "23/12/2026 • 09:13:00 (9:13:00 AM)",
     "totalItems": 5170,
-    "totalStock": 240021398.04,
-    "lastSyncedAt": "2026-12-23 09:11:50"
+    "totalStock": 240101634.04,
+    "lastSyncedAt": "2026-12-23 09:15:21"
   },
   "byNomen": {
     "[Sticker]_HSJ_CE_AU_v2": {
@@ -419370,11 +419379,12 @@
     "Keypad case. bracket. v7.05 White": {
       "nomen": "Keypad case. bracket. v7.05 White",
       "code": "000008953",
-      "total": 24332.0,
+      "total": 35352.0,
       "warehouses": {
         "A workcell PKG VTP": 31.0,
         "Samples Quality Team VTP": 2.0,
-        "WH of components VTP": 24299.0
+        "WH of components VTP": 24299.0,
+        "Goods in transit (imported to VTP)": 11020.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -422615,7 +422625,7 @@
     "DCO_Side_Cover_L_v.2.14 White_2part_assembly": {
       "nomen": "DCO_Side_Cover_L_v.2.14 White_2part_assembly",
       "code": "000035580",
-      "total": 18421.0,
+      "total": 20921.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 30.0,
         "Samples Quality Team VTP": 1.0,
@@ -422623,7 +422633,7 @@
         "WH of defect (production) VTP": 7.0,
         "WH of components VTP": 12325.0,
         "WH of disposal (production)_VTP": 3.0,
-        "Goods in transit (imported to VTP)": 6050.0
+        "Goods in transit (imported to VTP)": 8550.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -422945,14 +422955,14 @@
     "DoorProtect_case_frontside_white_WL_2part_assembly": {
       "nomen": "DoorProtect_case_frontside_white_WL_2part_assembly",
       "code": "000034549",
-      "total": 46141.0,
+      "total": 50741.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 254.0,
         "WH of RTV VTP": 4.0,
         "WH of defect (production) VTP": 73.0,
         "WH of components VTP": 28791.0,
         "WH of disposal (production)_VTP": 19.0,
-        "Goods in transit (imported to VTP)": 17000.0
+        "Goods in transit (imported to VTP)": 21600.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -424321,7 +424331,7 @@
     "MotionProtect_Outdoor_case_mirror_v5.13_white": {
       "nomen": "MotionProtect_Outdoor_case_mirror_v5.13_white",
       "code": "000012898",
-      "total": 17075.0,
+      "total": 17193.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 127.0,
         "Samples Quality Team VTP": 1.0,
@@ -424329,7 +424339,7 @@
         "WH of components VTP": 12100.0,
         "WH of shortage stocktaking_VTP": 2.0,
         "WH of disposal (production)_VTP": 11.0,
-        "Goods in transit (imported to VTP)": 4832.0
+        "Goods in transit (imported to VTP)": 4950.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -435212,14 +435222,14 @@
     "MiniHUB_case_Holder_for_antennas_white_v3": {
       "nomen": "MiniHUB_case_Holder_for_antennas_white_v3",
       "code": "000129738",
-      "total": 44537.0,
+      "total": 56132.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 2.0,
         "WH of defect (production) VTP": 3.0,
         "WH of components VTP": 38909.0,
         "WH of shortage stocktaking_VTP": 64.0,
         "WH of disposal (production)_VTP": 54.0,
-        "Goods in transit (imported to VTP)": 5505.0
+        "Goods in transit (imported to VTP)": 17100.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -435367,7 +435377,7 @@
     "MotionProtect_case_frontside_white_v2": {
       "nomen": "MotionProtect_case_frontside_white_v2",
       "code": "000033085",
-      "total": 117079.0,
+      "total": 120379.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 4.0,
         "Samples Quality Team VTP": 2.0,
@@ -435377,7 +435387,8 @@
         "WH of components VTP": 112569.0,
         "WH of surplus stocktaking _VTP": 150.0,
         "WH of disposal (other)_VTP": 8.0,
-        "WH of disposal (production)_VTP": 521.0
+        "WH of disposal (production)_VTP": 521.0,
+        "Goods in transit (imported to VTP)": 3300.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -445486,7 +445497,7 @@
     "DoorProtect_case_backside_white": {
       "nomen": "DoorProtect_case_backside_white",
       "code": "000005279",
-      "total": 76593.0,
+      "total": 77793.0,
       "warehouses": {
         "UEA workcell Repair of board VTP": 29.0,
         "Samples Quality Team VTP": 2.0,
@@ -445497,7 +445508,7 @@
         "WH of lack VTP": 2772.0,
         "WH of disposal (other)_VTP": 4.0,
         "WH of disposal (production)_VTP": 1425.0,
-        "Goods in transit (imported to VTP)": 15432.0
+        "Goods in transit (imported to VTP)": 16632.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -479582,13 +479593,13 @@
     "DCO_Cover_PirBoard_v1.03": {
       "nomen": "DCO_Cover_PirBoard_v1.03",
       "code": "000021353",
-      "total": 46042.0,
+      "total": 53042.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of defect (production) VTP": 1.0,
         "WH of components VTP": 16591.0,
         "WH of lack VTP": 7000.0,
-        "Goods in transit (imported to VTP)": 22449.0
+        "Goods in transit (imported to VTP)": 29449.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -479784,13 +479795,13 @@
     "DCO_Swich_3_degree_v2.02": {
       "nomen": "DCO_Swich_3_degree_v2.02",
       "code": "000021355",
-      "total": 44796.0,
+      "total": 52296.0,
       "warehouses": {
         "Samples Quality Team VTP": 4.0,
         "WH of defect (production) VTP": 2.0,
         "WH of components VTP": 23786.0,
         "WH of surplus stocktaking _VTP": 4.0,
-        "Goods in transit (imported to VTP)": 21000.0
+        "Goods in transit (imported to VTP)": 28500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -479813,7 +479824,7 @@
     "DCO_Swich_3rd_array_v2.02": {
       "nomen": "DCO_Swich_3rd_array_v2.02",
       "code": "000021356",
-      "total": 38994.0,
+      "total": 48794.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of RTV VTP": 4.0,
@@ -479822,7 +479833,7 @@
         "WH of surplus stocktaking _VTP": 2.0,
         "WH of shortage stocktaking_VTP": 6.0,
         "WH of disposal (production)_VTP": 16.0,
-        "Goods in transit (imported to VTP)": 15400.0
+        "Goods in transit (imported to VTP)": 25200.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -521344,9 +521355,10 @@
     "Button_case_ frontside_3part_assembly_black": {
       "nomen": "Button_case_ frontside_3part_assembly_black",
       "code": "000036357",
-      "total": 2700.0,
+      "total": 8100.0,
       "warehouses": {
-        "WH of components VTP": 2700.0
+        "WH of components VTP": 2700.0,
+        "Goods in transit (imported to VTP)": 5400.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -521369,10 +521381,10 @@
     "Button_case_ frontside_3part_assembly_white": {
       "nomen": "Button_case_ frontside_3part_assembly_white",
       "code": "000036849",
-      "total": 10976.0,
+      "total": 24300.0,
       "warehouses": {
         "WH of components VTP": 10800.0,
-        "Goods in transit (imported to VTP)": 176.0
+        "Goods in transit (imported to VTP)": 13500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -550664,9 +550676,9 @@
     "MPCO_4p-ASM_Back_white_v3": {
       "nomen": "MPCO_4p-ASM_Back_white_v3",
       "code": "000104610",
-      "total": 10369.0,
+      "total": 13248.0,
       "warehouses": {
-        "Goods in transit (imported to VTP)": 10369.0
+        "Goods in transit (imported to VTP)": 13248.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -562142,11 +562154,12 @@
     "000008953": {
       "nomen": "Keypad case. bracket. v7.05 White",
       "code": "000008953",
-      "total": 24332.0,
+      "total": 35352.0,
       "warehouses": {
         "A workcell PKG VTP": 31.0,
         "Samples Quality Team VTP": 2.0,
-        "WH of components VTP": 24299.0
+        "WH of components VTP": 24299.0,
+        "Goods in transit (imported to VTP)": 11020.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -562169,11 +562182,12 @@
     "8953": {
       "nomen": "Keypad case. bracket. v7.05 White",
       "code": "000008953",
-      "total": 24332.0,
+      "total": 35352.0,
       "warehouses": {
         "A workcell PKG VTP": 31.0,
         "Samples Quality Team VTP": 2.0,
-        "WH of components VTP": 24299.0
+        "WH of components VTP": 24299.0,
+        "Goods in transit (imported to VTP)": 11020.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -568684,7 +568698,7 @@
     "35580": {
       "nomen": "DCO_Side_Cover_L_v.2.14 White_2part_assembly",
       "code": "000035580",
-      "total": 18421.0,
+      "total": 20921.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 30.0,
         "Samples Quality Team VTP": 1.0,
@@ -568692,7 +568706,7 @@
         "WH of defect (production) VTP": 7.0,
         "WH of components VTP": 12325.0,
         "WH of disposal (production)_VTP": 3.0,
-        "Goods in transit (imported to VTP)": 6050.0
+        "Goods in transit (imported to VTP)": 8550.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -568715,7 +568729,7 @@
     "000035580": {
       "nomen": "DCO_Side_Cover_L_v.2.14 White_2part_assembly",
       "code": "000035580",
-      "total": 18421.0,
+      "total": 20921.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 30.0,
         "Samples Quality Team VTP": 1.0,
@@ -568723,7 +568737,7 @@
         "WH of defect (production) VTP": 7.0,
         "WH of components VTP": 12325.0,
         "WH of disposal (production)_VTP": 3.0,
-        "Goods in transit (imported to VTP)": 6050.0
+        "Goods in transit (imported to VTP)": 8550.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -569344,14 +569358,14 @@
     "000034549": {
       "nomen": "DoorProtect_case_frontside_white_WL_2part_assembly",
       "code": "000034549",
-      "total": 46141.0,
+      "total": 50741.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 254.0,
         "WH of RTV VTP": 4.0,
         "WH of defect (production) VTP": 73.0,
         "WH of components VTP": 28791.0,
         "WH of disposal (production)_VTP": 19.0,
-        "Goods in transit (imported to VTP)": 17000.0
+        "Goods in transit (imported to VTP)": 21600.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -569374,14 +569388,14 @@
     "34549": {
       "nomen": "DoorProtect_case_frontside_white_WL_2part_assembly",
       "code": "000034549",
-      "total": 46141.0,
+      "total": 50741.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 254.0,
         "WH of RTV VTP": 4.0,
         "WH of defect (production) VTP": 73.0,
         "WH of components VTP": 28791.0,
         "WH of disposal (production)_VTP": 19.0,
-        "Goods in transit (imported to VTP)": 17000.0
+        "Goods in transit (imported to VTP)": 21600.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -572096,7 +572110,7 @@
     "12898": {
       "nomen": "MotionProtect_Outdoor_case_mirror_v5.13_white",
       "code": "000012898",
-      "total": 17075.0,
+      "total": 17193.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 127.0,
         "Samples Quality Team VTP": 1.0,
@@ -572104,7 +572118,7 @@
         "WH of components VTP": 12100.0,
         "WH of shortage stocktaking_VTP": 2.0,
         "WH of disposal (production)_VTP": 11.0,
-        "Goods in transit (imported to VTP)": 4832.0
+        "Goods in transit (imported to VTP)": 4950.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -572127,7 +572141,7 @@
     "000012898": {
       "nomen": "MotionProtect_Outdoor_case_mirror_v5.13_white",
       "code": "000012898",
-      "total": 17075.0,
+      "total": 17193.0,
       "warehouses": {
         "B workcell ASSEMBLY VTP": 127.0,
         "Samples Quality Team VTP": 1.0,
@@ -572135,7 +572149,7 @@
         "WH of components VTP": 12100.0,
         "WH of shortage stocktaking_VTP": 2.0,
         "WH of disposal (production)_VTP": 11.0,
-        "Goods in transit (imported to VTP)": 4832.0
+        "Goods in transit (imported to VTP)": 4950.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -593926,14 +593940,14 @@
     "000129738": {
       "nomen": "MiniHUB_case_Holder_for_antennas_white_v3",
       "code": "000129738",
-      "total": 44537.0,
+      "total": 56132.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 2.0,
         "WH of defect (production) VTP": 3.0,
         "WH of components VTP": 38909.0,
         "WH of shortage stocktaking_VTP": 64.0,
         "WH of disposal (production)_VTP": 54.0,
-        "Goods in transit (imported to VTP)": 5505.0
+        "Goods in transit (imported to VTP)": 17100.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -593956,14 +593970,14 @@
     "129738": {
       "nomen": "MiniHUB_case_Holder_for_antennas_white_v3",
       "code": "000129738",
-      "total": 44537.0,
+      "total": 56132.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 2.0,
         "WH of defect (production) VTP": 3.0,
         "WH of components VTP": 38909.0,
         "WH of shortage stocktaking_VTP": 64.0,
         "WH of disposal (production)_VTP": 54.0,
-        "Goods in transit (imported to VTP)": 5505.0
+        "Goods in transit (imported to VTP)": 17100.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -594236,7 +594250,7 @@
     "33085": {
       "nomen": "MotionProtect_case_frontside_white_v2",
       "code": "000033085",
-      "total": 117079.0,
+      "total": 120379.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 4.0,
         "Samples Quality Team VTP": 2.0,
@@ -594246,7 +594260,8 @@
         "WH of components VTP": 112569.0,
         "WH of surplus stocktaking _VTP": 150.0,
         "WH of disposal (other)_VTP": 8.0,
-        "WH of disposal (production)_VTP": 521.0
+        "WH of disposal (production)_VTP": 521.0,
+        "Goods in transit (imported to VTP)": 3300.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -594269,7 +594284,7 @@
     "000033085": {
       "nomen": "MotionProtect_case_frontside_white_v2",
       "code": "000033085",
-      "total": 117079.0,
+      "total": 120379.0,
       "warehouses": {
         "B workcell workcell Repair of semiFG VTP": 4.0,
         "Samples Quality Team VTP": 2.0,
@@ -594279,7 +594294,8 @@
         "WH of components VTP": 112569.0,
         "WH of surplus stocktaking _VTP": 150.0,
         "WH of disposal (other)_VTP": 8.0,
-        "WH of disposal (production)_VTP": 521.0
+        "WH of disposal (production)_VTP": 521.0,
+        "Goods in transit (imported to VTP)": 3300.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -614516,7 +614532,7 @@
     "000005279": {
       "nomen": "DoorProtect_case_backside_white",
       "code": "000005279",
-      "total": 76593.0,
+      "total": 77793.0,
       "warehouses": {
         "UEA workcell Repair of board VTP": 29.0,
         "Samples Quality Team VTP": 2.0,
@@ -614527,7 +614543,7 @@
         "WH of lack VTP": 2772.0,
         "WH of disposal (other)_VTP": 4.0,
         "WH of disposal (production)_VTP": 1425.0,
-        "Goods in transit (imported to VTP)": 15432.0
+        "Goods in transit (imported to VTP)": 16632.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -614550,7 +614566,7 @@
     "5279": {
       "nomen": "DoorProtect_case_backside_white",
       "code": "000005279",
-      "total": 76593.0,
+      "total": 77793.0,
       "warehouses": {
         "UEA workcell Repair of board VTP": 29.0,
         "Samples Quality Team VTP": 2.0,
@@ -614561,7 +614577,7 @@
         "WH of lack VTP": 2772.0,
         "WH of disposal (other)_VTP": 4.0,
         "WH of disposal (production)_VTP": 1425.0,
-        "Goods in transit (imported to VTP)": 15432.0
+        "Goods in transit (imported to VTP)": 16632.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -683086,13 +683102,13 @@
     "000021353": {
       "nomen": "DCO_Cover_PirBoard_v1.03",
       "code": "000021353",
-      "total": 46042.0,
+      "total": 53042.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of defect (production) VTP": 1.0,
         "WH of components VTP": 16591.0,
         "WH of lack VTP": 7000.0,
-        "Goods in transit (imported to VTP)": 22449.0
+        "Goods in transit (imported to VTP)": 29449.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -683115,13 +683131,13 @@
     "21353": {
       "nomen": "DCO_Cover_PirBoard_v1.03",
       "code": "000021353",
-      "total": 46042.0,
+      "total": 53042.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of defect (production) VTP": 1.0,
         "WH of components VTP": 16591.0,
         "WH of lack VTP": 7000.0,
-        "Goods in transit (imported to VTP)": 22449.0
+        "Goods in transit (imported to VTP)": 29449.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -683490,13 +683506,13 @@
     "000021355": {
       "nomen": "DCO_Swich_3_degree_v2.02",
       "code": "000021355",
-      "total": 44796.0,
+      "total": 52296.0,
       "warehouses": {
         "Samples Quality Team VTP": 4.0,
         "WH of defect (production) VTP": 2.0,
         "WH of components VTP": 23786.0,
         "WH of surplus stocktaking _VTP": 4.0,
-        "Goods in transit (imported to VTP)": 21000.0
+        "Goods in transit (imported to VTP)": 28500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -683519,13 +683535,13 @@
     "21355": {
       "nomen": "DCO_Swich_3_degree_v2.02",
       "code": "000021355",
-      "total": 44796.0,
+      "total": 52296.0,
       "warehouses": {
         "Samples Quality Team VTP": 4.0,
         "WH of defect (production) VTP": 2.0,
         "WH of components VTP": 23786.0,
         "WH of surplus stocktaking _VTP": 4.0,
-        "Goods in transit (imported to VTP)": 21000.0
+        "Goods in transit (imported to VTP)": 28500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -683548,7 +683564,7 @@
     "21356": {
       "nomen": "DCO_Swich_3rd_array_v2.02",
       "code": "000021356",
-      "total": 38994.0,
+      "total": 48794.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of RTV VTP": 4.0,
@@ -683557,7 +683573,7 @@
         "WH of surplus stocktaking _VTP": 2.0,
         "WH of shortage stocktaking_VTP": 6.0,
         "WH of disposal (production)_VTP": 16.0,
-        "Goods in transit (imported to VTP)": 15400.0
+        "Goods in transit (imported to VTP)": 25200.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -683580,7 +683596,7 @@
     "000021356": {
       "nomen": "DCO_Swich_3rd_array_v2.02",
       "code": "000021356",
-      "total": 38994.0,
+      "total": 48794.0,
       "warehouses": {
         "Samples Quality Team VTP": 1.0,
         "WH of RTV VTP": 4.0,
@@ -683589,7 +683605,7 @@
         "WH of surplus stocktaking _VTP": 2.0,
         "WH of shortage stocktaking_VTP": 6.0,
         "WH of disposal (production)_VTP": 16.0,
-        "Goods in transit (imported to VTP)": 15400.0
+        "Goods in transit (imported to VTP)": 25200.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -766968,9 +766984,10 @@
     "000036357": {
       "nomen": "Button_case_ frontside_3part_assembly_black",
       "code": "000036357",
-      "total": 2700.0,
+      "total": 8100.0,
       "warehouses": {
-        "WH of components VTP": 2700.0
+        "WH of components VTP": 2700.0,
+        "Goods in transit (imported to VTP)": 5400.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -766993,9 +767010,10 @@
     "36357": {
       "nomen": "Button_case_ frontside_3part_assembly_black",
       "code": "000036357",
-      "total": 2700.0,
+      "total": 8100.0,
       "warehouses": {
-        "WH of components VTP": 2700.0
+        "WH of components VTP": 2700.0,
+        "Goods in transit (imported to VTP)": 5400.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -767018,10 +767036,10 @@
     "36849": {
       "nomen": "Button_case_ frontside_3part_assembly_white",
       "code": "000036849",
-      "total": 10976.0,
+      "total": 24300.0,
       "warehouses": {
         "WH of components VTP": 10800.0,
-        "Goods in transit (imported to VTP)": 176.0
+        "Goods in transit (imported to VTP)": 13500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -767044,10 +767062,10 @@
     "000036849": {
       "nomen": "Button_case_ frontside_3part_assembly_white",
       "code": "000036849",
-      "total": 10976.0,
+      "total": 24300.0,
       "warehouses": {
         "WH of components VTP": 10800.0,
-        "Goods in transit (imported to VTP)": 176.0
+        "Goods in transit (imported to VTP)": 13500.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -826204,9 +826222,9 @@
     "104610": {
       "nomen": "MPCO_4p-ASM_Back_white_v3",
       "code": "000104610",
-      "total": 10369.0,
+      "total": 13248.0,
       "warehouses": {
-        "Goods in transit (imported to VTP)": 10369.0
+        "Goods in transit (imported to VTP)": 13248.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -826229,9 +826247,9 @@
     "000104610": {
       "nomen": "MPCO_4p-ASM_Back_white_v3",
       "code": "000104610",
-      "total": 10369.0,
+      "total": 13248.0,
       "warehouses": {
-        "Goods in transit (imported to VTP)": 10369.0
+        "Goods in transit (imported to VTP)": 13248.0
       },
       "whAsmA": 0.0,
       "whHardTestA": 0.0,
@@ -836375,12 +836393,12 @@
   ],
   "totalItems": 5170,
   "totalCodes": 10406,
-  "totalStock": 240021398.04,
-  "sheetUpdateDate": "22/12/2026",
-  "sheetUpdateDateRaw": "12/22/2026",
-  "sheetUpdateTime": "",
-  "sheetUpdateTime24": "",
-  "sheetUpdateStamp": "12/22/2026",
-  "sheetUpdateDisplay": "22/12/2026",
-  "lastUpdated": "2026-12-23 09:11:50"
+  "totalStock": 240101634.04,
+  "sheetUpdateDate": "23/12/2026",
+  "sheetUpdateDateRaw": "12/23/2026",
+  "sheetUpdateTime": "9:13:00 AM",
+  "sheetUpdateTime24": "09:13:00",
+  "sheetUpdateStamp": "12/23/2026|9:13:00 AM",
+  "sheetUpdateDisplay": "23/12/2026 • 09:13:00 (9:13:00 AM)",
+  "lastUpdated": "2026-12-23 09:15:21"
 }
