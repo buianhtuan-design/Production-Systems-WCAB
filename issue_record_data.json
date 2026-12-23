@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-23 10:52:27",
-  "version": 20261223105227,
+  "timestamp": "2026-12-23 10:54:01",
+  "version": 20261223105401,
   "totalItems": 569,
   "items": [
     {
@@ -15129,12 +15129,12 @@
       "impactDate": "12/9/2026",
       "reporter": "le.thi.kim.hue@ajax.systems",
       "department": "ETD - Kĩ Thuật",
-      "corrective": "Đang khắc phục",
+      "corrective": "thay anten",
       "status": "Hoàn thành",
-      "correctiveOwner": "le.thi.kim.hue@ajax.systems",
-      "correctiveDate": "12/10/2026",
-      "preventive": "",
-      "preventiveStatus": "",
+      "correctiveOwner": "hoang.ngoc.khai@ajax.systems",
+      "correctiveDate": "12/23/2026",
+      "preventive": "thay anten",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W50",
