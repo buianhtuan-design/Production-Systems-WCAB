@@ -12,7 +12,7 @@
   const RECENT_SCANS_KEY = 'AJAX_MAT_RECENT_SCANS_V1';
   const SUBFUNC_STORAGE_KEY = 'AJAX_MAT_ACTIVE_SUBFUNC_V1';
 
-  const VALID_SUBFUNCS = ['lookup', 'plan_eval', 'bom_lookup', 'visual_catalog', 'warehouse_stock', 'internal_order'];
+  const VALID_SUBFUNCS = ['lookup', 'plan_eval', 'bom_lookup', 'visual_catalog', 'warehouse_stock', 'internal_order', 'partial_boxes'];
 
   function getSavedSubFunc() {
     try {
@@ -1070,6 +1070,7 @@
     const isVisualCatalog = activeSub === 'visual_catalog';
     const isWarehouseStock = activeSub === 'warehouse_stock';
     const isInternalOrder = activeSub === 'internal_order';
+    const isPartialBoxes = activeSub === 'partial_boxes';
     const activeSubBtnStyle = 'background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);';
     const inactiveSubBtnStyle = 'background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.45);';
     const pendingVisualCnt = (window.MatVisualCatalog && typeof window.MatVisualCatalog.getPendingCount === 'function')
@@ -1098,6 +1099,9 @@
           </button>
           <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('internal_order')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isInternalOrder ? activeSubBtnStyle : inactiveSubBtnStyle}">
             <span>🧾</span> 6. Quản lý Internal Order
+          </button>
+          <button type="button" class="mat-subtab-btn" onclick="window.setMatSubFunc('partial_boxes')" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1rem; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; ${isPartialBoxes ? activeSubBtnStyle : inactiveSubBtnStyle}">
+            <span>📦</span> 7. Quản lý NVL lẻ
           </button>
         </div>
         <div class="mat-subtab-badges" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; font-size: 0.76rem; color: #94a3b8;">
@@ -1129,6 +1133,10 @@
     }
     if (isInternalOrder && typeof window.renderMaterialInternalOrderSection === 'function') {
       container.innerHTML = window.renderMaterialInternalOrderSection(subTabBarHtml);
+      return;
+    }
+    if (isPartialBoxes && typeof window.renderMaterialPartialBoxesSection === 'function') {
+      container.innerHTML = window.renderMaterialPartialBoxesSection(subTabBarHtml);
       return;
     }
 
@@ -1524,7 +1532,7 @@
     }
 
     container.innerHTML = `
-      <div style="max-width: 1440px; margin: 0 auto; padding: 0.25rem 0 2rem 0;">
+      <div style="width: 100%; max-width: 100%; margin: 0; padding: 0.25rem 0 2rem 0;">
         ${subTabBarHtml}
 
         <!-- KHỐI SCAN QR BẰNG ĐIỆN THOẠI + NHẬP MÃ TRA CỨU -->

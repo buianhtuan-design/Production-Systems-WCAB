@@ -1337,7 +1337,7 @@
     ` : '';
 
     return `
-      <div style="max-width: 1520px; margin: 0 auto; padding: 0.2rem 0 2.2rem 0;">
+      <div style="width: 100%; max-width: 100%; margin: 0; padding: 0.2rem 0 2.2rem 0;">
         ${subTabBarHtml}
 
         <!-- BANNER CHẾ ĐỘ MỤC 4 -->

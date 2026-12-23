@@ -106,6 +106,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_get_internal_orders()
         elif clean_path == '/api/internal-order-roles':
             self.handle_api_get_internal_order_roles()
+        elif clean_path == '/api/partial-materials':
+            self.handle_api_get_partial_materials()
         else:
             super().do_GET()
 
@@ -135,8 +137,12 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_post_internal_orders()
         elif clean_path == '/api/internal-order-roles':
             self.handle_api_post_internal_order_roles()
+        elif clean_path == '/api/partial-materials':
+            self.handle_api_post_partial_materials()
         elif clean_path == '/api/ocr-internal-label':
             self.handle_api_post_ocr_internal_label()
+        elif clean_path == '/api/ocr-partial-slip':
+            self.handle_api_post_ocr_partial_slip()
         else:
             self.send_response(404)
             self.end_headers()
@@ -2048,6 +2054,384 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             os.replace(tmp_file, file_path)
 
             res = {'success': True, 'rolesData': data, 'serverTime': now_str}
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_partial_materials(self):
+        file_path = os.path.join(WORKSPACE_DIR, 'partial_materials.json')
+        items = []
+        if os.path.exists(file_path):
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, list):
+                    items = loaded
+            except Exception as e:
+                print(f"[Error reading partial_materials.json]: {e}")
+        res = {'success': True, 'items': items, 'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')}
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_partial_materials(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            action = str(payload.get('action', 'upsert')).strip()
+
+            file_path = os.path.join(WORKSPACE_DIR, 'partial_materials.json')
+            items = []
+            if os.path.exists(file_path):
+                try:
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        loaded = json.load(f)
+                    if isinstance(loaded, list):
+                        items = loaded
+                except Exception:
+                    items = []
+
+            now_str = time.strftime('%Y-%m-%d %H:%M:%S')
+            today_str = time.strftime('%Y-%m-%d')
+
+            if action == 'upsert':
+                item = payload.get('item')
+                if not isinstance(item, dict) or not item.get('id'):
+                    raise ValueError('Thiếu dữ liệu thùng/túi NVL lẻ.')
+                item['updatedAt'] = now_str
+                idx = next((i for i, x in enumerate(items) if isinstance(x, dict) and x.get('id') == item['id']), -1)
+                if idx >= 0:
+                    items[idx] = item
+                else:
+                    items.insert(0, item)
+
+            elif action == 'mark_used':
+                item_id = str(payload.get('id') or '').strip()
+                used_by = str(payload.get('usedBy') or 'User').strip()
+                for x in items:
+                    if isinstance(x, dict) and x.get('id') == item_id:
+                        x['status'] = 'USED'
+                        x['usedBy'] = used_by
+                        x['usedAt'] = now_str
+                        x['updatedAt'] = now_str
+                        break
+
+            elif action == 'reopen':
+                item_id = str(payload.get('id') or '').strip()
+                for x in items:
+                    if isinstance(x, dict) and x.get('id') == item_id:
+                        x['status'] = 'OPEN'
+                        x['usedBy'] = ''
+                        x['usedAt'] = ''
+                        x['updatedAt'] = now_str
+                        break
+
+            elif action == 'gld_check':
+                item_id = str(payload.get('id') or '').strip()
+                checker = str(payload.get('checkedBy') or 'GLD').strip()
+                check_date = str(payload.get('checkDate') or today_str).strip()
+                for x in items:
+                    if isinstance(x, dict) and x.get('id') == item_id:
+                        x['gldCheckedDate'] = check_date
+                        x['gldCheckedBy'] = checker
+                        x['gldCheckedAt'] = now_str
+                        x['updatedAt'] = now_str
+                        break
+
+            elif action == 'gld_check_bulk':
+                ids = set(str(i) for i in (payload.get('ids') or []))
+                checker = str(payload.get('checkedBy') or 'GLD').strip()
+                check_date = str(payload.get('checkDate') or today_str).strip()
+                for x in items:
+                    if isinstance(x, dict) and x.get('id') in ids:
+                        x['gldCheckedDate'] = check_date
+                        x['gldCheckedBy'] = checker
+                        x['gldCheckedAt'] = now_str
+                        x['updatedAt'] = now_str
+
+            elif action == 'actual_confirm':
+                item_id = str(payload.get('id') or '').strip()
+                confirmer = str(payload.get('confirmedBy') or 'Admin').strip()
+                role_lbl = str(payload.get('confirmedRole') or 'Admin').strip()
+                for x in items:
+                    if isinstance(x, dict) and x.get('id') == item_id:
+                        x['actualConfirmed'] = True
+                        x['actualConfirmedBy'] = confirmer
+                        x['actualConfirmedRole'] = role_lbl
+                        x['actualConfirmedAt'] = now_str
+                        x['updatedAt'] = now_str
+                        break
+
+            elif action == 'delete':
+                item_id = str(payload.get('id') or '').strip()
+                items = [x for x in items if not (isinstance(x, dict) and x.get('id') == item_id)]
+
+            tmp_file = file_path + '.tmp'
+            with open(tmp_file, 'w', encoding='utf-8') as f:
+                json.dump(items, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_file, file_path)
+
+            res = {'success': True, 'items': items, 'serverTime': now_str}
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_ocr_partial_slip(self):
+        """Nhận diện FORM BIỂU THỊ LINH KIỆN, SẢN PHẨM SFPD (NVL lẻ thùng / lẻ túi)
+        theo tọa độ (x, y) của macOS Vision OCR và cảnh báo các mục còn thiếu (bỏ qua Tên linh kiện)."""
+        import base64 as _b64
+        import re as _re
+        import subprocess as _subproc
+        import tempfile as _tmp
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            data_url = str(payload.get('dataUrl') or '').strip()
+            if not data_url:
+                raise ValueError('Thiếu ảnh phiếu để nhận diện.')
+            if ',' in data_url:
+                data_url = data_url.split(',', 1)[1]
+            img_bytes = _b64.b64decode(data_url)
+
+            ocr_bin = os.path.join(WORKSPACE_DIR, 'label_ocr_tool')
+            if not os.path.exists(ocr_bin):
+                raise RuntimeError('Chưa có công cụ OCR label_ocr_tool trên máy chủ local.')
+
+            with _tmp.NamedTemporaryFile(suffix='.jpg', delete=False) as tf:
+                tf.write(img_bytes)
+                tmp_path = tf.name
+            try:
+                proc = _subproc.run([ocr_bin, tmp_path], capture_output=True, text=True, timeout=20)
+                raw_out = (proc.stdout or '').strip()
+                ocr_json = json.loads(raw_out) if raw_out else {}
+            finally:
+                try:
+                    os.remove(tmp_path)
+                except Exception:
+                    pass
+
+            lines = ocr_json.get('lines') if isinstance(ocr_json.get('lines'), list) else []
+            barcodes = ocr_json.get('barcodes') if isinstance(ocr_json.get('barcodes'), list) else []
+
+            # Helper nhận diện nhãn cột trái (hỗ trợ cả ảnh đứng thẳng lẫn ảnh xoay ngang 90°/270° khi chụp bằng ĐT)
+            label_defs = [
+                ('code', [r'm[ãa]\s*1c', r'1c\s*code']),
+                ('class', [r'ph[âa]n\s*lo[ạa]i', r'wl\s*/', r's[ốoô]\s*l[ượu][ợơo]ng', r"q'?ty"]),
+                ('status', [r't[ìi]nh\s*tr[ạa]ng', r'tinh\s*tr[ạa]ng', r'status']),
+                ('feeder', [r'feeder', r'l[ậa]p\s*phi[ếe]u']),
+                ('leader', [r'leader', r'x[áa]c\s*nh[ậa]n']),
+            ]
+            ignore_header_pats = [
+                r'form\s*bi[ểeề]u\s*th[ịi]',
+                r'đ[ốo]i\s*v[ớo]i\s*nvl',
+                r'đ[ốo]i\s*v[ớo]i\s*c[ụu]m',
+                r'l[ậa]p\s*:',
+                r'ph[êe]\s*duy[ệe]t',
+                r't[êe]n\s*linh\s*ki',
+                r'model\s*s[ửu]\s*d[ụu]ng',
+                r'm[ãa]\s*1c',
+                r'1c\s*code',
+                r'ph[âa]n\s*lo[ạa]i',
+                r's[ốoô]\s*l[ượu][ợơo]ng',
+                r"q'?ty",
+                r't[ìi]nh\s*tr[ạa]ng',
+                r'tinh\s*tr[ạa]ng',
+                r'status',
+                r'feeder',
+                r'leader',
+            ]
+
+            def is_label_or_header(txt):
+                low = str(txt or '').strip().lower()
+                return any(_re.search(p, low) for p in ignore_header_pats)
+
+            full_text_all = '\n'.join(str(ln.get('text') or '') for ln in lines)
+            is_cum_unit_form = bool(_re.search(r'c[ụu]m\s*unit|linh\s*ki[ệe]n\s*[1-9]', full_text_all, _re.IGNORECASE))
+
+            anchors = {}
+            for key, pats in label_defs:
+                cands = []
+                for ln in lines:
+                    low = str(ln.get('text') or '').strip().lower()
+                    if any(_re.search(p, low) for p in pats):
+                        cands.append(ln)
+                if cands:
+                    # Ưu tiên nhãn có đầy đủ "1c code" hoặc nằm ngoài cùng bên trái (tránh nhầm header cột "Mã 1C" trên form Cụm Unit)
+                    if key == 'code':
+                        cands.sort(key=lambda l: (0 if 'code' in str(l.get('text') or '').lower() else 1, float(l.get('x') or 0)))
+                    else:
+                        cands.sort(key=lambda l: float(l.get('x') or 0))
+                    anchors[key] = cands[0]
+
+            anchor_code = anchors.get('code')
+            anchor_class = anchors.get('class')
+            anchor_status = anchors.get('status')
+            anchor_feeder = anchors.get('feeder')
+            anchor_leader = anchors.get('leader')
+
+            found_anchors = [a for a in anchors.values() if a is not None]
+            xs = [float(a.get('x') or 0) for a in found_anchors]
+            ys = [float(a.get('y') or 0) for a in found_anchors]
+            is_rotated_90 = len(found_anchors) >= 2 and ((max(xs) - min(xs)) > (max(ys) - min(ys)))
+            avg_anchor_y = (sum(ys) / len(ys)) if ys else 0.5
+
+            def extract_field_tokens(anchor_ln):
+                if not anchor_ln:
+                    return []
+                ax = float(anchor_ln.get('x') or 0)
+                ay = float(anchor_ln.get('y') or 0)
+                vals = []
+                for ln in lines:
+                    if ln is anchor_ln:
+                        continue
+                    txt = str(ln.get('text') or '').strip()
+                    if not txt or is_label_or_header(txt):
+                        continue
+                    lx = float(ln.get('x') or 0)
+                    ly = float(ln.get('y') or 0)
+                    if is_rotated_90:
+                        if abs(lx - ax) <= 0.055:
+                            if (avg_anchor_y >= 0.5 and ly <= ay - 0.12) or (avg_anchor_y < 0.5 and ly >= ay + 0.12):
+                                vals.append((ly, txt))
+                    else:
+                        if lx >= max(0.22, ax + 0.14) and abs(ly - ay) <= 0.068:
+                            vals.append((lx, txt))
+                vals.sort(key=lambda t: t[0])
+                return vals
+
+            def extract_field_value(anchor_ln):
+                return ' '.join(t[1] for t in extract_field_tokens(anchor_ln)).strip()
+
+            code_tokens = extract_field_tokens(anchor_code)
+            class_tokens = extract_field_tokens(anchor_class)
+            val_code_raw = ' '.join(t[1] for t in code_tokens).strip()
+            val_class = ' '.join(t[1] for t in class_tokens).strip()
+            val_status = extract_field_value(anchor_status)
+            val_feeder = extract_field_value(anchor_feeder)
+            val_leader = extract_field_value(anchor_leader)
+
+            # Ghép cặp nhiều Mã 1C + SL cho FORM BIỂU THỊ CỤM UNIT SFPD (VD: 81550/45, 64536/2...)
+            unit_items = []
+            code_entries = []
+            for pos, txt in code_tokens:
+                for m_c in _re.finditer(r'(\d{5,9})', txt):
+                    code_entries.append((pos, m_c.group(1).zfill(9)))
+            if len(code_entries) > 1 or is_cum_unit_form:
+                is_cum_unit_form = True
+                qty_entries = []
+                for pos, txt in class_tokens:
+                    for m_q in _re.finditer(r'(\d+(?:[.,]\d+)?)', txt):
+                        qty_entries.append((pos, m_q.group(1).replace(',', '.')))
+                used_qty_idx = set()
+                for c_pos, c_code in code_entries:
+                    best_q = ''
+                    best_dist = 999.0
+                    best_qi = -1
+                    for qi, (q_pos, q_val) in enumerate(qty_entries):
+                        if qi in used_qty_idx:
+                            continue
+                        dist = abs(q_pos - c_pos)
+                        if dist < best_dist and dist <= 0.12:
+                            best_dist = dist
+                            best_q = q_val
+                            best_qi = qi
+                    if best_qi >= 0:
+                        used_qty_idx.add(best_qi)
+                    unit_items.append({'artCode': c_code, 'quantity': best_q})
+                # Mặc định số lượng các loại NVL tạo thành Cụm unit là như nhau -> tự bù nếu OCR sót 1 cột
+                detected_qtys = [u['quantity'] for u in unit_items if u.get('quantity')]
+                if detected_qtys:
+                    from collections import Counter as _Counter
+                    common_qty = _Counter(detected_qtys).most_common(1)[0][0]
+                    for u in unit_items:
+                        if not u.get('quantity'):
+                            u['quantity'] = common_qty
+
+            # Trích xuất Mã 1C (ưu tiên ô Mã 1C trên phiếu, sau đó QR barcode, sau đó chuỗi số 5-9 chữ số)
+            art_code = ''
+            qr_raw = ''
+            m_code = _re.search(r'(\d{5,9})', val_code_raw)
+            if m_code:
+                art_code = m_code.group(1).zfill(9)
+
+            if not art_code:
+                for b in barcodes:
+                    btxt = str(b.get('text') or '').strip()
+                    if '$' in btxt:
+                        qr_raw = btxt
+                        parts = [p.strip() for p in btxt.split('$')]
+                        if parts and _re.match(r'^\d{4,12}$', parts[0]):
+                            art_code = parts[0].zfill(9)
+                            break
+                    else:
+                        mb = _re.search(r'(\d{5,9})', btxt)
+                        if mb:
+                            art_code = mb.group(1).zfill(9)
+                            break
+
+            # Nếu không tìm thấy anchor dạng form SFPD (VD: chụp tem 1C thường), fallback tìm Art: / số 5-9 chữ số
+            is_sfpd_form = bool(anchor_code or anchor_class or anchor_status or anchor_feeder or anchor_leader)
+            if not art_code and not is_sfpd_form:
+                full_text = '\n'.join(str(ln.get('text') or '') for ln in lines)
+                m_art = _re.search(r'(?:Art|Mã\s*1C|1C\s*Code)\s*[:\]]?\s*(\d{5,9})', full_text, _re.IGNORECASE)
+                if m_art:
+                    art_code = m_art.group(1).zfill(9)
+
+            # Fallback cuối: nếu vẫn chưa tìm thấy Mã 1C (do ảnh nghiêng/chữ viết tay lệch dòng), quét mọi chuỗi 5-9 chữ số ngoài tiêu đề
+            if not art_code:
+                for ln in lines:
+                    txt = str(ln.get('text') or '').strip()
+                    if not txt or is_label_or_header(txt):
+                        continue
+                    m_any = _re.search(r'(?<!\d)(\d{5,9})(?!\d)', txt)
+                    if m_any:
+                        art_code = m_any.group(1).zfill(9)
+                        if not val_code_raw:
+                            val_code_raw = m_any.group(1)
+                        break
+
+            # Kiểm tra các mục còn thiếu trên mẫu phiếu SFPD (BỎ QUA phần Tên linh kiện / sản phẩm!)
+            missing_fields = []
+            if not art_code:
+                missing_fields.append('Mã 1C [ 1C Code ]')
+            if not val_class:
+                missing_fields.append('Phân loại [ WL / # ..... ]')
+            if not val_status:
+                missing_fields.append('Tình trạng / Status')
+            if not val_feeder:
+                missing_fields.append('Feeder Lập Phiếu')
+            if not val_leader:
+                missing_fields.append('Leader Xác Nhận')
+
+            parsed = {
+                'isSfpdForm': is_sfpd_form,
+                'isCumUnit': is_cum_unit_form,
+                'unitItems': unit_items,
+                'artCode': art_code,
+                'rawCodeText': val_code_raw,
+                'classification': val_class,
+                'slipStatus': val_status,
+                'feederSigned': val_feeder,
+                'leaderSigned': val_leader,
+                'missingFields': missing_fields,
+                'qrRaw': qr_raw
+            }
+            res = {'success': True, 'parsed': parsed, 'serverTime': time.strftime('%Y-%m-%d %H:%M:%S')}
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()

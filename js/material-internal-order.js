@@ -16,6 +16,7 @@
   'use strict';
 
   const IO_STORAGE_KEY = 'AJAX_MAT_INTERNAL_ORDERS_V1';
+  const IO_DRAFTS_STORAGE_KEY = 'AJAX_MAT_INTERNAL_ORDER_DRAFTS_V1';
   const IO_ROLES_STORAGE_KEY = 'AJAX_MAT_INTERNAL_ORDER_ROLES_V1';
   const STAGE_OPTIONS = ['ASSEMBLY', 'HARD TEST', 'PKG', 'LONG TEST', 'OPTICS ASM', 'FOCUS', 'SMD', 'DIP', 'REPAIR', 'KHÁC'];
   const WORKCELL_OPTIONS = ['WCA', 'WCB', 'UEA', 'Fire', 'Video', 'Kho Tổng'];
@@ -25,6 +26,7 @@
     loaded: false,
     loading: false,
     orders: [],
+    draftOrders: [], // Phiếu nháp / lưu tạm của người tạo — chỉ ghi nhận vào orders sau khi ấn Hoàn Thành Nhập
     rolesData: { grants: {}, requests: [] },
     activeOrderId: '',
     // Form tạo mới Order
@@ -197,13 +199,15 @@
     return getMyIoRoles().includes(roleKey);
   }
 
-  // Nguyên tắc: Nếu còn Internal Order chưa được GLD xác nhận -> KHÔNG cho phép tạo thêm Internal Order mới!
-  function getOrdersPendingGldConfirmation() {
-    return (IoState.orders || []).filter(o => {
-      if (!o) return false;
-      const st = normalizeOrderStatus(o);
-      return st === 'DRAFT' || st === 'WAIT_CONFIRM';
-    });
+  function findAnyOrderById(orderId) {
+    if (!orderId) return null;
+    const d = (IoState.draftOrders || []).find(o => o && o.id === orderId);
+    if (d) return d;
+    return (IoState.orders || []).find(o => o && o.id === orderId) || null;
+  }
+
+  function isLocalDraftOrder(order) {
+    return Boolean(order && order.isLocalDraft);
   }
 
   function normalizeOrderStatus(o) {
@@ -228,12 +232,13 @@
     return { label: '⏳ Đang nhận hàng', short: 'Đang nhận', color: '#38bdf8', bg: 'rgba(56,189,248,0.16)', border: 'rgba(56,189,248,0.45)' };
   }
 
-  // Kiểm tra trùng RECID trên TOÀN BỘ tất cả Internal Orders (nguyên tắc không thể trùng RECID!)
+  // Kiểm tra trùng RECID trên TOÀN BỘ tất cả Internal Orders (chính thức + phiếu lưu tạm)
   function findDuplicateRecid(recidRaw, excludeItemId = '') {
     const clean = String(recidRaw || '').trim();
     if (!clean) return null;
-    for (let i = 0; i < IoState.orders.length; i++) {
-      const ord = IoState.orders[i];
+    const allOrds = [].concat(IoState.orders || [], IoState.draftOrders || []);
+    for (let i = 0; i < allOrds.length; i++) {
+      const ord = allOrds[i];
       if (!ord || !Array.isArray(ord.items)) continue;
       for (let j = 0; j < ord.items.length; j++) {
         const it = ord.items[j];
@@ -267,6 +272,7 @@
 
   function saveLocalCache() {
     try { localStorage.setItem(IO_STORAGE_KEY, JSON.stringify(IoState.orders)); } catch (e) {}
+    try { localStorage.setItem(IO_DRAFTS_STORAGE_KEY, JSON.stringify(IoState.draftOrders)); } catch (e) {}
     try { localStorage.setItem(IO_ROLES_STORAGE_KEY, JSON.stringify(IoState.rolesData)); } catch (e) {}
   }
 
@@ -276,6 +282,13 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) IoState.orders = parsed;
+      }
+    } catch (e) {}
+    try {
+      const rawD = localStorage.getItem(IO_DRAFTS_STORAGE_KEY);
+      if (rawD) {
+        const parsedD = JSON.parse(rawD);
+        if (Array.isArray(parsedD)) IoState.draftOrders = parsedD;
       }
     } catch (e) {}
     try {
@@ -636,12 +649,12 @@
           <div style="flex: 1 1 380px;">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem;">
               <button type="button" onclick="window.closeMatIoActiveOrder()" style="padding: 0.3rem 0.68rem; border-radius: 7px; font-size: 0.76rem; font-weight: 800; cursor: pointer; background: rgba(71,85,105,0.45); color: #e2e8f0; border: 1px solid rgba(100,116,139,0.5);">
-                ← Danh sách Order
+                ${isLocalDraftOrder(order) ? '← Quay lại Tạo Order' : '← Danh sách Order'}
               </button>
               <span style="font-size: 1.06rem; font-weight: 900; color: #38bdf8;">🧾 ${escapeHtml(order.name)}</span>
               <span style="padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: rgba(14,165,233,0.18); color: #38bdf8; border: 1px solid rgba(14,165,233,0.45);">🏭 ${escapeHtml(order.workcell || 'WCB')}</span>
               <span style="padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: rgba(168,85,247,0.18); color: #c084fc; border: 1px solid rgba(168,85,247,0.45);">⚙️ CĐ: ${escapeHtml(order.stage || 'ASSEMBLY')}</span>
-              <span style="padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: ${stMeta.bg}; color: ${stMeta.color}; border: 1px solid ${stMeta.border};">${stMeta.label}</span>
+              <span style="padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: ${stMeta.bg}; color: ${stMeta.color}; border: 1px solid ${stMeta.border};">${isLocalDraftOrder(order) ? '📝 Lưu Tạm (Chưa ghi nhận)' : stMeta.label}</span>
             </div>
             <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.55;">
               📅 Ngày/Ca: <strong style="color:#fde68a;">${escapeHtml(order.workDate || ws.workDate)} (${escapeHtml(order.shiftLabel || ws.shiftLabel)})</strong> •
@@ -654,9 +667,15 @@
 
           <!-- THANH HÀNH ĐỘNG THEO VAI TRÒ & QUY TRÌNH -->
           <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
-            ${status === 'DRAFT' && canReceive ? `
-              <button type="button" onclick="window.submitMatIoForConfirm('${escapeHtml(order.id)}')" style="padding: 0.46rem 0.9rem; min-height: 40px; border-radius: 9px; font-size: 0.8rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; border: 1px solid #fbbf24;">
-                📤 Hoàn Thành Nhập → Gửi Leader/Group LD
+            ${status === 'DRAFT' && (canReceive || admin) ? `
+              <button id="btnMatIoCompleteSubmit" type="button" onclick="window.submitMatIoForConfirm('${escapeHtml(order.id)}')" style="padding: 0.46rem 0.9rem; min-height: 40px; border-radius: 9px; font-size: 0.8rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; border: 1px solid #fbbf24;">
+                📤 Hoàn Thành Nhập → Ghi Nhận &amp; Gửi GLD
+              </button>
+              <button id="btnMatIoSaveDraft" type="button" onclick="window.saveMatIoDraftOrder('${escapeHtml(order.id)}')" style="padding: 0.46rem 0.85rem; min-height: 40px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.5);">
+                💾 Lưu Tạm
+              </button>
+              <button id="btnMatIoCancelDraft" type="button" onclick="window.cancelMatIoDraftOrder('${escapeHtml(order.id)}')" style="padding: 0.46rem 0.85rem; min-height: 40px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);">
+                ❌ Hủy Phiếu
               </button>
             ` : ''}
             ${status === 'WAIT_CONFIRM' && canConfirm ? `
@@ -929,7 +948,8 @@
     const admin = isAdminUser();
     const canReceive = hasIoRole('receiver');
     const orders = Array.isArray(IoState.orders) ? IoState.orders : [];
-    const activeOrder = IoState.activeOrderId ? orders.find(o => o.id === IoState.activeOrderId) || null : null;
+    const draftOrders = Array.isArray(IoState.draftOrders) ? IoState.draftOrders : [];
+    const activeOrder = IoState.activeOrderId ? findAnyOrderById(IoState.activeOrderId) : null;
 
     // Đếm tổng hợp theo tình trạng
     const cntDraft = orders.filter(o => normalizeOrderStatus(o) === 'DRAFT').length;
@@ -1069,30 +1089,13 @@
     else if (IoState.viewTab === 'create') {
       if (!IoState.newOrderName) IoState.newOrderName = defaultOrderName();
       if (!IoState.newOrderReceiver) IoState.newOrderReceiver = getCurrentUserLabel();
-      const pendingGldOrders = getOrdersPendingGldConfirmation();
-      const isBlockedByGldGate = pendingGldOrders.length > 0;
 
       mainBodyHtml = `
-        <div id="matIoCreateOrderCard" style="background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.92)); border: 1.5px solid ${isBlockedByGldGate ? 'rgba(239,68,68,0.65)' : 'rgba(16,185,129,0.45)'}; border-radius: 14px; padding: 1.1rem 1.2rem;">
+        <div id="matIoCreateOrderCard" style="background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.92)); border: 1.5px solid rgba(16,185,129,0.45); border-radius: 14px; padding: 1.1rem 1.2rem; margin-bottom: 1rem;">
           <div style="font-size: 1rem; font-weight: 900; color: #34d399; margin-bottom: 0.25rem;">➕ TẠO PHIẾU INTERNAL ORDER MỚI</div>
           <div style="font-size: 0.76rem; color: #94a3b8; margin-bottom: 0.9rem;">
-            Điền đầy đủ <strong>Tên Internal Order</strong>, <strong>Workcell</strong>, <strong>Công đoạn nhận</strong> và <strong>Người nhận</strong>. Sau khi tạo, chụp tem label từng NVL rồi gửi <strong>GLD xác nhận</strong> ➔ <strong>Approval</strong>.
+            Điền đầy đủ <strong>Tên Internal Order</strong>, <strong>Workcell</strong>, <strong>Công đoạn nhận</strong> và <strong>Người nhận</strong>. Phiếu mới có thể <strong>Lưu Tạm</strong> hoặc <strong>Hủy</strong>, và <strong>chỉ được ghi nhận chính thức vào Danh sách Order sau khi ấn "📤 Hoàn Thành Nhập"</strong>.
           </div>
-
-          ${isBlockedByGldGate ? `
-            <div id="matIoGldGateBlockBanner" style="padding: 0.9rem 1rem; border-radius: 10px; background: rgba(239,68,68,0.18); border: 1.5px solid #ef4444; color: #fecaca; font-size: 0.84rem; margin-bottom: 0.9rem;">
-              <div style="font-weight: 900; color: #fca5a5; margin-bottom: 0.35rem;">
-                🔒 KHÔNG THỂ TẠO THÊM INTERNAL ORDER — ĐANG CÓ ${pendingGldOrders.length} PHIẾU CHƯA ĐƯỢC GLD XÁC NHẬN!
-              </div>
-              <div style="font-size: 0.78rem; color: #fee2e2; margin-bottom: 0.55rem; line-height: 1.45;">
-                Quy định: Khi còn phiếu Internal Order chưa có xác nhận của <strong>GLD (Group Leader)</strong>, hệ thống tạm khóa không cho phép tạo thêm phiếu mới:
-                <strong>${pendingGldOrders.slice(0, 5).map(o => escapeHtml(o.name)).join(', ')}${pendingGldOrders.length > 5 ? ` (+${pendingGldOrders.length - 5} phiếu khác)` : ''}</strong>.
-              </div>
-              <button type="button" onclick="window.openMatInternalOrder('${escapeHtml(pendingGldOrders[0].id)}')" style="padding: 0.42rem 0.9rem; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; background: #dc2626; color: #fff; border: 1px solid #fca5a5;">
-                📋 Mở Phiếu "${escapeHtml(pendingGldOrders[0].name)}" Để GLD Xác Nhận
-              </button>
-            </div>
-          ` : ''}
 
           ${!canReceive ? `
             <div style="padding: 1rem; border-radius: 10px; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.5); color: #fde68a; font-size: 0.84rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem;">
@@ -1126,11 +1129,47 @@
                 <input type="text" value="${escapeHtml(IoState.newOrderNote)}" oninput="window.setMatIoField('newOrderNote', this.value)" placeholder="VD: Cấp liệu đầu ca ngày cho Line 2B..." style="width: 100%; box-sizing: border-box; min-height: 40px; background: rgba(15,23,42,0.96); border: 1px solid rgba(100,116,139,0.5); border-radius: 8px; padding: 0.42rem 0.75rem; color: #f8fafc; font-size: 0.83rem;" />
               </div>
             </div>
-            <button id="btnCreateMatInternalOrder" type="button" ${isBlockedByGldGate ? 'disabled' : ''} onclick="window.createMatInternalOrder()" style="padding: 0.6rem 1.4rem; min-height: 46px; border-radius: 10px; font-size: 0.88rem; font-weight: 900; cursor: ${isBlockedByGldGate ? 'not-allowed' : 'pointer'}; background: ${isBlockedByGldGate ? 'rgba(100,116,139,0.4)' : 'linear-gradient(135deg, #059669, #10b981)'}; color: ${isBlockedByGldGate ? '#cbd5e1' : '#fff'}; border: 1px solid ${isBlockedByGldGate ? '#ef4444' : '#34d399'}; box-shadow: ${isBlockedByGldGate ? 'none' : '0 4px 14px rgba(16,185,129,0.35)'};">
-              ${isBlockedByGldGate ? '🔒 Bị Khóa — Chờ GLD Xác Nhận Phiếu Trước' : '🚀 Tạo Phiếu & Bắt Đầu Chụp Tem Nhận Hàng'}
+            <button id="btnCreateMatInternalOrder" type="button" onclick="window.createMatInternalOrder()" style="padding: 0.6rem 1.4rem; min-height: 46px; border-radius: 10px; font-size: 0.88rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.35);">
+              🚀 Tạo Phiếu Nháp &amp; Bắt Đầu Chụp Tem Nhận Hàng
             </button>
           `}
         </div>
+
+        ${draftOrders.length > 0 ? `
+          <div id="matIoSavedDraftsBox" style="background: rgba(15,23,42,0.92); border: 1px solid rgba(56,189,248,0.4); border-radius: 14px; padding: 1rem 1.15rem;">
+            <div style="font-size: 0.9rem; font-weight: 900; color: #38bdf8; margin-bottom: 0.55rem;">
+              💾 PHIẾU ĐANG LƯU TẠM CỦA BẠN (${draftOrders.length} phiếu — Chưa ghi nhận chính thức)
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              ${draftOrders.map(dOrd => {
+                const dItems = Array.isArray(dOrd.items) ? dOrd.items : [];
+                const dArts = new Set(dItems.map(it => padCode9(it.artCode) || it.id)).size;
+                const dQty = dItems.reduce((acc, it) => acc + (Number(it.quantity) || 0), 0);
+                return `
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: rgba(30,41,59,0.75); border: 1px solid rgba(56,189,248,0.3);">
+                    <div>
+                      <div style="font-weight: 900; color: #f8fafc; font-size: 0.86rem;">
+                        🧾 ${escapeHtml(dOrd.name)}
+                        <span style="color:#38bdf8; font-size:0.74rem; margin-left:0.35rem;">[${escapeHtml(dOrd.workcell || 'WCB')} • ${escapeHtml(dOrd.stage || 'ASSEMBLY')}]</span>
+                      </div>
+                      <div style="font-size: 0.74rem; color: #94a3b8; margin-top: 0.15rem;">
+                        👤 ${escapeHtml(dOrd.receiver || '—')} • 📦 <strong style="color:#34d399;">${dArts} mã / Tổng SL: ${formatNumber(dQty)}</strong> • 🕒 Lưu tạm: ${escapeHtml(dOrd.draftSavedAt || dOrd.updatedAt || dOrd.receivedAt || '')}
+                      </div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                      <button type="button" onclick="window.openMatInternalOrder('${escapeHtml(dOrd.id)}')" style="padding: 0.4rem 0.8rem; min-height: 38px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.2); color: #38bdf8; border: 1px solid rgba(56,189,248,0.5);">
+                        ✏️ Tiếp Tục Nhập
+                      </button>
+                      <button type="button" onclick="window.cancelMatIoDraftOrder('${escapeHtml(dOrd.id)}')" style="padding: 0.4rem 0.75rem; min-height: 38px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);">
+                        ❌ Hủy Phiếu
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
       `;
     }
     // ------------------------------------------------------------------
@@ -1338,7 +1377,7 @@
     }
 
     return `
-      <div style="max-width: 1520px; margin: 0 auto; padding: 0.2rem 0 2.2rem 0;">
+      <div style="width: 100%; max-width: 100%; margin: 0; padding: 0.2rem 0 2.2rem 0;">
         ${subTabBarHtml}
 
         <!-- THANH ĐIỀU HƯỚNG 4 KHU VỰC TÁCH BIỆT CỦA INTERNAL ORDER -->
@@ -1346,7 +1385,7 @@
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;">
             <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
               ${tabBtn('overview', '📊 Tổng Quan Ngày / Ca')}
-              ${tabBtn('create', '➕ Tạo Internal Order')}
+              ${tabBtn('create', draftOrders.length > 0 ? `➕ Tạo Internal Order (${draftOrders.length} lưu tạm)` : '➕ Tạo Internal Order', draftOrders.length > 0)}
               ${tabBtn('list', `📋 Danh Sách Order (${orders.length})`)}
               ${tabBtn('roles', admin ? `🛡️ Duyệt Quyền IO (${pendingRoleReqs.length})` : '📝 Xin Quyền IO', admin && pendingRoleReqs.length > 0)}
             </div>
@@ -1416,13 +1455,6 @@
       if (window.showToast) window.showToast('error', '⛔ Bạn chưa có quyền Nhận Internal Order.');
       return;
     }
-    const pendingGld = getOrdersPendingGldConfirmation();
-    if (pendingGld.length > 0) {
-      const msg = `🔒 KHÔNG THỂ TẠO THÊM INTERNAL ORDER! Đang có ${pendingGld.length} phiếu chưa được GLD xác nhận (${pendingGld.map(o => o.name).join(', ')}). Vui lòng để GLD xác nhận trước khi tạo phiếu mới!`;
-      if (window.showToast) window.showToast('error', msg);
-      else alert(msg);
-      return;
-    }
     const name = (IoState.newOrderName || '').trim() || defaultOrderName();
     const receiver = (IoState.newOrderReceiver || '').trim() || getCurrentUserLabel();
     const nowStr = nowDateTimeStr();
@@ -1439,7 +1471,9 @@
       shift: ws.shift,
       shiftLabel: ws.shiftLabel,
       updatedAt: nowStr,
+      draftSavedAt: nowStr,
       status: 'DRAFT',
+      isLocalDraft: true, // Chỉ ghi nhận vào Danh sách Order chính thức sau khi ấn Hoàn Thành Nhập
       confirmedBy: '',
       confirmedAt: '',
       approvedBy: '',
@@ -1447,12 +1481,12 @@
       note: (IoState.newOrderNote || '').trim(),
       items: []
     };
-    IoState.orders.unshift(newOrder);
+    IoState.draftOrders.unshift(newOrder);
     IoState.activeOrderId = newOrder.id;
     IoState.newOrderName = '';
     IoState.newOrderNote = '';
-    await persistOrderAction({ action: 'upsert_order', order: newOrder });
-    if (window.showToast) window.showToast('success', `✅ Đã tạo phiếu "${name}" (${newOrder.workcell} • ${newOrder.stage})!`);
+    saveLocalCache();
+    if (window.showToast) window.showToast('info', `📝 Đã mở phiếu nháp "${name}" — hãy chụp tem NVL rồi ấn "📤 Hoàn Thành Nhập" để ghi nhận chính thức (hoặc Lưu Tạm / Hủy).`);
     rerender();
   };
 
@@ -1466,11 +1500,58 @@
   };
 
   window.closeMatIoActiveOrder = function () {
+    const cur = findAnyOrderById(IoState.activeOrderId);
+    const wasDraft = isLocalDraftOrder(cur);
     stopIoCamera();
     IoState.activeOrderId = '';
     IoState.editingItemId = '';
     IoState.editingOrderMeta = false;
-    IoState.viewTab = 'list';
+    IoState.viewTab = wasDraft ? 'create' : 'list';
+    rerender();
+  };
+
+  // LƯU TẠM PHIẾU ĐANG TẠO (chưa ghi nhận vào Danh sách Order chính thức)
+  window.saveMatIoDraftOrder = async function (orderId) {
+    const order = findAnyOrderById(orderId || IoState.activeOrderId);
+    if (!order) return;
+    order.draftSavedAt = nowDateTimeStr();
+    order.updatedAt = order.draftSavedAt;
+    if (isLocalDraftOrder(order)) {
+      saveLocalCache();
+    } else {
+      await persistOrderAction({ action: 'upsert_order', order });
+    }
+    stopIoCamera();
+    IoState.activeOrderId = '';
+    IoState.viewTab = 'create';
+    if (window.showToast) window.showToast('success', `💾 Đã lưu tạm phiếu "${order.name}"! Bạn có thể tiếp tục nhập bất cứ lúc nào trong mục "➕ Tạo Internal Order".`);
+    rerender();
+  };
+
+  // HỦY PHIẾU ĐANG TẠO / LƯU TẠM (xóa bỏ hoàn toàn, không ghi nhận)
+  window.cancelMatIoDraftOrder = async function (orderId) {
+    const order = findAnyOrderById(orderId || IoState.activeOrderId);
+    if (!order) return;
+    if (normalizeOrderStatus(order) !== 'DRAFT' && !isAdminUser()) {
+      if (window.showToast) window.showToast('error', '⛔ Phiếu đã hoàn thành nhập — chỉ Admin mới có thể xóa.');
+      return;
+    }
+    if (typeof window.confirm === 'function' && !window.confirm(`Xác nhận HỦY bỏ phiếu "${order.name}"? Toàn bộ dữ liệu nháp của phiếu này sẽ bị xóa và không được ghi nhận.`)) {
+      return;
+    }
+    stopIoCamera();
+    if (isLocalDraftOrder(order)) {
+      IoState.draftOrders = (IoState.draftOrders || []).filter(o => o && o.id !== order.id);
+      saveLocalCache();
+    } else {
+      IoState.orders = (IoState.orders || []).filter(o => o && o.id !== order.id);
+      await persistOrderAction({ action: 'delete_order', orderId: order.id });
+    }
+    if (IoState.activeOrderId === order.id) {
+      IoState.activeOrderId = '';
+      IoState.viewTab = 'create';
+    }
+    if (window.showToast) window.showToast('info', `❌ Đã hủy phiếu "${order.name}".`);
     rerender();
   };
 
@@ -1489,23 +1570,33 @@
     rerender();
   };
 
-  // WORKFLOW STEP 1 -> 2: Người nhận xác nhận hoàn thành nhập -> Chờ Leader / Group LD
+  // WORKFLOW STEP 1 -> 2: Người nhận xác nhận HOÀN THÀNH NHẬP -> Ghi nhận chính thức vào Danh sách Order & Chờ GLD xác nhận
   window.submitMatIoForConfirm = async function (orderId) {
-    if (!hasIoRole('receiver')) {
+    if (!hasIoRole('receiver') && !isAdminUser()) {
       if (window.showToast) window.showToast('error', '⛔ Bạn không có quyền Người nhận.');
       return;
     }
-    const order = IoState.orders.find(o => o.id === orderId);
+    const order = findAnyOrderById(orderId);
     if (!order) return;
     if (!order.items || order.items.length === 0) {
-      if (window.showToast) window.showToast('warning', '⚠️ Phiếu chưa có tem NVL nào — vui lòng quét ít nhất 1 tem trước khi gửi xác nhận!');
+      if (window.showToast) window.showToast('warning', '⚠️ Phiếu chưa có tem NVL nào — vui lòng quét ít nhất 1 tem trước khi hoàn thành nhập!');
       return;
     }
+    const wasLocalDraft = isLocalDraftOrder(order);
     order.status = 'WAIT_CONFIRM';
     order.submittedForConfirmAt = nowDateTimeStr();
     order.updatedAt = order.submittedForConfirmAt;
+    delete order.isLocalDraft;
+    delete order.draftSavedAt;
+
+    if (wasLocalDraft) {
+      IoState.draftOrders = (IoState.draftOrders || []).filter(o => o && o.id !== order.id);
+      if (!IoState.orders.some(o => o && o.id === order.id)) {
+        IoState.orders.unshift(order);
+      }
+    }
     await persistOrderAction({ action: 'upsert_order', order });
-    if (window.showToast) window.showToast('success', `📤 Đã hoàn thành nhập phiếu "${order.name}" — chuyển sang Chờ Leader/Group LD xác nhận!`);
+    if (window.showToast) window.showToast('success', `📤 Đã ghi nhận chính thức phiếu "${order.name}" — chuyển sang Chờ GLD xác nhận!`);
     rerender();
   };
 
@@ -1546,7 +1637,7 @@
   // ADMIN SỬA THÔNG TIN PHIẾU
   window.toggleMatIoEditOrderMeta = function () {
     if (!isAdminUser()) return;
-    const order = IoState.orders.find(o => o.id === IoState.activeOrderId);
+    const order = findAnyOrderById(IoState.activeOrderId);
     if (!order) return;
     IoState.editingOrderMeta = !IoState.editingOrderMeta;
     if (IoState.editingOrderMeta) {
@@ -1561,7 +1652,7 @@
 
   window.saveMatIoEditOrderMeta = async function () {
     if (!isAdminUser()) return;
-    const order = IoState.orders.find(o => o.id === IoState.activeOrderId);
+    const order = findAnyOrderById(IoState.activeOrderId);
     if (!order) return;
     order.name = (IoState.editOrderName || '').trim() || order.name;
     order.workcell = IoState.editOrderWorkcell || order.workcell;
@@ -1570,7 +1661,8 @@
     order.note = (IoState.editOrderNote || '').trim();
     order.updatedAt = nowDateTimeStr();
     IoState.editingOrderMeta = false;
-    await persistOrderAction({ action: 'upsert_order', order });
+    if (isLocalDraftOrder(order)) saveLocalCache();
+    else await persistOrderAction({ action: 'upsert_order', order });
     if (window.showToast) window.showToast('success', '✅ Admin đã cập nhật thông tin phiếu Internal Order!');
     rerender();
   };
@@ -1578,7 +1670,7 @@
   // ADMIN SỬA TỪNG DÒNG MÃ / RECID
   window.startMatIoEditItem = function (itemId) {
     if (!isAdminUser()) return;
-    const order = IoState.orders.find(o => o.id === IoState.activeOrderId);
+    const order = findAnyOrderById(IoState.activeOrderId);
     if (!order) return;
     const it = (order.items || []).find(x => x.id === itemId);
     if (!it) return;
@@ -1598,7 +1690,7 @@
 
   window.saveMatIoEditItem = async function (itemId) {
     if (!isAdminUser()) return;
-    const order = IoState.orders.find(o => o.id === IoState.activeOrderId);
+    const order = findAnyOrderById(IoState.activeOrderId);
     if (!order) return;
     const it = (order.items || []).find(x => x.id === itemId);
     if (!it) return;
@@ -1619,7 +1711,8 @@
     it.recid = newRecid;
     order.updatedAt = nowDateTimeStr();
     IoState.editingItemId = '';
-    await persistOrderAction({ action: 'upsert_order', order });
+    if (isLocalDraftOrder(order)) saveLocalCache();
+    else await persistOrderAction({ action: 'upsert_order', order });
     if (window.showToast) window.showToast('success', '✅ Admin đã lưu chỉnh sửa dòng mã / RECID!');
     rerender();
   };
@@ -1656,7 +1749,7 @@
   };
 
   window.confirmAddMatIoItem = async function () {
-    const order = IoState.orders.find(o => o.id === IoState.activeOrderId);
+    const order = findAnyOrderById(IoState.activeOrderId);
     if (!order) return;
     const artRaw = (IoState.draftArtCode || '').trim();
     const qtyNum = parseFloat(String(IoState.draftQuantity || '').replace(',', '.'));
@@ -1701,13 +1794,17 @@
     order.items.unshift(item);
     order.updatedAt = nowDateTimeStr();
 
-    await persistOrderAction({ action: 'upsert_order', order });
+    if (isLocalDraftOrder(order)) {
+      saveLocalCache();
+    } else {
+      await persistOrderAction({ action: 'upsert_order', order });
+    }
     window.clearMatIoDraft();
-    if (window.showToast) window.showToast('success', `✅ Đã xác nhận nhận ${art9} (SL: ${formatNumber(qtyNum)}) vào "${order.name}"!`);
+    if (window.showToast) window.showToast('success', `✅ Đã thêm ${art9} (SL: ${formatNumber(qtyNum)}) vào "${order.name}"!`);
   };
 
   window.deleteMatIoItem = async function (itemId) {
-    const order = IoState.orders.find(o => o.id === IoState.activeOrderId);
+    const order = findAnyOrderById(IoState.activeOrderId);
     if (!order) return;
     const status = normalizeOrderStatus(order);
     if (!isAdminUser() && status !== 'DRAFT') {
@@ -1716,7 +1813,11 @@
     }
     order.items = (order.items || []).filter(it => it.id !== itemId);
     order.updatedAt = nowDateTimeStr();
-    await persistOrderAction({ action: 'upsert_order', order });
+    if (isLocalDraftOrder(order)) {
+      saveLocalCache();
+    } else {
+      await persistOrderAction({ action: 'upsert_order', order });
+    }
     rerender();
   };
 

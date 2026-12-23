@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.22.1455",
-  "updatedAt": "2026-12-22 14:55:00",
-  "note": "Tối ưu toàn diện giao diện Smartphone (Android & iOS) cho cả 11 tab: thu gọn Header, đóng băng tiêu đề bảng, chống tràn ngang, sửa lỗi nút Người Nhập Data (Điện Thoại) tab Lịch Sử SP, gói gọn KPI Clips All & Sub-tab Check Plan/Fact, Safe-Area iOS"
+  "version": "2026.12.23.1440",
+  "updatedAt": "2026-12-23 14:40:00",
+  "note": "Đồng bộ Mục 6 & Mục 7 Quản lý NVL lẻ lên GitHub/Smartphone: thêm cột Model Sử Dụng (BOM), Check KH (Data_Mass), Xác Nhận Thực Tế (Support/Admin), Cụm unit nhiều Mã 1C đồng nhất số lượng (bỏ (SL) từng mã), nhận diện FORM BIỂU THỊ CỤM UNIT SFPD 7+ cột (Số Lượng / Q'ty), và mở rộng toàn bộ không gian hiển thị 100% chiều ngang cho các công cụ NVL."
 }
