@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "io_1797995204091_qmqt",
+    "name": "IO-20261223-1006",
+    "workcell": "WCB",
+    "stage": "ASSEMBLY",
+    "receiver": "Bùi Anh Tuấn (Admin)",
+    "receiverUsername": "admin",
+    "receivedAt": "2026-12-23 10:06:44",
+    "workDate": "2026-12-23",
+    "shift": "DAY",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-23 10:06:44",
+    "status": "DRAFT",
+    "confirmedBy": "",
+    "confirmedAt": "",
+    "approvedBy": "",
+    "approvedAt": "",
+    "note": "",
+    "items": []
+  }
+]
