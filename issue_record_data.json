@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-23 17:21:02",
-  "version": 20261223172102,
+  "timestamp": "2026-12-23 17:22:17",
+  "version": 20261223172217,
   "totalItems": 569,
   "items": [
     {
@@ -15884,9 +15884,9 @@
       "reporter": "chu.thi.thanh.thanh@ajax.systems",
       "department": "QD - Chất lượng",
       "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
+      "status": "Hoàn thành",
+      "correctiveOwner": "chu.thi.thanh.thanh@ajax.systems",
+      "correctiveDate": "12/23/2026",
       "preventive": "",
       "preventiveStatus": "",
       "agingTime": "",
