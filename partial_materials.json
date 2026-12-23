@@ -1,1 +1,118 @@
-[]
+[
+  {
+    "id": "pm_1798010086169_ult5",
+    "artCode": "000064536",
+    "normCode": "64536",
+    "nomenclature": "Cụm unit (7 mã 1C)",
+    "quantity": 14,
+    "unitType": "Cụm unit",
+    "unitItems": [
+      {
+        "artCode": "000064536",
+        "normCode": "64536",
+        "nomenclature": "KPT_plastic_LogoLightguide_AJ_clear_v15",
+        "quantity": 2
+      },
+      {
+        "artCode": "000128563",
+        "normCode": "128563",
+        "nomenclature": "KPT_plastic_Front_MU_white_v18",
+        "quantity": 2
+      },
+      {
+        "artCode": "000127006",
+        "normCode": "127006",
+        "nomenclature": "Ajax, KeypadDisplayModule_5.0LCD_CapacitiveTouch_HRD",
+        "quantity": 2
+      },
+      {
+        "artCode": "000064543",
+        "normCode": "64543",
+        "nomenclature": "KPT_rubber_Cover_black_v15",
+        "quantity": 2
+      },
+      {
+        "artCode": "000076344",
+        "normCode": "76344",
+        "nomenclature": "KPT_plastic_Jumper_AJ_black_v16",
+        "quantity": 2
+      },
+      {
+        "artCode": "000070905",
+        "normCode": "70905",
+        "nomenclature": "Original IR-PMMA RAL7037 4H",
+        "quantity": 2
+      },
+      {
+        "artCode": "000064542",
+        "normCode": "64542",
+        "nomenclature": "KPT_plastic_LightsensorLighguide_clear_v15",
+        "quantity": 2
+      }
+    ],
+    "workcell": "WCB",
+    "stage": "ASSEMBLY",
+    "location": "",
+    "status": "OPEN",
+    "feederName": "Bùi Anh Tuấn (Admin)",
+    "feederUsername": "admin",
+    "createdAt": "2026-12-23 14:14:46",
+    "workDate": "2026-12-23",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-23 14:14:46",
+    "usedAt": "",
+    "usedBy": "",
+    "gldCheckedDate": "",
+    "gldCheckedBy": "",
+    "gldCheckedAt": "",
+    "actualConfirmed": false,
+    "actualConfirmedBy": "",
+    "actualConfirmedRole": "",
+    "actualConfirmedAt": "",
+    "classification": "",
+    "slipStatus": "",
+    "feederSigned": "",
+    "leaderSigned": "",
+    "missingSlipFields": [],
+    "bomStageStatus": "OK",
+    "note": "",
+    "thumbDataUrl": "",
+    "scanSource": ""
+  },
+  {
+    "id": "pm_1798005476964_lwlq",
+    "artCode": "000084409",
+    "normCode": "84409",
+    "nomenclature": "WTS_Top_Cover_black_SubAssy_v3.0",
+    "quantity": 127,
+    "unitType": "Thùng lẻ",
+    "workcell": "WCB",
+    "stage": "ASSEMBLY",
+    "location": "Line 1",
+    "status": "USED",
+    "feederName": "Bùi Anh Tuấn (Admin)",
+    "feederUsername": "admin",
+    "createdAt": "2026-12-23 12:57:56",
+    "workDate": "2026-12-23",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-23 14:32:26",
+    "usedAt": "2026-12-23 13:01:01",
+    "usedBy": "Bùi Anh Tuấn (Admin)",
+    "gldCheckedDate": "",
+    "gldCheckedBy": "",
+    "gldCheckedAt": "",
+    "classification": "",
+    "slipStatus": "",
+    "feederSigned": "",
+    "leaderSigned": "",
+    "missingSlipFields": [],
+    "bomStageStatus": "OK",
+    "note": "",
+    "thumbDataUrl": "",
+    "scanSource": "",
+    "actualConfirmed": true,
+    "actualConfirmedBy": "Bùi Anh Tuấn (Admin)",
+    "actualConfirmedRole": "Support",
+    "actualConfirmedAt": "2026-12-23 14:32:26"
+  }
+]
