@@ -118,11 +118,17 @@
   "HC": {
     "shift": "HC",
     "name": "Hành Chính",
-    "lines": [],
+    "lines": [
+      "HC"
+    ],
     "assyDirect": 0.0,
-    "assyTotal": 0.0,
-    "assyLinesDirect": {},
-    "assyLinesTotal": {},
+    "assyTotal": 1.0,
+    "assyLinesDirect": {
+      "HC": 0.0
+    },
+    "assyLinesTotal": {
+      "HC": 1.0
+    },
     "htDirect": 0.0,
     "htTotal": 0.0,
     "htBreakdown": {
