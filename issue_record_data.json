@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-23 10:46:46",
-  "version": 20261223104646,
+  "timestamp": "2026-12-23 10:50:49",
+  "version": 20261223105049,
   "totalItems": 569,
   "items": [
     {
@@ -16260,12 +16260,12 @@
       "impactDate": "12/17/2026",
       "reporter": "nguyen.thanh.long@ajax.systems",
       "department": "ETD - Kĩ Thuật",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Chân pin hỏng. Phải dùng máy hàn để tháo chân pin cũ ra, hàn chân pin mới.",
+      "status": "Hoàn thành",
+      "correctiveOwner": "hoang.ngoc.khai@ajax.systems",
+      "correctiveDate": "12/23/2026",
+      "preventive": "Đặt bản mạch spare",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
