@@ -201,16 +201,17 @@
     "employeeId": "15425",
     "position": "Leader",
     "team": "Team Assembly 2A . WC B",
-    "role": "ktv",
+    "role": "ld",
     "password": "Hoa12345",
     "status": "active",
     "description": "Leader - Team Assembly 2A . WC B",
     "createdAt": "2026-12-01T13:49:35.408Z",
     "roles": [
+      "ld",
       "ktv",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:34:10.140Z"
+    "updatedAt": "2026-12-23T08:15:05.985Z"
   },
   {
     "username": "phamquochoang",
