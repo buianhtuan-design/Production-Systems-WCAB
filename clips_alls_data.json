@@ -666,9 +666,9 @@
       "agg": "",
       "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
       "plan": 20.0,
-      "sheetFact": 18.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -3328,9 +3328,9 @@
       "agg": "",
       "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
       "plan": 20.0,
-      "sheetFact": 18.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
       "category": "",
@@ -5325,15 +5325,15 @@
   },
   "totalItems": 266,
   "qtyAllDevice": 266,
-  "qtyDoneDevice": 181,
-  "qtyNotDoneDevice": 85,
-  "clipAllPlant": "68.0%",
-  "clipAllPlantPct": 68.0,
+  "qtyDoneDevice": 182,
+  "qtyNotDoneDevice": 84,
+  "clipAllPlant": "68.4%",
+  "clipAllPlantPct": 68.4,
   "totalPlan": 404667.0,
-  "totalSheetFact": 332975.0,
+  "totalSheetFact": 332977.0,
   "hasPlanCount": 225,
-  "gt90Count": 181,
-  "lt90Count": 85,
+  "gt90Count": 182,
+  "lt90Count": 84,
   "history": {
     "months": [
       "2026-10",
@@ -11000,14 +11000,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-23 23:36:21",
+        "archivedAt": "2026-12-24 03:54:04",
         "totalItems": 266,
         "totalPlan": 404667.0,
-        "totalSheetFact": 332975.0,
+        "totalSheetFact": 332977.0,
         "qtyAllDevice": 266,
-        "qtyDoneDevice": 181,
-        "qtyNotDoneDevice": 85,
-        "clipAllPlant": "68.0%",
+        "qtyDoneDevice": 182,
+        "qtyNotDoneDevice": 84,
+        "clipAllPlant": "68.4%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -11675,9 +11675,9 @@
             "agg": "",
             "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
             "plan": 20.0,
-            "sheetFact": 18.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -14337,9 +14337,9 @@
             "agg": "",
             "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
             "plan": 20.0,
-            "sheetFact": 18.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
             "category": "",
