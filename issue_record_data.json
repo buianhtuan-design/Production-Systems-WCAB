@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-23 10:24:58",
-  "version": 20261223102458,
+  "timestamp": "2026-12-23 10:26:35",
+  "version": 20261223102635,
   "totalItems": 569,
   "items": [
     {
@@ -8577,10 +8577,10 @@
       "department": "ETD - Kĩ Thuật",
       "corrective": "Đã hoàn thành bàn giao và hướng dẫn khắc phục lỗi cơ bản.\nTất cả tài liệu đã đều có trên Confluence.",
       "status": "Hoàn thành",
-      "correctiveOwner": "tran.quang.minh@ajax.systems",
-      "correctiveDate": "12/8/2026",
+      "correctiveOwner": "hoang.ngoc.khai@ajax.systems",
+      "correctiveDate": "12/23/2026",
       "preventive": "OP hiểu rõ các vấn đề và ngăn ngừa hỏng máy",
-      "preventiveStatus": "Chưa bắt đầu",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W42",
