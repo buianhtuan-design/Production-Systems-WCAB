@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1798102291516",
+    "fullName": "Pham Dinh Hanh",
+    "employeeId": "000017538",
+    "position": "Leader",
+    "team": "assembly WCB line 3D",
+    "username": "Pham Dinh Hanh",
+    "password": "07111999Ha",
+    "requestedRole": "🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)",
+    "note": "assembly line 3D",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-24 08:51:31"
+  },
+  {
     "id": "REQ_1798085578900",
     "fullName": "ĐÀO HOÀNG HIỆP",
     "employeeId": "000018647",
