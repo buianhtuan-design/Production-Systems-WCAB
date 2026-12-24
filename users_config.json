@@ -757,5 +757,23 @@
     "status": "active",
     "description": "Feeder - assembly WCB line 3D",
     "createdAt": "2026-12-24T10:38:00.210Z"
+  },
+  {
+    "username": "Pham Dinh Hanh",
+    "fullName": "Pham Dinh Hanh",
+    "employeeId": "000017538",
+    "position": "Leader",
+    "team": "assembly WCB line 3D",
+    "role": "ld",
+    "roles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ],
+    "password": "07111999Ha",
+    "status": "active",
+    "description": "Leader - assembly WCB line 3D",
+    "createdAt": "2026-12-24T10:38:19.025Z"
   }
 ]
