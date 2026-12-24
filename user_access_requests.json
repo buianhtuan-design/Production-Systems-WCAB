@@ -9,12 +9,16 @@
     "password": "123456789",
     "requestedRole": "📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer",
     "note": "feeder line 3D",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "feeder",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-24 10:37:57",
     "rejectReason": "",
-    "createdAt": "2026-12-24 08:53:56"
+    "createdAt": "2026-12-24 08:53:56",
+    "assignedRoles": [
+      "feeder",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1798102292996",
