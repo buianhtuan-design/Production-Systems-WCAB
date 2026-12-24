@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-24 12:03:25",
-  "version": 20261224120325,
+  "timestamp": "2026-12-24 12:46:53",
+  "version": 20261224124653,
   "totalItems": 569,
   "items": [
     {
@@ -15770,9 +15770,9 @@
       "corrective": "Hút lại chân không",
       "status": "Hoàn thành",
       "correctiveOwner": "mai.dong.hai@ajax.systems",
-      "correctiveDate": "12/20/2026",
+      "correctiveDate": "12/24/2026",
       "preventive": "Đào tạo lại các bạn picker trong buổi họp sáng về việc bắt buộc hút chân không cho hàng SMT có bao bì đóng gói.",
-      "preventiveStatus": "Đang tiến hành",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
