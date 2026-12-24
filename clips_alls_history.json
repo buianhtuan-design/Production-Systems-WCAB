@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-24 15:45:31",
-      "totalItems": 266,
+      "archivedAt": "2026-12-24 15:46:41",
+      "totalItems": 270,
       "totalPlan": 404667.0,
-      "totalSheetFact": 332977.0,
-      "qtyAllDevice": 266,
-      "qtyDoneDevice": 182,
+      "totalSheetFact": 333001.0,
+      "qtyAllDevice": 270,
+      "qtyDoneDevice": 186,
       "qtyNotDoneDevice": 84,
-      "clipAllPlant": "68.4%",
+      "clipAllPlant": "68.9%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6459,7 +6459,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (8EU) ASP white брелок",
           "plan": 12065.0,
-          "sheetFact": 8670.0,
+          "sheetFact": 8709.0,
           "done": 0,
           "isDone": false
         },
@@ -6579,7 +6579,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 5177.0,
+          "sheetFact": 5188.0,
           "done": 0,
           "isDone": false
         },
@@ -7037,9 +7037,19 @@
           "category": "",
           "group": "",
           "agg": "",
+          "device": "Ajax MultiTransmitter (8EU) Incert black трансміттер",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 260.0,
+          "sheetFact": 261.0,
           "done": 0,
           "isDone": false
         },
@@ -7129,7 +7139,7 @@
           "agg": "",
           "device": "Ajax Keypad (8EU) ASP white клавіатура",
           "plan": 6767.0,
-          "sheetFact": 4960.0,
+          "sheetFact": 4940.0,
           "done": 0,
           "isDone": false
         },
@@ -7159,7 +7169,7 @@
           "agg": "",
           "device": "Ajax Keypad (9NA) white клавіатура",
           "plan": 813.0,
-          "sheetFact": 869.0,
+          "sheetFact": 873.0,
           "done": 1,
           "isDone": true
         },
@@ -7179,7 +7189,7 @@
           "agg": "",
           "device": "Ajax KeyPad TouchScreen (8EU) ASP white клавіатура",
           "plan": 1797.0,
-          "sheetFact": 1265.0,
+          "sheetFact": 1256.0,
           "done": 0,
           "isDone": false
         },
@@ -7259,7 +7269,7 @@
           "agg": "",
           "device": "Ajax DualCurtain Outdoor (9NA) white датчик руху",
           "plan": 86.0,
-          "sheetFact": 82.0,
+          "sheetFact": 89.0,
           "done": 1,
           "isDone": true
         },
@@ -7309,7 +7319,7 @@
           "agg": "MotionCam Outdoor",
           "device": "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою",
           "plan": 6054.0,
-          "sheetFact": 5731.0,
+          "sheetFact": 5724.0,
           "done": 1,
           "isDone": true
         },
@@ -7839,7 +7849,7 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (9AU) white датчик відкриття",
           "plan": 0.0,
-          "sheetFact": 2.0,
+          "sheetFact": 3.0,
           "done": 1,
           "isDone": true
         },
@@ -7857,9 +7867,19 @@
           "category": "",
           "group": "",
           "agg": "",
+          "device": "Ajax DoorProtect Plus (9NA) UPC white датчик відкриття",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax DoorProtect Plus (9NA) white датчик відкриття",
           "plan": 488.0,
-          "sheetFact": 497.0,
+          "sheetFact": 498.0,
           "done": 1,
           "isDone": true
         },
@@ -7889,7 +7909,7 @@
           "agg": "HomeSiren",
           "device": "Ajax HomeSiren (8EU) ASP black сирена",
           "plan": 4573.0,
-          "sheetFact": 4534.0,
+          "sheetFact": 4526.0,
           "done": 1,
           "isDone": true
         },
@@ -8107,6 +8127,16 @@
           "category": "",
           "group": "",
           "agg": "",
+          "device": "Ajax MountCam A2 ASP white настінний кронштейн для камери",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
           "device": "Ajax MountCam B1 ASP black настінний кронштейн для камери",
           "plan": 336.0,
           "sheetFact": 336.0,
@@ -8288,6 +8318,16 @@
           "group": "NVR",
           "agg": "NVR",
           "device": "Ajax NVR (16ch) (8EU) ASP black мережевий відеореєстратор",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax NVR (16ch) (8EU) ASP white мережевий відеореєстратор",
           "plan": 0.0,
           "sheetFact": 1.0,
           "done": 1,
@@ -9121,7 +9161,7 @@
           "agg": "",
           "device": "Ajax SpaceControl (8EU) ASP white брелок",
           "plan": 12065.0,
-          "sheetFact": 8670.0,
+          "sheetFact": 8709.0,
           "done": 0,
           "isDone": false
         },
@@ -9241,7 +9281,7 @@
           "agg": "",
           "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
           "plan": 7628.0,
-          "sheetFact": 5177.0,
+          "sheetFact": 5188.0,
           "done": 0,
           "isDone": false
         },
@@ -9695,13 +9735,23 @@
           "done": 0,
           "isDone": false
         },
+        "Ajax MultiTransmitter (8EU) Incert black трансміттер": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax MultiTransmitter (8EU) Incert black трансміттер",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
         "Ajax MultiTransmitter (8EU) Incert white трансміттер": {
           "category": "",
           "group": "",
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 260.0,
+          "sheetFact": 261.0,
           "done": 0,
           "isDone": false
         },
@@ -9791,7 +9841,7 @@
           "agg": "",
           "device": "Ajax Keypad (8EU) ASP white клавіатура",
           "plan": 6767.0,
-          "sheetFact": 4960.0,
+          "sheetFact": 4940.0,
           "done": 0,
           "isDone": false
         },
@@ -9821,7 +9871,7 @@
           "agg": "",
           "device": "Ajax Keypad (9NA) white клавіатура",
           "plan": 813.0,
-          "sheetFact": 869.0,
+          "sheetFact": 873.0,
           "done": 1,
           "isDone": true
         },
@@ -9841,7 +9891,7 @@
           "agg": "",
           "device": "Ajax KeyPad TouchScreen (8EU) ASP white клавіатура",
           "plan": 1797.0,
-          "sheetFact": 1265.0,
+          "sheetFact": 1256.0,
           "done": 0,
           "isDone": false
         },
@@ -9921,7 +9971,7 @@
           "agg": "",
           "device": "Ajax DualCurtain Outdoor (9NA) white датчик руху",
           "plan": 86.0,
-          "sheetFact": 82.0,
+          "sheetFact": 89.0,
           "done": 1,
           "isDone": true
         },
@@ -9971,7 +10021,7 @@
           "agg": "MotionCam Outdoor",
           "device": "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою",
           "plan": 6054.0,
-          "sheetFact": 5731.0,
+          "sheetFact": 5724.0,
           "done": 1,
           "isDone": true
         },
@@ -10501,7 +10551,7 @@
           "agg": "",
           "device": "Ajax DoorProtect Plus (9AU) white датчик відкриття",
           "plan": 0.0,
-          "sheetFact": 2.0,
+          "sheetFact": 3.0,
           "done": 1,
           "isDone": true
         },
@@ -10515,13 +10565,23 @@
           "done": 1,
           "isDone": true
         },
+        "Ajax DoorProtect Plus (9NA) UPC white датчик відкриття": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax DoorProtect Plus (9NA) UPC white датчик відкриття",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
         "Ajax DoorProtect Plus (9NA) white датчик відкриття": {
           "category": "",
           "group": "",
           "agg": "",
           "device": "Ajax DoorProtect Plus (9NA) white датчик відкриття",
           "plan": 488.0,
-          "sheetFact": 497.0,
+          "sheetFact": 498.0,
           "done": 1,
           "isDone": true
         },
@@ -10551,7 +10611,7 @@
           "agg": "HomeSiren",
           "device": "Ajax HomeSiren (8EU) ASP black сирена",
           "plan": 4573.0,
-          "sheetFact": 4534.0,
+          "sheetFact": 4526.0,
           "done": 1,
           "isDone": true
         },
@@ -10765,6 +10825,16 @@
           "done": 1,
           "isDone": true
         },
+        "Ajax MountCam A2 ASP white настінний кронштейн для камери": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax MountCam A2 ASP white настінний кронштейн для камери",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
         "Ajax MountCam B1 ASP black настінний кронштейн для камери": {
           "category": "",
           "group": "",
@@ -10950,6 +11020,16 @@
           "group": "NVR",
           "agg": "NVR",
           "device": "Ajax NVR (16ch) (8EU) ASP black мережевий відеореєстратор",
+          "plan": 0.0,
+          "sheetFact": 1.0,
+          "done": 1,
+          "isDone": true
+        },
+        "Ajax NVR (16ch) (8EU) ASP white мережевий відеореєстратор": {
+          "category": "",
+          "group": "",
+          "agg": "",
+          "device": "Ajax NVR (16ch) (8EU) ASP white мережевий відеореєстратор",
           "plan": 0.0,
           "sheetFact": 1.0,
           "done": 1,
