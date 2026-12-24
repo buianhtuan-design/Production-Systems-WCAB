@@ -560,7 +560,7 @@
     "fullName": "Hà Thị Chanh",
     "employeeId": "15074",
     "position": "Leader",
-    "team": "Hard test",
+    "team": "Hard test A",
     "role": "ld",
     "roles": [
       "ld",
@@ -570,8 +570,10 @@
     ],
     "password": "12345678",
     "status": "active",
-    "description": "Leader - Hard test",
-    "createdAt": "2026-12-06T13:43:42.358Z"
+    "description": "Leader - Hard test A",
+    "createdAt": "2026-12-06T13:43:42.358Z",
+    "note": "",
+    "updatedAt": "2026-12-24T06:11:22.432Z"
   },
   {
     "username": "Pham.dinh.hanh",
