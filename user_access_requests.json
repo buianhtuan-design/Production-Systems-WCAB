@@ -30,12 +30,18 @@
     "password": "07111999Ha",
     "requestedRole": "🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)",
     "note": "assembly line 3D",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ld",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-24 10:38:16",
     "rejectReason": "",
-    "createdAt": "2026-12-24 08:51:32"
+    "createdAt": "2026-12-24 08:51:32",
+    "assignedRoles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1798085578900",
