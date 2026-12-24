@@ -741,5 +741,21 @@
     "status": "active",
     "description": "Leader - WC B",
     "createdAt": "2026-12-24T06:02:57.452Z"
+  },
+  {
+    "username": "vu viet a",
+    "fullName": "vu viet a",
+    "employeeId": "000017594",
+    "position": "Feeder",
+    "team": "assembly WCB line 3D",
+    "role": "feeder",
+    "roles": [
+      "feeder",
+      "viewer"
+    ],
+    "password": "123456789",
+    "status": "active",
+    "description": "Feeder - assembly WCB line 3D",
+    "createdAt": "2026-12-24T10:38:00.210Z"
   }
 ]
