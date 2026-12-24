@@ -136,12 +136,12 @@
     "username": "trương.hoang.anh@ajax.systems",
     "fullName": "Trương Hoàng Anh",
     "employeeId": "11627",
-    "position": "Line leader",
-    "team": "Team Assembly",
+    "position": "Leader",
+    "team": "Assembly 2B",
     "role": "ld",
     "password": "Anh270498",
     "status": "active",
-    "description": "Line leader - Team Assembly",
+    "description": "Leader - Assembly 2B",
     "createdAt": "2026-12-01T06:55:15.634Z",
     "roles": [
       "ld",
@@ -149,7 +149,8 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:33:26.244Z"
+    "updatedAt": "2026-12-24T06:12:31.361Z",
+    "note": ""
   },
   {
     "username": "Vantrang",
