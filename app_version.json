@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.1040",
-  "updatedAt": "2026-12-24 10:40:00",
-  "note": "Bổ sung chức năng Admin/Support chỉnh sửa thông tin (Họ tên, Mã NV, Chức vụ, Team/Xưởng, Mật khẩu, đồng bộ quyền theo Chức vụ) cho các tài khoản đã phê duyệt và tự động đồng bộ Local <-> GitHub."
+  "version": "2026.12.24.1320",
+  "updatedAt": "2026-12-24 13:20:00",
+  "note": "Đồng bộ Giao diện Nền Sáng tối giản chuẩn 3 màu (Đen/Xanh/Đỏ), phông chữ mặc định Arial, loại bỏ 100% nền tối, mở rộng 100% chiều ngang #tab-settings, nâng cấp Admin bôi đen vùng chọn chỉnh phông/cỡ/màu/nền chữ trực tiếp, khắc phục lỗi đếm 7 Line Assembly ngày 28/12 về đúng 6 Line, và đồng bộ toàn bộ dữ liệu mới nhất."
 }

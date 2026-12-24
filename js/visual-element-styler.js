@@ -193,6 +193,7 @@
 
         // Bỏ qua nếu click bên trong bảng điều khiển Popover hoặc nút toggle
         if (this.isInternalInspectorElement(target)) return;
+        if (Date.now() - (this._lastSelectionHandledTs || 0) < 350) return;
 
         // Chặn hành vi mặc định (như click link, button, checkbox, toggle OT)
         e.preventDefault();
@@ -200,6 +201,51 @@
 
         this.selectElement(target);
       }, true);
+
+      // Bôi đen (drag-select) vùng chữ bất kỳ để Admin điều chỉnh Phông chữ, Nền chữ, Cỡ chữ, Màu chữ trực tiếp
+      document.addEventListener('mouseup', (e) => {
+        const isAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' && window.UserAuth.isAdmin();
+        if (!isAdmin) return;
+        if (!e.target || this.isInternalInspectorElement(e.target)) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target.tagName || '').toUpperCase())) return;
+        const inTab = e.target.closest && e.target.closest('.tab-content');
+        if (!inTab) return;
+
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+        const selectedTxt = sel.toString().trim();
+        if (!selectedTxt) return;
+
+        try {
+          const range = sel.getRangeAt(0);
+          let targetEl = null;
+
+          // Nếu bôi đen trọn trong 1 text node -> bọc <span> riêng để tô phông/cỡ/màu/nền đúng vùng bôi đen
+          if (range.startContainer === range.endContainer && range.startContainer.nodeType === Node.TEXT_NODE) {
+            const span = document.createElement('span');
+            span.className = 'ves-highlighted-text';
+            span.setAttribute('data-ves-custom', '1');
+            span.id = `ves_sel_${Date.now()}`;
+            range.surroundContents(span);
+            sel.removeAllRanges();
+            targetEl = span;
+          } else {
+            const common = range.commonAncestorContainer;
+            targetEl = common.nodeType === Node.ELEMENT_NODE ? common : common.parentElement;
+          }
+
+          if (targetEl && !this.isInternalInspectorElement(targetEl)) {
+            this._lastSelectionHandledTs = Date.now();
+            this.selectElement(targetEl);
+          }
+        } catch (err) {
+          const fallbackEl = e.target.nodeType === Node.ELEMENT_NODE ? e.target : e.target.parentElement;
+          if (fallbackEl && !this.isInternalInspectorElement(fallbackEl)) {
+            this._lastSelectionHandledTs = Date.now();
+            this.selectElement(fallbackEl);
+          }
+        }
+      });
 
       // Double-click event in inspector mode: gõ trực tiếp ngay trên tiêu đề/chữ
       document.addEventListener('dblclick', (e) => {
@@ -386,9 +432,9 @@
                 <input type="text" id="stylerTextColorHex" class="styler-color-hex" value="#000000"
                        onchange="window.VisualElementStyler.syncHexInput('stylerTextColorHex', 'stylerTextColor', 'color')">
                 <div class="styler-swatches">
-                  <span class="swatch-dot" style="background: #000000; border: 1px solid #cbd5e1;" onclick="window.VisualElementStyler.setControl('color', '#000000')" title="Đen (#000000)"></span>
-                  <span class="swatch-dot" style="background: #ff0000; border: 1px solid #cbd5e1;" onclick="window.VisualElementStyler.setControl('color', '#ff0000')" title="Đỏ (Gap < 0)"></span>
-                  <span class="swatch-dot" style="background: #0000ff; border: 1px solid #cbd5e1;" onclick="window.VisualElementStyler.setControl('color', '#0000ff')" title="Xanh (Gap > 0)"></span>
+                  <span class="swatch-dot" style="background: #000000; border: 1px solid #cbd5e1;" onclick="window.VisualElementStyler.setControl('color', '#000000')" title="Đen (= Target)"></span>
+                  <span class="swatch-dot" style="background: #cc0000; border: 1px solid #cbd5e1;" onclick="window.VisualElementStyler.setControl('color', '#cc0000')" title="Đỏ (< Target / Âm)"></span>
+                  <span class="swatch-dot" style="background: #0055cc; border: 1px solid #cbd5e1;" onclick="window.VisualElementStyler.setControl('color', '#0055cc')" title="Xanh (> Target / Dương)"></span>
                 </div>
               </div>
             </div>
@@ -726,26 +772,33 @@
 
     positionPopoverSmartly: function(targetEl, popover) {
       const rect = targetEl.getBoundingClientRect();
-      const popW = 340;
-      const popH = 500;
-      const margin = 12;
+      const popW = Math.min(360, window.innerWidth - 24);
+      const popH = Math.min(520, window.innerHeight - 32);
+      const margin = 14;
+      const sidebar = document.querySelector('.sidebar');
+      const sidebarRight = (sidebar && window.innerWidth > 768) ? Math.max(0, Math.round(sidebar.getBoundingClientRect().right)) : 0;
+      const minLeft = sidebarRight + margin;
 
-      let top = rect.bottom + window.scrollY + margin;
-      let left = rect.left + window.scrollX;
-
-      // Tránh tràn viền phải
+      let left = rect.left;
       if (left + popW > window.innerWidth - margin) {
         left = window.innerWidth - popW - margin;
       }
-      if (left < margin) left = margin;
+      if (left < minLeft) left = minLeft;
 
-      // Tránh tràn viền đáy (nếu tràn thì đưa lên trên phần tử)
-      if (rect.bottom + popH > window.innerHeight && rect.top > popH + margin) {
-        top = rect.top + window.scrollY - popH - margin;
+      let top = rect.bottom + margin;
+      if (top + popH > window.innerHeight - margin) {
+        top = Math.max(margin, rect.top - popH - margin);
+      }
+      if (top + popH > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - popH - margin);
       }
 
-      popover.style.top = `${Math.max(window.scrollY + margin, top)}px`;
-      popover.style.left = `${left}px`;
+      popover.style.setProperty('position', 'fixed', 'important');
+      popover.style.setProperty('z-index', '1000050', 'important');
+      popover.style.setProperty('max-height', `${window.innerHeight - 28}px`, 'important');
+      popover.style.setProperty('overflow-y', 'auto', 'important');
+      popover.style.setProperty('top', `${Math.round(top)}px`, 'important');
+      popover.style.setProperty('left', `${Math.round(left)}px`, 'important');
     },
 
     // Helpers cập nhật nút active
@@ -858,7 +911,14 @@
 
     applyStyleProperty: function(el, prop, val) {
       if (!el || !el.style) return;
-      el.style.setProperty(prop, val, 'important');
+      const cssProp = String(prop || '').replace(/([A-Z])/g, '-$1').toLowerCase();
+      el.setAttribute('data-ves-custom', '1');
+      if (cssProp === 'background-color') {
+        el.style.setProperty('background', val, 'important');
+        el.style.setProperty('background-color', val, 'important');
+      } else {
+        el.style.setProperty(cssProp, val, 'important');
+      }
     },
 
     // Tạo CSS selector thông minh tùy theo scope
@@ -1084,6 +1144,11 @@
         return;
       }
 
+      // Luôn đưa <style> tùy chỉnh xuống cuối <head> để ưu tiên cao hơn app-light-theme.css
+      if (styleTag.parentNode) {
+        document.head.appendChild(styleTag);
+      }
+
       let css = '/* DYNAMIC IN-PLACE ELEMENT STYLES (SAVED BY ADMIN) */\n';
 
       Object.keys(this.stylesStore).forEach(tabKey => {
@@ -1092,7 +1157,8 @@
 
         Object.keys(tabRules).forEach(sel => {
           const s = tabRules[sel];
-          css += `${sel} {\n`;
+          const scopedSel = sel.trim().startsWith('html') ? sel : `html[data-theme="light"] ${sel}`;
+          css += `${scopedSel} {\n`;
           if (s.fontFamily) css += `  font-family: ${s.fontFamily} !important;\n`;
           if (s.fontSize) css += `  font-size: ${s.fontSize} !important;\n`;
           if (s.fontWeight) css += `  font-weight: ${s.fontWeight} !important;\n`;
@@ -1100,7 +1166,10 @@
           if (s.textDecoration) css += `  text-decoration: ${s.textDecoration} !important;\n`;
           if (s.textAlign) css += `  text-align: ${s.textAlign} !important;\n`;
           if (s.color) css += `  color: ${s.color} !important;\n`;
-          if (s.backgroundColor) css += `  background-color: ${s.backgroundColor} !important;\n`;
+          if (s.backgroundColor) {
+            css += `  background: ${s.backgroundColor} !important;\n`;
+            css += `  background-color: ${s.backgroundColor} !important;\n`;
+          }
           if (s.borderRadius) css += `  border-radius: ${s.borderRadius} !important;\n`;
           if (s.border) css += `  border: ${s.border} !important;\n`;
           css += `}\n`;

@@ -916,9 +916,12 @@
       const kipConfig = master[kip];
       let workingLines = [];
 
-      // 1. Line theo Kíp trực on-duty
+      // 1. Line theo Kíp trực on-duty (chỉ tính các line có nhân lực trực tiếp > 0)
       if (kipConfig && kipConfig.assyLinesDirect) {
-        workingLines = Object.keys(kipConfig.assyLinesDirect);
+        workingLines = Object.keys(kipConfig.assyLinesDirect).filter(lId => Number(kipConfig.assyLinesDirect[lId]) > 0);
+        if (workingLines.length === 0) {
+          workingLines = Object.keys(kipConfig.assyLinesDirect);
+        }
       } else if (kipConfig && Array.isArray(kipConfig.lines)) {
         workingLines = [...kipConfig.lines];
       } else {
@@ -928,9 +931,11 @@
         else if (kip === 'D') workingLines = ['1D', '2D', '3D'];
       }
 
-      // 2. Line Hành Chính (HC) — lấy động hoàn toàn từ sheet Man-SFPD (không hardcode 3D)
+      // 2. Line Hành Chính (HC) — chỉ tính là Line sản xuất khi có nhân lực trực tiếp > 0 (tránh đếm HC gián tiếp = 0 người thành Line thứ 7)
       const hcConfig = master.HC || {};
-      const hcLines = (hcConfig.assyLinesDirect ? Object.keys(hcConfig.assyLinesDirect) : (Array.isArray(hcConfig.lines) ? hcConfig.lines : []));
+      const hcLines = hcConfig.assyLinesDirect
+        ? Object.keys(hcConfig.assyLinesDirect).filter(lId => Number(hcConfig.assyLinesDirect[lId]) > 0)
+        : (Number(hcConfig.assyDirect) > 0 && Array.isArray(hcConfig.lines) ? hcConfig.lines : []);
       const hcShift = hcConfig.workShift || 'Day';
       const hcDays = hcConfig.workingDays || 'Mon-Fri';
 

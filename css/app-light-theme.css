@@ -221,9 +221,7 @@ html[data-theme="light"] body *,
 [data-theme="light"] .ph-gap-neg,
 [data-theme="light"] .ph-gap-col.ph-gap-neg,
 [data-theme="light"] [style*="#ff0000"],
-[data-theme="light"] [style*="rgb(255,
-[data-theme="light"] 0,
-[data-theme="light"] 0)"],
+[data-theme="light"] [style*="rgb(255, 0, 0)"],
 [data-theme="light"] [style*="#ef4444"],
 [data-theme="light"] [style*="#e5534b"],
 [data-theme="light"] [style*="#dc2626"] {
@@ -259,9 +257,7 @@ html[data-theme="light"] body *,
 [data-theme="light"] .ph-gap-pos,
 [data-theme="light"] .ph-gap-col.ph-gap-pos,
 [data-theme="light"] [style*="#0000ff"],
-[data-theme="light"] [style*="rgb(0,
-[data-theme="light"] 0,
-[data-theme="light"] 255)"],
+[data-theme="light"] [style*="rgb(0, 0, 255)"],
 [data-theme="light"] [style*="#10b981"],
 [data-theme="light"] [style*="#16a34a"],
 [data-theme="light"] [style*="#57ab5a"],
@@ -2473,28 +2469,20 @@ html[data-theme="light"] body *,
 
 /* CHÊNH LỆCH GAP: < 0 ĐỎ, > 0 XANH, = 0 ĐEN */
 [data-theme="light"] #tab-plan-fact-check .gap-neg,
-[data-theme="light"] #tab-plan-fact-check span[style*="color: rgb(255,
-[data-theme="light"] 0,
-[data-theme="light"] 0)"],
+[data-theme="light"] #tab-plan-fact-check span[style*="color: rgb(255, 0, 0)"],
 [data-theme="light"] #tab-plan-fact-check span[style*="color: #ff0000"],
 [data-theme="light"] #tab-plan-fact-check td[style*="color: #ff0000"],
-[data-theme="light"] #tab-plan-fact-check td[style*="color: rgb(255,
-[data-theme="light"] 0,
-[data-theme="light"] 0)"] {
-  color: #ff0000 !important;
-  font-weight: 900 !important;
+[data-theme="light"] #tab-plan-fact-check td[style*="color: rgb(255, 0, 0)"] {
+  color: #b91c1c !important;
+  font-weight: 800 !important;
 }
 [data-theme="light"] #tab-plan-fact-check .gap-pos,
-[data-theme="light"] #tab-plan-fact-check span[style*="color: rgb(0,
-[data-theme="light"] 0,
-[data-theme="light"] 255)"],
+[data-theme="light"] #tab-plan-fact-check span[style*="color: rgb(0, 0, 255)"],
 [data-theme="light"] #tab-plan-fact-check span[style*="color: #0000ff"],
 [data-theme="light"] #tab-plan-fact-check td[style*="color: #0000ff"],
-[data-theme="light"] #tab-plan-fact-check td[style*="color: rgb(0,
-[data-theme="light"] 0,
-[data-theme="light"] 255)"] {
-  color: #0000ff !important;
-  font-weight: 900 !important;
+[data-theme="light"] #tab-plan-fact-check td[style*="color: rgb(0, 0, 255)"] {
+  color: #0369a1 !important;
+  font-weight: 800 !important;
 }
 
 
@@ -2542,8 +2530,394 @@ html[data-theme="light"] body *,
   border-bottom: 1px solid #cbd5e1 !important;
 }
 
+/* ============================================================================
+ * GIAO DIỆN NỀN SÁNG TỐI GIẢN 3 MÀU CHUẨN (ĐEN - XANH - ĐỎ) & LOẠI BỎ NỀN TỐI
+ * - Nguyên tắc chữ: > target / Đạt / Dư -> XANH (#0055cc)
+ *                   = target / Mặc định -> ĐEN (#000000)
+ *                   < target / Thiếu / Lỗi -> ĐỎ (#cc0000)
+ * - Loại bỏ 100% các nền tối màu (Sidebar, Header, Card, Bảng, Nút, Modal)
+ * - Tối ưu 100% chiều ngang hiển thị cho mọi Tab (gồm #tab-settings)
+ * - Tương thích 100% với Chỉnh Sửa Trực Tiếp Giao Diện (VisualElementStyler)
+ * ============================================================================ */
 
+html[data-theme="light"],
+[data-theme="light"] body,
+[data-theme="light"] button,
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea,
+[data-theme="light"] table,
+[data-theme="light"] .font-mono,
+[data-theme="light"] [style*="monospace"] {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
 
+html[data-theme="light"],
+[data-theme="light"] body {
+  background: #f5f7fa !important;
+  color: #000000 !important;
+}
 
+/* Loại bỏ hoàn toàn các nền tối còn sót (sidebar bottom, cloud box, toast, dropdown, dev bar) */
+[data-theme="light"] .sidebar-bottom,
+[data-theme="light"] .cloud-status-box,
+[data-theme="light"] .nav-dev-toggle-bar,
+[data-theme="light"] .toast-box .toast,
+[data-theme="light"] .dropdown-menu,
+[data-theme="light"] .modal-header,
+[data-theme="light"] .modal-footer {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+}
 
+/* 0. TỐI ƯU 100% KHÔNG GIAN HIỂN THỊ (BỎ LỀ TRỐNG 2 BÊN Ở #tab-settings & MỌI TAB) */
+[data-theme="light"] #tab-settings .card,
+[data-theme="light"] #tab-settings .user-management-card,
+[data-theme="light"] .tab-content > div[style*="max-width: 1"],
+[data-theme="light"] .tab-content > div[style*="max-width: 8"],
+[data-theme="light"] .tab-content > div[style*="max-width: 9"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
 
+/* 1. LOẠI BỎ NỀN TỐI Ở SIDEBAR, HEADER & THANH ĐIỀU HƯỚNG SMARTPHONE */
+[data-theme="light"] .sidebar,
+[data-theme="light"] .sidebar.collapsed,
+[data-theme="light"] .top-nav,
+[data-theme="light"] .top-header,
+[data-theme="light"] .main-header,
+[data-theme="light"] #mobileBottomNav {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .sidebar .nav-link,
+[data-theme="light"] .sidebar .brand-text,
+[data-theme="light"] .sidebar .nav-label-main,
+[data-theme="light"] .sidebar .nav-label-sub,
+[data-theme="light"] .sidebar .nav-section-title,
+[data-theme="light"] .top-nav .current-view-title,
+[data-theme="light"] .top-nav span,
+[data-theme="light"] #mobileBottomNav .mbn-item {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .sidebar .nav-link.active,
+[data-theme="light"] #mobileBottomNav .mbn-item.active {
+  background: #e8f1ff !important;
+  border-color: #0055cc !important;
+  color: #0055cc !important;
+}
+
+[data-theme="light"] .sidebar .nav-link.active .nav-label-main,
+[data-theme="light"] .sidebar .nav-link.active .nav-label-sub,
+[data-theme="light"] .sidebar .nav-link.active svg {
+  color: #0055cc !important;
+}
+
+[data-theme="light"] #scaleSwitcherGroup,
+[data-theme="light"] #fontScaleSwitcherGroup,
+[data-theme="light"] .scale-switcher,
+[data-theme="light"] .top-nav button,
+[data-theme="light"] .top-nav .badge,
+[data-theme="light"] .top-nav .live-sync-badge,
+[data-theme="light"] .top-nav .badge-status-inuse {
+  background: #f3f4f6 !important;
+  background-image: none !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .top-nav button.active,
+[data-theme="light"] #scaleSwitcherGroup button.active,
+[data-theme="light"] #fontScaleSwitcherGroup button.active {
+  background: #0055cc !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+}
+
+/* 2. LOẠI BỎ 100% NỀN TỐI MÀU TRONG MỌI TAB, THẺ, BẢNG, THÔNG BÁO */
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="rgba(15, 23, 42"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="rgba(15,23,42"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="rgba(30, 41, 59"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="rgba(30,41,59"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="rgba(2, 6, 23"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="rgba(2,6,23"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="#0f172a"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="#1e293b"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="#0b1224"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="#0b1329"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="#111827"],
+[data-theme="light"] .tab-content div:not([data-ves-custom="1"])[style*="linear-gradient"],
+[data-theme="light"] .tab-content .card:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .card-glass:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .glass-card:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .panel-card:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .filter-bar:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .user-management-card:not([data-ves-custom="1"]) {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Giữ nền đen duy nhất cho khung video Camera trực tiếp */
+[data-theme="light"] #matQrCameraLiveBox,
+[data-theme="light"] #matQrCameraLiveBox > div:first-child,
+[data-theme="light"] #matQrVideo,
+[data-theme="light"] #matPmCamVideo,
+[data-theme="light"] #matIoCamVideo,
+[data-theme="light"] #matVisCamVideo,
+[data-theme="light"] #mobileQrScannerVideo {
+  background: #000000 !important;
+}
+
+/* 3. CHUẨN HÓA NGHIÊM NGẶT 3 MÀU CHỮ: ĐEN (#000000) — XANH (#0055cc) — ĐỎ (#cc0000) */
+/* 3A. MẶC ĐỊNH (= target, tiêu đề, văn bản, nhãn, phụ đề, vàng/tím/xám cũ) -> ĐEN (#000000) */
+[data-theme="light"] .tab-content h1:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content h2:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content h3:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content h4:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content p:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content li:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content label:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .section-title:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .card-title:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #f8fafc"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#f8fafc"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #f1f5f9"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#f1f5f9"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #e2e8f0"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#e2e8f0"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #cbd5e1"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#cbd5e1"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #94a3b8"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#94a3b8"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #64748b"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#64748b"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #fbbf24"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#fbbf24"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #fde047"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#fde047"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #fde68a"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#fde68a"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #facc15"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#facc15"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #c084fc"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#c084fc"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #d8b4fe"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#d8b4fe"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #e9d5ff"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#e9d5ff"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #e0f2fe"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#e0f2fe"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #bae6fd"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#bae6fd"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #f59e0b"]:not([data-ves-custom="1"]) {
+  color: #000000 !important;
+}
+
+/* 3B. > TARGET / ĐẠT / DƯ / DƯƠNG / MÃ 1C -> XANH (#0055cc) */
+[data-theme="light"] .tab-content .diff-pos:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .diff-positive:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .gap-pos:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .surplus-val:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .wip-surplus:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .text-success:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .kpi-badge-ok:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #38bdf8"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#38bdf8"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #60a5fa"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#60a5fa"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #22d3ee"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#22d3ee"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #34d399"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#34d399"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #10b981"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#10b981"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #2dd4bf"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#2dd4bf"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #6ee7b7"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#6ee7b7"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #16a34a"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #059669"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #0000ff"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content a:not([data-ves-custom="1"]) {
+  color: #0055cc !important;
+}
+
+/* 3C. < TARGET / THIẾU / ÂM / LỖI / CẢNH BÁO -> ĐỎ (#cc0000) */
+[data-theme="light"] .tab-content .diff-neg:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .diff-negative:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .gap-neg:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .shortage-val:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .wip-shortage:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .text-danger:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .kpi-badge-ng:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #ef4444"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#ef4444"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #f87171"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#f87171"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #fca5a5"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color:#fca5a5"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #dc2626"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content [style*="color: #ff0000"]:not([data-ves-custom="1"]) {
+  color: #cc0000 !important;
+}
+
+/* 4. BẢNG DỮ LIỆU & TIÊU ĐỀ CỘT ĐÓNG BĂNG SẠCH ĐẸP, KHÔNG NỀN TỐI */
+[data-theme="light"] .tab-content table {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .tab-content table thead,
+[data-theme="light"] .tab-content table thead tr,
+[data-theme="light"] .tab-content table thead th {
+  background: #eef2f6 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+  font-weight: 800 !important;
+}
+
+[data-theme="light"] .tab-content table tbody tr {
+  background: #ffffff !important;
+}
+
+[data-theme="light"] .tab-content table tbody tr:nth-child(even) {
+  background: #f8fafc !important;
+}
+
+[data-theme="light"] .tab-content table tbody tr:hover td {
+  background: #eff6ff !important;
+}
+
+[data-theme="light"] .tab-content table tbody td {
+  background: transparent !important;
+  color: #000000 !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .tab-content table tbody td[style*="position: sticky"],
+[data-theme="light"] .tab-content table tbody td.sticky-col,
+[data-theme="light"] .tab-content table tbody td.sticky-col-1,
+[data-theme="light"] .tab-content table tbody td.sticky-col-2,
+[data-theme="light"] .tab-content table tbody td.sticky-col-3 {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .tab-content table tfoot tr,
+[data-theme="light"] .tab-content table tfoot td,
+[data-theme="light"] .tab-content table tfoot th {
+  background: #eef2f6 !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+  font-weight: 800 !important;
+}
+
+/* 5. Ô NHẬP LIỆU, DROPDOWN, CHECKBOX & NÚT BẤM TỐI GIẢN */
+[data-theme="light"] .tab-content input,
+[data-theme="light"] .tab-content select,
+[data-theme="light"] .tab-content textarea {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+[data-theme="light"] .tab-content input::placeholder,
+[data-theme="light"] .tab-content textarea::placeholder {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .tab-content button:not(.active):not(.btn-primary):not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content .btn-secondary:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content label[data-role-pill] {
+  background: #f3f4f6 !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .tab-content button.active:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button.btn-primary:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button[style*="linear-gradient"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button[style*="background: #0284c7"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button[style*="background: #059669"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button[style*="background: #d97706"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button[style*="background: #7c3aed"]:not([data-ves-custom="1"]) {
+  background: #0055cc !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #0055cc !important;
+}
+
+[data-theme="light"] .tab-content button[style*="background: #dc2626"]:not([data-ves-custom="1"]),
+[data-theme="light"] .tab-content button[style*="linear-gradient(135deg, #dc2626"]:not([data-ves-custom="1"]) {
+  background: #cc0000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid #cc0000 !important;
+}
+
+[data-theme="light"] .tab-content label[data-role-pill]:has(input:checked) {
+  background: #e8f1ff !important;
+  border-color: #0055cc !important;
+  color: #0055cc !important;
+}
+
+/* 6. HỘP THOẠI MODAL TRÊN NỀN SÁNG */
+[data-theme="light"] .modal-backdrop .modal-card,
+[data-theme="light"] .modal-overlay .modal-card {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-theme="light"] .modal-backdrop .modal-card label,
+[data-theme="light"] .modal-backdrop .modal-card p,
+[data-theme="light"] .modal-backdrop .modal-card div {
+  color: #000000 !important;
+}
+
+[data-theme="light"] .modal-backdrop .modal-card input,
+[data-theme="light"] .modal-backdrop .modal-card select,
+[data-theme="light"] .modal-backdrop .modal-card textarea {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #94a3b8 !important;
+}
+
+[data-theme="light"] .modal-backdrop .modal-card #reqAutoRoleHintBox {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* 7. LOẠI BỎ NỀN TỐI CỦA BIỂU ĐỒ TỈ LỆ / NHÂN LỰC TRÊN NỀN SÁNG */
+[data-theme="light"] .manpower-chart-card,
+[data-theme="light"] .manpower-svg-wrap,
+[data-theme="light"] .manpower-chart-legend,
+[data-theme="light"] .chart-container,
+[data-theme="light"] .chart-box {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+}
+[data-theme="light"] .manpower-svg-wrap svg text {
+  fill: #000000 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}

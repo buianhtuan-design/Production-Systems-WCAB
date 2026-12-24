@@ -3123,7 +3123,7 @@ function applyThemeMode(theme) {
       lightLink = document.createElement('link');
       lightLink.id = 'app-light-stylesheet';
       lightLink.rel = 'stylesheet';
-      lightLink.href = 'css/app-light-theme.css?v=20261123_light_v1';
+      lightLink.href = 'css/app-light-theme.css?v=20261224_light_arial_v6';
       document.head.appendChild(lightLink);
     }
   } else {
@@ -4684,8 +4684,9 @@ function renderDataMassView() {
           const mp = window.MANPOWER_MASTER_DATA || {};
           const getTag = (sCode, pillClass) => {
             const s = mp[sCode] || {};
-            const lines = s.assyLinesDirect ? Object.entries(s.assyLinesDirect).map(([k,v]) => `${k} (${v})`).join(' + ') : '';
-            const lineCount = s.assyLinesDirect ? Object.keys(s.assyLinesDirect).length : 0;
+            const activeDirectEntries = s.assyLinesDirect ? Object.entries(s.assyLinesDirect).filter(([, v]) => Number(v) > 0) : [];
+            const lines = activeDirectEntries.map(([k, v]) => `${k} (${v})`).join(' + ');
+            const lineCount = activeDirectEntries.length;
             const dir = s.assyDirect || 0;
             const ht = s.htDirect || 0;
             const gross = s.assyTotal || 0;
