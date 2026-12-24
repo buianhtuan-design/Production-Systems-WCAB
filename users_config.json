@@ -189,16 +189,18 @@
     "fullName": "Nguyennamsang",
     "employeeId": "15902",
     "position": "Finisher",
-    "team": "Wc b",
+    "team": "Assembly 1A",
     "role": "finisher",
     "password": "sang12345",
     "status": "active",
-    "description": "Finisher - Wc b",
+    "description": "Finisher - Assembly 1A",
     "createdAt": "2026-12-01T13:49:13.788Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": "",
+    "updatedAt": "2026-12-24T10:25:04.035Z"
   },
   {
     "username": "Pham.van.chinh",
