@@ -52,7 +52,8 @@ DATA_FILE_PATHS = [
     'material_photo_catalog.json',
     'material_photo_requests.json',
     'product_repair_history.json',
-    'product_repair_history_archive.json'
+    'product_repair_history_archive.json',
+    'visual_styles_config.json'
 ]
 
 def load_credentials():

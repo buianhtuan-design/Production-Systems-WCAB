@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.1320",
-  "updatedAt": "2026-12-24 13:20:00",
-  "note": "Đồng bộ Giao diện Nền Sáng tối giản chuẩn 3 màu (Đen/Xanh/Đỏ), phông chữ mặc định Arial, loại bỏ 100% nền tối, mở rộng 100% chiều ngang #tab-settings, nâng cấp Admin bôi đen vùng chọn chỉnh phông/cỡ/màu/nền chữ trực tiếp, khắc phục lỗi đếm 7 Line Assembly ngày 28/12 về đúng 6 Line, và đồng bộ toàn bộ dữ liệu mới nhất."
+  "version": "2026.12.24.1510",
+  "updatedAt": "2026-12-24 15:10:00",
+  "note": "Khắc phục triệt để lưu & đồng bộ Chỉnh Sửa Trực Tiếp Giao Diện (VisualElementStyler): chỉ Admin và chỉ khi đã bật nút Chỉnh Sửa Trực Tiếp mới được chỉnh, lưu bền vững qua visual_styles_config.json (Local <-> GitHub) và tự động áp dụng cho toàn bộ người dùng sau F5."
 }

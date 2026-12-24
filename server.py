@@ -108,6 +108,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_get_internal_order_roles()
         elif clean_path == '/api/partial-materials':
             self.handle_api_get_partial_materials()
+        elif clean_path == '/api/visual-styles':
+            self.handle_api_get_visual_styles()
         else:
             super().do_GET()
 
@@ -133,6 +135,8 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_api_post_material_photo_catalog()
         elif clean_path == '/api/material-photo-requests':
             self.handle_api_post_material_photo_requests()
+        elif clean_path == '/api/visual-styles':
+            self.handle_api_post_visual_styles()
         elif clean_path == '/api/internal-orders':
             self.handle_api_post_internal_orders()
         elif clean_path == '/api/internal-order-roles':
@@ -2606,6 +2610,65 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
             self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+        except Exception as e:
+            self.send_response(500)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': False, 'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_get_visual_styles(self):
+        file_path = os.path.join(WORKSPACE_DIR, 'visual_styles_config.json')
+        cfg = {'styles': {}, 'texts': {}, 'updatedAt': '', 'updatedBy': 'Admin'}
+        if os.path.exists(file_path):
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                if isinstance(data, dict):
+                    cfg['styles'] = data.get('styles') if isinstance(data.get('styles'), dict) else {}
+                    cfg['texts'] = data.get('texts') if isinstance(data.get('texts'), dict) else {}
+                    cfg['updatedAt'] = str(data.get('updatedAt') or '')
+                    cfg['updatedBy'] = str(data.get('updatedBy') or 'Admin')
+            except Exception as e:
+                print(f"[Error reading visual_styles_config.json]: {e}")
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+        self.end_headers()
+        self.wfile.write(json.dumps({'success': True, 'config': cfg}, ensure_ascii=False).encode('utf-8'))
+
+    def handle_api_post_visual_styles(self):
+        try:
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length).decode('utf-8')
+            payload = json.loads(body) if body else {}
+            now_str = time.strftime('%Y-%m-%d %H:%M:%S')
+            cfg = {
+                'styles': payload.get('styles') if isinstance(payload.get('styles'), dict) else {},
+                'texts': payload.get('texts') if isinstance(payload.get('texts'), dict) else {},
+                'updatedAt': now_str,
+                'updatedBy': str(payload.get('updatedBy') or 'Admin').strip()
+            }
+            file_path = os.path.join(WORKSPACE_DIR, 'visual_styles_config.json')
+            tmp_file = file_path + '.tmp'
+            with open(tmp_file, 'w', encoding='utf-8') as f:
+                json.dump(cfg, f, ensure_ascii=False, indent=2)
+            os.replace(tmp_file, file_path)
+
+            try:
+                from github_sync_helper import push_files_via_github_api
+                threading.Thread(
+                    target=push_files_via_github_api,
+                    args=(['visual_styles_config.json'],),
+                    kwargs={'commit_msg': f"Auto-sync: Admin cập nhật tùy biến giao diện [{now_str}]"},
+                    daemon=True
+                ).start()
+            except Exception as _gh_err:
+                print(f"[visual_styles github sync error]: {_gh_err}")
+
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({'success': True, 'config': cfg, 'serverTime': now_str}, ensure_ascii=False).encode('utf-8'))
         except Exception as e:
             self.send_response(500)
             self.send_header('Content-Type', 'application/json; charset=utf-8')

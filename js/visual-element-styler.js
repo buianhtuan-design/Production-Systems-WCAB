@@ -11,6 +11,11 @@
 
   const STORAGE_KEY = 'AJAX_PROPLAN_ELEMENT_STYLES';
   const STORAGE_KEY_TEXTS = 'AJAX_PROPLAN_ELEMENT_TEXTS';
+  const GH_VISUAL_STYLES_API_URL = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/visual_styles_config.json';
+
+  function isGitHubPagesHost() {
+    return typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+  }
 
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
@@ -73,6 +78,99 @@
       this.createInspectorUI();
       this.bindGlobalEvents();
       this.setupMutationObserver();
+      this.syncFromServerAndGitHub();
+    },
+
+    // Tự động tải cấu hình giao diện Admin đã lưu từ Local Server hoặc GitHub để đồng bộ cho MỌI user
+    syncFromServerAndGitHub: async function() {
+      const t = Date.now();
+      let remoteCfg = null;
+
+      if (!isGitHubPagesHost()) {
+        try {
+          const r = await fetch(`/api/visual-styles?_t=${t}`, { cache: 'no-store' });
+          if (r && r.ok) {
+            const d = await r.json();
+            if (d && d.success && d.config) remoteCfg = d.config;
+          }
+        } catch (e) {}
+      }
+
+      if (!remoteCfg) {
+        try {
+          const gh = await fetch(`${GH_VISUAL_STYLES_API_URL}?_t=${t}`, {
+            headers: { 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (gh && gh.ok) {
+            const gData = await gh.json();
+            if (gData && gData.content) {
+              const b64 = String(gData.content).replace(/\s+/g, '');
+              const bin = atob(b64);
+              const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+              remoteCfg = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!remoteCfg) {
+        try {
+          const st = await fetch(`./visual_styles_config.json?_t=${t}`, { cache: 'no-store' });
+          if (st && st.ok) remoteCfg = await st.json();
+        } catch (e) {}
+      }
+
+      if (remoteCfg && typeof remoteCfg === 'object') {
+        const remoteStyles = (remoteCfg.styles && typeof remoteCfg.styles === 'object') ? remoteCfg.styles : {};
+        const remoteTexts = (remoteCfg.texts && typeof remoteCfg.texts === 'object') ? remoteCfg.texts : {};
+        this.stylesStore = remoteStyles;
+        this.textStore = remoteTexts;
+        saveStoredStyles(this.stylesStore);
+        saveStoredTexts(this.textStore);
+        this.applyAllStyles();
+        this.applyAllTexts();
+      }
+    },
+
+    // Lưu & đồng bộ lên Local Server + GitHub Cloud (CHỈ Admin)
+    persistStylesToServerAndGitHub: async function(reason = 'Admin updated visual styles') {
+      if (!this.isAdmin()) return false;
+      const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      const payload = {
+        styles: this.stylesStore || {},
+        texts: this.textStore || {},
+        updatedAt: nowStr,
+        updatedBy: 'Admin'
+      };
+      let savedAny = false;
+
+      // 1. Lưu về Local Server (tự động đẩy nền lên GitHub qua server.py)
+      if (!isGitHubPagesHost()) {
+        try {
+          const r = await fetch('/api/visual-styles', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (r && r.ok) savedAny = true;
+        } catch (e) {}
+      }
+
+      // 2. Đồng bộ trực tiếp lên GitHub Cloud (đặc biệt khi Admin chỉnh trực tiếp trên GitHub Pages)
+      if (isGitHubPagesHost() && typeof window.githubUpdateJsonFileWithRetry === 'function') {
+        try {
+          const res = await window.githubUpdateJsonFileWithRetry(
+            GH_VISUAL_STYLES_API_URL,
+            reason,
+            () => payload
+          );
+          if (res && res.ok) savedAny = true;
+        } catch (e) {
+          console.warn('GitHub sync visual_styles_config.json warning:', e);
+        }
+      }
+      return savedAny;
     },
 
     // Kiểm tra quyền Admin
@@ -202,10 +300,9 @@
         this.selectElement(target);
       }, true);
 
-      // Bôi đen (drag-select) vùng chữ bất kỳ để Admin điều chỉnh Phông chữ, Nền chữ, Cỡ chữ, Màu chữ trực tiếp
+      // Bôi đen (drag-select) vùng chữ — CHỈ hoạt động khi Admin ĐÃ BẬT chế độ "Chỉnh Sửa Trực Tiếp"
       document.addEventListener('mouseup', (e) => {
-        const isAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' && window.UserAuth.isAdmin();
-        if (!isAdmin) return;
+        if (!this.isActive || !this.isAdmin()) return;
         if (!e.target || this.isInternalInspectorElement(e.target)) return;
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target.tagName || '').toUpperCase())) return;
         const inTab = e.target.closest && e.target.closest('.tab-content');
@@ -218,22 +315,9 @@
 
         try {
           const range = sel.getRangeAt(0);
-          let targetEl = null;
-
-          // Nếu bôi đen trọn trong 1 text node -> bọc <span> riêng để tô phông/cỡ/màu/nền đúng vùng bôi đen
-          if (range.startContainer === range.endContainer && range.startContainer.nodeType === Node.TEXT_NODE) {
-            const span = document.createElement('span');
-            span.className = 'ves-highlighted-text';
-            span.setAttribute('data-ves-custom', '1');
-            span.id = `ves_sel_${Date.now()}`;
-            range.surroundContents(span);
-            sel.removeAllRanges();
-            targetEl = span;
-          } else {
-            const common = range.commonAncestorContainer;
-            targetEl = common.nodeType === Node.ELEMENT_NODE ? common : common.parentElement;
-          }
-
+          const common = range.commonAncestorContainer;
+          // Chọn phần tử DOM thật chứa vùng bôi đen để selector lưu bền vững sau F5 và đồng bộ cho mọi user
+          const targetEl = common.nodeType === Node.ELEMENT_NODE ? common : common.parentElement;
           if (targetEl && !this.isInternalInspectorElement(targetEl)) {
             this._lastSelectionHandledTs = Date.now();
             this.selectElement(targetEl);
@@ -956,10 +1040,15 @@
         return `#${el.id}`;
       }
 
-      // Tạo đường dẫn DOM tương đối
+      // Tạo đường dẫn DOM tương đối (dừng tại phần tử cha gần nhất có id thật hoặc #tab-xxx)
       let path = [];
       let cur = el;
-      while (cur && cur.id !== `tab-${tabKey}` && cur !== document.body) {
+      let anchorPrefix = '';
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        if (cur !== el && cur.id && !cur.id.startsWith('ves_sel_')) {
+          anchorPrefix = `#${cur.id}`;
+          break;
+        }
         let tag = cur.tagName.toLowerCase();
         if (cur.parentElement) {
           const siblings = Array.from(cur.parentElement.children).filter(c => c.tagName.toLowerCase() === tag);
@@ -971,14 +1060,15 @@
         path.unshift(tag);
         cur = cur.parentElement;
       }
-      return `${tabScope} > ${path.join(' > ')}`;
+      if (anchorPrefix) return `${anchorPrefix} > ${path.join(' > ')}`;
+      return `body > ${path.join(' > ')}`;
     },
 
-    // Lưu kiểu dáng vào Store và áp dụng vĩnh viễn
-    saveStyleForElement: function() {
+    // Lưu kiểu dáng vào Store và đồng bộ Local + GitHub cho toàn bộ user
+    saveStyleForElement: async function() {
       if (!this.selectedElement) return;
       if (!this.isAdmin()) {
-        window.showToast('danger', '❌ Bạn không có quyền Admin!');
+        window.showToast('danger', '❌ Chỉ Admin mới có quyền chỉnh sửa & lưu giao diện!');
         return;
       }
 
@@ -1014,9 +1104,9 @@
       saveStoredStyles(this.stylesStore);
       this.applyAllStyles();
 
-      // Lưu nội dung tiêu đề / chữ mới nếu có nhập
+      // Lưu nội dung tiêu đề / chữ mới nếu có nhập và thay đổi so với gốc
       const textVal = document.getElementById('stylerTextContent')?.value;
-      if (textVal !== undefined && textVal !== null) {
+      if (textVal !== undefined && textVal !== null && textVal !== this.selectedElement.dataset.originalText) {
         if (!this.textStore[tabKey]) {
           this.textStore[tabKey] = {};
         }
@@ -1025,16 +1115,23 @@
         this.applyAllTexts();
       }
 
-      if (typeof window.showToast === 'function') {
-        window.showToast('success', `💾 Đã lưu và áp dụng kiểu dáng & tiêu đề cho phần tử (${scope}) thành công!`);
-      }
-
       this.hidePopover();
+      const synced = await this.persistStylesToServerAndGitHub(`Admin saved UI style [${tabKey}]`);
+
+      if (typeof window.showToast === 'function') {
+        window.showToast(
+          'success',
+          synced
+            ? `💾 Đã lưu & đồng bộ giao diện (${scope}) cho toàn bộ User (Local + GitHub)!`
+            : `💾 Đã lưu kiểu dáng (${scope}) trên thiết bị hiện tại!`
+        );
+      }
     },
 
-    // Khôi phục kiểu dáng mặc định của phần tử đang chọn
-    resetSelectedElementStyle: function() {
+    // Khôi phục kiểu dáng mặc định của phần tử đang chọn & đồng bộ Local + GitHub
+    resetSelectedElementStyle: async function() {
       if (!this.selectedElement) return;
+      if (!this.isAdmin()) return;
       const tabKey = this.getCurrentTabKey();
       const scope = document.getElementById('stylerScopeSelect')?.value || 'element';
       const selector = this.buildSelectorForElement(this.selectedElement, scope);
@@ -1057,6 +1154,7 @@
       }
 
       // Xóa inline styles đã gán
+      el.removeAttribute('data-ves-custom');
       el.style.fontFamily = '';
       el.style.fontSize = '';
       el.style.fontWeight = '';
@@ -1064,17 +1162,18 @@
       el.style.textDecoration = '';
       el.style.textAlign = '';
       el.style.color = '';
+      el.style.background = '';
       el.style.backgroundColor = '';
       el.style.borderRadius = '';
       el.style.border = '';
 
       this.applyAllStyles();
+      this.hidePopover();
+      await this.persistStylesToServerAndGitHub(`Admin reset UI style [${tabKey}]`);
 
       if (typeof window.showToast === 'function') {
-        window.showToast('info', '🔄 Đã khôi phục kiểu dáng và tiêu đề gốc của phần tử!');
+        window.showToast('info', '🔄 Đã khôi phục kiểu dáng gốc & đồng bộ cho toàn bộ User!');
       }
-
-      this.hidePopover();
     },
 
     // Áp dụng tất cả các tiêu đề & nội dung chữ tùy biến đã lưu
@@ -1157,6 +1256,9 @@
 
         Object.keys(tabRules).forEach(sel => {
           const s = tabRules[sel];
+          try {
+            document.querySelectorAll(sel).forEach(el => el.setAttribute('data-ves-custom', '1'));
+          } catch (e) {}
           const scopedSel = sel.trim().startsWith('html') ? sel : `html[data-theme="light"] ${sel}`;
           css += `${scopedSel} {\n`;
           if (s.fontFamily) css += `  font-family: ${s.fontFamily} !important;\n`;
