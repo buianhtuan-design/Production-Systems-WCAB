@@ -584,8 +584,8 @@
     "username": "Pham.dinh.hanh",
     "fullName": "Phạm đình hạnh",
     "employeeId": "00015738",
-    "position": "Line leader",
-    "team": "Team assembly",
+    "position": "Leader",
+    "team": "Assembly 3D",
     "role": "ld",
     "roles": [
       "ld",
@@ -595,8 +595,10 @@
     ],
     "password": "07111999Ha",
     "status": "active",
-    "description": "Line leader - Team assembly",
-    "createdAt": "2026-12-08T09:35:03.854Z"
+    "description": "Leader - Assembly 3D",
+    "createdAt": "2026-12-08T09:35:03.854Z",
+    "note": "",
+    "updatedAt": "2026-12-24T10:24:26.885Z"
   },
   {
     "username": "NguyenMai",
