@@ -712,5 +712,23 @@
     "status": "active",
     "description": "Leader - Assembly WC A",
     "createdAt": "2026-12-23T02:48:58.453Z"
+  },
+  {
+    "username": "dao.hoang.hiep@ajax.systems",
+    "fullName": "ĐÀO HOÀNG HIỆP",
+    "employeeId": "000018647",
+    "position": "Leader",
+    "team": "WC B",
+    "role": "ld",
+    "roles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Leader - WC B",
+    "createdAt": "2026-12-24T06:02:57.452Z"
   }
 ]
