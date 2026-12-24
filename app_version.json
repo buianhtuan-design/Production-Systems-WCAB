@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.1600",
-  "updatedAt": "2026-12-24 16:00:00",
-  "note": "Khắc phục triệt để lỗi F5 bị reset khi Admin Chỉnh Sửa Trực Tiếp Giao Diện: đồng bộ timestamp chuẩn epoch (không bao giờ ghi đè bản lưu mới hơn bằng dữ liệu cũ), áp dụng trực tiếp inline !important + <style> sau F5 và tự động đồng bộ Local <-> GitHub."
+  "version": "2026.12.24.1635",
+  "updatedAt": "2026-12-24 16:35:00",
+  "note": "Tối ưu bố cục hộp thoại Chỉnh Sửa Trực Tiếp Giao Diện: đẩy cố định lên phía trên góc phải, đưa thanh nút Lưu Kiểu Dáng / Khôi Phục Gốc / Hủy lên ngay đầu hộp thoại và cố định chân hộp thoại, cuộn mượt phần giữa để không bao giờ bị khuất nút Lưu."
 }

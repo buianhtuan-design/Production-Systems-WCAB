@@ -429,6 +429,166 @@
 
     // Tạo các phần tử giao diện Inspector và Popover
     createInspectorUI: function() {
+      // 0. CSS tự chứa cho bảng điều khiển nổi (đẩy lên trên cùng góc phải, nút Lưu luôn hiển thị sẵn)
+      if (!document.getElementById('vesPopoverBaseStyles')) {
+        const st = document.createElement('style');
+        st.id = 'vesPopoverBaseStyles';
+        st.textContent = `
+          #elementStyleInspectorPopover {
+            position: fixed !important;
+            top: 64px !important;
+            right: 18px !important;
+            left: auto !important;
+            width: min(390px, calc(100vw - 24px)) !important;
+            max-height: calc(100vh - 80px) !important;
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 2px solid #0055cc !important;
+            border-radius: 12px !important;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28) !important;
+            z-index: 1000050 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 13px !important;
+            overflow: hidden !important;
+            flex-direction: column !important;
+          }
+          #elementStyleInspectorPopover .popover-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px !important;
+            padding: 8px 12px !important;
+            background: #eef2f6 !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+            color: #000000 !important;
+          }
+          #elementStyleInspectorPopover .popover-title {
+            font-size: 13px !important;
+            font-weight: 800 !important;
+            color: #000000 !important;
+          }
+          #elementStyleInspectorPopover .popover-subtitle {
+            font-size: 11px !important;
+            color: #475569 !important;
+          }
+          #elementStyleInspectorPopover .popover-top-actions {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 6px !important;
+            padding: 7px 12px !important;
+            background: #f8fafc !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+          }
+          #elementStyleInspectorPopover .popover-body {
+            flex: 1 1 auto !important;
+            overflow-y: auto !important;
+            padding: 10px 12px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 9px !important;
+            background: #ffffff !important;
+            color: #000000 !important;
+          }
+          #elementStyleInspectorPopover .popover-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px !important;
+            padding: 8px 12px !important;
+            background: #eef2f6 !important;
+            border-top: 1px solid #cbd5e1 !important;
+          }
+          #elementStyleInspectorPopover .styler-field-group {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px !important;
+          }
+          #elementStyleInspectorPopover .styler-label {
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            color: #000000 !important;
+          }
+          #elementStyleInspectorPopover .styler-select,
+          #elementStyleInspectorPopover .styler-textarea,
+          #elementStyleInspectorPopover .styler-color-hex,
+          #elementStyleInspectorPopover .styler-size-input {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #94a3b8 !important;
+            border-radius: 6px !important;
+            padding: 4px 8px !important;
+            font-size: 12.5px !important;
+            box-sizing: border-box !important;
+          }
+          #elementStyleInspectorPopover .styler-textarea {
+            width: 100% !important;
+          }
+          #elementStyleInspectorPopover .styler-swatches {
+            display: flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+          }
+          #elementStyleInspectorPopover .swatch-dot {
+            display: inline-block !important;
+            width: 22px !important;
+            height: 22px !important;
+            border-radius: 50% !important;
+            cursor: pointer !important;
+            flex-shrink: 0 !important;
+          }
+          #elementStyleInspectorPopover .btn-popover-save {
+            background: #0055cc !important;
+            color: #ffffff !important;
+            border: 1px solid #0055cc !important;
+            border-radius: 6px !important;
+            padding: 5px 12px !important;
+            font-size: 12.5px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+          }
+          #elementStyleInspectorPopover .btn-popover-reset,
+          #elementStyleInspectorPopover .btn-popover-cancel,
+          #elementStyleInspectorPopover .btn-popover-close,
+          #elementStyleInspectorPopover .btn-pill-opt {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #94a3b8 !important;
+            border-radius: 6px !important;
+            padding: 4px 8px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+          }
+          #elementStyleInspectorPopover .styler-row-2col {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 8px !important;
+          }
+          #visualInspectorNoticeBar {
+            position: fixed !important;
+            top: 8px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            z-index: 1000040 !important;
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 2px solid #0055cc !important;
+            border-radius: 10px !important;
+            padding: 6px 14px !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+            align-items: center !important;
+            gap: 12px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 13px !important;
+          }
+        `;
+        document.head.appendChild(st);
+      }
+
       // 1. Thẻ thông báo trên cùng khi bật chế độ
       if (!document.getElementById('visualInspectorNoticeBar')) {
         const bar = document.createElement('div');
@@ -454,14 +614,24 @@
 
         popover.innerHTML = `
           <div class="popover-header">
-            <div style="display: flex; align-items: center; gap: 0.45rem;">
-              <span style="font-size: 1.1rem;">🎨</span>
-              <div>
+            <div style="display: flex; align-items: center; gap: 0.45rem; min-width: 0;">
+              <span style="font-size: 1.05rem;">🎨</span>
+              <div style="min-width: 0;">
                 <div class="popover-title" id="popoverElementTagTitle">Tùy Biến Phần Tử</div>
                 <div class="popover-subtitle" id="popoverElementPathSub">Đang chọn: element</div>
               </div>
             </div>
             <button type="button" class="btn-popover-close" onclick="window.VisualElementStyler.hidePopover()" title="Đóng">✕</button>
+          </div>
+
+          <div class="popover-top-actions">
+            <button type="button" class="btn-popover-reset" onclick="window.VisualElementStyler.resetSelectedElementStyle()" title="Khôi phục giao diện gốc">
+              🔄 Khôi Phục Gốc
+            </button>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <button type="button" class="btn-popover-cancel" onclick="window.VisualElementStyler.hidePopover()">Hủy</button>
+              <button type="button" class="btn-popover-save" onclick="window.VisualElementStyler.saveStyleForElement()">💾 Lưu Kiểu Dáng</button>
+            </div>
           </div>
 
           <div class="popover-body">
@@ -636,7 +806,7 @@
 
     hidePopover: function() {
       const p = document.getElementById('elementStyleInspectorPopover');
-      if (p) p.style.display = 'none';
+      if (p) p.style.setProperty('display', 'none', 'important');
       this.clearSelectionOutline();
     },
 
@@ -842,7 +1012,7 @@
 
       // Tạm ẩn Popover để tiện gõ
       const popover = document.getElementById('elementStyleInspectorPopover');
-      if (popover) popover.style.display = 'none';
+      if (popover) popover.style.setProperty('display', 'none', 'important');
 
       el.contentEditable = 'true';
       el.classList.add('element-direct-editing');
@@ -900,34 +1070,16 @@
     },
 
     positionPopoverSmartly: function(targetEl, popover) {
-      const rect = targetEl.getBoundingClientRect();
-      const popW = Math.min(360, window.innerWidth - 24);
-      const popH = Math.min(520, window.innerHeight - 32);
-      const margin = 14;
-      const sidebar = document.querySelector('.sidebar');
-      const sidebarRight = (sidebar && window.innerWidth > 768) ? Math.max(0, Math.round(sidebar.getBoundingClientRect().right)) : 0;
-      const minLeft = sidebarRight + margin;
-
-      let left = rect.left;
-      if (left + popW > window.innerWidth - margin) {
-        left = window.innerWidth - popW - margin;
-      }
-      if (left < minLeft) left = minLeft;
-
-      let top = rect.bottom + margin;
-      if (top + popH > window.innerHeight - margin) {
-        top = Math.max(margin, rect.top - popH - margin);
-      }
-      if (top + popH > window.innerHeight - margin) {
-        top = Math.max(margin, window.innerHeight - popH - margin);
-      }
-
+      // Luôn đẩy thanh chỉnh sửa lên PHÍA TRÊN GÓC PHẢI (top: 64px, right: 18px) để thấy ngay nút Lưu & không bao giờ bị cắt đáy màn hình
+      popover.style.setProperty('display', 'flex', 'important');
+      popover.style.setProperty('flex-direction', 'column', 'important');
       popover.style.setProperty('position', 'fixed', 'important');
       popover.style.setProperty('z-index', '1000050', 'important');
-      popover.style.setProperty('max-height', `${window.innerHeight - 28}px`, 'important');
-      popover.style.setProperty('overflow-y', 'auto', 'important');
-      popover.style.setProperty('top', `${Math.round(top)}px`, 'important');
-      popover.style.setProperty('left', `${Math.round(left)}px`, 'important');
+      popover.style.setProperty('top', '64px', 'important');
+      popover.style.setProperty('right', '18px', 'important');
+      popover.style.setProperty('left', 'auto', 'important');
+      popover.style.setProperty('bottom', 'auto', 'important');
+      popover.style.setProperty('max-height', `${Math.max(360, window.innerHeight - 80)}px`, 'important');
     },
 
     // Helpers cập nhật nút active
