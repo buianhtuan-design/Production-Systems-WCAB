@@ -204,20 +204,21 @@
     "username": "Pham.van.chinh",
     "fullName": "Pham Van  Chinh",
     "employeeId": "000016538",
-    "position": "LLD",
-    "team": "Wc B",
+    "position": "Leader",
+    "team": "Assembly 3A",
     "role": "ld",
     "password": "123456",
     "status": "active",
-    "description": "LLD - Wc B",
+    "description": "Leader - Assembly 3A",
     "createdAt": "2026-12-01T13:49:19.211Z",
-    "updatedAt": "2026-12-02T08:33:34.137Z",
+    "updatedAt": "2026-12-24T10:23:48.484Z",
     "roles": [
       "ld",
       "feeder",
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": ""
   },
   {
     "username": "Thanh thanh",
