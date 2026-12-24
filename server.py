@@ -2646,6 +2646,7 @@ class AppRequestHandler(http.server.SimpleHTTPRequestHandler):
                 'styles': payload.get('styles') if isinstance(payload.get('styles'), dict) else {},
                 'texts': payload.get('texts') if isinstance(payload.get('texts'), dict) else {},
                 'updatedAt': now_str,
+                'updatedAtMs': int(payload.get('updatedAtMs') or int(time.time() * 1000)),
                 'updatedBy': str(payload.get('updatedBy') or 'Admin').strip()
             }
             file_path = os.path.join(WORKSPACE_DIR, 'visual_styles_config.json')

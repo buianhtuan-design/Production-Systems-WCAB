@@ -11,10 +11,30 @@
 
   const STORAGE_KEY = 'AJAX_PROPLAN_ELEMENT_STYLES';
   const STORAGE_KEY_TEXTS = 'AJAX_PROPLAN_ELEMENT_TEXTS';
+  const STORAGE_KEY_UPDATED_AT = 'AJAX_PROPLAN_ELEMENT_STYLES_UPDATED_AT';
   const GH_VISUAL_STYLES_API_URL = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/visual_styles_config.json';
 
   function isGitHubPagesHost() {
     return typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+  }
+
+  function getStoredUpdatedAt() {
+    try { return localStorage.getItem(STORAGE_KEY_UPDATED_AT) || ''; } catch (e) { return ''; }
+  }
+
+  function setStoredUpdatedAt(ts) {
+    try { localStorage.setItem(STORAGE_KEY_UPDATED_AT, String(ts || '')); } catch (e) {}
+  }
+
+  function countStoreEntries(storeObj) {
+    if (!storeObj || typeof storeObj !== 'object') return 0;
+    let total = 0;
+    Object.keys(storeObj).forEach(k => {
+      if (storeObj[k] && typeof storeObj[k] === 'object') {
+        total += Object.keys(storeObj[k]).length;
+      }
+    });
+    return total;
   }
 
   function escapeHtml(str) {
@@ -124,23 +144,44 @@
       if (remoteCfg && typeof remoteCfg === 'object') {
         const remoteStyles = (remoteCfg.styles && typeof remoteCfg.styles === 'object') ? remoteCfg.styles : {};
         const remoteTexts = (remoteCfg.texts && typeof remoteCfg.texts === 'object') ? remoteCfg.texts : {};
-        this.stylesStore = remoteStyles;
-        this.textStore = remoteTexts;
-        saveStoredStyles(this.stylesStore);
-        saveStoredTexts(this.textStore);
-        this.applyAllStyles();
-        this.applyAllTexts();
+        const remoteTsMs = Number(remoteCfg.updatedAtMs) || (remoteCfg.updatedAt ? Date.parse(String(remoteCfg.updatedAt).replace(' ', 'T')) : 0) || 0;
+        const localTsMs = Number(getStoredUpdatedAt()) || 0;
+        const localCount = countStoreEntries(this.stylesStore) + countStoreEntries(this.textStore);
+        const remoteCount = countStoreEntries(remoteStyles) + countStoreEntries(remoteTexts);
+
+        // TUYỆT ĐỐI KHÔNG ghi đè xóa mất bản lưu mới hơn trên máy Admin khi bấm F5 ngay sau khi lưu
+        const localIsNewer = Boolean(localTsMs > 0 && (localTsMs > remoteTsMs) && localCount > 0);
+        if (localIsNewer) {
+          this.applyAllStyles();
+          this.applyAllTexts();
+          if (this.isAdmin()) {
+            this.persistStylesToServerAndGitHub('Auto-retry sync newer local visual styles', localTsMs);
+          }
+          return;
+        }
+
+        if (remoteCount > 0 || !localTsMs || (remoteTsMs >= localTsMs)) {
+          this.stylesStore = remoteStyles;
+          this.textStore = remoteTexts;
+          saveStoredStyles(this.stylesStore);
+          saveStoredTexts(this.textStore);
+          if (remoteTsMs > 0) setStoredUpdatedAt(remoteTsMs);
+          this.applyAllStyles();
+          this.applyAllTexts();
+        }
       }
     },
 
     // Lưu & đồng bộ lên Local Server + GitHub Cloud (CHỈ Admin)
-    persistStylesToServerAndGitHub: async function(reason = 'Admin updated visual styles') {
+    persistStylesToServerAndGitHub: async function(reason = 'Admin updated visual styles', explicitTsMs = 0) {
       if (!this.isAdmin()) return false;
-      const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      const nowMs = Number(explicitTsMs) || Date.now();
+      const nowStr = new Date(nowMs).toISOString().replace('T', ' ').slice(0, 19);
       const payload = {
         styles: this.stylesStore || {},
         texts: this.textStore || {},
         updatedAt: nowStr,
+        updatedAtMs: nowMs,
         updatedBy: 'Admin'
       };
       let savedAny = false;
@@ -179,6 +220,10 @@
     },
 
     getCurrentTabKey: function() {
+      const activeSection = document.querySelector('.tab-content.active');
+      if (activeSection && activeSection.id && activeSection.id.startsWith('tab-')) {
+        return activeSection.id.replace(/^tab-/, '');
+      }
       try {
         const hash = (window.location.hash || '').replace('#', '');
         if (hash) return hash;
@@ -1100,8 +1145,10 @@
         this.stylesStore[tabKey] = {};
       }
 
+      const nowTs = Date.now();
       this.stylesStore[tabKey][selector] = styleObj;
       saveStoredStyles(this.stylesStore);
+      setStoredUpdatedAt(nowTs);
       this.applyAllStyles();
 
       // Lưu nội dung tiêu đề / chữ mới nếu có nhập và thay đổi so với gốc
@@ -1115,15 +1162,19 @@
         this.applyAllTexts();
       }
 
+      const saveBtn = document.querySelector('#elementStyleInspectorPopover .btn-popover-save');
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '⏳ Đang lưu...'; }
+      const synced = await this.persistStylesToServerAndGitHub(`Admin saved UI style [${tabKey}]`, nowTs);
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '💾 Lưu Kiểu Dáng'; }
+
       this.hidePopover();
-      const synced = await this.persistStylesToServerAndGitHub(`Admin saved UI style [${tabKey}]`);
 
       if (typeof window.showToast === 'function') {
         window.showToast(
           'success',
           synced
-            ? `💾 Đã lưu & đồng bộ giao diện (${scope}) cho toàn bộ User (Local + GitHub)!`
-            : `💾 Đã lưu kiểu dáng (${scope}) trên thiết bị hiện tại!`
+            ? `💾 Đã lưu bền vững & đồng bộ giao diện (${scope}) cho toàn bộ User (Local + GitHub)!`
+            : `💾 Đã lưu bền vững kiểu dáng (${scope}) trên thiết bị hiện tại!`
         );
       }
     },
@@ -1135,6 +1186,7 @@
       const tabKey = this.getCurrentTabKey();
       const scope = document.getElementById('stylerScopeSelect')?.value || 'element';
       const selector = this.buildSelectorForElement(this.selectedElement, scope);
+      const nowTs = Date.now();
 
       if (this.stylesStore[tabKey] && this.stylesStore[tabKey][selector]) {
         delete this.stylesStore[tabKey][selector];
@@ -1146,6 +1198,7 @@
         delete this.textStore[tabKey][selector];
         saveStoredTexts(this.textStore);
       }
+      setStoredUpdatedAt(nowTs);
 
       // Khôi phục text gốc nếu có
       const el = this.selectedElement;
@@ -1169,7 +1222,7 @@
 
       this.applyAllStyles();
       this.hidePopover();
-      await this.persistStylesToServerAndGitHub(`Admin reset UI style [${tabKey}]`);
+      await this.persistStylesToServerAndGitHub(`Admin reset UI style [${tabKey}]`, nowTs);
 
       if (typeof window.showToast === 'function') {
         window.showToast('info', '🔄 Đã khôi phục kiểu dáng gốc & đồng bộ cho toàn bộ User!');
@@ -1257,7 +1310,22 @@
         Object.keys(tabRules).forEach(sel => {
           const s = tabRules[sel];
           try {
-            document.querySelectorAll(sel).forEach(el => el.setAttribute('data-ves-custom', '1'));
+            document.querySelectorAll(sel).forEach(el => {
+              el.setAttribute('data-ves-custom', '1');
+              if (s.fontFamily) el.style.setProperty('font-family', s.fontFamily, 'important');
+              if (s.fontSize) el.style.setProperty('font-size', s.fontSize, 'important');
+              if (s.fontWeight) el.style.setProperty('font-weight', s.fontWeight, 'important');
+              if (s.fontStyle) el.style.setProperty('font-style', s.fontStyle, 'important');
+              if (s.textDecoration) el.style.setProperty('text-decoration', s.textDecoration, 'important');
+              if (s.textAlign) el.style.setProperty('text-align', s.textAlign, 'important');
+              if (s.color) el.style.setProperty('color', s.color, 'important');
+              if (s.backgroundColor) {
+                el.style.setProperty('background', s.backgroundColor, 'important');
+                el.style.setProperty('background-color', s.backgroundColor, 'important');
+              }
+              if (s.borderRadius) el.style.setProperty('border-radius', s.borderRadius, 'important');
+              if (s.border) el.style.setProperty('border', s.border, 'important');
+            });
           } catch (e) {}
           const scopedSel = sel.trim().startsWith('html') ? sel : `html[data-theme="light"] ${sel}`;
           css += `${scopedSel} {\n`;
