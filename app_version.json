@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.1015",
-  "updatedAt": "2026-12-24 10:15:00",
-  "note": "Tiêu chuẩn hóa 6 cấp phân quyền (1.Viewer mặc định -> 2.Finisher -> 3.Feeder -> 4.Leader -> 5.Group LD -> 6.Support), tự động gán quyền theo Chức vụ trên form đăng ký, tự động chuyển đổi toàn bộ 41 tài khoản hiện có, và làm mới tab Hướng Dẫn Sử Dụng chi tiết từng bước cho Finisher / Feeder / Leader / Group LD / Support / Viewer."
+  "version": "2026.12.24.1040",
+  "updatedAt": "2026-12-24 10:40:00",
+  "note": "Bổ sung chức năng Admin/Support chỉnh sửa thông tin (Họ tên, Mã NV, Chức vụ, Team/Xưởng, Mật khẩu, đồng bộ quyền theo Chức vụ) cho các tài khoản đã phê duyệt và tự động đồng bộ Local <-> GitHub."
 }

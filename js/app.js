@@ -10474,6 +10474,7 @@ window.handleFetchUsersList = async function() {
       return;
     }
 
+    window._cachedAdminUsersList = users;
     const isStrictAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' ? window.UserAuth.isAdmin() : false;
     const multiRoleOpts = [
       { key: 'support', label: '🛡️ Support', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.55)' },
@@ -10593,8 +10594,11 @@ window.handleFetchUsersList = async function() {
               </button>
             </div>
           </td>
-          <td style="text-align: center;">
+          <td style="text-align: center; white-space: nowrap;">
             ${!isSystemAdmin ? `
+              <button type="button" class="btn btn-secondary" onclick="window.openAdminEditApprovedUserModal('${encodedUname}')" style="font-size: 0.725rem; padding: 0.25rem 0.55rem; color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); margin-right: 0.25rem;" title="Admin chỉnh sửa thông tin tài khoản này">
+                ✏️ Sửa
+              </button>
               <button type="button" class="btn btn-secondary" onclick="handleDeleteUser('${u.username}')" style="font-size: 0.725rem; padding: 0.25rem 0.55rem; color: #ef4444; border-color: rgba(239, 68, 68, 0.3);" title="Xóa tài khoản này">
                 🗑️ Xóa
               </button>
@@ -10637,6 +10641,154 @@ window.toggleUserPasswordDisplay = function(idx, rawPass) {
     textEl.innerText = rawPass;
     textEl.setAttribute('data-shown', '1');
     eyeEl.innerText = '🙈';
+  }
+};
+
+window.openAdminEditApprovedUserModal = function(encodedUname) {
+  if (!window.UserAuth || !window.UserAuth.canManageUsers()) {
+    alert('⛔ Chỉ Admin hoặc Support mới có quyền chỉnh sửa thông tin tài khoản!');
+    return;
+  }
+  const uname = decodeURIComponent(encodedUname || '').trim();
+  const list = Array.isArray(window._cachedAdminUsersList) ? window._cachedAdminUsersList : [];
+  let target = list.find(u => u && String(u.username || '').trim().toLowerCase() === uname.toLowerCase());
+  if (!target) {
+    try {
+      const localList = JSON.parse(localStorage.getItem('AJAX_SYSTEM_USERS') || '[]');
+      target = localList.find(u => u && String(u.username || '').trim().toLowerCase() === uname.toLowerCase());
+    } catch (e) {}
+  }
+  if (!target) {
+    alert(`Không tìm thấy dữ liệu tài khoản "${uname}". Vui lòng bấm làm mới danh sách!`);
+    return;
+  }
+  const modal = document.getElementById('adminEditApprovedUserModal');
+  if (!modal) return;
+  document.getElementById('editUsrOriginalUsername').value = target.username || uname;
+  document.getElementById('editUsrUsername').value = target.username || uname;
+  document.getElementById('editUsrFullName').value = target.fullName || target.username || '';
+  document.getElementById('editUsrEmployeeId').value = target.employeeId || '';
+  document.getElementById('editUsrTeam').value = target.team || '';
+  document.getElementById('editUsrPassword').value = '';
+  document.getElementById('editUsrNote').value = target.note || '';
+  const syncCb = document.getElementById('editUsrSyncRoleByPos');
+  if (syncCb) syncCb.checked = false;
+
+  const posSelect = document.getElementById('editUsrPosition');
+  if (posSelect) {
+    const curRole = window.getPrimaryRoleFromList(target.roles, target.role || 'viewer');
+    const roleToPos = { support: 'Support', gld: 'Group LD', ld: 'Leader', feeder: 'Feeder', finisher: 'Finisher', viewer: 'Viewer' };
+    const rawPos = String(target.position || '').trim();
+    const matchedOpt = Array.from(posSelect.options).find(o => o.value.toLowerCase() === rawPos.toLowerCase());
+    posSelect.value = matchedOpt ? matchedOpt.value : (roleToPos[curRole] || 'Viewer');
+  }
+  modal.style.display = 'flex';
+};
+
+window.closeAdminEditApprovedUserModal = function() {
+  const modal = document.getElementById('adminEditApprovedUserModal');
+  if (modal) modal.style.display = 'none';
+};
+
+window.handleSubmitAdminEditApprovedUser = async function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (!window.UserAuth || !window.UserAuth.canManageUsers()) return;
+
+  const username = (document.getElementById('editUsrOriginalUsername')?.value || '').trim();
+  const fullName = (document.getElementById('editUsrFullName')?.value || '').trim();
+  const employeeId = (document.getElementById('editUsrEmployeeId')?.value || '').trim();
+  const team = (document.getElementById('editUsrTeam')?.value || '').trim();
+  const position = (document.getElementById('editUsrPosition')?.value || '').trim();
+  const newPassword = (document.getElementById('editUsrPassword')?.value || '').trim();
+  const note = (document.getElementById('editUsrNote')?.value || '').trim();
+  const syncRoleByPos = Boolean(document.getElementById('editUsrSyncRoleByPos')?.checked);
+
+  if (!username || !fullName) {
+    alert('Vui lòng nhập đầy đủ Họ & Tên nhân viên!');
+    return;
+  }
+
+  const btn = document.getElementById('btnSaveAdminEditUser');
+  if (btn) { btn.disabled = true; btn.innerText = '⏳ Đang lưu...'; }
+
+  const updatePayload = {
+    username,
+    fullName,
+    employeeId,
+    position,
+    team,
+    note,
+    description: `${position} - ${team}`.replace(/^\s*-\s*|\s*-\s*$/g, '')
+  };
+  if (newPassword) updatePayload.password = newPassword;
+
+  if (syncRoleByPos) {
+    if (position === 'Viewer') {
+      updatePayload.roles = ['viewer'];
+      updatePayload.role = 'viewer';
+    } else if (window.POSITION_ROLE_STANDARDS && window.POSITION_ROLE_STANDARDS[position]) {
+      updatePayload.roles = window.POSITION_ROLE_STANDARDS[position].roles.slice();
+      updatePayload.role = window.POSITION_ROLE_STANDARDS[position].primaryRole;
+    }
+  }
+
+  const nowIso = new Date().toISOString();
+  const applyToArray = (arr) => {
+    if (!Array.isArray(arr)) return;
+    const hit = arr.find(u => u && String(u.username || '').trim().toLowerCase() === username.toLowerCase());
+    if (hit) {
+      hit.fullName = fullName;
+      hit.employeeId = employeeId;
+      hit.position = position;
+      hit.team = team;
+      hit.note = note;
+      hit.description = updatePayload.description;
+      if (newPassword) hit.password = newPassword;
+      if (updatePayload.roles) {
+        hit.roles = updatePayload.roles;
+        hit.role = updatePayload.role;
+      }
+      hit.updatedAt = nowIso;
+    }
+  };
+
+  try {
+    const localList = JSON.parse(localStorage.getItem('AJAX_SYSTEM_USERS') || '[]');
+    applyToArray(localList);
+    localStorage.setItem('AJAX_SYSTEM_USERS', JSON.stringify(localList));
+  } catch (err) {}
+  applyToArray(window._cachedAdminUsersList);
+
+  try {
+    await fetch('/api/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'update', user: updatePayload })
+    });
+  } catch (err) {}
+
+  if (typeof window.githubUpdateJsonFileWithRetry === 'function') {
+    try {
+      await window.githubUpdateJsonFileWithRetry(
+        'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json',
+        `Admin updated user info: ${username}`,
+        (usersList) => {
+          applyToArray(usersList);
+          return usersList;
+        }
+      );
+    } catch (err) {
+      console.warn('GitHub sync edit user warning:', err);
+    }
+  }
+
+  if (btn) { btn.disabled = false; btn.innerText = '💾 Lưu Thay Đổi & Đồng Bộ'; }
+  window.closeAdminEditApprovedUserModal();
+  if (window.showToast) {
+    window.showToast('success', `✅ Đã cập nhật thông tin tài khoản "${fullName}" (${username})!`);
+  }
+  if (typeof window.handleFetchUsersList === 'function') {
+    window.handleFetchUsersList();
   }
 };
 

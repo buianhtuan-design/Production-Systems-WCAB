@@ -2800,8 +2800,8 @@
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261210_cap_fix_v1"></script>
   <script src="js/data.js?v=20261215_spec_kpi_v1"></script>
-  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.24.1015';</script>
-  <script src="js/app.js?v=20261224_roles_6tier_v3"></script>
+  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.24.1040';</script>
+  <script src="js/app.js?v=20261224_admin_edit_user_v4"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261204_ct_models_v1"></script>
@@ -2969,6 +2969,68 @@
           <button type="submit" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.45rem 1.25rem; font-weight: 800; background: #d97706; color: #fff; border: none; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);">
             💾 Lưu &amp; Xác Nhận Thông Tin Hồ Sơ
           </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN / SUPPORT CHỈNH SỬA THÔNG TIN USER ĐÃ PHÊ DUYỆT -->
+  <div id="adminEditApprovedUserModal" class="modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000012; align-items: center; justify-content: center; padding: 1rem;">
+    <div class="modal-card" style="background: #1e293b; border: 1.5px solid #38bdf8; border-radius: 12px; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 1.25rem 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.65); color: #f1f5f9;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.6rem;">
+        <div style="font-size: 1rem; font-weight: 800; color: #38bdf8; display: flex; align-items: center; gap: 0.45rem;">
+          <span>✏️</span> Chỉnh Sửa Thông Tin Tài Khoản Đã Phê Duyệt
+        </div>
+        <button type="button" onclick="window.closeAdminEditApprovedUserModal()" style="background: none; border: none; font-size: 1.25rem; color: #94a3b8; cursor: pointer;">✕</button>
+      </div>
+      <form id="formAdminEditApprovedUser" onsubmit="window.handleSubmitAdminEditApprovedUser(event)">
+        <input id="editUsrOriginalUsername" type="hidden">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem; display: block;">Tên Đăng Nhập (Username)</label>
+            <input id="editUsrUsername" type="text" readonly style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0b1224; color: #38bdf8; font-family: monospace; font-weight: 800; border: 1px solid rgba(56,189,248,0.35); border-radius: 6px; cursor: not-allowed;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: block;">Họ &amp; Tên Nhân Viên *</label>
+            <input id="editUsrFullName" type="text" required placeholder="Nhập họ tên..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Mã Nhân Viên (Mã NV)</label>
+            <input id="editUsrEmployeeId" type="text" placeholder="VD: 00015738..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #38bdf8; font-family: monospace; border: 1px solid rgba(56,189,248,0.4); border-radius: 6px;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #fbbf24; margin-bottom: 0.25rem; display: block;">Team / Xưởng / Bộ Phận</label>
+            <input id="editUsrTeam" type="text" placeholder="VD: Assembly WCB, Hardtest..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); border-radius: 6px;">
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #34d399; margin-bottom: 0.25rem; display: block;">Chức Vụ (Chuẩn 6 cấp)</label>
+            <select id="editUsrPosition" style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(52,211,153,0.45); border-radius: 6px; cursor: pointer;">
+              <option value="Viewer">👁️ Viewer (Cấp 1)</option>
+              <option value="Finisher">🔧 Finisher (Cấp 2)</option>
+              <option value="Feeder">📦 Feeder (Cấp 3)</option>
+              <option value="Leader">🎖️ Leader (Cấp 4)</option>
+              <option value="Group LD">⭐ Group LD (Cấp 5)</option>
+              <option value="Support">🛡️ Support (Cấp 6)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: block;">Đổi Mật Khẩu (để trống nếu giữ nguyên)</label>
+            <input id="editUsrPassword" type="text" placeholder="Nhập mật khẩu mới nếu cần đổi..." style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #f8fafc; font-family: monospace; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;">
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem; padding: 0.5rem 0.7rem; border-radius: 7px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);">
+          <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; font-weight: 700; color: #6ee7b7; cursor: pointer; margin: 0;">
+            <input id="editUsrSyncRoleByPos" type="checkbox" style="width: 15px; height: 15px; accent-color: #10b981; cursor: pointer;">
+            <span>Tự động cập nhật lại Quyền truy cập theo Chức Vụ mới chọn</span>
+          </label>
+        </div>
+        <div class="form-group" style="margin-top: 0.75rem;">
+          <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.25rem; display: block;">Ghi Chú</label>
+          <input id="editUsrNote" type="text" placeholder="Ghi chú phân công chuyền / xưởng..." style="width: 100%; box-sizing: border-box; font-size: 0.8rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.18); border-radius: 6px;">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.85rem;">
+          <button type="button" class="btn btn-secondary" onclick="window.closeAdminEditApprovedUserModal()" style="font-size: 0.8rem; padding: 0.45rem 0.95rem; border-radius: 6px; cursor: pointer;">Hủy</button>
+          <button type="submit" id="btnSaveAdminEditUser" class="btn btn-primary" style="font-size: 0.84rem; padding: 0.45rem 1.25rem; font-weight: 800; background: #0284c7; color: #fff; border: none; border-radius: 6px; cursor: pointer;">💾 Lưu Thay Đổi &amp; Đồng Bộ</button>
         </div>
       </form>
     </div>
