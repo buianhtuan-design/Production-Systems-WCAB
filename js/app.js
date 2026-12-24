@@ -181,6 +181,49 @@ window.handleSubmitProfileUpdate = async function(e) {
   }
 };
 
+window.POSITION_ROLE_STANDARDS = {
+  'Finisher': {
+    primaryRole: 'finisher',
+    roles: ['finisher', 'viewer'],
+    label: '🔧 Finisher — Sửa chữa sản phẩm QR + Viewer (Mặc định)'
+  },
+  'Feeder': {
+    primaryRole: 'feeder',
+    roles: ['feeder', 'viewer'],
+    label: '📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer'
+  },
+  'Leader': {
+    primaryRole: 'ld',
+    roles: ['ld', 'feeder', 'finisher', 'viewer'],
+    label: '🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)'
+  },
+  'Group LD': {
+    primaryRole: 'gld',
+    roles: ['gld', 'ld', 'feeder', 'finisher', 'viewer'],
+    label: '⭐ Group LD — Quyền 1-2-3-4 + Lập Kế Hoạch Sản Xuất & XN IO / KT NVL lẻ'
+  },
+  'Support': {
+    primaryRole: 'support',
+    roles: ['support'],
+    label: '🛡️ Support — Full toàn quyền vận hành như Admin (không sửa code / tính năng)'
+  }
+};
+
+window.handleReqPositionAutoRole = function(posVal) {
+  const std = window.POSITION_ROLE_STANDARDS[String(posVal || '').trim()];
+  const roleInput = document.getElementById('reqRequestedRole');
+  if (!roleInput) return;
+  if (std) {
+    roleInput.value = std.label;
+    roleInput.style.borderColor = 'rgba(16, 185, 129, 0.75)';
+    roleInput.style.color = '#34d399';
+  } else {
+    roleInput.value = '';
+    roleInput.style.borderColor = 'rgba(245, 158, 11, 0.55)';
+    roleInput.style.color = '#fbbf24';
+  }
+};
+
 window.handleSubmitAccessRequest = async function(e) {
   if (e && e.preventDefault) e.preventDefault();
 
@@ -190,11 +233,12 @@ window.handleSubmitAccessRequest = async function(e) {
   const team = (document.getElementById('reqTeam')?.value || '').trim();
   const username = (document.getElementById('reqUsername')?.value || '').trim();
   const password = (document.getElementById('reqPassword')?.value || '').trim();
-  const requestedRole = (document.getElementById('reqRequestedRole')?.value || 'KTV Sửa Chữa (Nhập lỗi QR)').trim();
+  const stdRole = window.POSITION_ROLE_STANDARDS[position] || null;
+  const requestedRole = stdRole ? stdRole.label : (document.getElementById('reqRequestedRole')?.value || '').trim();
   const note = (document.getElementById('reqNote')?.value || '').trim();
 
-  if (!fullName || !employeeId || !username || !password) {
-    alert('Vui lòng điền đầy đủ các trường bắt buộc (*)!');
+  if (!fullName || !employeeId || !position || !stdRole || !username || !password) {
+    alert('Vui lòng điền đầy đủ thông tin và chọn đúng Chức Vụ (*) để hệ thống tự động gán quyền!');
     return;
   }
 
@@ -441,7 +485,7 @@ window.syncRequestToGitHubCloud = async function(reqObj) {
   return !!res.ok;
 };
 
-window.VALID_USER_ROLE_KEYS = ['admin', 'support', 'gld', 'ld', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer'];
+window.VALID_USER_ROLE_KEYS = ['admin', 'support', 'gld', 'ld', 'feeder', 'finisher', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer'];
 
 window.normalizeUserRolesList = function(rolesInput, fallbackRole = 'viewer') {
   let raw = [];
@@ -452,17 +496,24 @@ window.normalizeUserRolesList = function(rolesInput, fallbackRole = 'viewer') {
   } else if (fallbackRole) {
     raw = [String(fallbackRole).trim()];
   }
+  const mapCanonical = (key) => {
+    const k = String(key || '').trim().toLowerCase();
+    if (k === 'ktv') return 'finisher';
+    if (k === 'io_receiver') return 'feeder';
+    if (k === 'editor') return 'gld';
+    return k;
+  };
   const seen = new Set();
   const out = [];
   raw.forEach(item => {
-    const r = String(item || '').trim().toLowerCase();
+    const r = mapCanonical(item);
     if (r && window.VALID_USER_ROLE_KEYS.includes(r) && !seen.has(r)) {
       seen.add(r);
       out.push(r);
     }
   });
   if (out.length === 0) {
-    const fb = String(fallbackRole || 'viewer').trim().toLowerCase();
+    const fb = mapCanonical(fallbackRole || 'viewer');
     out.push(window.VALID_USER_ROLE_KEYS.includes(fb) ? fb : 'viewer');
   }
   return out;
@@ -470,7 +521,7 @@ window.normalizeUserRolesList = function(rolesInput, fallbackRole = 'viewer') {
 
 window.getPrimaryRoleFromList = function(rolesInput, fallbackRole = 'viewer') {
   const roles = window.normalizeUserRolesList(rolesInput, fallbackRole);
-  const priority = ['admin', 'support', 'gld', 'ld', 'planner', 'ktv', 'io_receiver', 'editor', 'viewer'];
+  const priority = ['admin', 'support', 'gld', 'ld', 'planner', 'feeder', 'finisher', 'ktv', 'io_receiver', 'editor', 'viewer'];
   for (let i = 0; i < priority.length; i++) {
     if (roles.includes(priority[i])) return priority[i];
   }
@@ -481,10 +532,16 @@ window.formatMultiRolesSummary = function(rolesInput, fallbackRole = 'viewer') {
   const roles = window.normalizeUserRolesList(rolesInput, fallbackRole);
   const labels = {
     admin: '👑 Admin',
+    support: '🛡️ Support',
+    gld: '⭐ Group LD',
+    ld: '🎖️ Leader',
+    feeder: '📦 Feeder',
+    finisher: '🔧 Finisher',
     planner: '📋 Lập KH',
-    ktv: '🔧 KTV',
-    editor: '✍️ Nhập data',
-    viewer: '👁️ Chỉ xem'
+    ktv: '🔧 Finisher',
+    io_receiver: '📦 Feeder',
+    editor: '⭐ Group LD',
+    viewer: '👁️ Viewer'
   };
   return roles.map(r => labels[r] || r.toUpperCase()).join(' + ');
 };
@@ -902,14 +959,15 @@ window.handleFetchAccessRequests = async function() {
   let html = '';
   const isStrictAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' ? window.UserAuth.isAdmin() : false;
   pendingList.forEach((r, idx) => {
+    const posStr = (r.position || '').toLowerCase();
     const reqRoleStr = (r.requestedRole || '').toLowerCase();
-    const isSupport = reqRoleStr.includes('support');
-    const isGld = reqRoleStr.includes('gld') || reqRoleStr.includes('group leader');
-    const isLd = !isGld && (reqRoleStr.includes('ld (leader)') || reqRoleStr.startsWith('ld') || reqRoleStr.includes('leader'));
-    const isIoRecv = !isGld && !isLd && (reqRoleStr.includes('internal order') || reqRoleStr.includes('nhận io'));
-    const isKtv = !isGld && !isLd && !isSupport && (reqRoleStr.includes('ktv') || reqRoleStr.includes('kỹ thuật') || reqRoleStr.includes('sửa'));
-    const isPlan = !isGld && !isSupport && (reqRoleStr.includes('kế hoạch') || reqRoleStr.includes('plan') || reqRoleStr.includes('lập'));
-    const hasSpecific = isSupport || isGld || isLd || isIoRecv || isKtv || isPlan;
+    const combined = `${posStr} ${reqRoleStr}`;
+    const isSupport = combined.includes('support');
+    const isGld = !isSupport && (combined.includes('group ld') || combined.includes('group leader') || combined.includes('gld') || combined.includes('gr leader') || combined.includes('lập kế hoạch'));
+    const isLd = !isSupport && !isGld && (combined.includes('leader') || posStr === 'ld' || posStr === 'll' || posStr === 'lld');
+    const isFeeder = !isSupport && !isGld && !isLd && (combined.includes('feeder') || combined.includes('internal order') || combined.includes('nhận io') || combined.includes('nvl lẻ'));
+    const isFinisher = !isSupport && !isGld && !isLd && !isFeeder && (combined.includes('finisher') || combined.includes('ktv') || combined.includes('kỹ thuật') || combined.includes('sửa'));
+    const isViewer = !isSupport;
     const safeId = String(r.id || '').replace(/'/g, "\\'");
 
     html += `
@@ -924,7 +982,7 @@ window.handleFetchAccessRequests = async function() {
           <div style="font-weight: 800; color: #f8fafc;">${r.fullName || '--'}</div>
           ${r.note ? `<div style="font-size: 0.7rem; color: #94a3b8; font-style: italic;">"${r.note}"</div>` : ''}
         </td>
-        <td style="color: #cbd5e1;">${r.position || '--'}</td>
+        <td style="color: #cbd5e1; font-weight: 700;">${r.position || '--'}</td>
         <td>
           <span style="display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35);">
             ${r.team || '--'}
@@ -935,39 +993,35 @@ window.handleFetchAccessRequests = async function() {
         </td>
         <td>
           <span style="font-size: 0.725rem; font-weight: 700; color: #c084fc; background: rgba(192, 132, 252, 0.15); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(192, 132, 252, 0.35);">
-            ${r.requestedRole || 'KTV'}
+            ${r.requestedRole || 'Finisher'}
           </span>
         </td>
         <td style="font-size: 0.72rem; color: #94a3b8;">${r.createdAt || '--'}</td>
         <td>
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(98px, 1fr)); gap: 0.22rem;">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(102px, 1fr)); gap: 0.22rem;">
             <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #fbbf24; cursor: pointer; margin: 0;">
               <input type="checkbox" name="assignReqRoles_${r.id}" value="support" ${isSupport ? 'checked' : ''} style="accent-color: #f59e0b; cursor: pointer;">
               <span>🛡️ Support</span>
             </label>
             <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #c084fc; cursor: pointer; margin: 0;">
               <input type="checkbox" name="assignReqRoles_${r.id}" value="gld" ${isGld ? 'checked' : ''} style="accent-color: #a855f7; cursor: pointer;">
-              <span>⭐ GLD</span>
+              <span>⭐ Group LD</span>
             </label>
             <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #2dd4bf; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="ld" ${isLd ? 'checked' : ''} style="accent-color: #14b8a6; cursor: pointer;">
-              <span>🎖️ LD</span>
-            </label>
-            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #34d399; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="ktv" ${isKtv ? 'checked' : ''} style="accent-color: #10b981; cursor: pointer;">
-              <span>🔧 KTV</span>
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="ld" ${(isLd || isGld) ? 'checked' : ''} style="accent-color: #14b8a6; cursor: pointer;">
+              <span>🎖️ Leader</span>
             </label>
             <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #60a5fa; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="io_receiver" ${isIoRecv ? 'checked' : ''} style="accent-color: #3b82f6; cursor: pointer;">
-              <span>📦 Nhận IO</span>
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="feeder" ${(isFeeder || isLd || isGld) ? 'checked' : ''} style="accent-color: #3b82f6; cursor: pointer;">
+              <span>📦 Feeder</span>
             </label>
-            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #38bdf8; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="planner" ${isPlan ? 'checked' : ''} style="accent-color: #38bdf8; cursor: pointer;">
-              <span>📋 Lập KH</span>
+            <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #34d399; cursor: pointer; margin: 0;">
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="finisher" ${(isFinisher || isLd || isGld) ? 'checked' : ''} style="accent-color: #10b981; cursor: pointer;">
+              <span>🔧 Finisher</span>
             </label>
             <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #94a3b8; cursor: pointer; margin: 0;">
-              <input type="checkbox" name="assignReqRoles_${r.id}" value="viewer" ${!hasSpecific ? 'checked' : ''} style="accent-color: #94a3b8; cursor: pointer;">
-              <span>👁️ Chỉ xem</span>
+              <input type="checkbox" name="assignReqRoles_${r.id}" value="viewer" ${isViewer ? 'checked' : ''} style="accent-color: #94a3b8; cursor: pointer;">
+              <span>👁️ Viewer</span>
             </label>
             ${isStrictAdmin ? `
             <label style="display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.71rem; font-weight: 700; color: #f87171; cursor: pointer; margin: 0;">
@@ -1313,12 +1367,12 @@ window.USER_ROLES = {
     canManageUsers: false,
     canEditKtv: true,
     canEditCodeFeatures: false,
-    desc: 'Group Leader: Lập KH / Xem / KTV / Nhận Internal Order / Xác nhận IO / Xác nhận lịch sử sửa chữa sản phẩm lỗi.'
+    desc: 'Group LD (Cấp 5): Bao gồm quyền 1-2-3-4 (Viewer + Finisher + Feeder + Leader) + Lập Kế Hoạch Sản Xuất & Xác nhận IO / Kiểm tra NVL lẻ.'
   },
   LD: {
     id: 'ld',
-    name: 'Leader (LD)',
-    shortName: 'LD',
+    name: 'Leader (Cấp 4)',
+    shortName: 'Leader',
     roleTag: 'Leader',
     icon: '🎖️',
     passwords: [],
@@ -1329,13 +1383,13 @@ window.USER_ROLES = {
     canManageUsers: false,
     canEditKtv: true,
     canEditCodeFeatures: false,
-    desc: 'Leader: Xem / KTV / Nhận Internal Order / Xác nhận lịch sử sửa chữa sản phẩm lỗi.'
+    desc: 'Leader (Cấp 4): Bao gồm quyền 1-2-3 (Viewer + Finisher + Feeder) + Xác nhận lịch sử sửa chữa sản phẩm lỗi (2h).'
   },
-  IO_RECEIVER: {
-    id: 'io_receiver',
-    name: 'Nhận Internal Order',
-    shortName: 'Nhận IO',
-    roleTag: 'Nhận IO',
+  FEEDER: {
+    id: 'feeder',
+    name: 'Feeder (Cấp 3)',
+    shortName: 'Feeder',
+    roleTag: 'Feeder',
     icon: '📦',
     passwords: [],
     canEdit: false,
@@ -1345,12 +1399,28 @@ window.USER_ROLES = {
     canManageUsers: false,
     canEditKtv: false,
     canEditCodeFeatures: false,
-    desc: 'Nhận nguyên vật liệu theo Internal Order (quét tem nhãn, xác nhận mã 1C / RECID / số lượng).'
+    desc: 'Feeder (Cấp 3): Nhận Internal Order (IO) & Quản lý Nguyên Vật Liệu Lẻ / Cụm unit + Viewer.'
+  },
+  IO_RECEIVER: {
+    id: 'feeder',
+    name: 'Feeder (Cấp 3)',
+    shortName: 'Feeder',
+    roleTag: 'Feeder',
+    icon: '📦',
+    passwords: [],
+    canEdit: false,
+    canPlan: false,
+    canReset: false,
+    canSync: false,
+    canManageUsers: false,
+    canEditKtv: false,
+    canEditCodeFeatures: false,
+    desc: 'Feeder (Cấp 3): Nhận Internal Order (IO) & Quản lý Nguyên Vật Liệu Lẻ / Cụm unit + Viewer.'
   },
   PLANNER: {
     id: 'planner',
-    name: 'Lập Kế Hoạch Sản Xuất (Planner)',
-    shortName: 'Lập KH',
+    name: 'Lập Kế Hoạch Sản Xuất (Group LD)',
+    shortName: 'Group LD',
     roleTag: 'Lập KH',
     icon: '📋',
     passwords: [],
@@ -1359,14 +1429,14 @@ window.USER_ROLES = {
     canReset: false,
     canSync: true,
     canManageUsers: false,
-    canEditKtv: false,
-    desc: 'Được nhập dữ liệu kế hoạch, điều chỉnh Line Ca Ngày / Ca Đêm, chọn Line Support (1, 2, 3), chạy Simulator, OT, xem WIP & KPI.'
+    canEditKtv: true,
+    desc: 'Được lập kế hoạch sản xuất, điều chỉnh Line Ca Ngày / Ca Đêm, chọn Line Support (1, 2, 3), chạy Simulator, OT, xem WIP & KPI.'
   },
-  KTV: {
-    id: 'ktv',
-    name: 'Kỹ Thuật Viên Sửa Chữa (KTV)',
-    shortName: 'KTV',
-    roleTag: 'Sửa chữa QR',
+  FINISHER: {
+    id: 'finisher',
+    name: 'Finisher (Cấp 2)',
+    shortName: 'Finisher',
+    roleTag: 'Finisher',
     icon: '🔧',
     passwords: [],
     canEdit: false,
@@ -1375,13 +1445,28 @@ window.USER_ROLES = {
     canSync: false,
     canManageUsers: false,
     canEditKtv: true,
-    desc: 'Chuyên trách xử lý sản phẩm lỗi: Quét QR, nhập mã sản phẩm, tiếp nhận sửa chữa, cập nhật nguyên nhân & cách xử lý, chuyển trạng thái OK / Hủy.'
+    desc: 'Finisher (Cấp 2): Quét QR, nhập mã sản phẩm lỗi, tiếp nhận sửa chữa, cập nhật nguyên nhân & cách xử lý, chuyển trạng thái OK / Hủy + Viewer.'
+  },
+  KTV: {
+    id: 'finisher',
+    name: 'Finisher (Cấp 2)',
+    shortName: 'Finisher',
+    roleTag: 'Finisher',
+    icon: '🔧',
+    passwords: [],
+    canEdit: false,
+    canPlan: false,
+    canReset: false,
+    canSync: false,
+    canManageUsers: false,
+    canEditKtv: true,
+    desc: 'Finisher (Cấp 2): Quét QR, nhập mã sản phẩm lỗi, tiếp nhận sửa chữa, cập nhật nguyên nhân & cách xử lý, chuyển trạng thái OK / Hủy + Viewer.'
   },
   VIEWER: {
     id: 'viewer',
-    name: 'Chỉ Xem / Tra Cứu (Viewer)',
-    shortName: 'Chỉ Xem',
-    roleTag: 'Chỉ xem',
+    name: 'Viewer — Chỉ Xem (Cấp 1)',
+    shortName: 'Viewer',
+    roleTag: 'Viewer',
     icon: '👁️',
     passwords: [],
     canEdit: false,
@@ -1459,21 +1544,27 @@ window.UserAuth = {
       }
     } catch(e) {}
 
-    if (r === 'support' || r === 'gld' || r === 'ld' || r === 'io_receiver' || r === 'planner' || r === 'ktv' || r === 'admin' || r === 'editor') {
-      return [r === 'editor' ? 'planner' : r];
+    if (r === 'support' || r === 'gld' || r === 'ld' || r === 'feeder' || r === 'finisher' || r === 'io_receiver' || r === 'planner' || r === 'ktv' || r === 'admin' || r === 'editor') {
+      return window.normalizeUserRolesList([r], 'viewer');
     }
 
     return ['viewer'];
   },
 
   hasRole: function(roleKey) {
-    const key = String(roleKey || '').trim().toLowerCase();
-    if (!key) return false;
+    const rawKey = String(roleKey || '').trim().toLowerCase();
+    if (!rawKey) return false;
+    const key = rawKey === 'ktv' ? 'finisher' : (rawKey === 'io_receiver' ? 'feeder' : rawKey);
     const roles = this.getRoles();
     if (roles.includes('admin')) return true;
     if (roles.includes('support') && key !== 'admin') return true;
     if (roles.includes(key)) return true;
-    if ((key === 'planner' || key === 'ktv') && roles.includes('editor')) return true;
+    // Phân cấp kế thừa 6 cấp chuẩn: Group LD > Leader > Feeder/Finisher > Viewer
+    if (key === 'viewer') return true;
+    if (key === 'finisher' && (roles.includes('ld') || roles.includes('gld') || roles.includes('editor'))) return true;
+    if (key === 'feeder' && (roles.includes('ld') || roles.includes('gld'))) return true;
+    if (key === 'ld' && roles.includes('gld')) return true;
+    if (key === 'planner' && (roles.includes('gld') || roles.includes('editor'))) return true;
     return false;
   },
 
@@ -1511,7 +1602,7 @@ window.UserAuth = {
 
   canEditKtv: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('ktv') || roles.includes('editor');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('finisher') || roles.includes('ktv') || roles.includes('editor');
   },
 
   canConfirmRepair: function() {
@@ -1521,7 +1612,7 @@ window.UserAuth = {
 
   canReceiveIO: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('io_receiver');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('feeder') || roles.includes('io_receiver');
   },
 
   canConfirmIO: function() {
@@ -10386,12 +10477,11 @@ window.handleFetchUsersList = async function() {
     const isStrictAdmin = window.UserAuth && typeof window.UserAuth.isAdmin === 'function' ? window.UserAuth.isAdmin() : false;
     const multiRoleOpts = [
       { key: 'support', label: '🛡️ Support', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.55)' },
-      { key: 'gld', label: '⭐ GLD', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.16)', border: 'rgba(168, 85, 247, 0.55)' },
-      { key: 'ld', label: '🎖️ LD', color: '#2dd4bf', bg: 'rgba(20, 184, 166, 0.16)', border: 'rgba(20, 184, 166, 0.55)' },
-      { key: 'ktv', label: '🔧 KTV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
-      { key: 'io_receiver', label: '📦 Nhận IO', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)' },
-      { key: 'planner', label: '📋 Lập KH', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },
-      { key: 'viewer', label: '👁️ Chỉ xem', color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' }
+      { key: 'gld', label: '⭐ Group LD', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.16)', border: 'rgba(168, 85, 247, 0.55)' },
+      { key: 'ld', label: '🎖️ Leader', color: '#2dd4bf', bg: 'rgba(20, 184, 166, 0.16)', border: 'rgba(20, 184, 166, 0.55)' },
+      { key: 'feeder', label: '📦 Feeder', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)' },
+      { key: 'finisher', label: '🔧 Finisher', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
+      { key: 'viewer', label: '👁️ Viewer', color: '#cbd5e1', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.5)' }
     ];
     if (isStrictAdmin) {
       multiRoleOpts.push({ key: 'admin', label: '👑 Admin', color: '#f87171', bg: 'rgba(239, 68, 68, 0.16)', border: 'rgba(239, 68, 68, 0.55)' });
@@ -10404,7 +10494,7 @@ window.handleFetchUsersList = async function() {
       const role = window.getPrimaryRoleFromList(userRoles, 'viewer');
 
       let badgeClass = 'badge-role-viewer';
-      let roleLabel = '👁️ Chỉ xem';
+      let roleLabel = '👁️ Viewer';
       if (role === 'admin') {
         badgeClass = 'badge-role-admin';
         roleLabel = '👑 Admin';
@@ -10413,22 +10503,22 @@ window.handleFetchUsersList = async function() {
         roleLabel = '🛡️ Support';
       } else if (role === 'gld') {
         badgeClass = 'badge-role-planner';
-        roleLabel = '⭐ GLD';
+        roleLabel = '⭐ Group LD';
       } else if (role === 'ld') {
         badgeClass = 'badge-role-ktv';
-        roleLabel = '🎖️ LD';
-      } else if (role === 'io_receiver') {
+        roleLabel = '🎖️ Leader';
+      } else if (role === 'feeder' || role === 'io_receiver') {
         badgeClass = 'badge-role-planner';
-        roleLabel = '📦 Nhận IO';
+        roleLabel = '📦 Feeder';
       } else if (role === 'planner') {
         badgeClass = 'badge-role-planner';
         roleLabel = '📋 Lập KH';
-      } else if (role === 'ktv') {
+      } else if (role === 'finisher' || role === 'ktv') {
         badgeClass = 'badge-role-ktv';
-        roleLabel = '🔧 KTV';
+        roleLabel = '🔧 Finisher';
       } else if (role === 'editor') {
         badgeClass = 'badge-role-editor';
-        roleLabel = '✍️ Nhập data';
+        roleLabel = '⭐ Group LD';
       }
 
       const maskedPass = u.password ? '••••••••' : '(Trống)';
@@ -10752,6 +10842,8 @@ window.handleToggleUserMultiRole = function(encodedUsername, roleKey, isChecked,
       support: { color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.55)' },
       gld: { color: '#c084fc', bg: 'rgba(168, 85, 247, 0.16)', border: 'rgba(168, 85, 247, 0.55)' },
       ld: { color: '#2dd4bf', bg: 'rgba(20, 184, 166, 0.16)', border: 'rgba(20, 184, 166, 0.55)' },
+      feeder: { color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)' },
+      finisher: { color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
       ktv: { color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.55)' },
       io_receiver: { color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.55)' },
       planner: { color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.55)' },

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.23.1545",
-  "updatedAt": "2026-12-23 15:45:00",
-  "note": "Đồng bộ tự động 100% dữ liệu Local <-> GitHub (bao gồm cả Mục 6 IO, Mục 7 NVL lẻ, Ảnh thực tế, Lịch sử SP); khắc phục giao diện Smartphone thực tế (sửa lỗi lệch zoom 85% gây trống phải, sửa ngăn kéo Menu Tất cả Tab xếp dọc chuẩn App); đẩy thẳng khung Camera QR lên đầu khi bật; bổ sung OCR tự xoay ảnh trên Smartphone/GitHub Pages cho phiếu NVL lẻ & Cụm unit."
+  "version": "2026.12.24.1015",
+  "updatedAt": "2026-12-24 10:15:00",
+  "note": "Tiêu chuẩn hóa 6 cấp phân quyền (1.Viewer mặc định -> 2.Finisher -> 3.Feeder -> 4.Leader -> 5.Group LD -> 6.Support), tự động gán quyền theo Chức vụ trên form đăng ký, tự động chuyển đổi toàn bộ 41 tài khoản hiện có, và làm mới tab Hướng Dẫn Sử Dụng chi tiết từng bước cho Finisher / Feeder / Leader / Group LD / Support / Viewer."
 }

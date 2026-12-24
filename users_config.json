@@ -5,7 +5,10 @@
     "role": "admin",
     "password": "admin123",
     "createdAt": "2026-11-06T00:00:00.000Z",
-    "description": "Quản trị viên tối cao, toàn quyền hệ thống"
+    "description": "Quản trị viên tối cao, toàn quyền hệ thống",
+    "roles": [
+      "admin"
+    ]
   },
   {
     "username": "nguyen.xuan.duy",
@@ -13,15 +16,17 @@
     "employeeId": "NV-DUY",
     "position": "Nhân Viên",
     "team": "Sản Xuất",
-    "role": "planner",
+    "role": "gld",
     "password": "123",
     "status": "active",
     "createdAt": "2026-11-30T12:46:41.000Z",
     "description": "Nhân Viên - Sản Xuất",
     "updatedAt": "2026-12-02T08:33:40.813Z",
     "roles": [
-      "planner",
-      "ktv",
+      "gld",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ]
   },
@@ -31,11 +36,15 @@
     "employeeId": "NV-LINH",
     "position": "KTV Sửa Chữa",
     "team": "WCA",
-    "role": "ktv",
+    "role": "finisher",
     "password": "123",
     "status": "active",
     "description": "",
-    "createdAt": "2026-11-30T10:16:06.219Z"
+    "createdAt": "2026-11-30T10:16:06.219Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Nguyễn Thị Hiên",
@@ -43,13 +52,15 @@
     "employeeId": "11720",
     "position": "LD",
     "team": "Lắp ráp",
-    "role": "ktv",
+    "role": "ld",
     "password": "28111987",
     "status": "active",
     "createdAt": "2026-11-30T17:24:14.000Z",
     "description": "LD - Lắp ráp",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:42:43.570Z"
@@ -60,11 +71,15 @@
     "employeeId": "14942",
     "position": "Sửa chữa",
     "team": "Line 1B",
-    "role": "ktv",
+    "role": "finisher",
     "password": "hieu1234ok",
     "status": "active",
     "createdAt": "2026-11-30T17:24:18.000Z",
-    "description": "Sửa chữa - Line 1B"
+    "description": "Sửa chữa - Line 1B",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Uyen Nguyen",
@@ -72,15 +87,17 @@
     "employeeId": "18079",
     "position": "GR Leader",
     "team": "Workcell B",
-    "role": "planner",
+    "role": "gld",
     "password": "Giahuy2026#",
     "status": "active",
     "createdAt": "2026-11-30T17:24:20.000Z",
     "description": "GR Leader - Workcell B",
     "updatedAt": "2026-12-02T08:42:55.459Z",
     "roles": [
-      "planner",
-      "ktv",
+      "gld",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ]
   },
@@ -94,7 +111,10 @@
     "password": "que123",
     "status": "active",
     "createdAt": "2026-11-30T17:24:28.000Z",
-    "description": "WC - Fire"
+    "description": "WC - Fire",
+    "roles": [
+      "viewer"
+    ]
   },
   {
     "username": "pham.trong",
@@ -102,11 +122,15 @@
     "employeeId": "18034",
     "position": "Finisher",
     "team": "WC B",
-    "role": "ktv",
+    "role": "finisher",
     "password": "12345678",
     "status": "active",
     "description": "Finisher - WC B",
-    "createdAt": "2026-12-01T05:37:08.641Z"
+    "createdAt": "2026-12-01T05:37:08.641Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "trương.hoang.anh@ajax.systems",
@@ -114,13 +138,15 @@
     "employeeId": "11627",
     "position": "Line leader",
     "team": "Team Assembly",
-    "role": "ktv",
+    "role": "ld",
     "password": "Anh270498",
     "status": "active",
     "description": "Line leader - Team Assembly",
     "createdAt": "2026-12-01T06:55:15.634Z",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:33:26.244Z"
@@ -131,11 +157,15 @@
     "employeeId": "AJAX-15348",
     "position": "KTV sửa chữa",
     "team": "Team assembly",
-    "role": "ktv",
+    "role": "finisher",
     "password": "15348",
     "status": "active",
     "description": "KTV sửa chữa - Team assembly",
-    "createdAt": "2026-12-01T06:55:21.173Z"
+    "createdAt": "2026-12-01T06:55:21.173Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Anhhaiprodo1122",
@@ -143,11 +173,15 @@
     "employeeId": "16328",
     "position": "Finisher",
     "team": "Wc b",
-    "role": "ktv",
+    "role": "finisher",
     "password": "Anhhaiprodo.3344",
     "status": "active",
     "description": "Finisher - Wc b",
-    "createdAt": "2026-12-01T13:49:08.280Z"
+    "createdAt": "2026-12-01T13:49:08.280Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Nguyensang",
@@ -155,11 +189,15 @@
     "employeeId": "15902",
     "position": "Finisher",
     "team": "Wc b",
-    "role": "ktv",
+    "role": "finisher",
     "password": "sang12345",
     "status": "active",
     "description": "Finisher - Wc b",
-    "createdAt": "2026-12-01T13:49:13.788Z"
+    "createdAt": "2026-12-01T13:49:13.788Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Pham.van.chinh",
@@ -167,14 +205,16 @@
     "employeeId": "000016538",
     "position": "LLD",
     "team": "Wc B",
-    "role": "ktv",
+    "role": "ld",
     "password": "123456",
     "status": "active",
     "description": "LLD - Wc B",
     "createdAt": "2026-12-01T13:49:19.211Z",
     "updatedAt": "2026-12-02T08:33:34.137Z",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ]
   },
@@ -184,14 +224,16 @@
     "employeeId": "000016091",
     "position": "Line leader",
     "team": "Workcell B",
-    "role": "ktv",
+    "role": "ld",
     "password": "290692",
     "status": "active",
     "description": "Line leader - Workcell B",
     "createdAt": "2026-12-01T13:49:31.361Z",
     "updatedAt": "2026-12-02T08:32:46.195Z",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ]
   },
@@ -208,7 +250,9 @@
     "createdAt": "2026-12-01T13:49:35.408Z",
     "roles": [
       "ld",
-      "ktv"
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "updatedAt": "2026-12-23T08:15:08.340Z"
   },
@@ -218,11 +262,15 @@
     "employeeId": "15444",
     "position": "Finisher",
     "team": "Team Assembly 2A . WC B",
-    "role": "ktv",
+    "role": "finisher",
     "password": "030194",
     "status": "active",
     "description": "Finisher - Team Assembly 2A . WC B",
-    "createdAt": "2026-12-01T13:49:39.920Z"
+    "createdAt": "2026-12-01T13:49:39.920Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Sang12345",
@@ -230,12 +278,16 @@
     "employeeId": "15902",
     "position": "Finisher",
     "team": "Wc B",
-    "role": "ktv",
+    "role": "finisher",
     "password": "sang12345",
     "status": "active",
     "description": "Finisher - Wc B",
     "createdAt": "2026-12-01T13:49:41.807Z",
-    "updatedAt": "2026-12-02T08:06:30.280Z"
+    "updatedAt": "2026-12-02T08:06:30.280Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "leduy",
@@ -243,14 +295,16 @@
     "employeeId": "000016074",
     "position": "Gld",
     "team": "Wc A",
-    "role": "planner",
+    "role": "gld",
     "password": "duythuy060313",
     "status": "active",
     "description": "Gld - Wc A",
     "createdAt": "2026-12-01T13:49:44.698Z",
     "roles": [
-      "planner",
-      "ktv",
+      "gld",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:34:04.863Z"
@@ -261,14 +315,16 @@
     "employeeId": "15424",
     "position": "Group Ledader",
     "team": "Assy",
-    "role": "planner",
+    "role": "gld",
     "password": "12345678",
     "status": "active",
     "description": "Group Ledader - Assy",
     "createdAt": "2026-12-01T13:49:49.662Z",
     "roles": [
-      "planner",
-      "ktv",
+      "gld",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:42:51.926Z"
@@ -279,14 +335,16 @@
     "employeeId": "16422",
     "position": "GL",
     "team": "Workcell B",
-    "role": "planner",
+    "role": "gld",
     "password": "editor123",
     "status": "active",
     "description": "GL - Workcell B",
     "createdAt": "2026-12-02T01:58:07.812Z",
     "roles": [
-      "planner",
-      "ktv",
+      "gld",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:33:48.487Z"
@@ -297,13 +355,15 @@
     "employeeId": "17153",
     "position": "LL",
     "team": "Team hard test",
-    "role": "ktv",
+    "role": "ld",
     "password": "long2703",
     "status": "active",
     "description": "LL - Team hard test",
     "createdAt": "2026-12-02T01:58:10.739Z",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:42:40.710Z"
@@ -314,13 +374,15 @@
     "employeeId": "14095",
     "position": "SFPD Line Leader",
     "team": "Assembly Workcell B Team 1D",
-    "role": "ktv",
+    "role": "ld",
     "password": "160421",
     "status": "active",
     "description": "SFPD Line Leader - Assembly Workcell B Team 1D",
     "createdAt": "2026-12-02T06:10:33.137Z",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "updatedAt": "2026-12-02T08:33:28.584Z"
@@ -331,11 +393,15 @@
     "employeeId": "13954",
     "position": "Finisher",
     "team": "Assembly Workcell B Team 1D",
-    "role": "ktv",
+    "role": "finisher",
     "password": "12345678",
     "status": "active",
     "description": "Finisher - Assembly Workcell B Team 1D",
-    "createdAt": "2026-12-02T06:10:38.227Z"
+    "createdAt": "2026-12-02T06:10:38.227Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Bùi Minh Hiếu",
@@ -343,12 +409,16 @@
     "employeeId": "15739",
     "position": "Sữa chữa",
     "team": "Assembly",
-    "role": "ktv",
+    "role": "finisher",
     "password": "12345",
     "status": "active",
     "description": "Sữa chữa - Assembly",
     "createdAt": "2026-12-02T08:06:02.260Z",
-    "updatedAt": "2026-12-02T08:06:11.411Z"
+    "updatedAt": "2026-12-02T08:06:11.411Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Vũ Hiếu",
@@ -356,11 +426,15 @@
     "employeeId": "000014795",
     "position": "Finisher",
     "team": "ASSEMBLY 2C",
-    "role": "ktv",
+    "role": "finisher",
     "password": "123456",
     "status": "active",
     "description": "Finisher - ASSEMBLY 2C",
-    "createdAt": "2026-12-02T14:11:56.245Z"
+    "createdAt": "2026-12-02T14:11:56.245Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Vũ Tiến",
@@ -368,11 +442,15 @@
     "employeeId": "000016765",
     "position": "Finisher",
     "team": "Assembly 3C",
-    "role": "ktv",
+    "role": "finisher",
     "password": "123456",
     "status": "active",
     "description": "Finisher - Assembly 3C",
-    "createdAt": "2026-12-02T14:12:01.089Z"
+    "createdAt": "2026-12-02T14:12:01.089Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "Hàng Trống",
@@ -380,11 +458,15 @@
     "employeeId": "000014030",
     "position": "Finisher",
     "team": "Assembly 1C",
-    "role": "ktv",
+    "role": "finisher",
     "password": "123456",
     "status": "active",
     "description": "Finisher - Assembly 1C",
-    "createdAt": "2026-12-02T14:12:14.337Z"
+    "createdAt": "2026-12-02T14:12:14.337Z",
+    "roles": [
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "username": "trang11850",
@@ -392,9 +474,10 @@
     "employeeId": "11850",
     "position": "Feeder HT",
     "team": "HardTest 1D",
-    "role": "ktv",
+    "role": "feeder",
     "roles": [
-      "ktv"
+      "feeder",
+      "viewer"
     ],
     "password": "123",
     "status": "active",
@@ -407,9 +490,10 @@
     "employeeId": "17694",
     "position": "Sửa Chữa",
     "team": "Assembly",
-    "role": "planner",
+    "role": "finisher",
     "roles": [
-      "planner"
+      "finisher",
+      "viewer"
     ],
     "password": "Trung@173",
     "status": "active",
@@ -422,9 +506,12 @@
     "employeeId": "17503",
     "position": "Leader",
     "team": "2D",
-    "role": "planner",
+    "role": "ld",
     "roles": [
-      "planner"
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "password": "123456",
     "status": "active",
@@ -437,9 +524,11 @@
     "employeeId": "000015074",
     "position": "Leader Hard Test",
     "team": "Hard Test",
-    "role": "ktv",
+    "role": "ld",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "password": "12345678",
@@ -453,9 +542,11 @@
     "employeeId": "12774",
     "position": "LEADER",
     "team": "WC B - HARD TEST 1B",
-    "role": "ktv",
+    "role": "ld",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "password": "12345678",
@@ -470,9 +561,11 @@
     "employeeId": "15074",
     "position": "Leader",
     "team": "Hard test",
-    "role": "ktv",
+    "role": "ld",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "password": "12345678",
@@ -486,9 +579,12 @@
     "employeeId": "00015738",
     "position": "Line leader",
     "team": "Team assembly",
-    "role": "ktv",
+    "role": "ld",
     "roles": [
-      "ktv"
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "password": "07111999Ha",
     "status": "active",
@@ -501,9 +597,10 @@
     "employeeId": "14325",
     "position": "Feeder",
     "team": "Hard Test",
-    "role": "ktv",
+    "role": "feeder",
     "roles": [
-      "ktv"
+      "feeder",
+      "viewer"
     ],
     "password": "210892",
     "status": "active",
@@ -516,9 +613,11 @@
     "employeeId": "17503",
     "position": "LD",
     "team": "2D",
-    "role": "ktv",
+    "role": "ld",
     "roles": [
-      "ktv",
+      "ld",
+      "feeder",
+      "finisher",
       "viewer"
     ],
     "password": "thuyen12345",
@@ -532,9 +631,12 @@
     "employeeId": "000012161",
     "position": "LL HT - D",
     "team": "Workcell A",
-    "role": "ktv",
+    "role": "ld",
     "roles": [
-      "ktv"
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "password": "12345678",
     "status": "active",
@@ -547,9 +649,10 @@
     "employeeId": "000017596",
     "position": "KTV sửa chữa",
     "team": "Assembly",
-    "role": "ktv",
+    "role": "finisher",
     "roles": [
-      "ktv"
+      "finisher",
+      "viewer"
     ],
     "password": "24072004",
     "status": "active",
@@ -564,7 +667,10 @@
     "team": "Asembly",
     "role": "ld",
     "roles": [
-      "ld"
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "password": "thuyen12345",
     "status": "active",
@@ -579,7 +685,10 @@
     "team": "Assembly WC B",
     "role": "ld",
     "roles": [
-      "ld"
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "password": "12345678",
     "status": "active",
@@ -594,7 +703,10 @@
     "team": "Assembly WC A",
     "role": "ld",
     "roles": [
-      "ld"
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
     ],
     "password": "12345678",
     "status": "active",

@@ -2800,8 +2800,8 @@
   <script src="js/clips-alls-data.js?v=20261103_clips_nov_v1"></script>
   <script src="js/sync.js?v=20261210_cap_fix_v1"></script>
   <script src="js/data.js?v=20261215_spec_kpi_v1"></script>
-  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.23.1545';</script>
-  <script src="js/app.js?v=20261222_roles_hierarchy_v2"></script>
+  <script>window.AJAX_APP_BUILD_VERSION = '2026.12.24.1015';</script>
+  <script src="js/app.js?v=20261224_roles_6tier_v3"></script>
   <script src="js/tab-theme-customizer.js?v=20261122_v1"></script>
   <script src="js/visual-element-styler.js?v=20261122_v1"></script>
   <script src="js/capacity.js?v=20261204_ct_models_v1"></script>
@@ -2826,7 +2826,7 @@
   <script src="js/material-internal-order.js?v=20261223_fullwidth_v8"></script>
   <script src="js/material-partial-boxes.js?v=20261223_partial_mobile_ocr_v7"></script>
   <script src="js/global-fullscreen.js?v=20261209_fs_persist_v2"></script>
-  <script src="js/user-guide.js?v=20261219_user_guide_v4"></script>
+  <script src="js/user-guide.js?v=20261224_guide_6tier_v5"></script>
 
   <!-- ======================================================== -->
   <!-- MODAL: ĐĂNG KÝ & XIN CẤP QUYỀN TRUY CẬP (ACCESS REQUEST) -->
@@ -2859,10 +2859,17 @@
             <input id="reqEmployeeId" type="text" class="form-control font-mono" placeholder="VD: AJAX-1024..." required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 6px;">
           </div>
 
-          <!-- Chức Vụ -->
+          <!-- Chức Vụ (Chọn chuẩn để tự động gán quyền) -->
           <div class="form-group" style="margin: 0;">
-            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: block;">Chức Vụ *</label>
-            <input id="reqPosition" type="text" class="form-control" placeholder="VD: KTV Sửa Chữa, Trưởng Ca..." required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.25rem; display: block;">Chức Vụ (Bắt buộc chọn đúng) *</label>
+            <select id="reqPosition" class="form-control" required onchange="window.handleReqPositionAutoRole(this.value)" style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 6px; cursor: pointer;">
+              <option value="">-- Chọn đúng Chức vụ của bạn --</option>
+              <option value="Finisher">🔧 Finisher (Kỹ thuật sửa chữa SP)</option>
+              <option value="Feeder">📦 Feeder (Nhận IO &amp; Quản lý NVL Lẻ)</option>
+              <option value="Leader">🎖️ Leader (Line Leader / LD)</option>
+              <option value="Group LD">⭐ Group LD (Group Leader / GLD)</option>
+              <option value="Support">🛡️ Support (Hỗ trợ vận hành)</option>
+            </select>
           </div>
 
           <!-- Team / Xưởng -->
@@ -2874,7 +2881,7 @@
           <!-- Tên Đăng Nhập -->
           <div class="form-group" style="margin: 0;">
             <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Tên Đăng Nhập (Username) *</label>
-            <input id="reqUsername" type="text" class="form-control font-mono" placeholder="VD: an.nguyen, hung.ktv..." required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0b1329; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 6px;">
+            <input id="reqUsername" type="text" class="form-control font-mono" placeholder="VD: an.nguyen, hung.finisher..." required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0b1329; color: #38bdf8; border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 6px;">
           </div>
 
           <!-- Mật Khẩu -->
@@ -2884,25 +2891,18 @@
           </div>
         </div>
 
-        <!-- Chức Năng Yêu Cầu -->
+        <!-- Quyền Truy Cập Tự Động Theo Chức Vụ -->
         <div class="form-group" style="margin-top: 0.75rem;">
-          <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Chức Năng Yêu Cầu (Quyền Truy Cập) *</label>
-          <select id="reqRequestedRole" class="form-control" required style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 0.45rem 0.65rem; background: #0f172a; color: #fff; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 6px; cursor: pointer;">
-            <option value="Support (Quyền cao nhất sau Admin)">🛡️ Support — Quyền cao nhất sau Admin (Toàn quyền vận hành, không sửa code/tính năng)</option>
-            <option value="GLD (Group Leader - Lập KH / Xem / KTV / Nhận IO / Xác nhận IO / Xác nhận lịch sử SC)">⭐ GLD (Group Leader) — Lập KH / Xem / KTV / Nhận IO / Xác nhận IO / Xác nhận lịch sử sửa chữa</option>
-            <option value="LD (Leader - Xem / KTV / Nhận IO / Xác nhận lịch sử SC)">🎖️ LD (Leader) — Xem / KTV / Nhận Internal Order / Xác nhận lịch sử sửa chữa</option>
-            <option value="KTV Sửa Chữa (Nhập lịch sử sản phẩm)">🔧 KTV — Nhập lịch sử sản phẩm lỗi (Quét QR, tiếp nhận &amp; sửa chữa)</option>
-            <option value="Nhận Internal Order (Nhận NVL theo IO)">📦 Nhận Internal Order — Nhận nguyên liệu theo Internal Order</option>
-            <option value="Lập Kế Hoạch Sản Xuất (Planner)">📋 Lập Kế Hoạch Sản Xuất (Planner — Điều độ ca kíp, chuyền, Simulator, WIP)</option>
-            <option value="Chỉ Xem / Tra Cứu (Viewer)">👁️ Chỉ Xem / Tra Cứu (Viewer)</option>
-          </select>
-          <div style="margin-top: 0.45rem; padding: 0.45rem 0.65rem; border-radius: 6px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.22); font-size: 0.72rem; color: #94a3b8; line-height: 1.45;">
-            <strong style="color: #38bdf8;">Phân cấp quyền hệ thống:</strong>
-            <span style="color: #fbbf24;">1. Support</span> (sau Admin, không sửa code) •
-            <span style="color: #c084fc;">2. GLD</span> (Lập KH + Xem + KTV + Nhận IO + Xác nhận IO + XN Lịch sử SC) •
-            <span style="color: #2dd4bf;">3. LD</span> (Xem + KTV + Nhận IO + XN Lịch sử SC) •
-            <span style="color: #34d399;">4. KTV</span> (Nhập lịch sử SP) •
-            <span style="color: #60a5fa;">5. Nhận IO</span> (Nhận NVL theo IO).
+          <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.25rem; display: block;">Quyền Truy Cập Tự Động Theo Chức Vụ *</label>
+          <input id="reqRequestedRole" type="text" readonly required placeholder="Chọn Chức Vụ phía trên để hệ thống tự động gán quyền..." style="width: 100%; box-sizing: border-box; font-size: 0.81rem; font-weight: 700; padding: 0.5rem 0.68rem; background: rgba(15, 23, 42, 0.95); color: #34d399; border: 1.5px solid rgba(16, 185, 129, 0.5); border-radius: 6px; cursor: not-allowed;">
+          <div id="reqAutoRoleHintBox" style="margin-top: 0.45rem; padding: 0.5rem 0.7rem; border-radius: 6px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.28); font-size: 0.72rem; color: #cbd5e1; line-height: 1.5;">
+            <div><strong style="color: #38bdf8;">📋 Bảng Tiêu Chuẩn Phân Quyền 6 Cấp:</strong></div>
+            <div><span style="color: #94a3b8; font-weight: 700;">1. Viewer</span>: Mặc định xem/tra cứu — <em>KHÔNG cần xin phê duyệt</em>.</div>
+            <div><span style="color: #34d399; font-weight: 700;">2. Finisher</span>: Nhập lịch sử sửa chữa sản phẩm (QR) + <strong>Viewer</strong>.</div>
+            <div><span style="color: #60a5fa; font-weight: 700;">3. Feeder</span>: Nhận Internal Order (IO) &amp; Quản lý NVL Lẻ + <strong>Viewer</strong>.</div>
+            <div><span style="color: #2dd4bf; font-weight: 700;">4. Leader</span>: Quyền <strong>1 + 2 + 3</strong> + <strong>Xác nhận lịch sử sửa chữa (2h)</strong>.</div>
+            <div><span style="color: #c084fc; font-weight: 700;">5. Group LD</span>: Quyền <strong>1 + 2 + 3 + 4</strong> + <strong>Lập Kế Hoạch Sản Xuất &amp; Xác nhận IO / KT NVL lẻ</strong>.</div>
+            <div><span style="color: #fbbf24; font-weight: 700;">6. Support</span>: Full toàn bộ chức năng như <strong>Admin</strong> (chỉ không sửa code / tính năng).</div>
           </div>
         </div>
 
