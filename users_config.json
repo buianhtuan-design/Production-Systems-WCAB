@@ -229,11 +229,12 @@
     "status": "active",
     "description": "Line leader - Workcell B",
     "createdAt": "2026-12-01T13:49:31.361Z",
-    "updatedAt": "2026-12-24T03:26:12.732Z",
+    "updatedAt": "2026-12-24T03:26:15.871Z",
     "roles": [
       "ld",
       "feeder",
-      "finisher"
+      "finisher",
+      "viewer"
     ]
   },
   {
