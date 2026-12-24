@@ -1,21 +1,8 @@
 {
   "styles": {
-    "datamass": {
-      "#datamassManpowerSectionCard > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div > h2": {
-        "fontFamily": "Arial, \"Helvetica Neue\", Helvetica, sans-serif",
-        "fontSize": "19px",
-        "fontWeight": "bold",
-        "fontStyle": "normal",
-        "textDecoration": "none",
-        "textAlign": "left",
-        "color": "#cc0000",
-        "backgroundColor": "#ffffff",
-        "borderRadius": "0px",
-        "border": "none"
-      }
-    }
+    "datamass": {}
   },
   "texts": {},
-  "updatedAt": "2026-12-24 15:28:51",
+  "updatedAt": "2026-12-24 15:29:47",
   "updatedBy": "Admin"
 }
