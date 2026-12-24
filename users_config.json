@@ -293,12 +293,12 @@
     "username": "leduy",
     "fullName": "Lê Ngọc Duy",
     "employeeId": "000016074",
-    "position": "Gld",
-    "team": "Wc A",
+    "position": "Group LD",
+    "team": "GLD SFPD Shift A",
     "role": "gld",
     "password": "duythuy060313",
     "status": "active",
-    "description": "Gld - Wc A",
+    "description": "Group LD - GLD SFPD Shift A",
     "createdAt": "2026-12-01T13:49:44.698Z",
     "roles": [
       "gld",
@@ -307,7 +307,8 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:34:04.863Z"
+    "updatedAt": "2026-12-24T06:12:02.728Z",
+    "note": ""
   },
   {
     "username": "Lich Nguyen",
