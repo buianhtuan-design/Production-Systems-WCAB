@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-24 08:53:58",
-  "version": 20261224085358,
+  "timestamp": "2026-12-24 08:57:08",
+  "version": 20261224085708,
   "totalItems": 569,
   "items": [
     {
@@ -11534,11 +11534,11 @@
       "reporter": "vu.xuan.vo@ajax.systems",
       "department": "Production",
       "corrective": "Tạm thời tăng lục gắn.\nSẽ support SMD engineer cho lần sản xuất tới",
-      "status": "Đang tiến hành",
-      "correctiveOwner": "do.van.thoi@ajax.systems",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "status": "Hoàn thành",
+      "correctiveOwner": "duong.dinh.can@ajax.systems",
+      "correctiveDate": "12/24/2026",
+      "preventive": "Cải tíến khuân in . giảm lượng kèm hàn vị trí L3 .",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W46",
