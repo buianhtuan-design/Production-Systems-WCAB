@@ -11820,10 +11820,10 @@ body[data-user-role="viewer"] .sim-line-input {
     box-sizing: border-box !important;
   }
 
-  /* 1. TOP HEADER BAR: Tự xuống dòng gọn, không cắt nút bên phải */
+  /* 1. TOP HEADER BAR: Siêu gọn cho Smartphone (ẩn các nút chỉ dành cho Desktop để tiết kiệm +250px chiều cao!) */
   .top-nav {
-    padding: 0.45rem 0.55rem !important;
-    gap: 0.4rem !important;
+    padding: 0.35rem 0.45rem !important;
+    gap: 0.3rem !important;
     flex-wrap: wrap !important;
   }
   .top-nav-left,
@@ -11831,12 +11831,19 @@ body[data-user-role="viewer"] .sim-line-input {
     width: 100% !important;
     max-width: 100% !important;
     flex-wrap: wrap !important;
-    gap: 0.35rem !important;
+    gap: 0.28rem !important;
   }
   .top-nav-actions > * {
     max-width: 100% !important;
-    font-size: 0.72rem !important;
-    padding: 0.28rem 0.5rem !important;
+    font-size: 0.7rem !important;
+    padding: 0.24rem 0.44rem !important;
+  }
+  #scaleSwitcherGroup,
+  #fontScaleSwitcherGroup,
+  #btnVisualInspectorToggle,
+  #btnTabThemeCustomizer,
+  .btn-export-csv {
+    display: none !important;
   }
 
   /* 2. BỘ LỌC DATA_MASS (#datamassFilterCard): Chống tràn ngang hoàn toàn */
@@ -12000,12 +12007,29 @@ body[data-user-role="viewer"] .sim-line-input {
   #tab-product-qr-history,
   #productHistoryContainer,
   #productHistoryContainer > div {
-    padding-left: 0.15rem !important;
-    padding-right: 0.15rem !important;
+    padding-left: 0.12rem !important;
+    padding-right: 0.12rem !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
+    width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
     box-sizing: border-box !important;
+  }
+  #productHistoryContainer div[style*="border-radius"],
+  #productHistoryContainer .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #productHistoryContainer div[style*="overflow-x: auto"],
+  #productHistoryContainer div[style*="overflow: auto"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
   .ph-subview-switcher {
     display: grid !important;
@@ -12071,12 +12095,28 @@ body[data-user-role="viewer"] .sim-line-input {
   #tab-material-mgmt,
   #materialManagementContainer,
   #materialManagementContainer > div {
-    padding-left: 0.15rem !important;
-    padding-right: 0.15rem !important;
+    padding-left: 0.12rem !important;
+    padding-right: 0.12rem !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
+    width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
     box-sizing: border-box !important;
+  }
+  #materialManagementContainer div[style*="border-radius"],
+  #materialManagementContainer .card {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #materialManagementContainer div[style*="overflow-x: auto"],
+  #materialManagementContainer div[style*="overflow: auto"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
   .mat-subtab-badges {
     font-size: 0.68rem !important;
