@@ -126,16 +126,18 @@
     "fullName": "Pham Trong",
     "employeeId": "18034",
     "position": "Finisher",
-    "team": "WC B",
+    "team": "Assembly 3B",
     "role": "finisher",
     "password": "12345678",
     "status": "active",
-    "description": "Finisher - WC B",
+    "description": "Finisher - Assembly 3B",
     "createdAt": "2026-12-01T05:37:08.641Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": "",
+    "updatedAt": "2026-12-25T04:03:32.140Z"
   },
   {
     "username": "trương.hoang.anh@ajax.systems",
