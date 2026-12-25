@@ -173,16 +173,18 @@
     "fullName": "Đỗ Vũ Hải",
     "employeeId": "16328",
     "position": "Finisher",
-    "team": "Wc b",
+    "team": "Assembly 3A",
     "role": "finisher",
     "password": "Anhhaiprodo.3344",
     "status": "active",
-    "description": "Finisher - Wc b",
+    "description": "Finisher - Assembly 3A",
     "createdAt": "2026-12-01T13:49:08.280Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": "",
+    "updatedAt": "2026-12-25T02:56:43.969Z"
   },
   {
     "username": "Nguyensang",
