@@ -586,7 +586,7 @@
     "fullName": "Nguyễn Thị Mai",
     "employeeId": "14325",
     "position": "Feeder",
-    "team": "Hard Test",
+    "team": "HARD TEST 1A",
     "role": "feeder",
     "roles": [
       "feeder",
@@ -594,8 +594,10 @@
     ],
     "password": "210892",
     "status": "active",
-    "description": "Feeder - Hard Test",
-    "createdAt": "2026-12-08T09:35:07.528Z"
+    "description": "Feeder - HARD TEST 1A",
+    "createdAt": "2026-12-08T09:35:07.528Z",
+    "note": "",
+    "updatedAt": "2026-12-25T03:18:27.785Z"
   },
   {
     "username": "Hue123",
