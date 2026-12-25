@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-25 09:48:00",
-  "version": 20261225094800,
+  "timestamp": "2026-12-25 09:49:55",
+  "version": 20261225094955,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -386,7 +386,7 @@
         "b3": ">= 73",
         "b4": ">= 79",
         "b5": ">= 85",
-        "fact": "61",
+        "fact": "64",
         "bonusLevel": "level 1",
         "adjustedPremium": "25",
         "personAdjustedPremium": "100"
@@ -403,7 +403,7 @@
         "b3": "<= 74,48",
         "b4": "<= 65,33",
         "b5": "<= 58,8",
-        "fact": "69.71",
+        "fact": "70.16",
         "bonusLevel": "level 3",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -420,7 +420,7 @@
         "b3": "<= 49,66",
         "b4": "<= 43,56",
         "b5": "<= 39,2",
-        "fact": "54.68",
+        "fact": "55.13",
         "bonusLevel": "level 2",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -454,7 +454,7 @@
         "b3": "<= 1,6",
         "b4": "<= 1,33",
         "b5": "<= 1",
-        "fact": "0.85",
+        "fact": "0.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -471,7 +471,7 @@
         "b3": ">= 90",
         "b4": ">= 95",
         "b5": ">= 100",
-        "fact": "1739",
+        "fact": "1924",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
