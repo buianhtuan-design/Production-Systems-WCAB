@@ -14,21 +14,22 @@
     "username": "nguyen.xuan.duy",
     "fullName": "Nguyễn Xuân Duy",
     "employeeId": "NV-DUY",
-    "position": "Nhân Viên",
-    "team": "Sản Xuất",
+    "position": "Group LD",
+    "team": "SFPD GLD Admin",
     "role": "gld",
     "password": "123",
     "status": "active",
     "createdAt": "2026-11-30T12:46:41.000Z",
-    "description": "Nhân Viên - Sản Xuất",
-    "updatedAt": "2026-12-02T08:33:40.813Z",
+    "description": "Group LD - SFPD GLD Admin",
+    "updatedAt": "2026-12-25T04:02:27.908Z",
     "roles": [
       "gld",
       "ld",
       "feeder",
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": ""
   },
   {
     "username": "le.van.linh",
