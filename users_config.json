@@ -367,12 +367,12 @@
     "username": "Long2703",
     "fullName": "Nguyễn Thành Long",
     "employeeId": "17153",
-    "position": "LL",
-    "team": "Team hard test",
+    "position": "Leader",
+    "team": "HARD TEST 1A",
     "role": "ld",
     "password": "long2703",
     "status": "active",
-    "description": "LL - Team hard test",
+    "description": "Leader - HARD TEST 1A",
     "createdAt": "2026-12-02T01:58:10.739Z",
     "roles": [
       "ld",
@@ -380,7 +380,8 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:42:40.710Z"
+    "updatedAt": "2026-12-25T03:17:56.853Z",
+    "note": ""
   },
   {
     "username": "ta.phuong",
