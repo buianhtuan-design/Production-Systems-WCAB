@@ -670,7 +670,7 @@
     "fullName": "Mai Thi Thuyen",
     "employeeId": "17503",
     "position": "Leader",
-    "team": "Asembly",
+    "team": "Assembly 2D",
     "role": "ld",
     "roles": [
       "ld",
@@ -680,8 +680,10 @@
     ],
     "password": "thuyen12345",
     "status": "active",
-    "description": "Leader - Asembly",
-    "createdAt": "2026-12-22T09:08:17.401Z"
+    "description": "Leader - Assembly 2D",
+    "createdAt": "2026-12-22T09:08:17.401Z",
+    "note": "",
+    "updatedAt": "2026-12-25T03:05:21.718Z"
   },
   {
     "username": "Minh Vũ",
