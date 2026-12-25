@@ -329,12 +329,12 @@
     "username": "Lich Nguyen",
     "fullName": "Nguyen Tuan Lich",
     "employeeId": "15424",
-    "position": "Group Ledader",
-    "team": "Assy",
+    "position": "Group LD",
+    "team": "SFPD GLD B",
     "role": "gld",
     "password": "12345678",
     "status": "active",
-    "description": "Group Ledader - Assy",
+    "description": "Group LD - SFPD GLD B",
     "createdAt": "2026-12-01T13:49:49.662Z",
     "roles": [
       "gld",
@@ -343,7 +343,8 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:42:51.926Z"
+    "updatedAt": "2026-12-25T04:02:10.491Z",
+    "note": ""
   },
   {
     "username": "Thang Phan",
