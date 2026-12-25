@@ -412,18 +412,19 @@
     "username": "Bùi Minh Hiếu",
     "fullName": "Bùi Minh Hiếu",
     "employeeId": "15739",
-    "position": "Sữa chữa",
-    "team": "Assembly",
+    "position": "Finisher",
+    "team": "Assembly 2D",
     "role": "finisher",
     "password": "12345",
     "status": "active",
-    "description": "Sữa chữa - Assembly",
+    "description": "Finisher - Assembly 2D",
     "createdAt": "2026-12-02T08:06:02.260Z",
-    "updatedAt": "2026-12-02T08:06:11.411Z",
+    "updatedAt": "2026-12-25T02:55:18.052Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": ""
   },
   {
     "username": "Vũ Hiếu",
