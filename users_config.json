@@ -645,8 +645,8 @@
     "username": "Hoang.a.toan",
     "fullName": "Hoàng a toán",
     "employeeId": "000017596",
-    "position": "KTV sửa chữa",
-    "team": "Assembly",
+    "position": "Finisher",
+    "team": "Assembly 3D",
     "role": "finisher",
     "roles": [
       "finisher",
@@ -654,8 +654,10 @@
     ],
     "password": "24072004",
     "status": "active",
-    "description": "KTV sửa chữa - Assembly",
-    "createdAt": "2026-12-14T10:43:50.780Z"
+    "description": "Finisher - Assembly 3D",
+    "createdAt": "2026-12-14T10:43:50.780Z",
+    "note": "",
+    "updatedAt": "2026-12-25T02:58:13.918Z"
   },
   {
     "username": "Thuyen17503",
