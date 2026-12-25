@@ -731,7 +731,7 @@
     "fullName": "ĐÀO HOÀNG HIỆP",
     "employeeId": "000018647",
     "position": "Leader",
-    "team": "WC B",
+    "team": "Assembly 3B",
     "role": "ld",
     "roles": [
       "ld",
@@ -741,8 +741,10 @@
     ],
     "password": "123456",
     "status": "active",
-    "description": "Leader - WC B",
-    "createdAt": "2026-12-24T06:02:57.452Z"
+    "description": "Leader - Assembly 3B",
+    "createdAt": "2026-12-24T06:02:57.452Z",
+    "note": "",
+    "updatedAt": "2026-12-25T02:55:57.303Z"
   },
   {
     "username": "vu viet a",
