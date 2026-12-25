@@ -10,12 +10,12 @@
     "workDate": "2026-12-24",
     "shift": "DAY",
     "shiftLabel": "Ca Ngày",
-    "updatedAt": "2026-12-25 12:40:45",
-    "status": "WAIT_APPROVAL",
+    "updatedAt": "2026-12-25 12:40:52",
+    "status": "APPROVED",
     "confirmedBy": "Bùi Anh Tuấn (Admin)",
     "confirmedAt": "2026-12-25 12:40:45",
-    "approvedBy": "",
-    "approvedAt": "",
+    "approvedBy": "Bùi Anh Tuấn (Admin)",
+    "approvedAt": "2026-12-25 12:40:52",
     "note": "",
     "items": [
       {
