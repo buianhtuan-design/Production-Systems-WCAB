@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-25 11:49:33",
-  "version": 20261225114933,
+  "timestamp": "2026-12-25 11:51:37",
+  "version": 20261225115137,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -301,7 +301,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "67",
         "personAdjustedPremium": "100"
@@ -352,7 +352,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "100",
         "personAdjustedPremium": "100"
@@ -369,7 +369,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "100",
         "personAdjustedPremium": "100"
@@ -488,7 +488,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -505,7 +505,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "50",
         "personAdjustedPremium": "100"
@@ -539,7 +539,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "50",
         "personAdjustedPremium": "100"
@@ -573,7 +573,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "67",
         "personAdjustedPremium": "100"
@@ -624,7 +624,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.6",
+        "fact": "98.86",
         "bonusLevel": "level 5",
         "adjustedPremium": "100",
         "personAdjustedPremium": "100"
@@ -2579,7 +2579,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.16",
+        "fact": "98.33",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -2749,7 +2749,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.57",
+        "fact": "99.08",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -2834,7 +2834,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "96.53",
+        "fact": "97.61",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "74"
@@ -2919,7 +2919,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.92",
+        "fact": "99.41",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "69"
@@ -3004,7 +3004,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.5",
+        "fact": "98.73",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -3582,7 +3582,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "100",
+        "fact": "97.44",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "74"
@@ -5588,7 +5588,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -5673,7 +5673,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -5707,7 +5707,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.8",
+        "fact": "98.28",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -5758,7 +5758,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -5843,7 +5843,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -5928,7 +5928,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6013,7 +6013,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6098,7 +6098,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6132,7 +6132,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "99.61",
+        "fact": "99.64",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -6183,7 +6183,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -6268,7 +6268,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6353,7 +6353,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6438,7 +6438,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6523,7 +6523,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6608,7 +6608,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -6693,7 +6693,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6778,7 +6778,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -6863,7 +6863,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -8308,7 +8308,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -8393,7 +8393,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -8478,7 +8478,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -8563,7 +8563,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -8648,7 +8648,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -8733,7 +8733,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -8818,7 +8818,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -8903,7 +8903,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -8988,7 +8988,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -9073,7 +9073,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -9158,7 +9158,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -9243,7 +9243,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -9304,91 +9304,6 @@
         "district": "QC",
         "position": "Team",
         "fullName": "[VTP] Workcell Video-QC-Team 1 A",
-        "indicator": "Inspection remarks, %",
-        "unit": "%",
-        "b1": "< 91",
-        "b2": ">= 91",
-        "b3": ">= 94",
-        "b4": ">= 96",
-        "b5": ">= 98",
-        "fact": "99",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "",
-        "personAdjustedPremium": "100"
-      },
-      {
-        "department": "Workcell Video",
-        "district": "QC",
-        "position": "Team",
-        "fullName": "[VTP] Workcell Video-QC-Team 1 A",
-        "indicator": "Scrap Workcell video, %",
-        "unit": "%",
-        "b1": "> 0,1119",
-        "b2": "<= 0,1119",
-        "b3": "<= 0,1093",
-        "b4": "<= 0,1066",
-        "b5": "<= 0,1013",
-        "fact": "0",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "",
-        "personAdjustedPremium": "100"
-      },
-      {
-        "department": "Workcell Video",
-        "district": "QC",
-        "position": "Team",
-        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
-        "indicator": "Productivity Workcell",
-        "unit": "%",
-        "b1": "< 69,51",
-        "b2": ">= 69,51",
-        "b3": ">= 71,34",
-        "b4": ">= 73,17",
-        "b5": ">= 75",
-        "fact": "79.88",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "100",
-        "personAdjustedPremium": "100"
-      },
-      {
-        "department": "Workcell Video",
-        "district": "QC",
-        "position": "Team",
-        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
-        "indicator": "Attendance",
-        "unit": "%",
-        "b1": "< 88,98",
-        "b2": ">= 88,98",
-        "b3": ">= 91,32",
-        "b4": ">= 93,66",
-        "b5": ">= 96",
-        "fact": "100",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "",
-        "personAdjustedPremium": "100"
-      },
-      {
-        "department": "Workcell Video",
-        "district": "QC",
-        "position": "Team",
-        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
-        "indicator": "Blocked batches (v1)",
-        "unit": "pcs",
-        "b1": "> 4",
-        "b2": "<= 4",
-        "b3": "<= 3",
-        "b4": "<= 2",
-        "b5": "<= 1",
-        "fact": "0",
-        "bonusLevel": "level 5",
-        "adjustedPremium": "",
-        "personAdjustedPremium": "100"
-      },
-      {
-        "department": "Workcell Video",
-        "district": "QC",
-        "position": "Team",
-        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
         "indicator": "Inspection remarks, %",
         "unit": "%",
         "b1": "< 91",
@@ -9405,6 +9320,91 @@
         "department": "Workcell Video",
         "district": "QC",
         "position": "Team",
+        "fullName": "[VTP] Workcell Video-QC-Team 1 A",
+        "indicator": "Scrap Workcell video, %",
+        "unit": "%",
+        "b1": "> 0,1119",
+        "b2": "<= 0,1119",
+        "b3": "<= 0,1093",
+        "b4": "<= 0,1066",
+        "b5": "<= 0,1013",
+        "fact": "0.0137",
+        "bonusLevel": "level 5",
+        "adjustedPremium": "",
+        "personAdjustedPremium": "100"
+      },
+      {
+        "department": "Workcell Video",
+        "district": "QC",
+        "position": "Team",
+        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
+        "indicator": "Productivity Workcell",
+        "unit": "%",
+        "b1": "< 69,51",
+        "b2": ">= 69,51",
+        "b3": ">= 71,34",
+        "b4": ">= 73,17",
+        "b5": ">= 75",
+        "fact": "79.88",
+        "bonusLevel": "level 5",
+        "adjustedPremium": "100",
+        "personAdjustedPremium": "100"
+      },
+      {
+        "department": "Workcell Video",
+        "district": "QC",
+        "position": "Team",
+        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
+        "indicator": "Attendance",
+        "unit": "%",
+        "b1": "< 88,98",
+        "b2": ">= 88,98",
+        "b3": ">= 91,32",
+        "b4": ">= 93,66",
+        "b5": ">= 96",
+        "fact": "100",
+        "bonusLevel": "level 5",
+        "adjustedPremium": "",
+        "personAdjustedPremium": "100"
+      },
+      {
+        "department": "Workcell Video",
+        "district": "QC",
+        "position": "Team",
+        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
+        "indicator": "Blocked batches (v1)",
+        "unit": "pcs",
+        "b1": "> 4",
+        "b2": "<= 4",
+        "b3": "<= 3",
+        "b4": "<= 2",
+        "b5": "<= 1",
+        "fact": "0",
+        "bonusLevel": "level 5",
+        "adjustedPremium": "",
+        "personAdjustedPremium": "100"
+      },
+      {
+        "department": "Workcell Video",
+        "district": "QC",
+        "position": "Team",
+        "fullName": "[VTP] Workcell Video-QC-Team 1 C",
+        "indicator": "Inspection remarks, %",
+        "unit": "%",
+        "b1": "< 91",
+        "b2": ">= 91",
+        "b3": ">= 94",
+        "b4": ">= 96",
+        "b5": ">= 98",
+        "fact": "99",
+        "bonusLevel": "level 5",
+        "adjustedPremium": "",
+        "personAdjustedPremium": "100"
+      },
+      {
+        "department": "Workcell Video",
+        "district": "QC",
+        "position": "Team",
         "fullName": "[VTP] Workcell Video-QC-Team 1 C",
         "indicator": "Scrap Workcell video, %",
         "unit": "%",
@@ -9413,7 +9413,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -10382,7 +10382,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10467,7 +10467,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10552,7 +10552,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10637,7 +10637,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10722,7 +10722,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10807,7 +10807,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10892,7 +10892,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -10977,7 +10977,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -11011,7 +11011,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.16",
+        "fact": "98.33",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -11147,7 +11147,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "78"
@@ -11232,7 +11232,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "78"
@@ -11317,7 +11317,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "78"
@@ -11844,7 +11844,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -12099,7 +12099,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -12286,7 +12286,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -13816,7 +13816,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "76"
@@ -13901,7 +13901,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "76"
@@ -13986,7 +13986,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "76"
@@ -14071,7 +14071,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -14326,7 +14326,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -14411,7 +14411,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -14496,7 +14496,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -14581,7 +14581,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -14666,7 +14666,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "79"
@@ -15023,7 +15023,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -15448,7 +15448,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "64"
@@ -15720,7 +15720,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.5",
+        "fact": "98.73",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -15856,7 +15856,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -16026,7 +16026,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -16060,7 +16060,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "96.53",
+        "fact": "97.61",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "74"
@@ -16281,7 +16281,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "76"
@@ -16366,7 +16366,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "76"
@@ -16451,7 +16451,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "76"
@@ -16723,7 +16723,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "78"
@@ -16808,7 +16808,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "78"
@@ -16893,7 +16893,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "78"
@@ -17420,7 +17420,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -17505,7 +17505,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -17590,7 +17590,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -17675,7 +17675,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -17760,7 +17760,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -18525,7 +18525,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -18610,7 +18610,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -18695,7 +18695,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -19205,7 +19205,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -19545,7 +19545,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -20055,7 +20055,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "93"
@@ -20140,7 +20140,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -20225,7 +20225,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -20514,7 +20514,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "99.61",
+        "fact": "99.64",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -20565,7 +20565,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -20650,7 +20650,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -21211,7 +21211,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.8",
+        "fact": "98.28",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -21262,7 +21262,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "96"
@@ -21347,7 +21347,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "80"
@@ -21432,7 +21432,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "80"
@@ -21517,7 +21517,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "80"
@@ -21602,7 +21602,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "80"
@@ -21687,7 +21687,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "80"
@@ -21772,7 +21772,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -22027,7 +22027,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -22112,7 +22112,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -22248,7 +22248,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "100",
+        "fact": "97.44",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "74"
@@ -22469,7 +22469,7 @@
         "b3": "<= 0,1093",
         "b4": "<= 0,1066",
         "b5": "<= 0,1013",
-        "fact": "0",
+        "fact": "0.0137",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
@@ -23387,7 +23387,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.57",
+        "fact": "99.08",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -23999,7 +23999,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.92",
+        "fact": "99.41",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "69"
@@ -24322,7 +24322,7 @@
         "b3": "<= 0,0532",
         "b4": "<= 0,0519",
         "b5": "<= 0,0493",
-        "fact": "0",
+        "fact": "0.0294",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "100"
