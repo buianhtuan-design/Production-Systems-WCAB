@@ -355,12 +355,12 @@
     "username": "Thang Phan",
     "fullName": "Phan Văn Thắng",
     "employeeId": "16422",
-    "position": "GL",
-    "team": "Workcell B",
+    "position": "Group LD",
+    "team": "SFPD GLD D",
     "role": "gld",
     "password": "editor123",
     "status": "active",
-    "description": "GL - Workcell B",
+    "description": "Group LD - SFPD GLD D",
     "createdAt": "2026-12-02T01:58:07.812Z",
     "roles": [
       "gld",
@@ -369,7 +369,8 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-02T08:33:48.487Z"
+    "updatedAt": "2026-12-25T04:03:48.573Z",
+    "note": ""
   },
   {
     "username": "Long2703",
