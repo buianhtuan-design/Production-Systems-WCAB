@@ -629,8 +629,8 @@
     "username": "Hue123",
     "fullName": "Lê Thị Kim Huệ",
     "employeeId": "000012161",
-    "position": "LL HT - D",
-    "team": "Workcell A",
+    "position": "Leader",
+    "team": "HARD TEST 1D",
     "role": "ld",
     "roles": [
       "ld",
@@ -640,8 +640,10 @@
     ],
     "password": "12345678",
     "status": "active",
-    "description": "LL HT - D - Workcell A",
-    "createdAt": "2026-12-10T03:30:17.859Z"
+    "description": "Leader - HARD TEST 1D",
+    "createdAt": "2026-12-10T03:30:17.859Z",
+    "note": "",
+    "updatedAt": "2026-12-25T03:01:14.537Z"
   },
   {
     "username": "Hoang.a.toan",
