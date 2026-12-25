@@ -69,17 +69,19 @@
     "username": "Nguyễn Đức Hiếu",
     "fullName": "Nguyễn Đức Hiếu",
     "employeeId": "14942",
-    "position": "Sửa chữa",
-    "team": "Line 1B",
+    "position": "Finisher",
+    "team": "Assembly 1B",
     "role": "finisher",
     "password": "hieu1234ok",
     "status": "active",
     "createdAt": "2026-11-30T17:24:18.000Z",
-    "description": "Sửa chữa - Line 1B",
+    "description": "Finisher - Assembly 1B",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": "",
+    "updatedAt": "2026-12-25T03:08:35.850Z"
   },
   {
     "username": "Uyen Nguyen",
