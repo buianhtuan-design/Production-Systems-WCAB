@@ -533,8 +533,8 @@
     "username": "Ha Chanh",
     "fullName": "Ha Chanh",
     "employeeId": "000015074",
-    "position": "Leader Hard Test",
-    "team": "Hard Test",
+    "position": "Leader",
+    "team": "Hard Test 1C",
     "role": "ld",
     "roles": [
       "ld",
@@ -544,8 +544,10 @@
     ],
     "password": "12345678",
     "status": "active",
-    "description": "Leader Hard Test - Hard Test",
-    "createdAt": "2026-12-04T12:53:11.592Z"
+    "description": "Leader - Hard Test 1C",
+    "createdAt": "2026-12-04T12:53:11.592Z",
+    "note": "",
+    "updatedAt": "2026-12-25T02:57:00.268Z"
   },
   {
     "username": "DO THUONG",
