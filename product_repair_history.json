@@ -1,1 +1,35 @@
-[{"id":"PRH_1798184067733_0","qrCode":"3E9A340260061202","scanTime":"2026-12-25 14:30:31","scannedAt":"2026-12-25T07:30:31.821Z","statusUpdatedAt":"2026-12-25 14:34:27","completedTime":"","completedAt":"","statusTransition":"Tiếp nhận lỗi ➔ Đang sửa","model":"Ajax Hub 2 Plus (9NA/AUX) white_(напівфабрикат)","stage":"ASSEMBLY","workcell":"WCA","line":"Line 1A","issueArea":"Assembly","date":"2026-12-25","shift":"DAY","shiftName":"Ca Ngày","repairer":"Chu Thị Thanh Thanh","repairerUsername":"Thanh thanh","receivedBy":"Chu Thị Thanh Thanh","defectDesc":"Không lên đèn","rootCause":"Đang kiểm tra","action":"Trả HT chạy lại ","result":"Đang sửa","status":"Đang sửa","note":"","timestamp":"2026-12-25 14:34:27","createdAt":"2026-12-25T07:34:27.730Z","ldConfirmed":true,"ldConfirmedBy":"Bùi Anh Tuấn (Admin)","ldConfirmedRole":"Admin","ldConfirmedAt":"2026-12-25 14:43:55"}]
+[
+  {
+    "id": "PRH_1798184067733_0",
+    "qrCode": "3E9A340260061202",
+    "scanTime": "2026-12-25 14:30:31",
+    "scannedAt": "2026-12-25T07:30:31.821Z",
+    "statusUpdatedAt": "2026-12-25 14:34:27",
+    "completedTime": "",
+    "completedAt": "",
+    "statusTransition": "Tiếp nhận lỗi ➔ Đang sửa",
+    "model": "Ajax Hub 2 Plus (9NA/AUX) white_(напівфабрикат)",
+    "stage": "ASSEMBLY",
+    "workcell": "WCA",
+    "line": "Line 1A",
+    "issueArea": "Assembly",
+    "date": "2026-12-25",
+    "shift": "DAY",
+    "shiftName": "Ca Ngày",
+    "repairer": "Chu Thị Thanh Thanh",
+    "repairerUsername": "Thanh thanh",
+    "receivedBy": "Chu Thị Thanh Thanh",
+    "defectDesc": "Không lên đèn",
+    "rootCause": "Đang kiểm tra",
+    "action": "Trả HT chạy lại ",
+    "result": "Đang sửa",
+    "status": "Đang sửa",
+    "note": "",
+    "timestamp": "2026-12-25 14:34:27",
+    "createdAt": "2026-12-25T07:34:27.730Z",
+    "ldConfirmed": true,
+    "ldConfirmedBy": "Bùi Anh Tuấn (Admin)",
+    "ldConfirmedRole": "Admin",
+    "ldConfirmedAt": "2026-12-25 14:43:55"
+  }
+]
