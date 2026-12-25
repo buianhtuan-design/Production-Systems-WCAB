@@ -226,20 +226,21 @@
     "username": "Thanh thanh",
     "fullName": "Chu Thị Thanh Thanh",
     "employeeId": "000016091",
-    "position": "Line leader",
-    "team": "Workcell B",
+    "position": "Leader",
+    "team": "Assembly 1A",
     "role": "ld",
     "password": "290692",
     "status": "active",
-    "description": "Line leader - Workcell B",
+    "description": "Leader - Assembly 1A",
     "createdAt": "2026-12-01T13:49:31.361Z",
-    "updatedAt": "2026-12-24T03:26:15.871Z",
+    "updatedAt": "2026-12-25T02:55:34.220Z",
     "roles": [
       "ld",
       "feeder",
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": ""
   },
   {
     "username": "nguyenhaihoa",
