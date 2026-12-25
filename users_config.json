@@ -516,24 +516,6 @@
     "updatedAt": "2026-12-24T10:23:23.355Z"
   },
   {
-    "username": "Mai Thuyên",
-    "fullName": "Mai Thị Thuyên",
-    "employeeId": "17503",
-    "position": "Leader",
-    "team": "2D",
-    "role": "ld",
-    "roles": [
-      "ld",
-      "feeder",
-      "finisher",
-      "viewer"
-    ],
-    "password": "123456",
-    "status": "active",
-    "description": "Leader - 2D",
-    "createdAt": "2026-12-03T10:19:47.618Z"
-  },
-  {
     "username": "Ha Chanh",
     "fullName": "Ha Chanh",
     "employeeId": "000015074",
