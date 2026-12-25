@@ -1843,34 +1843,36 @@
       <div class="product-history-module" style="padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.85rem; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
 
         <!-- BỘ CHUYỂN ĐỔI 2 CHỨC NĂNG RIÊNG BIỆT (SUB-TABS SWITCHER) -->
-        <div style="display: flex; gap: 0.5rem; background: #0f172a; padding: 0.4rem; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.12); box-shadow: 0 6px 16px rgba(0,0,0,0.4); flex-wrap: wrap;">
+        <div class="ph-subview-switcher" style="display: flex; gap: 0.5rem; background: #0f172a; padding: 0.4rem; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.12); box-shadow: 0 6px 16px rgba(0,0,0,0.4); flex-wrap: wrap;">
           
           <!-- 1. CHỨC NĂNG DÀNH CHO NGƯỜI NHẬP DATA (TỐI ƯU MOBILE) -->
           <button
             type="button"
+            class="ph-subview-btn"
             onclick="window.switchProductHistorySubView('input')"
             style="flex: 1; min-width: 260px; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 0.65rem; transition: all 0.2s; border: ${activeSubView === 'input' ? '1.5px solid #38bdf8' : '1px solid transparent'}; background: ${activeSubView === 'input' ? 'linear-gradient(135deg, #0369a1, #0284c7)' : 'transparent'}; color: ${activeSubView === 'input' ? '#fff' : '#94a3b8'}; box-shadow: ${activeSubView === 'input' ? '0 4px 14px rgba(2, 132, 199, 0.4)' : 'none'};"
           >
-            <span style="font-size: 1.45rem; line-height: 1;">📱</span>
+            <span class="ph-subview-ico" style="font-size: 1.45rem; line-height: 1;">📱</span>
             <div style="text-align: left;">
-              <div style="font-size: 0.95rem; font-weight: 900; letter-spacing: 0.3px;">1. NGƯỜI NHẬP DATA (ĐIỆN THOẠI)</div>
-              <div style="font-size: 0.72rem; font-weight: 500; opacity: 0.9; margin-top: 0.1rem;">Chỉ để phần Quét QR &amp; Nhập lỗi nhanh • Không hiện bảng rườm rà</div>
+              <div class="ph-subview-title" style="font-size: 0.95rem; font-weight: 900; letter-spacing: 0.3px;">1. NGƯỜI NHẬP DATA (ĐIỆN THOẠI)</div>
+              <div class="ph-subview-desc" style="font-size: 0.72rem; font-weight: 500; opacity: 0.9; margin-top: 0.1rem;">Chỉ để phần Quét QR &amp; Nhập lỗi nhanh • Không hiện bảng rườm rà</div>
             </div>
-            ${activeSubView === 'input' ? '<span style="margin-left: auto; background: #fff; color: #0284c7; font-size: 0.7rem; font-weight: 900; padding: 0.15rem 0.5rem; border-radius: 20px;">ĐANG CHỌN</span>' : ''}
+            ${activeSubView === 'input' ? '<span class="ph-subview-active-pill" style="margin-left: auto; background: #fff; color: #0284c7; font-size: 0.7rem; font-weight: 900; padding: 0.15rem 0.5rem; border-radius: 20px;">ĐANG CHỌN</span>' : ''}
           </button>
 
           <!-- 2. CHỨC NĂNG DÀNH CHO ADMIN & VIEWER (TỔNG HỢP & BÁO CÁO) -->
           <button
             type="button"
+            class="ph-subview-btn"
             onclick="window.switchProductHistorySubView('summary')"
             style="flex: 1; min-width: 260px; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 0.65rem; transition: all 0.2s; border: ${activeSubView === 'summary' ? '1.5px solid #a78bfa' : '1px solid transparent'}; background: ${activeSubView === 'summary' ? 'linear-gradient(135deg, #6d28d9, #7c3aed)' : 'transparent'}; color: ${activeSubView === 'summary' ? '#fff' : '#94a3b8'}; box-shadow: ${activeSubView === 'summary' ? '0 4px 14px rgba(124, 58, 237, 0.4)' : 'none'};"
           >
-            <span style="font-size: 1.45rem; line-height: 1;">📊</span>
+            <span class="ph-subview-ico" style="font-size: 1.45rem; line-height: 1;">📊</span>
             <div style="text-align: left;">
-              <div style="font-size: 0.95rem; font-weight: 900; letter-spacing: 0.3px;">2. ADMIN &amp; VIEWER (TỔNG HỢP DATA)</div>
-              <div style="font-size: 0.72rem; font-weight: 500; opacity: 0.9; margin-top: 0.1rem;">Chỉ show data tổng hợp: KPIs, Biểu đồ Pareto, Bảng chi tiết &amp; Export Sheet</div>
+              <div class="ph-subview-title" style="font-size: 0.95rem; font-weight: 900; letter-spacing: 0.3px;">2. ADMIN &amp; VIEWER (TỔNG HỢP DATA)</div>
+              <div class="ph-subview-desc" style="font-size: 0.72rem; font-weight: 500; opacity: 0.9; margin-top: 0.1rem;">Chỉ show data tổng hợp: KPIs, Biểu đồ Pareto, Bảng chi tiết &amp; Export Sheet</div>
             </div>
-            ${activeSubView === 'summary' ? '<span style="margin-left: auto; background: #fff; color: #7c3aed; font-size: 0.7rem; font-weight: 900; padding: 0.15rem 0.5rem; border-radius: 20px;">ĐANG CHỌN</span>' : ''}
+            ${activeSubView === 'summary' ? '<span class="ph-subview-active-pill" style="margin-left: auto; background: #fff; color: #7c3aed; font-size: 0.7rem; font-weight: 900; padding: 0.15rem 0.5rem; border-radius: 20px;">ĐANG CHỌN</span>' : ''}
           </button>
         </div>
 

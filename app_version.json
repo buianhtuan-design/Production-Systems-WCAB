@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.25.1400",
-  "updatedAt": "2026-12-25 14:00:00",
-  "note": "Đồng bộ tự động Line / Ca làm việc / GLD phụ trách (theo hồ sơ User) cho Tạo & Danh sách Internal Order (Mục 6) và NVL Lẻ (Mục 7); tối ưu sâu giao diện Smartphone Android & iOS (chống tràn ngang bộ lọc Data_Mass, thu gọn cột đóng băng bảng Overtime từ 300px xuống 158px, lưới 4x2 cho 8 mục Quản lý NVL, gọn tiêu đề & Toast trên thanh điều hướng đáy)."
+  "version": "2026.12.25.1420",
+  "updatedAt": "2026-12-25 14:20:00",
+  "note": "Tối ưu sâu giao diện Smartphone tràn viền tối đa không gian sử dụng cho từng vai trò Finisher / Feeder / Viewer / GLD: thu gọn thanh chuyển chế độ Lịch Sử SP thành 1 hàng ngang giúp mở Camera QR ngay không cần cuộn, khắc phục cắt ô ngày Từ->Đến và chồng chữ cột đóng băng bảng Lỗi Line x Ca, form 2 cột gọn cho Tạo Internal Order & NVL Lẻ."
 }
