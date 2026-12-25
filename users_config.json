@@ -88,21 +88,22 @@
     "username": "Uyen Nguyen",
     "fullName": "Nguyễn Thị Uyên",
     "employeeId": "18079",
-    "position": "GR Leader",
-    "team": "Workcell B",
+    "position": "Group LD",
+    "team": "SFPD GLD",
     "role": "gld",
     "password": "Giahuy2026#",
     "status": "active",
     "createdAt": "2026-11-30T17:24:20.000Z",
-    "description": "GR Leader - Workcell B",
-    "updatedAt": "2026-12-02T08:42:55.459Z",
+    "description": "Group LD - SFPD GLD",
+    "updatedAt": "2026-12-25T03:19:24.567Z",
     "roles": [
       "gld",
       "ld",
       "feeder",
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": ""
   },
   {
     "username": "Que",
