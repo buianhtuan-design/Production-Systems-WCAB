@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-25 09:08:33",
-  "version": 20261225090833,
+  "timestamp": "2026-12-25 09:13:08",
+  "version": 20261225091308,
   "totalItems": 569,
   "items": [
     {
@@ -16289,12 +16289,12 @@
       "impactDate": "12/17/2026",
       "reporter": "nguyen.thi.huong@ajax.systems",
       "department": "Production",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Rà soát toàn bộ tem để kiểm tra tem vàng đã được bóc và dán vào tem QR",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.tuan.lich@ajax.systems",
+      "correctiveDate": "12/25/2026",
+      "preventive": "Bổ xung thêm công đoạn trạm 8 check tem vàng đã được dán trên tem QR",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
