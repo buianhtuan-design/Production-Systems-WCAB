@@ -549,8 +549,8 @@
     "username": "DO THUONG",
     "fullName": "DO THUONG",
     "employeeId": "12774",
-    "position": "LEADER",
-    "team": "WC B - HARD TEST 1B",
+    "position": "Leader",
+    "team": "HARD TEST 1B",
     "role": "ld",
     "roles": [
       "ld",
@@ -560,9 +560,10 @@
     ],
     "password": "12345678",
     "status": "active",
-    "description": "LEADER - WC B - HARD TEST 1B",
+    "description": "Leader - HARD TEST 1B",
     "createdAt": "2026-12-06T05:10:19.430Z",
-    "updatedAt": "2026-12-06T12:29:41.826Z"
+    "updatedAt": "2026-12-25T02:56:12.602Z",
+    "note": ""
   },
   {
     "username": "Hachanh",
