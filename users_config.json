@@ -761,7 +761,9 @@
     "status": "active",
     "description": "Leader - Assembly 3D",
     "createdAt": "2026-12-24T10:38:19.025Z",
-    "note": "",
-    "updatedAt": "2026-12-25T04:02:47.540Z"
+    "note": "Leader - Assembly 3D",
+    "updatedAt": "2026-12-25T04:02:47.540Z",
+    "profileUpdatedV2": true,
+    "profileUpdatedAt": "2026-12-25T09:01:16.283Z"
   }
 ]
