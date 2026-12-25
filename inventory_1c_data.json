@@ -417639,13 +417639,13 @@
   "meta": {
     "updateDate": "24/12/2026",
     "updateDateRaw": "12/24/2026",
-    "updateTime": "21:11:00 PM",
-    "updateTime24": "21:11:00 PM",
-    "updateStamp": "12/24/2026|21:11:00 PM",
-    "displayText": "24/12/2026 • 21:11:00 PM",
+    "updateTime": "",
+    "updateTime24": "",
+    "updateStamp": "12/24/2026",
+    "displayText": "24/12/2026",
     "totalItems": 5214,
     "totalStock": 240291942.03,
-    "lastSyncedAt": "2026-12-25 14:10:56"
+    "lastSyncedAt": "2026-12-25 14:12:07"
   },
   "byNomen": {
     "[Sticker]_BIS_Logo": {
@@ -842973,9 +842973,9 @@
   "totalStock": 240291942.03,
   "sheetUpdateDate": "24/12/2026",
   "sheetUpdateDateRaw": "12/24/2026",
-  "sheetUpdateTime": "21:11:00 PM",
-  "sheetUpdateTime24": "21:11:00 PM",
-  "sheetUpdateStamp": "12/24/2026|21:11:00 PM",
-  "sheetUpdateDisplay": "24/12/2026 • 21:11:00 PM",
-  "lastUpdated": "2026-12-25 14:10:56"
+  "sheetUpdateTime": "",
+  "sheetUpdateTime24": "",
+  "sheetUpdateStamp": "12/24/2026",
+  "sheetUpdateDisplay": "24/12/2026",
+  "lastUpdated": "2026-12-25 14:12:07"
 }
