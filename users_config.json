@@ -289,17 +289,18 @@
     "fullName": "Nguyen nam sang",
     "employeeId": "15902",
     "position": "Finisher",
-    "team": "Wc B",
+    "team": "Assembly 1A",
     "role": "finisher",
     "password": "sang12345",
     "status": "active",
-    "description": "Finisher - Wc B",
+    "description": "Finisher - Assembly 1A",
     "createdAt": "2026-12-01T13:49:41.807Z",
-    "updatedAt": "2026-12-02T08:06:30.280Z",
+    "updatedAt": "2026-12-25T03:17:39.638Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": ""
   },
   {
     "username": "leduy",
