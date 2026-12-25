@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-25 12:48:42",
-  "version": 20261225124842,
+  "timestamp": "2026-12-25 12:49:50",
+  "version": 20261225124950,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -1474,10 +1474,10 @@
         "b3": "<= 5",
         "b4": "<= 4",
         "b5": "<= 4",
-        "fact": "1",
+        "fact": "0",
         "bonusLevel": "level 5",
-        "adjustedPremium": "67",
-        "personAdjustedPremium": "67"
+        "adjustedPremium": "79",
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1491,10 +1491,10 @@
         "b3": "<= 0,61",
         "b4": "<= 0,6",
         "b5": "<= 0,58",
-        "fact": "0.54",
+        "fact": "0.49",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1508,10 +1508,10 @@
         "b3": ">= 97,53",
         "b4": ">= 98",
         "b5": ">= 98,47",
-        "fact": "94.03",
-        "bonusLevel": "level 1",
+        "fact": "98.36",
+        "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1528,7 +1528,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1545,7 +1545,7 @@
         "fact": "0.84",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1562,7 +1562,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1576,10 +1576,10 @@
         "b3": "<= 5",
         "b4": "<= 4",
         "b5": "<= 4",
-        "fact": "1",
+        "fact": "0",
         "bonusLevel": "level 5",
-        "adjustedPremium": "67",
-        "personAdjustedPremium": "67"
+        "adjustedPremium": "79",
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1593,10 +1593,10 @@
         "b3": "<= 0,61",
         "b4": "<= 0,6",
         "b5": "<= 0,58",
-        "fact": "0.54",
+        "fact": "0.49",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1610,10 +1610,10 @@
         "b3": ">= 97,53",
         "b4": ">= 98",
         "b5": ">= 98,47",
-        "fact": "94.03",
-        "bonusLevel": "level 1",
+        "fact": "98.36",
+        "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1630,7 +1630,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1647,7 +1647,7 @@
         "fact": "0.84",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1664,7 +1664,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1678,10 +1678,10 @@
         "b3": "<= 5",
         "b4": "<= 4",
         "b5": "<= 4",
-        "fact": "1",
+        "fact": "0",
         "bonusLevel": "level 5",
-        "adjustedPremium": "67",
-        "personAdjustedPremium": "67"
+        "adjustedPremium": "79",
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1695,10 +1695,10 @@
         "b3": "<= 0,61",
         "b4": "<= 0,6",
         "b5": "<= 0,58",
-        "fact": "0.54",
+        "fact": "0.49",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1712,10 +1712,10 @@
         "b3": ">= 97,53",
         "b4": ">= 98",
         "b5": ">= 98,47",
-        "fact": "94.03",
-        "bonusLevel": "level 1",
+        "fact": "98.36",
+        "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1732,7 +1732,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1749,7 +1749,7 @@
         "fact": "0.84",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1766,7 +1766,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1780,10 +1780,10 @@
         "b3": "<= 5",
         "b4": "<= 4",
         "b5": "<= 4",
-        "fact": "1",
+        "fact": "0",
         "bonusLevel": "level 5",
-        "adjustedPremium": "67",
-        "personAdjustedPremium": "67"
+        "adjustedPremium": "79",
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1797,10 +1797,10 @@
         "b3": "<= 0,61",
         "b4": "<= 0,6",
         "b5": "<= 0,58",
-        "fact": "0.54",
+        "fact": "0.49",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1814,10 +1814,10 @@
         "b3": ">= 97,53",
         "b4": ">= 98",
         "b5": ">= 98,47",
-        "fact": "94.03",
-        "bonusLevel": "level 1",
+        "fact": "98.36",
+        "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1834,7 +1834,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1851,7 +1851,7 @@
         "fact": "0.84",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -1868,7 +1868,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "Workcell A",
@@ -15552,8 +15552,8 @@
         "b5": "<= 0",
         "fact": "0",
         "bonusLevel": "level 1",
-        "adjustedPremium": "67",
-        "personAdjustedPremium": "67"
+        "adjustedPremium": "79",
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15570,7 +15570,7 @@
         "fact": "0",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15587,7 +15587,7 @@
         "fact": "0",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15601,10 +15601,10 @@
         "b3": "<= 5",
         "b4": "<= 4",
         "b5": "<= 4",
-        "fact": "1",
+        "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15618,10 +15618,10 @@
         "b3": "<= 0,61",
         "b4": "<= 0,6",
         "b5": "<= 0,58",
-        "fact": "0.54",
+        "fact": "0.49",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15635,10 +15635,10 @@
         "b3": ">= 97,53",
         "b4": ">= 98",
         "b5": ">= 98,47",
-        "fact": "94.03",
-        "bonusLevel": "level 1",
+        "fact": "98.36",
+        "bonusLevel": "level 4",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15655,7 +15655,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15672,7 +15672,7 @@
         "fact": "0.84",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "WH",
@@ -15689,7 +15689,7 @@
         "fact": "100",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "67"
+        "personAdjustedPremium": "79"
       },
       {
         "department": "Workcell B",
