@@ -253,11 +253,11 @@
     "fullName": "Nguyễn Hải Hòa",
     "employeeId": "15425",
     "position": "Leader",
-    "team": "Team Assembly 2A . WC B",
+    "team": "Assembly 2A",
     "role": "ld",
     "password": "Hoa12345",
     "status": "active",
-    "description": "Leader - Team Assembly 2A . WC B",
+    "description": "Leader - Assembly 2A",
     "createdAt": "2026-12-01T13:49:35.408Z",
     "roles": [
       "ld",
@@ -265,7 +265,8 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-23T08:15:08.340Z"
+    "updatedAt": "2026-12-25T03:08:54.066Z",
+    "note": ""
   },
   {
     "username": "phamquochoang",
