@@ -309,11 +309,11 @@
     "fullName": "Lê Ngọc Duy",
     "employeeId": "000016074",
     "position": "Group LD",
-    "team": "GLD SFPD Shift A",
+    "team": "SFPD GLD A",
     "role": "gld",
     "password": "duythuy060313",
     "status": "active",
-    "description": "Group LD - GLD SFPD Shift A",
+    "description": "Group LD - SFPD GLD A",
     "createdAt": "2026-12-01T13:49:44.698Z",
     "roles": [
       "gld",
@@ -322,7 +322,7 @@
       "finisher",
       "viewer"
     ],
-    "updatedAt": "2026-12-24T06:12:02.728Z",
+    "updatedAt": "2026-12-25T03:20:14.001Z",
     "note": ""
   },
   {
