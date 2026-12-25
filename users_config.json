@@ -400,16 +400,18 @@
     "fullName": "Hoàng Kim Hưng",
     "employeeId": "13954",
     "position": "Finisher",
-    "team": "Assembly Workcell B Team 1D",
+    "team": "Assembly 1D",
     "role": "finisher",
     "password": "12345678",
     "status": "active",
-    "description": "Finisher - Assembly Workcell B Team 1D",
+    "description": "Finisher - Assembly 1D",
     "createdAt": "2026-12-02T06:10:38.227Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": "",
+    "updatedAt": "2026-12-25T03:00:16.188Z"
   },
   {
     "username": "Bùi Minh Hiếu",
