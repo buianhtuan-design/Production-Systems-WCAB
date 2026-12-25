@@ -682,7 +682,7 @@
     "fullName": "Nguyễn Thị Thảo",
     "employeeId": "000011886",
     "position": "Leader",
-    "team": "Assembly WC A",
+    "team": "Assembly 2C",
     "role": "ld",
     "roles": [
       "ld",
@@ -692,8 +692,10 @@
     ],
     "password": "12345678",
     "status": "active",
-    "description": "Leader - Assembly WC A",
-    "createdAt": "2026-12-23T02:48:58.453Z"
+    "description": "Leader - Assembly 2C",
+    "createdAt": "2026-12-23T02:48:58.453Z",
+    "note": "",
+    "updatedAt": "2026-12-25T03:18:55.135Z"
   },
   {
     "username": "dao.hoang.hiep@ajax.systems",
