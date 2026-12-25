@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-25 09:14:28",
-  "version": 20261225091428,
+  "timestamp": "2026-12-25 09:15:53",
+  "version": 20261225091553,
   "totalItems": 569,
   "items": [
     {
@@ -16318,12 +16318,12 @@
       "impactDate": "12/17/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
       "department": "Production",
-      "corrective": "",
-      "status": "",
-      "correctiveOwner": "",
-      "correctiveDate": "",
-      "preventive": "",
-      "preventiveStatus": "",
+      "corrective": "Dừng chuyền làm hết hàng ùn trên line",
+      "status": "Hoàn thành",
+      "correctiveOwner": "nguyen.tuan.lich@ajax.systems",
+      "correctiveDate": "12/25/2026",
+      "preventive": "1. Đào tạo lại Leader/ OP về việc hàng ùn báo cáo quản lý để được hỗ trợ\n2. Leader xác nhận công đoạn chậm bổ xung người đối ứng",
+      "preventiveStatus": "Hoàn thành",
       "agingTime": "",
       "deviationNo": "",
       "weekNo": "W51",
