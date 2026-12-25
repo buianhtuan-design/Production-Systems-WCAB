@@ -9,11 +9,11 @@
     "password": "1111",
     "requestedRole": "📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer",
     "note": "",
-    "status": "PENDING",
+    "status": "REJECTED",
     "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
-    "rejectReason": "",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-25 03:06:17",
+    "rejectReason": "Ghi rõ thông tin Line Assembly nào nhé",
     "createdAt": "2026-12-25 02:21:59"
   },
   {
