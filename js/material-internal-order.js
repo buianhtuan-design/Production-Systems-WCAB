@@ -33,6 +33,9 @@
     newOrderName: '',
     newOrderWorkcell: 'WCB',
     newOrderStage: 'ASSEMBLY',
+    newOrderLine: '',
+    newOrderShift: '',
+    newOrderAssignedGld: '',
     newOrderReceiver: '',
     newOrderNote: '',
     // Scan / Draft item
@@ -636,10 +639,11 @@
     const canEditItemsNow = admin || (status === 'DRAFT' && canReceive);
 
     // Hiển thị nội dung cột Người xác nhận / Tình trạng & Approval trên từng dòng (như yêu cầu Ảnh 1)
+    const activeAssignedGld = order.assignedGldName || (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([order.line, order.receiver].filter(Boolean).join(' '))?.fullName) || '';
     const confirmColHtml = order.confirmedBy
       ? `<div style="color:#34d399; font-weight:800; font-size:0.74rem;">✅ ${escapeHtml(order.confirmedBy)}</div><div style="color:#94a3b8; font-size:0.67rem;">${escapeHtml(order.confirmedAt || '')}</div>`
       : (status === 'WAIT_CONFIRM'
-        ? '<span style="color:#fbbf24; font-weight:800; font-size:0.73rem;">🟡 Chờ xác nhận</span>'
+        ? `<span style="color:#fbbf24; font-weight:800; font-size:0.73rem;">🟡 Chờ XN${activeAssignedGld ? ': ' + escapeHtml(activeAssignedGld) : ''}</span>`
         : '<span style="color:#64748b; font-size:0.73rem;">⏳ Chưa gửi</span>');
 
     const approvalColHtml = order.approvedBy
@@ -663,9 +667,10 @@
               <span style="padding: 0.16rem 0.6rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; background: ${stMeta.bg}; color: ${stMeta.color}; border: 1px solid ${stMeta.border};">${isLocalDraftOrder(order) ? '📝 Lưu Tạm (Chưa ghi nhận)' : stMeta.label}</span>
             </div>
             <div style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.55;">
+              ${order.line ? `📍 Line: <strong style="color:#38bdf8;">${escapeHtml(order.line)}</strong> • ` : ''}
               📅 Ngày/Ca: <strong style="color:#fde68a;">${escapeHtml(order.workDate || ws.workDate)} (${escapeHtml(order.shiftLabel || ws.shiftLabel)})</strong> •
               📦 Người nhận: <strong style="color:#f8fafc;">${escapeHtml(order.receiver || '—')}</strong> (${escapeHtml(order.receivedAt || '')})
-              ${order.confirmedBy ? ` • ✅ Xác nhận: <strong style="color:#34d399;">${escapeHtml(order.confirmedBy)}</strong> (${escapeHtml(order.confirmedAt || '')})` : ''}
+              ${order.confirmedBy ? ` • ✅ Xác nhận: <strong style="color:#34d399;">${escapeHtml(order.confirmedBy)}</strong> (${escapeHtml(order.confirmedAt || '')})` : (activeAssignedGld ? ` • ⭐ GLD xác nhận: <strong style="color:#fbbf24;">${escapeHtml(activeAssignedGld)}</strong>` : '')}
               ${order.approvedBy ? ` • 🏆 Approval: <strong style="color:#34d399;">${escapeHtml(order.approvedBy)}</strong> (${escapeHtml(order.approvedAt || '')})` : ''}
               ${order.note ? `<div style="color:#94a3b8; font-size:0.75rem; margin-top:0.15rem;">📝 Ghi chú: ${escapeHtml(order.note)}</div>` : ''}
             </div>
@@ -1093,14 +1098,28 @@
     // VIEW 2: TẠO PHIẾU INTERNAL ORDER MỚI (TÁCH RIÊNG, CÓ CÔNG ĐOẠN NHẬN + KHÓA CHỜ GLD XÁC NHẬN)
     // ------------------------------------------------------------------
     else if (IoState.viewTab === 'create') {
+      const autoProfile = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.getCurrentUserAutoLineShift === 'function')
+        ? window.ApprovalScopeHelper.getCurrentUserAutoLineShift()
+        : { line: '', kip: '', shiftLabel: 'Ca Ngày', workcell: '', assignedGldName: '' };
       if (!IoState.newOrderName) IoState.newOrderName = defaultOrderName();
       if (!IoState.newOrderReceiver) IoState.newOrderReceiver = getCurrentUserLabel();
+      if (!IoState.newOrderLine && autoProfile.line) IoState.newOrderLine = autoProfile.line;
+      if (!IoState.newOrderShift) IoState.newOrderShift = autoProfile.shiftLabel || 'Ca Ngày';
+      if (!IoState.newOrderAssignedGld) {
+        const autoGld = (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([IoState.newOrderLine, IoState.newOrderReceiver].filter(Boolean).join(' '))) || null;
+        if (autoGld && autoGld.fullName) IoState.newOrderAssignedGld = autoGld.fullName;
+        else if (autoProfile.assignedGldName) IoState.newOrderAssignedGld = autoProfile.assignedGldName;
+      }
+      const gldUsersList = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.getAllGldUsers === 'function')
+        ? window.ApprovalScopeHelper.getAllGldUsers()
+        : [];
+      const LINE_DATALIST_OPTS = ['Line 1A', 'Line 2A', 'Line 3A', 'Line 1B', 'Line 2B', 'Line 3B', 'Line 1C', 'Line 2C', 'Line 3C', 'Line 1D', 'Line 2D', 'Line 3D', 'HT A', 'HT B', 'HT C', 'HT D', 'Kíp A', 'Kíp B', 'Kíp C', 'Kíp D'];
 
       mainBodyHtml = `
         <div id="matIoCreateOrderCard" style="background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.92)); border: 1.5px solid rgba(16,185,129,0.45); border-radius: 14px; padding: 1.1rem 1.2rem; margin-bottom: 1rem;">
           <div style="font-size: 1rem; font-weight: 900; color: #34d399; margin-bottom: 0.25rem;">➕ TẠO PHIẾU INTERNAL ORDER MỚI</div>
           <div style="font-size: 0.76rem; color: #94a3b8; margin-bottom: 0.9rem;">
-            Điền đầy đủ <strong>Tên Internal Order</strong>, <strong>Workcell</strong>, <strong>Công đoạn nhận</strong> và <strong>Người nhận</strong>. Phiếu mới có thể <strong>Lưu Tạm</strong> hoặc <strong>Hủy</strong>, và <strong>chỉ được ghi nhận chính thức vào Danh sách Order sau khi ấn "📤 Hoàn Thành Nhập"</strong>.
+            Điền đầy đủ <strong>Tên Internal Order</strong>, <strong>Workcell</strong>, <strong>Công đoạn nhận</strong>, <strong>Line</strong>, <strong>Ca làm việc</strong> và <strong>Người nhận</strong> (tự động lấy theo thông tin User). Sau khi ấn <strong>"📤 Hoàn Thành Nhập"</strong>, phiếu tự động gửi <strong>GLD phụ trách</strong> xác nhận.
           </div>
 
           ${!canReceive ? `
@@ -1109,7 +1128,7 @@
               <button type="button" onclick="window.setMatIoViewTab('roles')" style="padding: 0.45rem 0.95rem; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: #d97706; color: #fff; border: none;">📝 Gửi Yêu Cầu Cấp Quyền Cho Admin</button>
             </div>
           ` : `
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0.7rem; margin-bottom: 0.9rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 0.7rem; margin-bottom: 0.9rem;">
               <div>
                 <label style="display: block; font-size: 0.74rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.25rem;">Tên / Mã Internal Order *</label>
                 <input type="text" id="matIoNewNameInput" value="${escapeHtml(IoState.newOrderName)}" oninput="window.setMatIoField('newOrderName', this.value)" placeholder="VD: IO-20261222-WCB-01" style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1.5px solid rgba(56,189,248,0.5); border-radius: 8px; padding: 0.44rem 0.75rem; color: #f8fafc; font-weight: 800; font-size: 0.86rem;" />
@@ -1127,8 +1146,29 @@
                 </select>
               </div>
               <div>
+                <label style="display: block; font-size: 0.74rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.25rem;">Line / Khu vực *</label>
+                <input type="text" id="matIoNewLineInput" list="matIoLineOptionsList" value="${escapeHtml(IoState.newOrderLine)}" onchange="window.handleMatIoLineChange(this.value)" oninput="window.setMatIoField('newOrderLine', this.value)" placeholder="VD: Line 1A, HT A, Kíp A..." style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(56,189,248,0.45); border-radius: 8px; padding: 0.44rem 0.75rem; color: #f8fafc; font-weight: 800; font-size: 0.85rem;" />
+                <datalist id="matIoLineOptionsList">
+                  ${LINE_DATALIST_OPTS.map(opt => `<option value="${opt}"></option>`).join('')}
+                </datalist>
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.74rem; font-weight: 800; color: #fde68a; margin-bottom: 0.25rem;">Ca làm việc *</label>
+                <select id="matIoNewShiftSelect" onchange="window.setMatIoField('newOrderShift', this.value)" style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(251,191,36,0.45); border-radius: 8px; padding: 0.44rem 0.75rem; color: #fde68a; font-weight: 800; font-size: 0.85rem;">
+                  <option value="Ca Ngày" ${(IoState.newOrderShift || 'Ca Ngày') === 'Ca Ngày' ? 'selected' : ''}>☀️ Ca Ngày (08:00–19:59)</option>
+                  <option value="Ca Đêm" ${IoState.newOrderShift === 'Ca Đêm' ? 'selected' : ''}>🌙 Ca Đêm (20:00–07:59)</option>
+                </select>
+              </div>
+              <div>
                 <label style="display: block; font-size: 0.74rem; font-weight: 800; color: #34d399; margin-bottom: 0.25rem;">Người nhận *</label>
                 <input type="text" id="matIoNewReceiverInput" value="${escapeHtml(IoState.newOrderReceiver)}" oninput="window.setMatIoField('newOrderReceiver', this.value)" placeholder="Họ tên người nhận..." style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(16,185,129,0.45); border-radius: 8px; padding: 0.44rem 0.75rem; color: #f8fafc; font-weight: 700; font-size: 0.85rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.74rem; font-weight: 800; color: #fbbf24; margin-bottom: 0.25rem;">⭐ Gửi GLD xác nhận</label>
+                <select id="matIoNewAssignedGldSelect" onchange="window.setMatIoField('newOrderAssignedGld', this.value)" style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(245,158,11,0.5); border-radius: 8px; padding: 0.44rem 0.75rem; color: #fbbf24; font-weight: 800; font-size: 0.85rem;">
+                  <option value="">-- Tự động theo Line/Kíp --</option>
+                  ${gldUsersList.map(g => `<option value="${escapeHtml(g.fullName)}" ${IoState.newOrderAssignedGld === g.fullName ? 'selected' : ''}>${escapeHtml(g.fullName)}${g.team ? ' (' + escapeHtml(g.team) + ')' : ''}</option>`).join('')}
+                </select>
               </div>
               <div style="grid-column: 1 / -1;">
                 <label style="display: block; font-size: 0.74rem; font-weight: 800; color: #94a3b8; margin-bottom: 0.25rem;">Ghi chú (tùy chọn)</label>
@@ -1351,9 +1391,12 @@
                   const oItems = Array.isArray(o.items) ? o.items : [];
                   const oQty = oItems.reduce((acc, it) => acc + (Number(it.quantity) || 0), 0);
                   const ws = computeWorkDateAndShift(o.receivedAt);
+                  const assignedGld = o.assignedGldName || (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([o.line, o.receiver].filter(Boolean).join(' '))?.fullName) || '';
                   const cHtml = o.confirmedBy
                     ? `<div style="color:#34d399;font-weight:800;font-size:0.74rem;">✅ ${escapeHtml(o.confirmedBy)}</div><div style="color:#94a3b8;font-size:0.67rem;">${escapeHtml(o.confirmedAt || '')}</div>`
-                    : (st === 'WAIT_CONFIRM' ? '<span style="color:#fbbf24;font-weight:800;">🟡 Chờ xác nhận</span>' : '<span style="color:#38bdf8;">⏳ Đang nhận</span>');
+                    : (st === 'WAIT_CONFIRM'
+                      ? `<div style="color:#fbbf24;font-weight:800;font-size:0.74rem;">🟡 Chờ xác nhận</div>${assignedGld ? `<div style="color:#f59e0b;font-weight:700;font-size:0.7rem;">⭐ GLD: ${escapeHtml(assignedGld)}</div>` : ''}`
+                      : `<div style="color:#38bdf8;">⏳ Đang nhận</div>${assignedGld ? `<div style="color:#94a3b8;font-size:0.68rem;">GLD: ${escapeHtml(assignedGld)}</div>` : ''}`);
                   const aHtml = o.approvedBy
                     ? `<div style="color:#34d399;font-weight:900;font-size:0.74rem;">🏆 ${escapeHtml(o.approvedBy)}</div><div style="color:#94a3b8;font-size:0.67rem;">${escapeHtml(o.approvedAt || '')}</div>`
                     : (st === 'WAIT_APPROVAL' ? '<span style="color:#c084fc;font-weight:800;">🟣 Chờ Approval</span>' : '<span style="color:#64748b;">—</span>');
@@ -1362,7 +1405,7 @@
                       <td style="padding: 0.5rem 0.45rem; text-align: center; color: #94a3b8;">${idx + 1}</td>
                       <td style="padding: 0.5rem 0.65rem; font-weight: 800; color: #38bdf8;">${escapeHtml(o.name)}</td>
                       <td style="padding: 0.5rem 0.55rem; text-align: center; color: #38bdf8; font-weight: 800;">${escapeHtml(o.workcell || '—')}</td>
-                      <td style="padding: 0.5rem 0.55rem; text-align: center; color: #c084fc; font-weight: 800;">${escapeHtml(o.stage || 'ASSEMBLY')}</td>
+                      <td style="padding: 0.5rem 0.55rem; text-align: center; color: #c084fc; font-weight: 800;">${escapeHtml(o.stage || 'ASSEMBLY')}${o.line ? `<div style="color:#38bdf8;font-size:0.69rem;font-weight:700;">📍 ${escapeHtml(o.line)}</div>` : ''}</td>
                       <td style="padding: 0.5rem 0.55rem; font-family: monospace; color: #fde68a; font-size: 0.74rem;">${escapeHtml(o.workDate || ws.workDate)}<div style="color:#94a3b8;font-size:0.68rem;">${escapeHtml(o.shiftLabel || ws.shiftLabel)}</div></td>
                       <td style="padding: 0.5rem 0.6rem; color: #f8fafc; font-weight: 700; font-size: 0.76rem;">${escapeHtml(o.receiver || '—')}<div style="color:#94a3b8;font-size:0.67rem;">${escapeHtml(o.receivedAt || '')}</div></td>
                       <td style="padding: 0.5rem 0.6rem;">${cHtml}</td>
@@ -1456,6 +1499,17 @@
     rerender();
   };
 
+  window.handleMatIoLineChange = function (val) {
+    IoState.newOrderLine = val || '';
+    if (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.resolveGldForScope === 'function') {
+      const g = window.ApprovalScopeHelper.resolveGldForScope([IoState.newOrderLine, IoState.newOrderReceiver].filter(Boolean).join(' '));
+      if (g && g.fullName) {
+        IoState.newOrderAssignedGld = g.fullName;
+        rerender();
+      }
+    }
+  };
+
   window.createMatInternalOrder = async function () {
     if (!hasIoRole('receiver')) {
       if (window.showToast) window.showToast('error', '⛔ Bạn chưa có quyền Nhận Internal Order.');
@@ -1463,19 +1517,32 @@
     }
     const name = (IoState.newOrderName || '').trim() || defaultOrderName();
     const receiver = (IoState.newOrderReceiver || '').trim() || getCurrentUserLabel();
+    const lineVal = (IoState.newOrderLine || '').trim();
     const nowStr = nowDateTimeStr();
     const ws = computeWorkDateAndShift(nowStr);
+    const chosenShiftLabel = (IoState.newOrderShift || '').trim() || ws.shiftLabel;
+    const chosenShift = chosenShiftLabel.includes('Đêm') ? 'NIGHT' : 'DAY';
+    const resolvedGld = IoState.newOrderAssignedGld
+      || (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([lineVal, receiver].filter(Boolean).join(' '))?.fullName)
+      || '';
+    const scopeInfo = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.extractScope === 'function')
+      ? window.ApprovalScopeHelper.extractScope([lineVal, receiver].filter(Boolean).join(' '))
+      : { line: '', kip: '' };
+
     const newOrder = {
       id: `io_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       name,
       workcell: IoState.newOrderWorkcell || 'WCB',
       stage: IoState.newOrderStage || 'ASSEMBLY',
+      line: lineVal,
+      kip: scopeInfo.kip || '',
+      assignedGldName: resolvedGld,
       receiver,
       receiverUsername: getCurrentUsername(),
       receivedAt: nowStr,
       workDate: ws.workDate,
-      shift: ws.shift,
-      shiftLabel: ws.shiftLabel,
+      shift: chosenShift,
+      shiftLabel: chosenShiftLabel,
       updatedAt: nowStr,
       draftSavedAt: nowStr,
       status: 'DRAFT',
@@ -1592,6 +1659,10 @@
     order.status = 'WAIT_CONFIRM';
     order.submittedForConfirmAt = nowDateTimeStr();
     order.updatedAt = order.submittedForConfirmAt;
+    if (!order.assignedGldName && window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.resolveGldForScope === 'function') {
+      const g = window.ApprovalScopeHelper.resolveGldForScope([order.line, order.receiver].filter(Boolean).join(' '));
+      if (g && g.fullName) order.assignedGldName = g.fullName;
+    }
     delete order.isLocalDraft;
     delete order.draftSavedAt;
 
@@ -1602,7 +1673,8 @@
       }
     }
     await persistOrderAction({ action: 'upsert_order', order });
-    if (window.showToast) window.showToast('success', `📤 Đã ghi nhận chính thức phiếu "${order.name}" — chuyển sang Chờ GLD xác nhận!`);
+    const gldNote = order.assignedGldName ? ` — đã gửi GLD xác nhận: ${order.assignedGldName}` : ' — chuyển sang Chờ GLD xác nhận';
+    if (window.showToast) window.showToast('success', `📤 Đã ghi nhận chính thức phiếu "${order.name}"${gldNote}!`);
     rerender();
   };
 

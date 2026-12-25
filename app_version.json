@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.25.1210",
-  "updatedAt": "2026-12-25 12:10:00",
-  "note": "Khắc phục triệt để lỗi tự bật hộp thoại Chỉnh sửa trực tiếp khi F5; khắc phục lỗi lặp thông báo cập nhật hồ sơ sau F5 và đồng bộ hồ sơ lên Cloud; nâng cấp đồng bộ thời gian thực có xác thực (5.000 req/h, 0s cache, tự động làm mới liên tục 15s) cho Lập KH OVT, Lập KH Sản Xuất, Lịch Sử Sửa Hàng, Internal Order và NVL Lẻ; bổ sung quy trình phân quyền phê duyệt chuẩn theo đúng Line & Kíp A-B-C-D."
+  "version": "2026.12.25.1400",
+  "updatedAt": "2026-12-25 14:00:00",
+  "note": "Đồng bộ tự động Line / Ca làm việc / GLD phụ trách (theo hồ sơ User) cho Tạo & Danh sách Internal Order (Mục 6) và NVL Lẻ (Mục 7); tối ưu sâu giao diện Smartphone Android & iOS (chống tràn ngang bộ lọc Data_Mass, thu gọn cột đóng băng bảng Overtime từ 300px xuống 158px, lưới 4x2 cho 8 mục Quản lý NVL, gọn tiêu đề & Toast trên thanh điều hướng đáy)."
 }

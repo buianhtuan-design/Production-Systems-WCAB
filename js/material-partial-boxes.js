@@ -46,6 +46,8 @@
     draftWorkcell: 'WCB',
     draftStage: 'ASSEMBLY',
     draftLocation: '',
+    draftShift: '',
+    draftAssignedGld: '',
     draftFeeder: '',
     draftNote: '',
     draftScanSource: '',
@@ -927,7 +929,20 @@
     if (!PmState.loaded && !PmState.loading) {
       loadPartialMaterials(false);
     }
+    const autoPmProfile = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.getCurrentUserAutoLineShift === 'function')
+      ? window.ApprovalScopeHelper.getCurrentUserAutoLineShift()
+      : { line: '', kip: '', shiftLabel: getCurrentShiftLabel(), workcell: '', assignedGldName: '' };
     if (!PmState.draftFeeder) PmState.draftFeeder = getCurrentUserLabel();
+    if (!PmState.draftLocation && autoPmProfile.line) PmState.draftLocation = autoPmProfile.line;
+    if (!PmState.draftShift) PmState.draftShift = autoPmProfile.shiftLabel || getCurrentShiftLabel();
+    if (!PmState.draftAssignedGld) {
+      const autoGld = (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([PmState.draftLocation, PmState.draftFeeder].filter(Boolean).join(' '))) || null;
+      if (autoGld && autoGld.fullName) PmState.draftAssignedGld = autoGld.fullName;
+      else if (autoPmProfile.assignedGldName) PmState.draftAssignedGld = autoPmProfile.assignedGldName;
+    }
+    const pmGldUsersList = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.getAllGldUsers === 'function')
+      ? window.ApprovalScopeHelper.getAllGldUsers()
+      : [];
 
     const todayWork = getTodayWorkDateStr();
     const admin = isAdminOrSupport();
@@ -1272,12 +1287,29 @@
                 </select>
               </div>
               <div>
-                <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #94a3b8; margin-bottom: 0.18rem;">Vị Trí / Line Để Thùng Lẻ</label>
-                <input type="text" id="matPmDraftLocInput" value="${escapeHtml(PmState.draftLocation)}" oninput="window.setMatPmField('draftLocation', this.value)" placeholder="VD: Kệ A2, Line 1B..." style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(100,116,139,0.5); border-radius: 8px; padding: 0.4rem 0.65rem; color: #f8fafc; font-size: 0.83rem;" />
+                <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #38bdf8; margin-bottom: 0.18rem;">Vị Trí / Line Để Thùng Lẻ *</label>
+                <input type="text" id="matPmDraftLocInput" list="matPmLineOptionsList" value="${escapeHtml(PmState.draftLocation)}" onchange="window.handleMatPmLocChange(this.value)" oninput="window.setMatPmField('draftLocation', this.value)" placeholder="VD: Line 1A, HT A, Kệ A2..." style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(56,189,248,0.45); border-radius: 8px; padding: 0.4rem 0.65rem; color: #f8fafc; font-weight: 700; font-size: 0.83rem;" />
+                <datalist id="matPmLineOptionsList">
+                  ${['Line 1A', 'Line 2A', 'Line 3A', 'Line 1B', 'Line 2B', 'Line 3B', 'Line 1C', 'Line 2C', 'Line 3C', 'Line 1D', 'Line 2D', 'Line 3D', 'HT A', 'HT B', 'HT C', 'HT D', 'Kíp A', 'Kíp B', 'Kíp C', 'Kíp D'].map(opt => `<option value="${opt}"></option>`).join('')}
+                </datalist>
               </div>
               <div>
-                <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #94a3b8; margin-bottom: 0.18rem;">Người Ghi Nhận (Feeder)</label>
-                <input type="text" id="matPmDraftFeederInput" value="${escapeHtml(PmState.draftFeeder)}" oninput="window.setMatPmField('draftFeeder', this.value)" placeholder="Tên Feeder / User..." style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(100,116,139,0.5); border-radius: 8px; padding: 0.4rem 0.65rem; color: #f8fafc; font-size: 0.83rem;" />
+                <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #fde68a; margin-bottom: 0.18rem;">Ca Làm Việc *</label>
+                <select id="matPmDraftShiftSelect" onchange="window.setMatPmField('draftShift', this.value)" style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(251,191,36,0.45); border-radius: 8px; padding: 0.4rem 0.65rem; color: #fde68a; font-weight: 800; font-size: 0.83rem;">
+                  <option value="Ca Ngày" ${(PmState.draftShift || 'Ca Ngày') === 'Ca Ngày' ? 'selected' : ''}>☀️ Ca Ngày (08:00–19:59)</option>
+                  <option value="Ca Đêm" ${PmState.draftShift === 'Ca Đêm' ? 'selected' : ''}>🌙 Ca Đêm (20:00–07:59)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #34d399; margin-bottom: 0.18rem;">Người Ghi Nhận (Feeder)</label>
+                <input type="text" id="matPmDraftFeederInput" value="${escapeHtml(PmState.draftFeeder)}" oninput="window.setMatPmField('draftFeeder', this.value)" placeholder="Tên Feeder / User..." style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(16,185,129,0.45); border-radius: 8px; padding: 0.4rem 0.65rem; color: #f8fafc; font-weight: 700; font-size: 0.83rem;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #fbbf24; margin-bottom: 0.18rem;">⭐ Gửi GLD Kiểm Tra</label>
+                <select id="matPmDraftAssignedGldSelect" onchange="window.setMatPmField('draftAssignedGld', this.value)" style="width: 100%; box-sizing: border-box; min-height: 42px; background: rgba(15,23,42,0.96); border: 1px solid rgba(245,158,11,0.5); border-radius: 8px; padding: 0.4rem 0.65rem; color: #fbbf24; font-weight: 800; font-size: 0.83rem;">
+                  <option value="">-- Tự động theo Line/Kíp --</option>
+                  ${pmGldUsersList.map(g => `<option value="${escapeHtml(g.fullName)}" ${PmState.draftAssignedGld === g.fullName ? 'selected' : ''}>${escapeHtml(g.fullName)}${g.team ? ' (' + escapeHtml(g.team) + ')' : ''}</option>`).join('')}
+                </select>
               </div>
               <div style="grid-column: span 2;">
                 <label style="display: block; font-size: 0.72rem; font-weight: 800; color: #94a3b8; margin-bottom: 0.18rem;">Ghi chú (tùy chọn)</label>
@@ -1528,18 +1560,21 @@
                           </span>
                           <div style="font-size: 0.66rem; color: #94a3b8; margin-top: 0.12rem;">${escapeHtml(it.gldCheckedBy || '')}</div>
                           <div style="font-size: 0.63rem; color: #64748b; font-family: monospace;">${escapeHtml(it.gldCheckedAt || '')}</div>
-                        ` : `
+                        ` : (() => {
+                          const pmAssignedGld = it.assignedGldName || (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([it.location, it.feederName].filter(Boolean).join(' '))?.fullName) || '';
+                          return `
                           <div style="margin-bottom: 0.2rem;">
                             <span style="display: inline-block; padding: 0.12rem 0.46rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: rgba(168,85,247,0.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.45);">
                               ⏳ Chờ GLD KT
                             </span>
+                            ${pmAssignedGld ? `<div style="font-size: 0.68rem; color: #fbbf24; font-weight: 700; margin-top: 0.12rem;">⭐ ${escapeHtml(pmAssignedGld)}</div>` : ''}
                           </div>
                           ${isGld ? `
                             <button type="button" onclick="window.gldCheckMatPartialBox('${escapeHtml(it.id)}')" style="padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.71rem; font-weight: 800; cursor: pointer; background: rgba(124,58,237,0.3); color: #e9d5ff; border: 1px solid #c084fc;">
                               ⭐ Đã KT
                             </button>
                           ` : ''}
-                        `)}
+                        `; })())}
                       </td>
                       <td style="padding: 0.48rem 0.55rem; text-align: center;">
                         ${it.actualConfirmed ? `
@@ -1993,6 +2028,15 @@
 
     const nowStr = nowDateTimeStr();
 
+    const locVal = (PmState.draftLocation || '').trim();
+    const feederVal = (PmState.draftFeeder || '').trim() || getCurrentUserLabel();
+    const resolvedPmGld = PmState.draftAssignedGld
+      || (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([locVal, feederVal].filter(Boolean).join(' '))?.fullName)
+      || '';
+    const pmScopeInfo = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.extractScope === 'function')
+      ? window.ApprovalScopeHelper.extractScope([locVal, feederVal].filter(Boolean).join(' '))
+      : { line: '', kip: '' };
+
     const newItem = {
       id: `pm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       artCode: art9,
@@ -2003,13 +2047,15 @@
       unitItems: normalizedUnitItems,
       workcell: PmState.draftWorkcell || 'WCB',
       stage: PmState.draftStage || 'ASSEMBLY',
-      location: (PmState.draftLocation || '').trim(),
+      location: locVal,
+      kip: pmScopeInfo.kip || '',
+      assignedGldName: resolvedPmGld,
       status: 'OPEN',
-      feederName: (PmState.draftFeeder || '').trim() || getCurrentUserLabel(),
+      feederName: feederVal,
       feederUsername: getCurrentUsername(),
       createdAt: nowStr,
       workDate: getTodayWorkDateStr(),
-      shiftLabel: getCurrentShiftLabel(),
+      shiftLabel: (PmState.draftShift || '').trim() || getCurrentShiftLabel(),
       updatedAt: nowStr,
       usedAt: '',
       usedBy: '',
@@ -2040,7 +2086,19 @@
     const summaryLbl = normalizedUnitItems.length > 1
       ? `${newItem.unitType} (${normalizedUnitItems.length} mã 1C, tổng SL: ${formatNumber(qtyNum)})`
       : `${newItem.unitType} mã ${art9} (SL: ${formatNumber(qtyNum)})`;
-    if (window.showToast) window.showToast('success', `📤 Đã ghi nhận ${summaryLbl} & gửi vào danh sách GLD kiểm tra!`);
+    const gldHint = newItem.assignedGldName ? ` — gửi GLD kiểm tra: ${newItem.assignedGldName}` : ' & gửi vào danh sách GLD kiểm tra';
+    if (window.showToast) window.showToast('success', `📤 Đã ghi nhận ${summaryLbl}${gldHint}!`);
+  };
+
+  window.handleMatPmLocChange = function (val) {
+    PmState.draftLocation = val || '';
+    if (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.resolveGldForScope === 'function') {
+      const g = window.ApprovalScopeHelper.resolveGldForScope([PmState.draftLocation, PmState.draftFeeder].filter(Boolean).join(' '));
+      if (g && g.fullName) {
+        PmState.draftAssignedGld = g.fullName;
+        rerender();
+      }
+    }
   };
 
   window.markMatPartialBoxUsed = async function (id) {

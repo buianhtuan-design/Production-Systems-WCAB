@@ -737,6 +737,90 @@ window.ApprovalScopeHelper = {
     };
   },
 
+  getAllGldUsers: function() {
+    const lists = [];
+    if (Array.isArray(window._serverUsersList)) lists.push(...window._serverUsersList);
+    try {
+      const cached = JSON.parse(localStorage.getItem('AJAX_LOCAL_USERS_LIST') || '[]');
+      if (Array.isArray(cached)) lists.push(...cached);
+    } catch (e) {}
+    const seen = new Set();
+    const out = [];
+    lists.forEach(u => {
+      if (!u || !u.username) return;
+      const key = String(u.username).trim().toLowerCase();
+      if (seen.has(key)) return;
+      const roles = Array.isArray(u.roles) ? u.roles : (u.role ? [u.role] : []);
+      if (roles.includes('gld')) {
+        seen.add(key);
+        const scope = this.extractScope([u.team, u.position, u.description, u.note].filter(Boolean).join(' | '));
+        out.push({
+          username: u.username,
+          fullName: u.fullName || u.displayName || u.username,
+          team: u.team || '',
+          position: u.position || '',
+          kip: scope.kip || ''
+        });
+      }
+    });
+    return out;
+  },
+
+  resolveGldForScope: function(scopeText) {
+    const sc = this.extractScope(scopeText);
+    const kip = sc.kip || '';
+    const glds = this.getAllGldUsers();
+    if (!kip || glds.length === 0) return null;
+
+    // Ưu tiên 1: Khớp chính xác Kíp A/B/C/D khai báo trong hồ sơ User (VD: Lê Ngọc Duy — GLD SFPD Shift A)
+    const direct = glds.find(g => g.kip === kip);
+    if (direct) return direct;
+
+    // Ưu tiên 2: Đối chiếu tên GLD phụ trách Kíp từ Assembly Capacity Data (Lê Duy / Lịch / Phương / Thắng)
+    const stripAcc = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    const asmLines = (window.ASSEMBLY_CAPACITY_DATA && Array.isArray(window.ASSEMBLY_CAPACITY_DATA.lines)) ? window.ASSEMBLY_CAPACITY_DATA.lines : [];
+    const kipLine = asmLines.find(l => l && l.id && l.id.endsWith(kip) && l.gld);
+    if (kipLine && kipLine.gld) {
+      const targetWord = stripAcc(kipLine.gld).split(/\s+/).pop();
+      const byName = glds.find(g => targetWord && stripAcc(g.fullName).includes(targetWord));
+      if (byName) return byName;
+    }
+    return null;
+  },
+
+  getCurrentUserAutoLineShift: function() {
+    const ap = this.getCurrentApproverInfo();
+    const now = new Date();
+    const h = now.getHours();
+    const shiftLabel = (h >= 8 && h < 20) ? 'Ca Ngày' : 'Ca Đêm';
+
+    // Xác định Line mặc định từ hồ sơ user (VD: "Line 1A", "HT A", "2B"...)
+    let lineLabel = '';
+    if (ap.line) {
+      lineLabel = /ht|hard\s*test/i.test(ap.team + ' ' + ap.position) ? `HT ${ap.line}` : `Line ${ap.line}`;
+    } else if (ap.kip) {
+      lineLabel = /ht|hard\s*test/i.test(ap.team + ' ' + ap.position) ? `HT ${ap.kip}` : `Kíp ${ap.kip}`;
+    } else if (ap.team) {
+      lineLabel = ap.team;
+    }
+
+    // Xác định Workcell mặc định từ hồ sơ user
+    let workcell = '';
+    const rawTeam = String(ap.team || '').toUpperCase();
+    if (/WORKCELL\s*A|\bWCA\b|\bWC\s*A\b/.test(rawTeam)) workcell = 'WCA';
+    else if (/WORKCELL\s*B|\bWCB\b|\bWC\s*B\b/.test(rawTeam)) workcell = 'WCB';
+
+    const assignedGld = this.resolveGldForScope([lineLabel, ap.team, ap.position].filter(Boolean).join(' '));
+    return {
+      line: lineLabel,
+      kip: ap.kip || '',
+      shiftLabel,
+      workcell,
+      assignedGldName: assignedGld ? assignedGld.fullName : '',
+      assignedGldUsername: assignedGld ? assignedGld.username : ''
+    };
+  },
+
   /**
    * Kiểm tra quyền xác nhận Lịch sử sửa chữa theo đúng Line / Kíp:
    * - Admin / Support: toàn quyền
