@@ -2263,11 +2263,11 @@
       if (PmState.isCamOpen || PmState.isScanning || PmState.editingId) return;
       const ae = document.activeElement;
       if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
-      loadAllFromServer(true);
+      loadPartialMaterials(true);
     }, 15000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && window.MaterialMgmtState && window.MaterialMgmtState.activeSubFunc === 'partial_boxes') {
-        loadAllFromServer(true);
+        loadPartialMaterials(true);
       }
     });
   }
