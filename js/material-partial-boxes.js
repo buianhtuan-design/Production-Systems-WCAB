@@ -443,22 +443,31 @@
         }
       }
 
-      // Trên GitHub Pages (hoặc khi không có API local): ưu tiên đọc trực tiếp từ GitHub API (không bị trễ CDN) rồi fallback file tĩnh
+      // Trên GitHub Pages (hoặc khi không có API local): ưu tiên đọc trực tiếp từ GitHub API có Token (5.000 req/h, 0s cache) rồi fallback file tĩnh
       if (!loadedItems) {
         try {
-          const ghResp = await fetch(`${GH_PM_API_URL}?_t=${t}`, {
-            headers: { 'Accept': 'application/vnd.github+json' },
-            cache: 'no-store'
-          });
-          if (ghResp && ghResp.ok) {
-            const ghData = await ghResp.json();
-            if (ghData && ghData.content) {
-              const b64 = String(ghData.content).replace(/\s+/g, '');
-              const bin = atob(b64);
-              const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
-              const decoded = new TextDecoder('utf-8').decode(bytes);
-              const parsedGh = JSON.parse(decoded);
-              if (Array.isArray(parsedGh)) loadedItems = parsedGh;
+          if (typeof window.githubFetchJsonFileFresh === 'function') {
+            const freshGh = await window.githubFetchJsonFileFresh(GH_PM_API_URL);
+            if (Array.isArray(freshGh)) loadedItems = freshGh;
+          }
+          if (!loadedItems) {
+            const token = typeof window.getGhSyncToken === 'function' ? window.getGhSyncToken() : '';
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            if (token) headers['Authorization'] = `token ${token}`;
+            const ghResp = await fetch(`${GH_PM_API_URL}?ref=main&_t=${t}`, {
+              headers,
+              cache: 'no-store'
+            });
+            if (ghResp && ghResp.ok) {
+              const ghData = await ghResp.json();
+              if (ghData && ghData.content) {
+                const b64 = String(ghData.content).replace(/\s+/g, '');
+                const bin = atob(b64);
+                const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+                const decoded = new TextDecoder('utf-8').decode(bytes);
+                const parsedGh = JSON.parse(decoded);
+                if (Array.isArray(parsedGh)) loadedItems = parsedGh;
+              }
             }
           }
         } catch (e) {}
@@ -505,9 +514,30 @@
         const res = await window.githubUpdateJsonFileWithRetry(
           GH_PM_API_URL,
           `Partial Materials update [${act}]`,
-          () => PmState.items
+          (remoteList) => {
+            const list = Array.isArray(remoteList) ? remoteList.slice() : [];
+            if (act === 'delete' && payload && payload.id) {
+              return list.filter(x => x && x.id !== payload.id);
+            }
+            const targetId = (payload && payload.item && payload.item.id) || (payload && payload.id) || '';
+            const localItem = targetId ? PmState.items.find(x => x && x.id === targetId) : null;
+            if (localItem) {
+              const idx = list.findIndex(x => x && x.id === localItem.id);
+              if (idx >= 0) list[idx] = localItem;
+              else list.unshift(localItem);
+              return list;
+            }
+            // Fallback merge all local items by id (preserving any remote items added by other users)
+            const byId = new Map(list.filter(x => x && x.id).map(x => [x.id, x]));
+            PmState.items.forEach(it => { if (it && it.id) byId.set(it.id, it); });
+            return Array.from(byId.values());
+          }
         );
-        if (res && res.ok) return true;
+        if (res && res.ok && Array.isArray(res.data)) {
+          PmState.items = res.data;
+          saveLocalCache();
+          return true;
+        }
       } catch (e) {}
     }
     return false;
@@ -2050,6 +2080,14 @@
     }
     const it = PmState.items.find(x => x && x.id === id);
     if (!it) return;
+    if (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.canApproveFeederRecord === 'function') {
+      const check = window.ApprovalScopeHelper.canApproveFeederRecord(it, true);
+      if (!check.allowed) {
+        if (window.showToast) window.showToast('error', check.reason);
+        else alert(check.reason);
+        return;
+      }
+    }
     const todayWork = getTodayWorkDateStr();
     const nowStr = nowDateTimeStr();
     const checker = getCurrentUserLabel();
@@ -2213,4 +2251,24 @@
       });
     }
   };
+
+  // Tự động đồng bộ liên tục mỗi 15 giây khi đang mở Mục 7 (không làm gián đoạn khi đang gõ hoặc quét Camera)
+  if (!window._matPmContinuousPollerStarted) {
+    window._matPmContinuousPollerStarted = true;
+    setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      const tabEl = document.getElementById('tab-material-mgmt');
+      if (!tabEl || !tabEl.classList.contains('active')) return;
+      if (!window.MaterialMgmtState || window.MaterialMgmtState.activeSubFunc !== 'partial_boxes') return;
+      if (PmState.isCamOpen || PmState.isScanning || PmState.editingId) return;
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+      loadAllFromServer(true);
+    }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && window.MaterialMgmtState && window.MaterialMgmtState.activeSubFunc === 'partial_boxes') {
+        loadAllFromServer(true);
+      }
+    });
+  }
 })();

@@ -505,6 +505,14 @@
     const s = window.ProductHistoryState;
     const rec = (s.records || []).find(r => r && r.id === recordId);
     if (!rec) return;
+    if (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.canApproveRepairRecord === 'function') {
+      const check = window.ApprovalScopeHelper.canApproveRepairRecord(rec);
+      if (!check.allowed) {
+        if (window.showToast) window.showToast('error', check.reason);
+        else alert(check.reason);
+        return;
+      }
+    }
     const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
     const updated = {
       ...rec,
@@ -528,12 +536,22 @@
       return;
     }
     const s = window.ProductHistoryState;
-    const targets = scope === 'FILTERED'
+    const rawTargets = scope === 'FILTERED'
       ? getFilteredRecords().filter(r => r && !r.ldConfirmed)
       : getPendingUnconfirmedTodayRecords();
 
-    if (targets.length === 0) {
+    const targets = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.canApproveRepairRecord === 'function')
+      ? rawTargets.filter(r => window.ApprovalScopeHelper.canApproveRepairRecord(r).allowed)
+      : rawTargets;
+
+    if (rawTargets.length === 0) {
       if (window.showToast) window.showToast('info', '✅ Tất cả sản phẩm lỗi trong phạm vi này đều đã được LD/GLD xác nhận.');
+      return;
+    }
+    if (targets.length === 0) {
+      const msg = '⛔ Không có bản ghi nào thuộc đúng Line / Kíp phụ trách của bạn để xác nhận (chỉ LD đúng Line, SFPD GLD đúng Kíp, Support hoặc Admin được duyệt)!';
+      if (window.showToast) window.showToast('warning', msg);
+      else alert(msg);
       return;
     }
     if (!confirm(`Xác nhận ${getLdGateRoleLabel()} (${getCurrentUserName()}) PHÊ DUYỆT & XÁC NHẬN ${targets.length} sản phẩm lỗi chưa xác nhận?`)) {

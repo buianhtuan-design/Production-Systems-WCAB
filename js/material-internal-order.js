@@ -322,12 +322,18 @@
       if (ordApi && ordApi.success && Array.isArray(ordApi.orders)) {
         IoState.orders = ordApi.orders;
       } else {
-        // Fallback cho GitHub Pages / Smartphone tĩnh: đọc trực tiếp ./internal_orders.json
-        const staticOrders = await fetch(`./internal_orders.json?_t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-        if (Array.isArray(staticOrders) && staticOrders.length >= 0) {
-          if (staticOrders.length > 0 || IoState.orders.length === 0) {
-            IoState.orders = staticOrders;
-          }
+        // Trên GitHub Pages / Smartphone: đọc trực tiếp GitHub Contents API (có token, 0s cache), fallback ./internal_orders.json
+        let remoteOrders = null;
+        if (typeof window.githubFetchJsonFileFresh === 'function') {
+          const ghOrd = await window.githubFetchJsonFileFresh(GH_IO_ORDERS_API_URL);
+          if (Array.isArray(ghOrd)) remoteOrders = ghOrd;
+        }
+        if (!Array.isArray(remoteOrders)) {
+          const staticOrders = await fetch(`./internal_orders.json?_t=${t}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+          if (Array.isArray(staticOrders)) remoteOrders = staticOrders;
+        }
+        if (Array.isArray(remoteOrders) && (remoteOrders.length > 0 || IoState.orders.length === 0)) {
+          IoState.orders = remoteOrders;
         }
       }
 
@@ -1608,6 +1614,14 @@
     }
     const order = IoState.orders.find(o => o.id === orderId);
     if (!order) return;
+    if (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.canApproveFeederRecord === 'function') {
+      const check = window.ApprovalScopeHelper.canApproveFeederRecord(order, false);
+      if (!check.allowed) {
+        if (window.showToast) window.showToast('error', check.reason);
+        else alert(check.reason);
+        return;
+      }
+    }
     order.status = 'WAIT_APPROVAL';
     order.confirmedBy = getCurrentUserLabel();
     order.confirmedAt = nowDateTimeStr();
@@ -1936,4 +1950,24 @@
       }).catch(() => {});
     }
   };
+
+  // Tự động đồng bộ liên tục mỗi 15 giây khi đang mở Mục 6 (không làm gián đoạn khi đang gõ hoặc quét Camera)
+  if (!window._matIoContinuousPollerStarted) {
+    window._matIoContinuousPollerStarted = true;
+    setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      const tabEl = document.getElementById('tab-material-mgmt');
+      if (!tabEl || !tabEl.classList.contains('active')) return;
+      if (!window.MaterialMgmtState || window.MaterialMgmtState.activeSubFunc !== 'internal_order') return;
+      if (IoState.isCamOpen || IoState.isScanning) return;
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+      loadAllFromServer(true);
+    }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && window.MaterialMgmtState && window.MaterialMgmtState.activeSubFunc === 'internal_order') {
+        loadAllFromServer(true);
+      }
+    });
+  }
 })();

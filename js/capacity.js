@@ -10116,7 +10116,15 @@
   async function fetchStaticCompletedPlanFallback() {
     const bust = Date.now();
     const isGh = typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+    const ghFreshLatest = (typeof window.githubFetchJsonFileFresh === 'function')
+      ? window.githubFetchJsonFileFresh('assembly_completed_plan_latest.json')
+      : Promise.resolve(null);
+    const ghFreshHist = (typeof window.githubFetchJsonFileFresh === 'function')
+      ? window.githubFetchJsonFileFresh('assembly_plan_history.json')
+      : Promise.resolve(null);
     const calls = [
+      ghFreshLatest,
+      ghFreshHist,
       safeFetchJson('./assembly_completed_plan_latest.json?t=' + bust),
       safeFetchJson('./assembly_plan_history.json?t=' + bust)
     ];
@@ -10126,22 +10134,24 @@
     }
 
     const results = await Promise.all(calls);
-    const localLatest = results[0] && results[0].id ? results[0] : null;
-    const localHist = Array.isArray(results[1]) ? results[1] : [];
-    const rawLatest = results[2] && results[2].id ? results[2] : null;
-    const rawHist = Array.isArray(results[3]) ? results[3] : [];
+    const apiLatest = results[0] && results[0].id ? results[0] : null;
+    const apiHist = Array.isArray(results[1]) ? results[1] : [];
+    const localLatest = results[2] && results[2].id ? results[2] : null;
+    const localHist = Array.isArray(results[3]) ? results[3] : [];
+    const rawLatest = results[4] && results[4].id ? results[4] : null;
+    const rawHist = Array.isArray(results[5]) ? results[5] : [];
 
     const histMap = new Map();
-    [...localHist, ...rawHist].forEach(item => { if (item && item.id) histMap.set(item.id, item); });
+    [...localHist, ...rawHist, ...apiHist].forEach(item => { if (item && item.id) histMap.set(item.id, item); });
     const mergedHist = Array.from(histMap.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
-    const latestPlan = pickNewestPlan([localLatest, rawLatest, mergedHist[0]]);
+    const latestPlan = pickNewestPlan([apiLatest, localLatest, rawLatest, mergedHist[0]]);
     return {
       success: true,
       hasPlan: !!(latestPlan && latestPlan.id),
       latestPlan: (latestPlan && latestPlan.id) ? latestPlan : null,
       history: mergedHist,
-      source: 'static'
+      source: apiLatest ? 'github_api' : 'static'
     };
   }
 
@@ -10692,11 +10702,41 @@
         }
       }
 
+      // Đồng bộ trực tiếp lên GitHub Cloud (GitHub Pages / Smartphone) để mọi User tự động nhận bản mới nhất
+      let githubSynced = false;
+      if (!localSynced && typeof window.githubUpdateJsonAnyWithRetry === 'function') {
+        try {
+          const [ghLatest, ghHist] = await Promise.all([
+            window.githubUpdateJsonAnyWithRetry(
+              'assembly_completed_plan_latest.json',
+              `Completed Production Plan by ${plannerName} (${dateStr} ${timeStr})`,
+              () => historyItem,
+              {}
+            ),
+            window.githubUpdateJsonAnyWithRetry(
+              'assembly_plan_history.json',
+              `Production Plan History update (${dateStr} ${timeStr})`,
+              (remoteHist) => {
+                const list = Array.isArray(remoteHist) ? remoteHist.slice() : [];
+                const filtered = list.filter(h => h && h.id !== historyItem.id);
+                filtered.unshift(historyItem);
+                return filtered.slice(0, 50);
+              },
+              []
+            )
+          ]);
+          if (ghLatest && ghLatest.ok && ghHist && ghHist.ok) githubSynced = true;
+        } catch (ghErr) {
+          console.warn('⚠️ Lỗi đồng bộ Kế hoạch SX lên GitHub Cloud:', ghErr);
+        }
+      }
+
       window.AppStore._lastCompletedPlanObj = historyItem;
 
-      if (localSynced || cloudSynced) {
+      if (localSynced || cloudSynced || githubSynced) {
         const targets = [];
         if (localSynced) targets.push('Web Server & GitHub');
+        if (githubSynced) targets.push('GitHub Cloud');
         if (cloudSynced) targets.push('Google Cloud Sync');
         if (window.showToast) {
           window.showToast('success', `🎉 ĐÃ HOÀN THÀNH & ĐỒNG BỘ (${targets.join(' + ')})! Các User khác sẽ tự động thấy bản mới nhất (${dateStr} ${timeStr} - ${plannerName}).`);

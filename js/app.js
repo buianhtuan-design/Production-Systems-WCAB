@@ -43,6 +43,26 @@ window.checkAndPromptUserProfileUpdate = async function() {
       return;
     }
 
+    // Kiểm tra cờ đã cập nhật hồ sơ cục bộ trước (tránh lặp lại khi F5 trên GitHub Pages trong lúc CDN đồng bộ)
+    let localProfileDone = false;
+    try {
+      const localFlagRaw = localStorage.getItem('AJAX_PROFILE_UPDATED_V2_' + uname);
+      if (localFlagRaw) {
+        const parsedFlag = JSON.parse(localFlagRaw);
+        if (parsedFlag && parsedFlag.profileUpdatedV2 && parsedFlag.fullName && parsedFlag.employeeId && parsedFlag.position && parsedFlag.team) {
+          localProfileDone = true;
+        }
+      }
+      if (!localProfileDone && u && u.profileUpdatedV2 && u.fullName && u.employeeId && u.position && u.team) {
+        localProfileDone = true;
+      }
+    } catch (e) {}
+
+    if (localProfileDone) {
+      if (existingBanner) existingBanner.remove();
+      return;
+    }
+
     const usersList = typeof window.loadUnifiedUsersList === 'function' ? await window.loadUnifiedUsersList() : [];
     const matched = Array.isArray(usersList)
       ? usersList.find(item => item && String(item.username || '').trim().toLowerCase() === uname)
@@ -55,6 +75,15 @@ window.checkAndPromptUserProfileUpdate = async function() {
 
     const isProfileComplete = !!(matched.profileUpdatedV2 && matched.fullName && matched.employeeId && matched.position && matched.team);
     if (isProfileComplete) {
+      try {
+        localStorage.setItem('AJAX_PROFILE_UPDATED_V2_' + uname, JSON.stringify({
+          fullName: matched.fullName,
+          employeeId: matched.employeeId,
+          position: matched.position,
+          team: matched.team,
+          profileUpdatedV2: true
+        }));
+      } catch (e) {}
       if (existingBanner) existingBanner.remove();
       return;
     }
@@ -72,7 +101,7 @@ window.checkAndPromptUserProfileUpdate = async function() {
     banner.innerHTML = `
       <div style="display: flex; align-items: center; gap: 0.55rem; flex: 1; min-width: 240px;">
         <span style="font-size: 1.15rem;">🔔</span>
-        <span><strong>Thông báo cập nhật hồ sơ bắt buộc:</strong> Xin chào <strong>${matched.fullName || matched.username}</strong>, hệ thống đã nâng cấp phân quyền mới (<strong>Support / GLD / LD / KTV / Nhận IO</strong>). Vui lòng cập nhật đầy đủ thông tin cá nhân giống Form Xin Quyền!</span>
+        <span><strong>Thông báo cập nhật hồ sơ bắt buộc:</strong> Xin chào <strong>${matched.fullName || matched.username}</strong>, hệ thống đã nâng cấp phân quyền mới (<strong>Support / Group LD / Leader / Feeder / Finisher / Viewer</strong>). Vui lòng cập nhật đầy đủ thông tin cá nhân giống Form Xin Quyền!</span>
       </div>
       <div style="display: flex; align-items: center; gap: 0.45rem;">
         <button type="button" onclick="window.handleOpenProfileUpdateModal()" style="padding: 0.35rem 0.85rem; border-radius: 6px; border: 1.5px solid #fef3c7; background: #0f172a; color: #fcd34d; font-weight: 800; font-size: 0.78rem; cursor: pointer;">
@@ -141,18 +170,45 @@ window.handleSubmitProfileUpdate = async function(e) {
     profileUpdatedAt: nowIso
   };
 
+  let savedToLocalApi = false;
   try {
-    await fetch('/api/users', {
+    const resp = await fetch('/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'update_profile', profile: profilePayload })
     });
+    if (resp && resp.ok) savedToLocalApi = true;
   } catch (err) {
     console.warn('[handleSubmitProfileUpdate] API error:', err);
   }
 
-  // Cập nhật local cache + session user info
+  // Lưu cờ hồ sơ đã hoàn tất ngay vào localStorage để F5 không bao giờ hiện lại thông báo
   const uKey = username.toLowerCase();
+  try {
+    localStorage.setItem('AJAX_PROFILE_UPDATED_V2_' + uKey, JSON.stringify(profilePayload));
+  } catch (e) {}
+
+  // Đồng bộ trực tiếp lên GitHub Cloud (users_config.json) cho GitHub Pages / Smartphone
+  if (!savedToLocalApi && typeof window.githubUpdateJsonFileWithRetry === 'function') {
+    try {
+      await window.githubUpdateJsonFileWithRetry(
+        'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/users_config.json',
+        `User profile update [${username}]`,
+        (remoteList) => {
+          const list = Array.isArray(remoteList) ? remoteList.slice() : [];
+          const idx = list.findIndex(x => x && String(x.username || '').trim().toLowerCase() === uKey);
+          if (idx >= 0) {
+            list[idx] = { ...list[idx], ...profilePayload };
+          }
+          return list;
+        }
+      );
+    } catch (ghErr) {
+      console.warn('[handleSubmitProfileUpdate] GitHub Cloud sync error:', ghErr);
+    }
+  }
+
+  // Cập nhật local cache + session user info
   window._sessionUserOverrides = window._sessionUserOverrides || {};
   const existingMem = (Array.isArray(window._serverUsersList) ? window._serverUsersList.find(x => x && x.username && x.username.toLowerCase() === uKey) : null) || {};
   window._sessionUserOverrides[uKey] = { ...existingMem, ...profilePayload };
@@ -468,6 +524,303 @@ window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutator
     }
   }
   return { ok: false, error: 'Max retries exceeded' };
+};
+
+// ============================================================================
+// HELPER ĐỌC & GHI JSON THỜI GIAN THỰC QUA GITHUB CONTENTS API (CÓ TOKEN -> 5.000 REQ/H, 0s CACHE)
+// ============================================================================
+window.githubFetchJsonFileFresh = async function(filenameOrApiUrl) {
+  try {
+    const token = typeof window.getGhSyncToken === 'function' ? window.getGhSyncToken() : '';
+    const baseApi = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/';
+    const apiUrl = /^https?:\/\//i.test(String(filenameOrApiUrl || ''))
+      ? String(filenameOrApiUrl)
+      : (baseApi + encodeURIComponent(String(filenameOrApiUrl || '').replace(/^\.?\//, '')));
+    const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const sep = apiUrl.includes('?') ? '&' : '?';
+    const headers = { 'Accept': 'application/vnd.github+json' };
+    if (token) headers['Authorization'] = `token ${token}`;
+
+    const res = await fetch(`${apiUrl}${sep}ref=main&t=${bust}`, {
+      cache: 'no-store',
+      headers
+    });
+    if (!res || !res.ok) return null;
+    const meta = await res.json();
+    let b64 = String((meta && meta.content) || '').replace(/\s+/g, '');
+    if ((!b64 || (meta && meta.encoding === 'none')) && meta && meta.git_url) {
+      const blobRes = await fetch(meta.git_url, { cache: 'no-store', headers });
+      if (blobRes && blobRes.ok) {
+        const blobData = await blobRes.json();
+        b64 = String((blobData && blobData.content) || '').replace(/\s+/g, '');
+      }
+    }
+    if (!b64) return null;
+    const binStr = atob(b64);
+    let text = '';
+    if (typeof TextDecoder !== 'undefined') {
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      text = new TextDecoder('utf-8').decode(bytes);
+    } else {
+      text = decodeURIComponent(escape(binStr));
+    }
+    return JSON.parse(text);
+  } catch (e) {
+    return null;
+  }
+};
+
+// Hỗ trợ ghi cả JSON Object (vd *_latest.json) và JSON Array lên GitHub Cloud kèm retry SHA conflict
+window.githubUpdateJsonAnyWithRetry = async function(filenameOrApiUrl, commitMsg, mutatorFn, defaultVal = {}, maxRetries = 8) {
+  const token = typeof window.getGhSyncToken === 'function' ? window.getGhSyncToken() : '';
+  if (!token) return { ok: false, error: 'Missing GitHub token' };
+  const baseApi = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/';
+  const apiUrl = /^https?:\/\//i.test(String(filenameOrApiUrl || ''))
+    ? String(filenameOrApiUrl)
+    : (baseApi + encodeURIComponent(String(filenameOrApiUrl || '').replace(/^\.?\//, '')));
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const headers = {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github+json'
+      };
+      const getRes = await fetch(`${apiUrl}?ref=main&t=${bust}`, { cache: 'no-store', headers });
+      let sha = undefined;
+      let currentData = defaultVal;
+
+      if (getRes.ok) {
+        const getData = await getRes.json();
+        sha = getData.sha;
+        let b64 = String((getData && getData.content) || '').replace(/\s+/g, '');
+        if ((!b64 || getData.encoding === 'none') && getData.git_url) {
+          const blobRes = await fetch(getData.git_url, { cache: 'no-store', headers });
+          if (blobRes.ok) {
+            const blobData = await blobRes.json();
+            b64 = String((blobData && blobData.content) || '').replace(/\s+/g, '');
+          }
+        }
+        if (b64) {
+          try {
+            const binStr = atob(b64);
+            const bytes = new Uint8Array(binStr.length);
+            for (let bi = 0; bi < binStr.length; bi++) bytes[bi] = binStr.charCodeAt(bi);
+            const rawText = typeof TextDecoder !== 'undefined'
+              ? new TextDecoder('utf-8').decode(bytes)
+              : decodeURIComponent(escape(binStr));
+            currentData = JSON.parse(rawText);
+          } catch (e) {
+            if ((getData.size || 0) > 10) {
+              return { ok: false, error: 'Safety abort: failed to decode remote JSON' };
+            }
+          }
+        }
+      } else if (getRes.status !== 404) {
+        if (getRes.status === 401 || getRes.status === 403) return { ok: false, status: getRes.status };
+        await new Promise(r => setTimeout(r, 350 * attempt));
+        continue;
+      }
+
+      const nextData = mutatorFn(currentData);
+      if (nextData === null || typeof nextData === 'undefined') return { ok: true, skipped: true };
+
+      const jsonStr = JSON.stringify(nextData, null, 2);
+      const utf8Bytes = typeof TextEncoder !== 'undefined'
+        ? new TextEncoder().encode(jsonStr)
+        : null;
+      let binOut = '';
+      if (utf8Bytes) {
+        for (let i = 0; i < utf8Bytes.length; i++) binOut += String.fromCharCode(utf8Bytes[i]);
+      } else {
+        binOut = unescape(encodeURIComponent(jsonStr));
+      }
+      const b64Out = btoa(binOut);
+
+      const bodyPayload = { message: commitMsg, content: b64Out, branch: 'main' };
+      if (sha) bodyPayload.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        cache: 'no-store',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyPayload)
+      });
+      if (putRes.ok) return { ok: true, data: nextData };
+      if (putRes.status === 409 || putRes.status === 422) {
+        await new Promise(r => setTimeout(r, 350 * attempt + Math.floor(Math.random() * 250)));
+        continue;
+      }
+      return { ok: false, status: putRes.status };
+    } catch (err) {
+      await new Promise(r => setTimeout(r, 350 * attempt));
+    }
+  }
+  return { ok: false, error: 'Max retries exceeded' };
+};
+
+// ============================================================================
+// QUY TRÌNH PHÊ DUYỆT THEO LINE / KÍP (A - B - C - D) DỰA TRÊN HỒ SƠ USER
+// VD: Finisher Line 1A -> LD Line Assembly 1A & SFPD GLD A (hoặc Support/Admin)
+//     Feeder Kíp A -> LD / GLD có chữ A (hoặc Support/Admin)
+// ============================================================================
+window.ApprovalScopeHelper = {
+  extractScope: function(rawText) {
+    const cleaned = String(rawText || '')
+      .replace(/workcell\s*[ab]/gi, ' ')
+      .replace(/\bwc\s*[ab]\b/gi, ' ')
+      .replace(/\bwc[ab]\b/gi, ' ')
+      .replace(/\buea\b/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    let line = '';
+    let kip = '';
+
+    // 1. Line Assembly cụ thể: 1A, 2A, 3A, 1B, 2B, 3B, 1C, 2C, 3C, 1D, 2D, 3D
+    const mLine = cleaned.match(/(?:line|assembly|assy|asm)?\s*\b([1-3][A-D])\b/i);
+    if (mLine) {
+      line = mLine[1].toUpperCase();
+      kip = line.slice(-1);
+    }
+
+    // 2. Kíp / Ca / HT / GLD / LD / Feeder có chữ A, B, C, D
+    if (!kip) {
+      const mKip = cleaned.match(/\b(?:ht|hard\s*test|gld|ld|leader|kíp|kip|ca|team|nhóm|nhom|feeder|sfpd|shift|assembly|assy)\s*[-:.]?\s*([A-D])\b/i)
+        || cleaned.match(/\b([A-D])\s*[-:.]?\s*(?:gld|ld|leader|feeder|kíp|kip)\b/i)
+        || cleaned.match(/(?:^|[\s\-_/.,])([A-D])$/i);
+      if (mKip) {
+        kip = mKip[1].toUpperCase();
+      }
+    }
+
+    return { line, kip };
+  },
+
+  findUserProfile: function(usernameOrFullName) {
+    const q = String(usernameOrFullName || '').trim().toLowerCase();
+    if (!q) return null;
+    const lists = [];
+    if (Array.isArray(window._serverUsersList)) lists.push(...window._serverUsersList);
+    try {
+      const cached = JSON.parse(localStorage.getItem('AJAX_LOCAL_USERS_LIST') || '[]');
+      if (Array.isArray(cached)) lists.push(...cached);
+    } catch (e) {}
+    return lists.find(u => u && (
+      String(u.username || '').trim().toLowerCase() === q ||
+      String(u.fullName || '').trim().toLowerCase() === q ||
+      String(u.displayName || '').trim().toLowerCase() === q
+    )) || null;
+  },
+
+  getCurrentApproverInfo: function() {
+    const cur = (window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function') ? window.UserAuth.getCurrentUser() : null;
+    const roles = (window.UserAuth && typeof window.UserAuth.getRoles === 'function') ? window.UserAuth.getRoles() : [];
+    const isAdminOrSupport = roles.includes('admin') || roles.includes('support');
+    const isGld = roles.includes('gld');
+    const isLd = roles.includes('ld');
+    const prof = (cur && cur.username) ? (this.findUserProfile(cur.username) || cur) : (cur || {});
+    const scopeText = [prof.team, prof.position, prof.description, prof.note].filter(Boolean).join(' | ');
+    const scope = this.extractScope(scopeText);
+    return {
+      username: (cur && cur.username) || '',
+      fullName: (prof && prof.fullName) || (cur && cur.fullName) || '',
+      roles,
+      isAdminOrSupport,
+      isGld,
+      isLd,
+      line: scope.line,
+      kip: scope.kip,
+      team: prof.team || '',
+      position: prof.position || ''
+    };
+  },
+
+  /**
+   * Kiểm tra quyền xác nhận Lịch sử sửa chữa theo đúng Line / Kíp:
+   * - Admin / Support: toàn quyền
+   * - GLD: duyệt đúng Kíp A/B/C/D (nếu hồ sơ GLD có gắn Kíp)
+   * - LD: duyệt đúng Line (VD: 1A) hoặc đúng Kíp (VD: HT A / Kíp A)
+   */
+  canApproveRepairRecord: function(record) {
+    const ap = this.getCurrentApproverInfo();
+    if (ap.isAdminOrSupport) return { allowed: true, reason: '' };
+    if (!ap.isGld && !ap.isLd) {
+      return { allowed: false, reason: '⛔ Chỉ Leader, Group LD, Support hoặc Admin mới có quyền xác nhận!' };
+    }
+    const recScope = this.extractScope([
+      record && record.line,
+      record && record.location,
+      record && record.createdBy ? (this.findUserProfile(record.createdBy) || {}).team : ''
+    ].filter(Boolean).join(' '));
+
+    // Nếu bản ghi thuộc Line Common hoặc không xác định được Line/Kíp -> LD/GLD đều duyệt được
+    if (!recScope.line && !recScope.kip) return { allowed: true, reason: '' };
+
+    // GLD: khớp theo Kíp (A/B/C/D)
+    if (ap.isGld) {
+      if (!ap.kip || !recScope.kip || ap.kip === recScope.kip) return { allowed: true, reason: '' };
+      return {
+        allowed: false,
+        reason: `⛔ Bản ghi thuộc ${recScope.line ? 'Line ' + recScope.line : 'Kíp ' + recScope.kip} (Kíp ${recScope.kip}). Tài khoản của bạn thuộc Kíp ${ap.kip} — chỉ LD ${recScope.line ? 'Line ' + recScope.line : 'Kíp ' + recScope.kip}, SFPD GLD ${recScope.kip}, Support hoặc Admin được xác nhận!`
+      };
+    }
+
+    // LD: khớp theo Line cụ thể (nếu cả 2 đều có Line cụ thể) hoặc theo Kíp
+    if (ap.isLd) {
+      if (ap.line && recScope.line) {
+        if (ap.line === recScope.line) return { allowed: true, reason: '' };
+        return {
+          allowed: false,
+          reason: `⛔ Bản ghi thuộc Line ${recScope.line}. Tài khoản Leader của bạn phụ trách Line ${ap.line} — chỉ LD Line ${recScope.line}, SFPD GLD ${recScope.kip}, Support hoặc Admin được xác nhận!`
+        };
+      }
+      if (ap.kip && recScope.kip && ap.kip !== recScope.kip) {
+        return {
+          allowed: false,
+          reason: `⛔ Bản ghi thuộc Kíp ${recScope.kip}. Tài khoản Leader của bạn thuộc Kíp ${ap.kip} — chỉ LD/GLD Kíp ${recScope.kip}, Support hoặc Admin được xác nhận!`
+        };
+      }
+      return { allowed: true, reason: '' };
+    }
+
+    return { allowed: false, reason: '⛔ Không đủ quyền xác nhận!' };
+  },
+
+  /**
+   * Kiểm tra quyền phê duyệt Internal Order / NVL Lẻ theo chữ Kíp (A/B/C/D) của Feeder / Line:
+   * VD: Feeder có chữ A -> chỉ LD / GLD có chữ A (hoặc Support / Admin) được phê duyệt.
+   */
+  canApproveFeederRecord: function(record, requireGldOnly = false) {
+    const ap = this.getCurrentApproverInfo();
+    if (ap.isAdminOrSupport) return { allowed: true, reason: '' };
+    if (requireGldOnly && !ap.isGld) {
+      return { allowed: false, reason: '⛔ Chỉ Group LD, Support hoặc Admin mới có quyền xác nhận mục này!' };
+    }
+    if (!ap.isGld && !ap.isLd) {
+      return { allowed: false, reason: '⛔ Chỉ Leader, Group LD, Support hoặc Admin mới có quyền phê duyệt!' };
+    }
+
+    const creatorName = (record && (record.feeder || record.receiver || record.createdBy || record.receiverName)) || '';
+    const creatorProf = this.findUserProfile(creatorName);
+    const targetScope = this.extractScope([
+      record && record.location,
+      record && record.line,
+      creatorProf ? creatorProf.team : '',
+      creatorProf ? creatorProf.position : '',
+      creatorName
+    ].filter(Boolean).join(' '));
+
+    if (!targetScope.kip || !ap.kip || targetScope.kip === ap.kip) {
+      return { allowed: true, reason: '', targetKip: targetScope.kip };
+    }
+    return {
+      allowed: false,
+      targetKip: targetScope.kip,
+      reason: `⛔ Phiếu này thuộc Feeder / Kíp ${targetScope.kip}. Tài khoản của bạn thuộc Kíp ${ap.kip} — chỉ LD / GLD Kíp ${targetScope.kip}, Support hoặc Admin được phê duyệt!`
+    };
+  }
 };
 
 window.syncRequestToGitHubCloud = async function(reqObj) {

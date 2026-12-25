@@ -560,11 +560,18 @@
    * Đọc trực tiếp file JSON mới nhất từ GitHub Contents API (KHÔNG bị delay cache 5 phút như raw.githubusercontent.com)
    */
   async function safeFetchGitHubApiJson(filename, bust) {
+    if (typeof window.githubFetchJsonFileFresh === 'function') {
+      const fresh = await window.githubFetchJsonFileFresh(filename);
+      if (fresh !== null) return fresh;
+    }
     try {
+      const token = typeof window.getGhSyncToken === 'function' ? window.getGhSyncToken() : '';
       const url = `${GITHUB_API_CONTENTS_BASE}${encodeURIComponent(filename)}?ref=main&t=${bust}`;
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `token ${token}`;
       const res = await fetch(url, {
         cache: 'no-store',
-        headers: { 'Accept': 'application/vnd.github+json' }
+        headers
       });
       if (!res || !res.ok) return null;
       const meta = await res.json();
@@ -2677,10 +2684,40 @@
       } catch (e) {}
     }
 
+    // Fallback trực tiếp lên GitHub Cloud (GitHub Pages / Smartphone hoặc khi Local chưa đẩy được)
+    if (!githubPushed && typeof window.githubUpdateJsonAnyWithRetry === 'function') {
+      try {
+        const [rLatest, rHist] = await Promise.all([
+          window.githubUpdateJsonAnyWithRetry(
+            'overtime_adjustment_latest.json',
+            `OVT Adjustment Plan [${record.stageName || 'ASSEMBLY'}] by ${record.planner || 'User'}`,
+            () => record,
+            {}
+          ),
+          window.githubUpdateJsonAnyWithRetry(
+            'overtime_adjustment_history.json',
+            `OVT Adjustment History [${record.stageName || 'ASSEMBLY'}]`,
+            (remoteHist) => {
+              const list = Array.isArray(remoteHist) ? remoteHist.slice() : [];
+              const filtered = list.filter(h => h && h.id !== record.id);
+              filtered.unshift(record);
+              return filtered.slice(0, 60);
+            },
+            []
+          )
+        ]);
+        if (rLatest && rLatest.ok && rHist && rHist.ok) {
+          githubPushed = true;
+        }
+      } catch (ghErr) {
+        githubErr = String(ghErr && ghErr.message || ghErr);
+      }
+    }
+
     if (window.showToast) {
       let syncNote = ' • Đã lưu thành công trên trình duyệt!';
       if (githubPushed) {
-        syncNote = ' • 🚀 Đã đẩy thẳng lên GitHub thành công — Web GitHub có thể bấm Đồng Bộ Plan ngay!';
+        syncNote = ' • 🚀 Đã đồng bộ trực tiếp lên Cloud (GitHub) — Tất cả User khác sẽ tự động cập nhật trong giây lát!';
       } else if (serverSyncSuccess) {
         syncNote = githubErr
           ? ` • Đã lưu máy chủ Local (lỗi đẩy GitHub: ${githubErr.slice(0, 80)})`
@@ -2910,13 +2947,25 @@
     window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
 
     const isGh = typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
+    let deletedOnServer = false;
     if (!isGh) {
       try {
-        await fetch('/api/overtime-adjustment', {
+        const res = await fetch('/api/overtime-adjustment', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'delete_history', id: planId })
         });
+        if (res && res.ok) deletedOnServer = true;
+      } catch (e) {}
+    }
+    if (!deletedOnServer && typeof window.githubUpdateJsonAnyWithRetry === 'function') {
+      try {
+        await window.githubUpdateJsonAnyWithRetry(
+          'overtime_adjustment_history.json',
+          `Delete OVT history [${planId}]`,
+          (remoteHist) => (Array.isArray(remoteHist) ? remoteHist.filter(h => h && h.id !== planId) : []),
+          []
+        );
       } catch (e) {}
     }
   };
@@ -3690,10 +3739,30 @@
     }
   }
 
+  function startOvertimeContinuousPolling() {
+    if (window._ovtContinuousPollingStarted) return;
+    window._ovtContinuousPollingStarted = true;
+    setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      const tabDm = document.getElementById('tab-datamass');
+      if (!tabDm || !tabDm.classList.contains('active')) return;
+      initOvertimeSyncOnLoad();
+    }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        initOvertimeSyncOnLoad();
+      }
+    });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(initOvertimeSyncOnLoad, 600));
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initOvertimeSyncOnLoad, 600);
+      startOvertimeContinuousPolling();
+    });
   } else {
     setTimeout(initOvertimeSyncOnLoad, 600);
+    startOvertimeContinuousPolling();
   }
 
 })();

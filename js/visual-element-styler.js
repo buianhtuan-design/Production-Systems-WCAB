@@ -259,7 +259,10 @@
           btn.style.color = '#000000';
           btn.innerHTML = '<span>🟢 Đang Bật Chỉnh Sửa</span>';
         }
-        if (bar) bar.style.display = 'flex';
+        if (bar) {
+          bar.classList.add('ves-notice-visible');
+          bar.style.setProperty('display', 'flex', 'important');
+        }
         if (typeof window.showToast === 'function') {
           window.showToast('info', '🖌️ Đã BẬT Chế độ Chỉnh Sửa Trực Tiếp! Hãy click vào ô chữ hoặc khung bạn muốn tùy biến.');
         }
@@ -285,7 +288,10 @@
       }
 
       const bar = document.getElementById('visualInspectorNoticeBar');
-      if (bar) bar.style.display = 'none';
+      if (bar) {
+        bar.classList.remove('ves-notice-visible');
+        bar.style.setProperty('display', 'none', 'important');
+      }
     },
 
     clearHoverOutline: function() {
@@ -569,6 +575,7 @@
             gap: 8px !important;
           }
           #visualInspectorNoticeBar {
+            display: none !important;
             position: fixed !important;
             top: 8px !important;
             left: 50% !important;
@@ -585,14 +592,18 @@
             font-family: Arial, Helvetica, sans-serif !important;
             font-size: 13px !important;
           }
+          #visualInspectorNoticeBar.ves-notice-visible {
+            display: flex !important;
+          }
         `;
         document.head.appendChild(st);
       }
 
-      // 1. Thẻ thông báo trên cùng khi bật chế độ
+      // 1. Thẻ thông báo trên cùng khi bật chế độ (MẶC ĐỊNH LUÔN ẨN)
       if (!document.getElementById('visualInspectorNoticeBar')) {
         const bar = document.createElement('div');
         bar.id = 'visualInspectorNoticeBar';
+        bar.style.setProperty('display', 'none', 'important');
         bar.innerHTML = `
           <div style="display: flex; align-items: center; gap: 0.65rem;">
             <span style="font-size: 1.15rem;">🖌️</span>

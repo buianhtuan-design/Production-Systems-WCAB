@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.25.1130",
-  "updatedAt": "2026-12-25 11:30:00",
-  "note": "Đồng bộ bố cục mở rộng 100% giữa Nền Sáng & Nền Tối; cập nhật Ma trận Line Assembly từ Sheet Assembly Data (Row 86+ • 16.Dec) sắp xếp theo Kíp A→D; thay 4 thẻ KPI bằng 4 thẻ Cảnh báo tổng hợp theo Kíp A-B-C-D & Đối chiếu Kế hoạch sản xuất Data_Mass; chuyển Kiểm Soát Tồn Kho 1C (WIP Control) vào Mục 8 trong Tab Quản Lý Nguyên Vật Liệu."
+  "version": "2026.12.25.1210",
+  "updatedAt": "2026-12-25 12:10:00",
+  "note": "Khắc phục triệt để lỗi tự bật hộp thoại Chỉnh sửa trực tiếp khi F5; khắc phục lỗi lặp thông báo cập nhật hồ sơ sau F5 và đồng bộ hồ sơ lên Cloud; nâng cấp đồng bộ thời gian thực có xác thực (5.000 req/h, 0s cache, tự động làm mới liên tục 15s) cho Lập KH OVT, Lập KH Sản Xuất, Lịch Sử Sửa Hàng, Internal Order và NVL Lẻ; bổ sung quy trình phân quyền phê duyệt chuẩn theo đúng Line & Kíp A-B-C-D."
 }
