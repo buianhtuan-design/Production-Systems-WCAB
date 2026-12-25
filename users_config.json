@@ -156,17 +156,19 @@
     "username": "Vantrang",
     "fullName": "Lê Văn Tráng",
     "employeeId": "AJAX-15348",
-    "position": "KTV sửa chữa",
-    "team": "Team assembly",
+    "position": "Finisher",
+    "team": "Assembly 2B",
     "role": "finisher",
     "password": "15348",
     "status": "active",
-    "description": "KTV sửa chữa - Team assembly",
+    "description": "Finisher - Assembly 2B",
     "createdAt": "2026-12-01T06:55:21.173Z",
     "roles": [
       "finisher",
       "viewer"
-    ]
+    ],
+    "note": "",
+    "updatedAt": "2026-12-25T03:04:38.435Z"
   },
   {
     "username": "Anhhaiprodo1122",
