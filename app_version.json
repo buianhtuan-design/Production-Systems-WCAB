@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.24.1635",
-  "updatedAt": "2026-12-24 16:35:00",
-  "note": "Tối ưu bố cục hộp thoại Chỉnh Sửa Trực Tiếp Giao Diện: đẩy cố định lên phía trên góc phải, đưa thanh nút Lưu Kiểu Dáng / Khôi Phục Gốc / Hủy lên ngay đầu hộp thoại và cố định chân hộp thoại, cuộn mượt phần giữa để không bao giờ bị khuất nút Lưu."
+  "version": "2026.12.25.1130",
+  "updatedAt": "2026-12-25 11:30:00",
+  "note": "Đồng bộ bố cục mở rộng 100% giữa Nền Sáng & Nền Tối; cập nhật Ma trận Line Assembly từ Sheet Assembly Data (Row 86+ • 16.Dec) sắp xếp theo Kíp A→D; thay 4 thẻ KPI bằng 4 thẻ Cảnh báo tổng hợp theo Kíp A-B-C-D & Đối chiếu Kế hoạch sản xuất Data_Mass; chuyển Kiểm Soát Tồn Kho 1C (WIP Control) vào Mục 8 trong Tab Quản Lý Nguyên Vật Liệu."
 }

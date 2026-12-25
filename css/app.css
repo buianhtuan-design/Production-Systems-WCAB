@@ -950,8 +950,8 @@ input[type="number"], .sim-manual-input, .input-manpower-supplement, .input-atte
 /* Settings Form */
 .settings-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
 }
 
 .form-group {
@@ -9260,8 +9260,10 @@ body[data-user-role="viewer"] .sim-line-input {
    USER MANAGEMENT & ROLE ASSIGNMENT IN SETTINGS
    ==================================================================== */
 .user-management-card {
-  max-width: 960px;
-  margin: 1.5rem auto 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5rem 0 0 0;
+  box-sizing: border-box;
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-lg);
@@ -11768,4 +11770,20 @@ body[data-user-role="viewer"] .sim-line-input {
     display: inline-flex !important;
     flex-shrink: 0 !important;
   }
+}
+
+/* ============================================================================
+   UNIVERSAL FULL-WIDTH LAYOUT SYNC (DARK MODE & LIGHT MODE ĐỒNG BỘ 100%)
+   Mở rộng 100% chiều ngang hiển thị cho #tab-settings và mọi Tab trên cả 2 nền
+   ============================================================================ */
+#tab-settings .card,
+#tab-settings .user-management-card,
+.tab-content > div[style*="max-width: 1"],
+.tab-content > div[style*="max-width: 8"],
+.tab-content > div[style*="max-width: 9"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
 }

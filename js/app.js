@@ -2928,6 +2928,11 @@ window.toggleDevModules = function(forceOpen) {
 };
 
 window.switchToTab = function(tabId) {
+  if (tabId === 'wip') {
+    try { localStorage.setItem('AJAX_MAT_ACTIVE_SUBFUNC_V1', 'wip_control'); } catch (e) {}
+    if (window.MaterialMgmtState) window.MaterialMgmtState.activeSubFunc = 'wip_control';
+    tabId = 'material-mgmt';
+  }
   if (tabId === 'settings' && !window.UserAuth.canManageUsers()) {
     if (window.showToast) {
       window.showToast('error', '⛔ Chức năng Cài Đặt chỉ dành cho Quản trị viên (Admin / Support).');
@@ -3179,7 +3184,12 @@ function renderAllViews() {
   renderLineScheduler();
   renderSettingsForm();
   if (window.updateAttendanceHistoryBadge) window.updateAttendanceHistoryBadge();
-  if (document.getElementById('tab-wip')?.classList.contains('active') && window.renderWipControlView) {
+  const isWipMounted = Boolean(
+    (document.getElementById('tab-wip')?.classList.contains('active') ||
+     document.getElementById('tab-material-mgmt')?.classList.contains('active')) &&
+    document.getElementById('wipContainer')
+  );
+  if (isWipMounted && window.renderWipControlView) {
     const activeEl = document.activeElement;
     const isUserTyping = activeEl && (activeEl.id === 'wipSearchInput' || activeEl.id === 'wipSfgSearchInput');
     if (!isUserTyping) window.renderWipControlView('wipContainer');

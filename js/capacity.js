@@ -70,7 +70,17 @@
       shiftHours
     });
     const allGroups = (asmData.groups || []);
-    const allLines = (asmData.lines || []);
+    const KIP_LINE_ORDER = ['1A', '2A', '3A', '1B', '2B', '3B', '1C', '2C', '3C', '1D', '2D', '3D', 'Support 1', 'Support 2', 'Support 3'];
+    const allLines = [...(asmData.lines || [])].sort((a, b) => {
+      const ia = KIP_LINE_ORDER.indexOf(a.id);
+      const ib = KIP_LINE_ORDER.indexOf(b.id);
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    });
+    const prodLines12 = allLines.filter(l => /^[1-3][A-D]$/.test(l.id));
+    const activeProdLines = prodLines12.filter(l => (l.supportedBoardsCount || 0) > 0);
+    const top3Lines = [...activeProdLines]
+      .sort((a, b) => (b.avgPerfPct || 0) - (a.avgPerfPct || 0))
+      .slice(0, 3);
 
     const totalBoards = asmItems.length;
     const uniqueGroups = new Set(asmItems.map(i => i.group)).size;
@@ -331,56 +341,10 @@
       // ASSEMBLY STAGE (GIỮ NGUYÊN 100% CẤU TRÚC VÀ LOGIC HIỆN TẠI)
       if (viewMode === 'MATRIX') {
         html += `
-          <!-- 2. KPI SUMMARY CARDS (MATRIX MODE) -->
-          <div class="capacity-kpi-grid">
-            <div class="capacity-kpi-card" style="--kpi-accent: linear-gradient(90deg, #3b82f6, #60a5fa);">
-              <div class="capacity-kpi-label">
-                <span>📦 Quy Mô Danh Mục</span>
-              </div>
-              <div class="capacity-kpi-val">
-                ${uniqueGroups} <span style="font-size: 0.85rem; font-weight: 600; color: #94a3b8;">Nhóm</span> / ${totalBoards} <span style="font-size: 0.85rem; font-weight: 600; color: #94a3b8;">Bo Mạch</span>
-              </div>
-              <div class="capacity-kpi-sub">
-                Toàn bộ dữ liệu bóc tách từ Sheet <strong>Assembly Data</strong>
-              </div>
-            </div>
+          <!-- 2. TỔNG HỢP CẢNH BÁO HIỆU SUẤT THEO TỪNG KÍP A - B - C - D -->
+          ${renderAssemblyKipSummaryCards(asmItems, allLines)}
 
-            <div class="capacity-kpi-card" style="--kpi-accent: linear-gradient(90deg, #10b981, #34d399);">
-              <div class="capacity-kpi-label">
-                <span>⏱️ Cycle Time Tiêu Chuẩn (Norm)</span>
-              </div>
-              <div class="capacity-kpi-val" style="color: #34d399;">
-                TB ${avgNorm}s <span style="font-size: 0.8rem; font-weight: 600; color: #94a3b8;">(${minNorm}s → ${maxNorm}s)</span>
-              </div>
-              <div class="capacity-kpi-sub">
-                UPH tiêu chuẩn trung bình: <strong>${avgNorm > 0 ? Math.round(3600 / avgNorm) : 0} pcs/h/line</strong>
-              </div>
-            </div>
-
-            <div class="capacity-kpi-card" style="--kpi-accent: linear-gradient(90deg, #8b5cf6, #a855f7);">
-              <div class="capacity-kpi-label">
-                <span>🏭 Khả Năng Đáp Ứng Của Line</span>
-              </div>
-              <div class="capacity-kpi-val" style="color: #c084fc;">
-                10/12 Line <span style="font-size: 0.8rem; font-weight: 600; color: #94a3b8;">Hoạt động</span>
-              </div>
-              <div class="capacity-kpi-sub">
-                Top hiệu suất: <strong>Line 1D (96.5%)</strong>, <strong>Line 2C (92.9%)</strong>, <strong>Line 1C (90.4%)</strong>
-              </div>
-            </div>
-
-            <div class="capacity-kpi-card" style="--kpi-accent: linear-gradient(90deg, #f59e0b, #fbbf24);">
-              <div class="capacity-kpi-label">
-                <span>💡 Quy Chuẩn Tính Toán (IE)</span>
-              </div>
-              <div class="capacity-kpi-val" style="font-size: 1.05rem; color: #fbbf24; font-weight: 800;">
-                CT Thựctế = Norm ÷ Perf
-              </div>
-              <div class="capacity-kpi-sub">
-                Plan STD / Ngày = 77.076s (21.41h) ÷ Norm (Ngày: 10.83h | Đêm: 10.58h)
-              </div>
-            </div>
-          </div>
+          ${renderAssemblyKipAndPlanAlertPanel(asmItems, allLines, asmData, simFromDate, simToDate)}
 
           <!-- 3. FILTER & TOOLBAR (MATRIX MODE) -->
           <div class="card" style="margin-bottom: 1.25rem; padding: 0.85rem 1.15rem; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-glass);">
@@ -504,8 +468,469 @@
     window._simResizeListenerAdded = true;
   }
 
+  // ============================================================================
+  // CẢNH BÁO HIỆU SUẤT (< 85%) THEO KÍP A - B - C - D & ĐỐI CHIẾU KẾ HOẠCH SẢN XUẤT
+  // ============================================================================
+  window._asmAlertPanelCollapsed = false;
+  window._asmPlanAlertScope = 'NEXT14'; // 'RANGE' | 'NEXT14' | 'ALL'
+  window._asmKipAlertSelected = 'ALL';  // 'ALL' | 'A' | 'B' | 'C' | 'D'
+
+  window.handleToggleAsmAlertPanel = function() {
+    window._asmAlertPanelCollapsed = !window._asmAlertPanelCollapsed;
+    if (typeof window.renderCapacityView === 'function') window.renderCapacityView();
+  };
+
+  window.handleAsmPlanAlertScopeChange = function(scopeVal) {
+    window._asmPlanAlertScope = scopeVal || 'NEXT14';
+    if (typeof window.renderCapacityView === 'function') window.renderCapacityView();
+  };
+
+  window.handleAsmKipAlertSelect = function(kipCode) {
+    window._asmKipAlertSelected = (window._asmKipAlertSelected === kipCode) ? 'ALL' : kipCode;
+    if (typeof window.renderCapacityView === 'function') window.renderCapacityView();
+  };
+
+  function _asmDmKeyToIso(dmKey) {
+    const parts = String(dmKey || '').trim().split('/');
+    if (parts.length !== 3) return '';
+    const m = parts[0].padStart(2, '0');
+    const d = parts[1].padStart(2, '0');
+    const y = parts[2].length === 2 ? ('20' + parts[2]) : parts[2];
+    return `${y}-${m}-${d}`;
+  }
+
+  function _asmIsoToVnDay(iso) {
+    if (!iso || iso.length < 10) return iso || '';
+    const [y, m, d] = iso.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const dowMap = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} (${dowMap[dt.getDay()]})`;
+  }
+
+  function renderAssemblyKipSummaryCards(asmItems, allLines) {
+    const KIPS = [
+      { code: 'A', label: 'KÍP A', lines: ['1A', '2A', '3A'], grad: 'linear-gradient(90deg, #3b82f6, #60a5fa)' },
+      { code: 'B', label: 'KÍP B', lines: ['1B', '2B', '3B'], grad: 'linear-gradient(90deg, #10b981, #34d399)' },
+      { code: 'C', label: 'KÍP C', lines: ['1C', '2C', '3C'], grad: 'linear-gradient(90deg, #f59e0b, #fbbf24)' },
+      { code: 'D', label: 'KÍP D', lines: ['1D', '2D', '3D'], grad: 'linear-gradient(90deg, #8b5cf6, #a855f7)' }
+    ];
+    const lineMetaById = {};
+    (allLines || []).forEach(l => { lineMetaById[l.id] = l; });
+
+    // Gom nhóm theo Model (Group + shortCode)
+    const uniqueModelsMap = new Map();
+    (asmItems || []).forEach(it => {
+      const mKey = `${it.group || ''}||${it.shortCode || ''}`;
+      if (!uniqueModelsMap.has(mKey)) {
+        uniqueModelsMap.set(mKey, {
+          group: it.group || '',
+          shortCode: it.shortCode || '',
+          lines: it.lines || {}
+        });
+      }
+    });
+    const uniqueModels = Array.from(uniqueModelsMap.values());
+    const totalModels = uniqueModels.length;
+
+    return `
+      <div class="capacity-kpi-grid" id="asmKipSummaryCardsGrid">
+        ${KIPS.map(k => {
+          const gld = (lineMetaById[k.lines[0]] || {}).gld || '';
+          const buckets = { none: [], p45: [], p65_70: [], p85: [], p100: [] };
+          uniqueModels.forEach(m => {
+            const perfs = k.lines
+              .map(lid => (m.lines && m.lines[lid] ? Number(m.lines[lid].perfPct || 0) : 0))
+              .filter(p => p > 0);
+            const maxP = perfs.length > 0 ? Math.max(...perfs) : 0;
+            const label = m.shortCode ? `${m.group} (${m.shortCode})` : m.group;
+            if (maxP <= 0) buckets.none.push(label);
+            else if (maxP <= 45) buckets.p45.push(label);
+            else if (maxP < 85) buckets.p65_70.push(label);
+            else if (maxP < 100) buckets.p85.push(label);
+            else buckets.p100.push(label);
+          });
+          const under85Count = buckets.none.length + buckets.p45.length + buckets.p65_70.length;
+          return `
+            <div class="capacity-kpi-card" style="--kpi-accent: ${k.grad}; padding: 0.75rem 0.85rem;">
+              <div class="capacity-kpi-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                <span style="font-weight: 800;">🏭 ${k.label}${gld ? ` — ${gld}` : ''}</span>
+                <span class="font-mono" style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">${k.lines.join(' · ')}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.76rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;" title="${buckets.none.join(', ') || 'Không có'}">
+                  <span style="color: #f87171; font-weight: 700;">🔴 Chưa có Line nào (0%):</span>
+                  <strong class="font-mono" style="color: #f87171;">${buckets.none.length} Model</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;" title="${buckets.p45.join(', ') || 'Không có'}">
+                  <span style="color: #f87171; font-weight: 700;">🔴 Mức 45%:</span>
+                  <strong class="font-mono" style="color: #f87171;">${buckets.p45.length} Model</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;" title="${buckets.p65_70.join(', ') || 'Không có'}">
+                  <span style="color: #fbbf24; font-weight: 700;">⚠️ Mức 65% – 70%:</span>
+                  <strong class="font-mono" style="color: #fbbf24;">${buckets.p65_70.length} Model</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;" title="${buckets.p85.join(', ') || 'Không có'}">
+                  <span style="color: #e2e8f0; font-weight: 600;">⚡ Mức 85%:</span>
+                  <strong class="font-mono" style="color: #e2e8f0;">${buckets.p85.length} Model</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;" title="${buckets.p100.join(', ') || 'Không có'}">
+                  <span style="color: #34d399; font-weight: 700;">✅ Mức 100%:</span>
+                  <strong class="font-mono" style="color: #34d399;">${buckets.p100.length} Model</strong>
+                </div>
+              </div>
+              <div class="capacity-kpi-sub" style="margin-top: 0.45rem; padding-top: 0.35rem; border-top: 1px solid var(--border-glass); display: flex; justify-content: space-between; font-size: 0.72rem;">
+                <span>Tổng: <strong>${totalModels} Model</strong></span>
+                <span style="color: ${under85Count > 0 ? '#f87171' : '#34d399'}; font-weight: 800;">
+                  ${under85Count > 0 ? `⚠️ ${under85Count} Model < 85%` : '✅ Đạt chuẩn 100%'}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderAssemblyKipAndPlanAlertPanel(asmItems, allLines, asmData, simFromDate, simToDate) {
+    const KIPS = [
+      { code: 'A', label: 'KÍP A', lines: ['1A', '2A', '3A'], accent: '#3b82f6' },
+      { code: 'B', label: 'KÍP B', lines: ['1B', '2B', '3B'], accent: '#10b981' },
+      { code: 'C', label: 'KÍP C', lines: ['1C', '2C', '3C'], accent: '#f59e0b' },
+      { code: 'D', label: 'KÍP D', lines: ['1D', '2D', '3D'], accent: '#a855f7' }
+    ];
+
+    const lineMetaById = {};
+    (allLines || []).forEach(l => { lineMetaById[l.id] = l; });
+
+    // 1. Gom nhóm theo Model (Group + shortCode) để đánh giá gọn, không lặp nhiều bo cùng nhóm
+    const uniqueModelsMap = new Map();
+    (asmItems || []).forEach(it => {
+      const mKey = `${it.group || ''}||${it.shortCode || ''}`;
+      if (!uniqueModelsMap.has(mKey)) {
+        uniqueModelsMap.set(mKey, {
+          key: mKey,
+          group: it.group || '',
+          shortCode: it.shortCode || '',
+          workcell: it.workcell || '',
+          norm: it.norm || 0,
+          lines: it.lines || {}
+        });
+      }
+    });
+    const uniqueModels = Array.from(uniqueModelsMap.values());
+
+    // 2. Phân tích Cảnh Báo Hiệu Suất < 85% cho từng Kíp (A, B, C, D)
+    const kipStats = KIPS.map(k => {
+      const firstMeta = lineMetaById[k.lines[0]] || {};
+      const gldName = firstMeta.gld || '';
+      const updatedDate = k.lines.map(id => (lineMetaById[id] || {}).updatedDate).find(Boolean) || '';
+      const noLine85Models = [];   // Tất cả line trong Kíp đều < 85% (hoặc chưa làm được)
+      const hasLowLineModels = []; // Có ít nhất 1 line trong Kíp đang < 85% (nhưng Kíp vẫn có line >= 85%)
+
+      uniqueModels.forEach(m => {
+        const linePerfsInKip = k.lines.map(lid => {
+          const info = m.lines && m.lines[lid];
+          return { lid, pct: info ? Number(info.perfPct || 0) : 0 };
+        });
+        const activeInKip = linePerfsInKip.filter(x => x.pct > 0);
+        const maxInKip = activeInKip.length > 0 ? Math.max(...activeInKip.map(x => x.pct)) : 0;
+        const lowLines = activeInKip.filter(x => x.pct < 85);
+        const okLines = activeInKip.filter(x => x.pct >= 85);
+
+        if (maxInKip < 85) {
+          noLine85Models.push({
+            model: m,
+            maxInKip,
+            lowLines,
+            hasAnyLine: activeInKip.length > 0
+          });
+        } else if (lowLines.length > 0) {
+          hasLowLineModels.push({
+            model: m,
+            maxInKip,
+            lowLines,
+            okLines
+          });
+        }
+      });
+
+      return {
+        ...k,
+        gldName,
+        updatedDate,
+        noLine85Models,
+        hasLowLineModels,
+        totalWarnModels: noLine85Models.length + hasLowLineModels.length
+      };
+    });
+
+    // 3. Đối chiếu Kế Hoạch Sản Xuất (Data_Mass) — Cảnh báo Ngày có KH nhưng KHÔNG có Line nào hiệu suất > 85%
+    const dm = (window.AppStore && window.AppStore.dataMass) || window.DATAMASS_DATA_V01 || window.DATAMASS_DATA_V00 || null;
+    const dmItems = (dm && Array.isArray(dm.items)) ? dm.items : [];
+    const dmDates = (dm && Array.isArray(dm.dates)) ? dm.dates : [];
+    const asmDmItems = dmItems.filter(it => String(it.stage || '').toUpperCase().includes('ASSEMBLY'));
+
+    const activeWcFilter = (window.AppStore && window.AppStore.selectedWorkcell) || 'ALL';
+    const scope = window._asmPlanAlertScope || 'NEXT14';
+    const baseFromIso = simFromDate || new Date().toISOString().slice(0, 10);
+    const next14Date = (() => {
+      const [y, m, d] = baseFromIso.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, (d || 1) + 14);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    })();
+
+    const candidateDateKeys = dmDates.filter(dk => {
+      const iso = _asmDmKeyToIso(dk);
+      if (!iso) return false;
+      if (scope === 'RANGE') return iso >= baseFromIso && iso <= (simToDate || baseFromIso);
+      if (scope === 'NEXT14') return iso >= baseFromIso && iso <= next14Date;
+      return iso >= baseFromIso; // 'ALL' = từ ngày bắt đầu bộ lọc trở đi
+    });
+
+    // Gom nhóm KH theo (dateIso + capGroup + shortCode)
+    const planAlertRows = [];
+    const prod12Ids = ['1A', '2A', '3A', '1B', '2B', '3B', '1C', '2C', '3C', '1D', '2D', '3D'];
+    const kipLinesMap = { A: ['1A', '2A', '3A'], B: ['1B', '2B', '3B'], C: ['1C', '2C', '3C'], D: ['1D', '2D', '3D'] };
+
+    candidateDateKeys.forEach(dk => {
+      const iso = _asmDmKeyToIso(dk);
+      const rot = (typeof window.getShiftRotation === 'function') ? window.getShiftRotation(dk) : { day: 'A', night: 'B' };
+      const dayKip = (rot && rot.day) ? String(rot.day).toUpperCase() : '';
+      const nightKip = (rot && rot.night) ? String(rot.night).toUpperCase() : '';
+      const workingKips = [dayKip, nightKip].filter(k => kipLinesMap[k]);
+      const workingLines = workingKips.flatMap(k => kipLinesMap[k]);
+
+      const aggByModel = new Map();
+      asmDmItems.forEach(dmIt => {
+        const pTotal = Number((dmIt.plan && dmIt.plan[dk]) || 0);
+        const pDay = Number((dmIt.planDay && dmIt.planDay[dk]) || 0);
+        const pNight = Number((dmIt.planNight && dmIt.planNight[dk]) || 0);
+        const qty = pTotal > 0 ? pTotal : (pDay + pNight);
+        if (qty <= 0) return;
+
+        const capResolved = resolveModelLineCapacity(dmIt, asmData);
+        const capMatch = capResolved && capResolved.capMatch ? capResolved.capMatch : null;
+        const mGroup = capMatch ? capMatch.group : (dmIt.model || dmIt.productName1C || 'Chưa xác định');
+        const mShort = capMatch ? (capMatch.shortCode || '') : '';
+        const mWc = (capMatch && capMatch.workcell) || (dmIt.wca ? 'WCA' : (dmIt.wcb ? 'WCB' : ''));
+        if (activeWcFilter !== 'ALL' && mWc && mWc !== activeWcFilter) return;
+
+        const aggKey = `${mGroup}||${mShort}`;
+        if (!aggByModel.has(aggKey)) {
+          aggByModel.set(aggKey, {
+            dateKey: dk,
+            iso,
+            dayKip,
+            nightKip,
+            workingKips,
+            workingLines,
+            group: mGroup,
+            shortCode: mShort,
+            workcell: mWc,
+            planQty: 0,
+            planDayQty: 0,
+            planNightQty: 0,
+            linesObj: (capMatch && capMatch.lines) ? capMatch.lines : {}
+          });
+        }
+        const entry = aggByModel.get(aggKey);
+        entry.planQty += qty;
+        entry.planDayQty += pDay;
+        entry.planNightQty += pNight;
+      });
+
+      aggByModel.forEach(entry => {
+        const workingPerfs = entry.workingLines
+          .map(lid => ({ lid, pct: (entry.linesObj[lid] ? Number(entry.linesObj[lid].perfPct || 0) : 0) }))
+          .filter(x => x.pct > 0);
+        const maxWorkingPerf = workingPerfs.length > 0 ? Math.max(...workingPerfs.map(x => x.pct)) : 0;
+        const bestWorkingLines = workingPerfs.filter(x => x.pct === maxWorkingPerf).map(x => x.lid);
+
+        const allPlantPerfs = prod12Ids
+          .map(lid => ({ lid, pct: (entry.linesObj[lid] ? Number(entry.linesObj[lid].perfPct || 0) : 0) }))
+          .filter(x => x.pct > 0);
+        const maxPlantPerf = allPlantPerfs.length > 0 ? Math.max(...allPlantPerfs.map(x => x.pct)) : 0;
+        const plantOver85Lines = allPlantPerfs.filter(x => x.pct > 85);
+
+        // Điều kiện cảnh báo theo yêu cầu: Ngày có KH nhưng KHÔNG có Line trực nào hiệu suất > 85%
+        // (hoặc toàn xưởng không có Line nào > 85%)
+        if (maxWorkingPerf <= 85) {
+          planAlertRows.push({
+            ...entry,
+            maxWorkingPerf,
+            bestWorkingLines,
+            workingPerfs,
+            maxPlantPerf,
+            plantOver85Lines,
+            severity: maxPlantPerf <= 85 ? 'CRITICAL_PLANT' : 'CRITICAL_SHIFT'
+          });
+        }
+      });
+    });
+
+    planAlertRows.sort((a, b) => a.iso.localeCompare(b.iso) || b.planQty - a.planQty);
+
+    const totalCriticalPlant = planAlertRows.filter(r => r.severity === 'CRITICAL_PLANT').length;
+    const totalCriticalShift = planAlertRows.filter(r => r.severity === 'CRITICAL_SHIFT').length;
+    const isCollapsed = Boolean(window._asmAlertPanelCollapsed);
+    const selectedKip = window._asmKipAlertSelected || 'ALL';
+
+    return `
+      <div class="card" id="asmKipPlanAlertPanel" style="margin-bottom: 1rem; padding: 0.85rem 1.1rem; border: 1px solid rgba(239, 68, 68, 0.45); background: rgba(15, 23, 42, 0.78);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; ${isCollapsed ? '' : 'margin-bottom: 0.85rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-glass);'}">
+          <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+            <span style="font-size: 1.05rem;">🚨</span>
+            <span style="font-weight: 800; font-size: 0.9rem; color: #f87171;">CẢNH BÁO HIỆU SUẤT LINE (&lt; 85%) THEO KÍP A–B–C–D &amp; ĐỐI CHIẾU KẾ HOẠCH SẢN XUẤT</span>
+            <span class="badge badge-red" style="font-size: 0.72rem; font-weight: 800;">
+              ${planAlertRows.length > 0 ? `🔴 ${planAlertRows.length} cảnh báo KH không có Line &gt; 85%` : '✅ Mọi ngày KH đều có Line &gt; 85%'}
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.45rem;">
+            <button type="button" class="btn btn-secondary" onclick="handleToggleAsmAlertPanel()" style="font-size: 0.73rem; padding: 0.25rem 0.65rem;">
+              ${isCollapsed ? '🔽 Mở rộng cảnh báo' : '🔼 Thu gọn'}
+            </button>
+          </div>
+        </div>
+
+        ${isCollapsed ? '' : `
+          <!-- PHẦN A: CẢNH BÁO HIỆU SUẤT < 85% THEO TỪNG KÍP (A - B - C - D) -->
+          <div style="margin-bottom: 0.95rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem;">
+              <div style="font-size: 0.8rem; font-weight: 800; color: #e2e8f0;">
+                1️⃣ Cảnh báo Model có hiệu suất Line &lt; 85% theo từng Kíp (Click vào Model để lọc nhanh bảng Ma trận):
+              </div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">
+                🔴 Chưa có Line ≥ 85% trong Kíp &nbsp;|&nbsp; ⚠️ Có Line phụ &lt; 85%
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.7rem;">
+              ${kipStats.map(k => {
+                const isActiveKip = selectedKip === k.code;
+                return `
+                  <div style="border: 1px solid ${k.noLine85Models.length > 0 ? 'rgba(239, 68, 68, 0.4)' : 'var(--border-glass)'}; border-top: 3px solid ${k.accent}; border-radius: 10px; padding: 0.65rem 0.75rem; background: rgba(15, 23, 42, 0.65);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                      <div>
+                        <span style="font-weight: 800; font-size: 0.86rem; color: #f8fafc;">${k.label}</span>
+                        ${k.gldName ? `<span style="font-size: 0.72rem; color: #94a3b8; margin-left: 0.35rem;">(GLD: ${k.gldName})</span>` : ''}
+                      </div>
+                      <span class="font-mono" style="font-size: 0.7rem; color: #38bdf8; font-weight: 700;">${k.lines.join(' · ')}</span>
+                    </div>
+
+                    <div style="display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 0.45rem;">
+                      <span style="font-size: 0.7rem; font-weight: 800; padding: 0.14rem 0.45rem; border-radius: 6px; background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35);">
+                        🔴 ${k.noLine85Models.length} Model chưa đạt ≥85%
+                      </span>
+                      <span style="font-size: 0.7rem; font-weight: 700; padding: 0.14rem 0.45rem; border-radius: 6px; background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">
+                        ⚠️ ${k.hasLowLineModels.length} Model có Line &lt;85%
+                      </span>
+                    </div>
+
+                    <div style="max-height: ${isActiveKip ? '340px' : '155px'}; overflow-y: auto; display: flex; flex-direction: column; gap: 0.3rem; padding-right: 0.2rem;">
+                      ${k.noLine85Models.map(item => {
+                        const detailTxt = item.hasAnyLine
+                          ? item.lowLines.map(x => `${x.lid}: ${x.pct}%`).join(', ')
+                          : 'Chưa có Line nào';
+                        const labelModel = item.model.shortCode ? `${item.model.group} (${item.model.shortCode})` : item.model.group;
+                        return `
+                          <div onclick="handleCapacityGroupChange('${item.model.group.replace(/'/g, "\\'")}')" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.24rem 0.45rem; border-radius: 6px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); font-size: 0.72rem;" title="Click để lọc bảng Ma trận theo ${item.model.group}">
+                            <span style="font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">🔴 ${labelModel}</span>
+                            <span class="font-mono" style="font-weight: 800; color: #f87171; white-space: nowrap;">${detailTxt}</span>
+                          </div>
+                        `;
+                      }).join('')}
+                      ${k.hasLowLineModels.map(item => {
+                        const lowTxt = item.lowLines.map(x => `${x.lid}: ${x.pct}%`).join(', ');
+                        const labelModel = item.model.shortCode ? `${item.model.group} (${item.model.shortCode})` : item.model.group;
+                        return `
+                          <div onclick="handleCapacityGroupChange('${item.model.group.replace(/'/g, "\\'")}')" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.22rem 0.45rem; border-radius: 6px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.22); font-size: 0.71rem;" title="Kíp vẫn có Line đạt ≥85%: ${item.okLines.map(x => x.lid + ' (' + x.pct + '%)').join(', ')}">
+                            <span style="font-weight: 600; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">⚠️ ${labelModel}</span>
+                            <span class="font-mono" style="font-weight: 700; color: #fbbf24; white-space: nowrap;">${lowTxt}</span>
+                          </div>
+                        `;
+                      }).join('')}
+                      ${k.totalWarnModels === 0 ? `<div style="font-size: 0.74rem; color: #34d399; padding: 0.35rem 0;">✅ Toàn bộ các Line trong ${k.label} đều đạt ≥ 85%!</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- PHẦN B: ĐỐI CHIẾU KẾ HOẠCH SẢN XUẤT (DATA_MASS) — CẢNH BÁO NGÀY CÓ KH NHƯNG KHÔNG CÓ LINE > 85% -->
+          <div style="border-top: 1px solid var(--border-glass); padding-top: 0.75rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0.55rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.82rem; font-weight: 800; color: #f87171;">
+                  2️⃣ Đối chiếu Kế Hoạch Sản Xuất (Data_Mass): Ngày có KH nhưng KHÔNG có Line trực nào hiệu suất &gt; 85%
+                </span>
+                ${totalCriticalPlant > 0 ? `<span style="font-size: 0.7rem; font-weight: 800; padding: 0.14rem 0.45rem; border-radius: 6px; background: rgba(220, 38, 38, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.5);">🚨 ${totalCriticalPlant} dòng Toàn xưởng không có Line &gt;85%</span>` : ''}
+                ${totalCriticalShift > 0 ? `<span style="font-size: 0.7rem; font-weight: 800; padding: 0.14rem 0.45rem; border-radius: 6px; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);">⚠️ ${totalCriticalShift} dòng Kíp trực không có Line &gt;85%</span>` : ''}
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
+                <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">Phạm vi đối chiếu KH:</span>
+                <button type="button" class="btn ${scope === 'NEXT14' ? 'btn-primary active' : 'btn-secondary'}" onclick="handleAsmPlanAlertScopeChange('NEXT14')" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">📅 14 ngày tới</button>
+                <button type="button" class="btn ${scope === 'RANGE' ? 'btn-primary active' : 'btn-secondary'}" onclick="handleAsmPlanAlertScopeChange('RANGE')" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">🎯 Theo ngày lọc (${baseFromIso.slice(5)}→${(simToDate || baseFromIso).slice(5)})</button>
+                <button type="button" class="btn ${scope === 'ALL' ? 'btn-primary active' : 'btn-secondary'}" onclick="handleAsmPlanAlertScopeChange('ALL')" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">📆 Toàn bộ KH sắp tới</button>
+              </div>
+            </div>
+
+            ${planAlertRows.length === 0 ? `
+              <div style="padding: 0.65rem 0.9rem; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 0.78rem; color: #34d399; font-weight: 700;">
+                ✅ Trong phạm vi đang đối chiếu (${candidateDateKeys.length} ngày), tất cả các Model có Kế Hoạch Sản Xuất đều có ít nhất 1 Line trong Kíp trực đạt hiệu suất &gt; 85%!
+              </div>
+            ` : `
+              <div style="overflow-x: auto; max-height: 290px; border: 1px solid var(--border-glass); border-radius: 8px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.76rem;">
+                  <thead style="position: sticky; top: 0; z-index: 3;">
+                    <tr style="background: rgba(15, 23, 42, 0.96);">
+                      <th style="padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border-glass);">NGÀY KH</th>
+                      <th style="padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border-glass);">KÍP TRỰC (NGÀY / ĐÊM)</th>
+                      <th style="padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border-glass);">MODEL (WORKCELL)</th>
+                      <th style="padding: 0.45rem 0.6rem; text-align: right; border-bottom: 1px solid var(--border-glass);">SL KẾ HOẠCH</th>
+                      <th style="padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border-glass);">HIỆU SUẤT CAO NHẤT KÍP TRỰC</th>
+                      <th style="padding: 0.45rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border-glass);">ĐỀ XUẤT ĐIỀU CHỈNH / BÁO CÁO CẤP TRÊN</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${planAlertRows.map(r => {
+                      const labelModel = r.shortCode ? `${r.group} (${r.shortCode})` : r.group;
+                      const bestWorkingText = r.maxWorkingPerf > 0
+                        ? `🔴 ${r.maxWorkingPerf}% (${r.bestWorkingLines.join(', ')})`
+                        : `🔴 0% (Kíp trực chưa làm được)`;
+                      const suggestionHtml = r.severity === 'CRITICAL_PLANT'
+                        ? `<span style="color: #f87171; font-weight: 800;">🚨 Toàn xưởng không có Line &gt; 85% (Max: ${r.maxPlantPerf}%) → BẮT BUỘC điều chỉnh KH &amp; Báo cáo Cấp trên</span>`
+                        : `<span style="color: #fbbf24; font-weight: 700;">📢 Kíp trực không đạt &gt;85% → Chuyển KH sang ngày có Line đạt &gt;85% (${r.plantOver85Lines.map(x => `${x.lid}: ${x.pct}%`).join(', ')}) hoặc Báo cáo Cấp trên</span>`;
+                      return `
+                        <tr style="border-bottom: 1px solid rgba(148, 163, 184, 0.14);">
+                          <td class="font-mono" style="padding: 0.42rem 0.6rem; font-weight: 800; white-space: nowrap;">${_asmIsoToVnDay(r.iso)}</td>
+                          <td style="padding: 0.42rem 0.6rem; white-space: nowrap;">
+                            <span style="font-weight: 700; color: #38bdf8;">☀️ Kíp ${r.dayKip || '--'}</span>
+                            <span style="color: #64748b;"> / </span>
+                            <span style="font-weight: 700; color: #c084fc;">🌙 Kíp ${r.nightKip || '--'}</span>
+                          </td>
+                          <td style="padding: 0.42rem 0.6rem; font-weight: 800;">
+                            <span onclick="handleCapacityGroupChange('${r.group.replace(/'/g, "\\'")}')" style="cursor: pointer; text-decoration: underline;" title="Click để xem Model này trong Ma trận Line">${labelModel}</span>
+                            ${r.workcell ? `<span class="badge ${r.workcell === 'WCA' ? 'badge-blue' : 'badge-purple'}" style="font-size: 0.65rem; margin-left: 0.3rem;">${r.workcell}</span>` : ''}
+                          </td>
+                          <td class="font-mono" style="padding: 0.42rem 0.6rem; text-align: right; font-weight: 800; color: #38bdf8; white-space: nowrap;">${Math.round(r.planQty).toLocaleString('vi-VN')} pcs</td>
+                          <td class="font-mono" style="padding: 0.42rem 0.6rem; font-weight: 800; color: #f87171; white-space: nowrap;">${bestWorkingText}</td>
+                          <td style="padding: 0.42rem 0.6rem; line-height: 1.35;">${suggestionHtml}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
   /**
-   * RENDER MASTER CAPACITY MATRIX TABLE (FACTORY LINES: 1A, 2A...)
+   * RENDER MASTER CAPACITY MATRIX TABLE (FACTORY LINES: KÍP A -> B -> C -> D)
    */
   function renderMasterCapacityMatrix(items, allLines, shiftHours) {
     if (!items || items.length === 0) {
@@ -525,9 +950,11 @@
       const nightShiftStd = it.nightShiftCapacityStandard || Math.round(planDayStd * (10.58 / 21.41));
 
       let lineCellsHtml = allLines.map(line => {
+        const isKipStart = ['1A', '1B', '1C', '1D', 'Support 1'].includes(line.id);
+        const kipBorderStyle = isKipStart ? 'border-left: 2px solid rgba(56, 189, 248, 0.35);' : '';
         const lineInfo = it.lines && it.lines[line.id];
         if (!lineInfo) {
-          return `<td class="perf-cell-empty">--</td>`;
+          return `<td class="perf-cell-empty" style="${kipBorderStyle}">--</td>`;
         }
 
         const pct = lineInfo.perfPct;
@@ -542,7 +969,7 @@
         const tooltipText = `Line ${line.id} • Hiệu suất: ${pct}%\n⏱️ Cycle time thực tế: ${lineInfo.actualCycleTime}s (Norm: ${it.norm}s)\n📦 Plan Thực Tế / Ngày (21.41h): ${dayCap.toLocaleString('vi-VN')} pcs\n  ☀️ Ca Ngày (10.83h): ${dayShiftCap.toLocaleString('vi-VN')} pcs\n  🌙 Ca Đêm (10.58h): ${nightShiftCap.toLocaleString('vi-VN')} pcs`;
 
         return `
-          <td title="${tooltipText.replace(/"/g, '&quot;')}">
+          <td style="${kipBorderStyle}" title="${tooltipText.replace(/"/g, '&quot;')}">
             <div class="perf-cell-content">
               <span class="perf-pill ${pillClass}">${pct}%</span>
               <div class="perf-stat-stack">
@@ -591,9 +1018,10 @@
     return `
       <div class="capacity-table-wrap">
         <div style="padding: 0.65rem 1rem; background: rgba(11, 19, 41, 0.9); border-bottom: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
             <span style="font-weight: 800; color: #38bdf8; font-size: 0.875rem;">📋 MA TRẬN ĐỊNH MỨC CYCLE TIME &amp; TẢI LINE (ASSEMBLY)</span>
             <span class="badge badge-blue" style="font-size: 0.72rem;">Đang hiển thị: ${items.length} Bo Mạch</span>
+            ${(window.ASSEMBLY_CAPACITY_DATA && window.ASSEMBLY_CAPACITY_DATA.matrixLatestUpdate) ? `<span class="badge badge-green" style="font-size: 0.72rem;" title="Nguồn: Sheet Assembly Data từ dòng 86+ (vùng bôi vàng)">📅 Ma trận Row 86+ • Cập nhật: ${window.ASSEMBLY_CAPACITY_DATA.matrixLatestUpdate}</span>` : ''}
           </div>
           <div style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.75rem;">
             <span>Chú thích ô Line: <span class="perf-pill perf-pill-100" style="font-size: 0.68rem; padding: 0.1rem 0.35rem;">Hiệu suất %</span> ➜ <span class="perf-stat-ct" style="font-size: 0.7rem;">⏱️ CT Thực tế</span> ➜ <span class="perf-stat-cap" style="font-size: 0.7rem;">📦 Plan / Ngày</span></span>
@@ -616,12 +1044,20 @@
                   <div>PLAN STD / NGÀY</div>
                   <div style="font-size: 0.65rem; font-weight: normal; color: #94a3b8;">(21.41h / Ngày)</div>
                 </th>
-                ${allLines.map(l => `
-                  <th style="min-width: 84px;" title="Line ${l.name}: Hỗ trợ ${l.supportedBoardsCount} bo mạch • Hiệu suất TB ${l.avgPerfPct}%">
-                    <div style="font-size: 0.85rem; font-weight: 800; color: #38bdf8;">${l.name}</div>
-                    <div style="font-size: 0.68rem; font-weight: normal; color: #94a3b8;">${l.avgPerfPct > 0 ? l.avgPerfPct + '%' : '--'}</div>
-                  </th>
-                `).join('')}
+                ${allLines.map(l => {
+                  const kipMatch = String(l.id || '').match(/^[1-3]([A-D])$/);
+                  const kipTag = kipMatch ? `Kíp ${kipMatch[1]}` : (String(l.id || '').startsWith('Support') ? 'Support' : '');
+                  const isKipStart = ['1A', '1B', '1C', '1D', 'Support 1'].includes(l.id);
+                  const kipBorder = isKipStart ? 'border-left: 2px solid rgba(56, 189, 248, 0.45);' : '';
+                  return `
+                    <th style="min-width: 88px; ${kipBorder}" title="Line ${l.name}${l.leader ? ' - ' + l.leader : ''}${l.gld ? ' (GLD: ' + l.gld + ')' : ''}${l.updatedDate ? ' • Update: ' + l.updatedDate : ''} | Hỗ trợ ${l.supportedBoardsCount} bo mạch • Hiệu suất TB ${l.avgPerfPct}%">
+                      ${kipTag ? `<div style="font-size: 0.62rem; font-weight: 800; color: #94a3b8; letter-spacing: 0.03em; text-transform: uppercase;">${kipTag}</div>` : ''}
+                      <div style="font-size: 0.85rem; font-weight: 800; color: #38bdf8;">${l.name}</div>
+                      ${l.leader ? `<div style="font-size: 0.66rem; font-weight: 600; color: #cbd5e1; white-space: nowrap;">${l.leader}</div>` : ''}
+                      <div style="font-size: 0.68rem; font-weight: normal; color: #94a3b8;">${l.avgPerfPct > 0 ? l.avgPerfPct + '%' : '--'}</div>
+                    </th>
+                  `;
+                }).join('')}
               </tr>
             </thead>
             <tbody>
@@ -1022,7 +1458,8 @@
       norm,
       asFormLine,
       capableLines,
-      optimalLine
+      optimalLine,
+      capMatch: match || null
     };
   }
 

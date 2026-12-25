@@ -651,15 +651,169 @@ def fetch_and_parse_assembly_capacity(ctx):
     except Exception as e:
         print(f"Lưu ý: Không tải được sheet (Nor): {e}")
 
-    # 3. Tải Sheet Assembly Data
-    url = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=' + urllib.parse.quote('Assembly Data')
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
-    with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
-        content = resp.read().decode('utf-8', errors='ignore')
+    # 3. Tải Sheet Assembly Data (Ưu tiên export CSV gid=20428534 để lấy đủ 100% dòng & bảng Ma trận Line từ dòng 86+)
+    ASSEMBLY_DATA_GID = '20428534'
+    url_export = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={ASSEMBLY_DATA_GID}'
+    url_gviz = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=' + urllib.parse.quote('Assembly Data')
+    content = ''
+    for try_url in (url_export, url_gviz):
+        try:
+            req = urllib.request.Request(try_url, headers={'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'})
+            with urllib.request.urlopen(req, context=ctx, timeout=30) as resp:
+                txt = resp.read().decode('utf-8', errors='ignore')
+                if txt and len(txt.splitlines()) >= 10:
+                    content = txt
+                    break
+        except Exception as e_dl:
+            print(f"⚠️ Tải Assembly Data ({try_url[:60]}...) lỗi: {e_dl}")
 
-    reader = list(csv.reader(content.splitlines()))
+    reader = list(csv.reader(content.splitlines())) if content else []
     if len(reader) < 3:
         return {'items': [], 'groups': [], 'lines': []}
+
+    # 3b. Bóc tách Bảng Ma Trận Line Mới Nhất (vùng bôi vàng từ dòng 86+: "current capacity of Assy lines")
+    import re
+    yellow_start_idx = len(reader)
+    yellow_item_row_idx = -1
+    yellow_updated_by = ''
+    for idx, row in enumerate(reader):
+        c0 = row[0].strip().lower() if len(row) > 0 else ''
+        c1 = row[1].strip().lower() if len(row) > 1 else ''
+        if c1 == 'updated by:' and idx >= 50:
+            yellow_start_idx = min(yellow_start_idx, idx)
+            if len(row) > 3 and row[3].strip():
+                yellow_updated_by = row[3].strip()
+        if 'current capacity of assy lines' in c0:
+            yellow_start_idx = min(yellow_start_idx, idx)
+        if c1 == 'item' and idx >= 50:
+            yellow_item_row_idx = idx
+            yellow_start_idx = min(yellow_start_idx, idx)
+            break
+
+    yellow_col_headers = {}     # col_idx -> header str (e.g. 'MCO', 'Hub 2 Plus, Hub 4G')
+    yellow_col_wc = {}          # col_idx -> 'WCA' | 'WCB'
+    yellow_col_uph = {}         # col_idx -> float UPH design
+    yellow_line_perfs = {}      # col_idx -> { line_id: perf_float }
+    yellow_line_meta = {}       # line_id -> { gld, leader, fullLabel, startDate, updatedDate }
+    yellow_latest_dates = set()
+
+    if yellow_item_row_idx >= 0:
+        hdr_row = reader[yellow_item_row_idx]
+        wc_row = reader[yellow_item_row_idx - 1] if yellow_item_row_idx > 0 else []
+        uph_row = reader[yellow_item_row_idx + 1] if yellow_item_row_idx + 1 < len(reader) else []
+
+        # Xác định các cột Model (từ cột 5 đến trước cột 'Ngày Update' / 'Viết tắt')
+        last_wc = ''
+        for c_idx in range(5, len(hdr_row)):
+            h_val = hdr_row[c_idx].strip()
+            if not h_val:
+                continue
+            h_low = h_val.lower()
+            if any(stop in h_low for stop in ('ngày update', 'viết tắt', 'tên cụ thể')):
+                break
+            yellow_col_headers[c_idx] = h_val
+            wc_val = wc_row[c_idx].strip().upper() if c_idx < len(wc_row) else ''
+            if wc_val == 'A':
+                last_wc = 'WCA'
+            elif wc_val == 'B':
+                last_wc = 'WCB'
+            if last_wc:
+                yellow_col_wc[c_idx] = last_wc
+            if c_idx < len(uph_row) and uph_row[c_idx].strip():
+                try:
+                    yellow_col_uph[c_idx] = float(uph_row[c_idx].strip().replace(',', ''))
+                except Exception:
+                    pass
+            yellow_line_perfs[c_idx] = {}
+
+        # Quét các dòng Line thực tế (1A - Thanh, 2A - Hoà, ..., 3D - Hạnh Coach)
+        for r_i in range(yellow_item_row_idx + 2, len(reader)):
+            row = reader[r_i]
+            c3 = row[3].strip() if len(row) > 3 else ''
+            m_line = re.match(r'^([1-3][A-Da-d])\s*[-–]\s*(.+)$', c3)
+            if not m_line:
+                continue
+            lid = m_line.group(1).upper()
+            leader_name = m_line.group(2).strip()
+            gld_name = row[2].strip() if len(row) > 2 else ''
+            start_dt = row[4].strip() if len(row) > 4 else ''
+            upd_dt = row[25].strip() if len(row) > 25 else ''
+            if upd_dt:
+                yellow_latest_dates.add(upd_dt)
+            yellow_line_meta[lid] = {
+                'id': lid,
+                'leader': leader_name,
+                'gld': gld_name,
+                'fullLabel': c3,
+                'startDate': start_dt,
+                'updatedDate': upd_dt
+            }
+            for c_idx in yellow_col_headers.keys():
+                if c_idx < len(row) and row[c_idx].strip():
+                    raw_p = row[c_idx].strip().replace('%', '').replace(',', '.')
+                    try:
+                        pct = float(raw_p)
+                        perf = pct / 100.0 if pct > 1.0 else pct
+                        if perf > 0:
+                            yellow_line_perfs[c_idx][lid] = perf
+                    except Exception:
+                        pass
+
+    def _find_yellow_col_for_item(group_name, board_name):
+        """Ánh xạ chuẩn Group Model & Board sang cột Model viết tắt (theo bảng chú thích Viết tắt của User)."""
+        if not yellow_col_headers:
+            return None
+        g = re.sub(r'\s+', ' ', (group_name or '').strip().lower())
+        b = (board_name or '').strip().lower()
+
+        target_codes = []
+        if g in ('hub 2 plus', 'hub 4g'):
+            target_codes = ['hub 2 plus, hub 4g', 'hub 2 plus', 'hub 4g']
+        elif g in ('hub 2 4g', 'hub 2 4g prosegur'):
+            target_codes = ['hub 2 4g']
+        elif g == 'hub 2':
+            target_codes = ['hub 2']
+        elif g == 'nvr':
+            target_codes = ['nvr']
+        elif g.startswith('motioncam hdr'):
+            target_codes = ['mchdr', 'mc hdr']
+        elif g.startswith('waterstop'):
+            if 'tap' in b:
+                target_codes = ['ws tap']
+            else:
+                target_codes = ['ws main']
+        elif g.startswith('motioncam outdoor'):
+            target_codes = ['mco']
+        elif g.startswith('motionprotect outdoor'):
+            target_codes = ['mpo']
+        elif g.startswith('leaksprotect'):
+            target_codes = ['lp']
+        elif g.startswith('doorprotect plus'):
+            target_codes = ['dpp']
+        elif g.startswith('doorprotect'):
+            target_codes = ['dp']
+        elif g.startswith('motionprotect plus'):
+            target_codes = ['mpp']
+        elif g == 'motionprotect':
+            target_codes = ['mp']
+        elif g.startswith('combiprotect'):
+            target_codes = ['cp']
+        elif g.startswith('streetsiren'):
+            target_codes = ['ss']
+        elif g.startswith('homesiren'):
+            target_codes = ['hs']
+        elif g.startswith('dualcurtain outdoor'):
+            target_codes = ['dco']
+        elif g.startswith('keypad touchscreen'):
+            target_codes = ['kpt']
+        elif g == 'keypad':
+            target_codes = ['kp']
+
+        for tc in target_codes:
+            for c_idx, h_val in yellow_col_headers.items():
+                if re.sub(r'\s+', ' ', h_val.strip().lower()) == tc:
+                    return c_idx
+        return None
 
     # Bảng ánh xạ cột sang tên Line thực tế của nhà máy: 1A, 2A, 1B, 2B, 1C, 2C, 1D, 2D, 3A, 3B, 3C, 3D, Line Support
     LINE_NAMES_MAP = {
@@ -679,10 +833,27 @@ def fetch_and_parse_assembly_capacity(ctx):
     DAY_SHIFT_SECONDS = 38988.0      # 10.83 * 3600
     NIGHT_SHIFT_SECONDS = 38088.0    # 10.58 * 3600
 
+    def _build_perf_obj(norm_sec, perf_val):
+        act_ct = round(norm_sec / perf_val, 2) if perf_val > 0 and norm_sec > 0 else 0.0
+        act_uph = round(3600.0 / act_ct, 1) if act_ct > 0 else 0.0
+        act_day_cap = round(TOTAL_DAY_SECONDS / act_ct) if act_ct > 0 else 0
+        act_day_shift_cap = round(DAY_SHIFT_SECONDS / act_ct) if act_ct > 0 else 0
+        act_night_shift_cap = round(NIGHT_SHIFT_SECONDS / act_ct) if act_ct > 0 else 0
+        return {
+            'perf': perf_val,
+            'perfPct': round(perf_val * 100, 1),
+            'actualCycleTime': act_ct,
+            'actualUph': act_uph,
+            'actualShiftCapacity': act_day_cap,  # tương thích ngược
+            'actualDayCapacity': act_day_cap,
+            'actualDayShiftCapacity': act_day_shift_cap,
+            'actualNightShiftCapacity': act_night_shift_cap
+        }
+
     items = []
     groups_map = {}
 
-    for r_idx in range(2, len(reader)):
+    for r_idx in range(2, min(len(reader), yellow_start_idx)):
         r = reader[r_idx]
         group = r[1].strip() if len(r) > 1 else ''
         board = r[2].strip() if len(r) > 2 else ''
@@ -720,38 +891,51 @@ def fetch_and_parse_assembly_capacity(ctx):
         if not pname1c:
             pname1c = f'Ajax {group} (напівфабрикат)'
 
+        y_col = _find_yellow_col_for_item(group, board)
         line_perfs = {}
-        for c_idx, l_info in line_cols.items():
-            if c_idx < len(r) and r[c_idx].strip():
-                val_str = r[c_idx].strip().replace('%', '')
-                try:
-                    pct = float(val_str)
-                    perf = pct / 100.0 if pct > 1.0 else pct
-                    act_ct = round(norm / perf, 2) if perf > 0 and norm > 0 else 0.0
-                    act_uph = round(3600.0 / act_ct, 1) if act_ct > 0 else 0.0
-                    act_day_cap = round(TOTAL_DAY_SECONDS / act_ct) if act_ct > 0 else 0
-                    act_day_shift_cap = round(DAY_SHIFT_SECONDS / act_ct) if act_ct > 0 else 0
-                    act_night_shift_cap = round(NIGHT_SHIFT_SECONDS / act_ct) if act_ct > 0 else 0
+        item_workcell = ''
+        item_short_code = ''
 
-                    perf_data = {
-                        'perf': perf,
-                        'perfPct': round(perf * 100, 1),
-                        'actualCycleTime': act_ct,
-                        'actualUph': act_uph,
-                        'actualShiftCapacity': act_day_cap,  # tương thích ngược
-                        'actualDayCapacity': act_day_cap,
-                        'actualDayShiftCapacity': act_day_shift_cap,
-                        'actualNightShiftCapacity': act_night_shift_cap
-                    }
-                    if l_info['id'] == 'Support':
-                        line_perfs['Support'] = perf_data
-                        line_perfs['Support 1'] = dict(perf_data)
-                        line_perfs['Support 2'] = dict(perf_data)
-                        line_perfs['Support 3'] = dict(perf_data)
-                    else:
-                        line_perfs[l_info['id']] = perf_data
-                except:
+        if y_col is not None and yellow_line_meta:
+            # Ưu tiên lấy 100% dữ liệu hiệu suất các Line sản xuất (1A..3D) từ bảng mới nhất (Row 86+)
+            item_workcell = yellow_col_wc.get(y_col, '')
+            item_short_code = yellow_col_headers.get(y_col, '')
+            for lid, perf_val in yellow_line_perfs.get(y_col, {}).items():
+                if perf_val > 0:
+                    line_perfs[lid] = _build_perf_obj(norm, perf_val)
+            # Giữ thêm cột Support (cột 20) từ bảng trên nếu có để không mất dữ liệu Support
+            if 20 < len(r) and r[20].strip():
+                try:
+                    pct_s = float(r[20].strip().replace('%', ''))
+                    perf_s = pct_s / 100.0 if pct_s > 1.0 else pct_s
+                    if perf_s > 0:
+                        sup_data = _build_perf_obj(norm, perf_s)
+                        line_perfs['Support'] = sup_data
+                        line_perfs['Support 1'] = dict(sup_data)
+                        line_perfs['Support 2'] = dict(sup_data)
+                        line_perfs['Support 3'] = dict(sup_data)
+                except Exception:
                     pass
+        else:
+            # Fallback bảng trên cho các model chưa nằm trong bảng dòng 86+ (VD: Doorbell, IndoorCam)
+            for c_idx, l_info in line_cols.items():
+                if c_idx < len(r) and r[c_idx].strip():
+                    val_str = r[c_idx].strip().replace('%', '')
+                    try:
+                        pct = float(val_str)
+                        perf = pct / 100.0 if pct > 1.0 else pct
+                        if perf <= 0:
+                            continue
+                        perf_data = _build_perf_obj(norm, perf)
+                        if l_info['id'] == 'Support':
+                            line_perfs['Support'] = perf_data
+                            line_perfs['Support 1'] = dict(perf_data)
+                            line_perfs['Support 2'] = dict(perf_data)
+                            line_perfs['Support 3'] = dict(perf_data)
+                        else:
+                            line_perfs[l_info['id']] = perf_data
+                    except:
+                        pass
 
         assigned_line = as_form_lines_map.get(f'{group} - {board}', '')
         if not assigned_line and board:
@@ -766,6 +950,9 @@ def fetch_and_parse_assembly_capacity(ctx):
             'board': board,
             'productName1C': pname1c,
             'asFormLine': assigned_line,
+            'workcell': item_workcell,
+            'shortCode': item_short_code,
+            'matrixSource': 'row86+' if (y_col is not None and yellow_line_meta) else 'top_table',
             'norm': norm,
             'uphStandard': uph_std,
             'shiftCapacityStandard': day_cap_std,   # tương thích ngược
@@ -821,20 +1008,32 @@ def fetch_and_parse_assembly_capacity(ctx):
             avg_perf = 0.0
             if supported_items:
                 avg_perf = round(sum(it['lines'][lid]['perfPct'] for it in supported_items) / len(supported_items), 1)
+            l_meta = yellow_line_meta.get(lid, {})
             lines_summary.append({
                 'id': lid,
                 'name': line_cols[c_idx]['name'],
+                'leader': l_meta.get('leader', ''),
+                'gld': l_meta.get('gld', ''),
+                'startDate': l_meta.get('startDate', ''),
+                'updatedDate': l_meta.get('updatedDate', ''),
                 'supportedBoardsCount': len(supported_items),
                 'supportedGroupsCount': len(set(it['group'] for it in supported_items)),
                 'avgPerfPct': avg_perf
             })
 
+    KIP_LINE_ORDER = ['1A', '2A', '3A', '1B', '2B', '3B', '1C', '2C', '3C', '1D', '2D', '3D', 'Support 1', 'Support 2', 'Support 3']
+    lines_summary.sort(key=lambda x: KIP_LINE_ORDER.index(x['id']) if x['id'] in KIP_LINE_ORDER else 999)
+
+    latest_dates_sorted = sorted(list(yellow_latest_dates), reverse=True)
     return {
         'stage': 'ASSEMBLY',
         'items': items,
         'groups': groups_summary,
         'lines': lines_summary,
         'asFormLines': as_form_lines_map,
+        'matrixSource': 'Assembly Data (Row 86+)',
+        'matrixUpdatedBy': yellow_updated_by,
+        'matrixLatestUpdate': latest_dates_sorted[0] if latest_dates_sorted else yellow_updated_by,
         'totalItems': len(items),
         'totalGroups': len(groups_summary)
     }
