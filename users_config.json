@@ -743,8 +743,10 @@
     "status": "active",
     "description": "Feeder - Assembly 3D",
     "createdAt": "2026-12-24T10:38:00.210Z",
-    "note": "",
-    "updatedAt": "2026-12-25T04:04:28.240Z"
+    "note": "Feeder - Assembly 3D",
+    "updatedAt": "2026-12-25T04:04:28.240Z",
+    "profileUpdatedV2": true,
+    "profileUpdatedAt": "2026-12-26T02:09:17.751Z"
   },
   {
     "username": "Pham Dinh Hanh",
