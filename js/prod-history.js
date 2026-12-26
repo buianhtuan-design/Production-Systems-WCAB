@@ -1501,7 +1501,7 @@
 
                   <!-- CHÊNH LỆCH GAP & TỶ LỆ -->
                   <td class="ph-gap-col">${renderGapBadge(r.gap)}</td>
-                  <td class="ph-gap-col" style="color: #94a3b8; font-size: 0.78rem;">
+                  <td class="ph-gap-col ${r.factB > 0 ? (r.gap < 0 ? 'ph-rate-neg' : (r.gap > 0 ? 'ph-rate-pos' : 'ph-rate-zero')) : ''}" style="color: #94a3b8; font-size: 0.78rem;">
                     ${r.factB > 0 ? `${r.ratio.toFixed(1)}%` : '-'}
                   </td>
 

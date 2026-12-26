@@ -1787,7 +1787,7 @@
                     </th>
                   ` : ''}
                   <!-- NHÓM CỘT TỒN KHO 1C GROUP THEO CÁC KHO ĐƯỢC CHỌN HIỂN THỊ (ĐÓNG BĂNG TIÊU ĐỀ CHUẨN XÁC) -->
-                  <th colspan="${activeWhList.length}" class="wip-stock-group-header" style="text-align: center; background: #0c182a !important; color: #34d399; font-weight: 800; font-size: 0.775rem; border-left: 2px solid #10b981; border-bottom: 1px solid rgba(16, 185, 129, 0.4); padding: 0.35rem 0.65rem; letter-spacing: 0.03em; position: sticky !important; top: 0 !important; z-index: 30 !important; height: 42px; box-sizing: border-box;">
+                  <th colspan="${activeWhList.length}" class="wip-stock-group-header" style="text-align: center; background: #0c182a; color: #34d399; font-weight: 800; font-size: 0.775rem; border-left: 2px solid #10b981; border-bottom: 1px solid rgba(16, 185, 129, 0.4); padding: 0.35rem 0.65rem; letter-spacing: 0.03em; position: sticky !important; top: 0 !important; z-index: 30 !important; height: 42px; box-sizing: border-box;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                       <div style="display: flex; align-items: center; gap: 0.45rem;">
                         <span style="font-size: 0.8rem; font-weight: 800;">📦 TỒN KHO 1C THEO KHO (STOCK 1C GROUP)</span>
@@ -1840,16 +1840,16 @@
                 </tr>
                 <tr class="wip-header-subrow">
                   ${showSfgCols ? `
-                    <th class="wip-sfg-sub-header" style="width: 118px; min-width: 118px; text-align: center; background: #1a140b !important; color: #fbbf24; border-left: 2px solid #f59e0b; border-bottom: 2px solid #f59e0b !important; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Công đoạn trước sản xuất trực tiếp mã SFG này (VD: Hardtest cho Assembly, DIP cho Hardtest)">CÔNG ĐOẠN</th>
-                    <th class="wip-sfg-sub-header" style="width: 90px; min-width: 90px; text-align: right; background: #1a140b !important; color: #60a5fa; border-bottom: 2px solid #f59e0b !important; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Tổng Kế hoạch (Plan) của mã SFG ở công đoạn trước trong kỳ đang chọn">KẾ HOẠCH</th>
-                    <th class="wip-sfg-sub-header" style="width: 90px; min-width: 90px; text-align: right; background: #1a140b !important; color: #34d399; border-bottom: 2px solid #f59e0b !important; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Tổng Thực tế (Fact) của mã SFG ở công đoạn trước trong kỳ đang chọn">THỰC TẾ</th>
-                    <th class="wip-sfg-sub-header" style="width: 90px; min-width: 90px; text-align: right; background: #1a140b !important; color: #f87171; border-bottom: 2px solid #f59e0b !important; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Chênh lệch (Gap = Thực tế - Kế hoạch) của mã SFG ở công đoạn trước">GAP</th>
+                    <th class="wip-sfg-sub-header" style="width: 118px; min-width: 118px; text-align: center; background: #1a140b; color: #fbbf24; border-left: 2px solid #f59e0b; border-bottom: 2px solid #f59e0b; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Công đoạn trước sản xuất trực tiếp mã SFG này (VD: Hardtest cho Assembly, DIP cho Hardtest)">CÔNG ĐOẠN</th>
+                    <th class="wip-sfg-sub-header" style="width: 90px; min-width: 90px; text-align: right; background: #1a140b; color: #60a5fa; border-bottom: 2px solid #f59e0b; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Tổng Kế hoạch (Plan) của mã SFG ở công đoạn trước trong kỳ đang chọn">KẾ HOẠCH</th>
+                    <th class="wip-sfg-sub-header" style="width: 90px; min-width: 90px; text-align: right; background: #1a140b; color: #34d399; border-bottom: 2px solid #f59e0b; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Tổng Thực tế (Fact) của mã SFG ở công đoạn trước trong kỳ đang chọn">THỰC TẾ</th>
+                    <th class="wip-sfg-sub-header" style="width: 90px; min-width: 90px; text-align: right; background: #1a140b; color: #f87171; border-bottom: 2px solid #f59e0b; font-size: 0.7rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.45rem;" title="Chênh lệch (Gap = Thực tế - Kế hoạch) của mã SFG ở công đoạn trước">GAP</th>
                   ` : ''}
                   ${activeWhList.map((w, wIdx) => {
                     const subBg = w.id === 'all' ? '#0f2e47' : (w.id === 'whHardTest' ? '#252412' : '#0e2438');
                     const minW = w.id === 'all' ? '105px' : (w.id === 'whHardTest' ? '115px' : '95px');
                     return `
-                      <th class="wip-stock-sub-header" style="width: ${minW}; min-width: ${minW}; text-align: right; background: ${subBg} !important; color: ${w.color}; ${wIdx === 0 ? 'border-left: 2px solid #10b981;' : ''} border-bottom: 2px solid #10b981 !important; font-size: 0.725rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.55rem;" title="${w.title}">
+                      <th class="wip-stock-sub-header" style="width: ${minW}; min-width: ${minW}; text-align: right; background: ${subBg}; color: ${w.color}; ${wIdx === 0 ? 'border-left: 2px solid #10b981;' : ''} border-bottom: 2px solid #10b981; font-size: 0.725rem; font-weight: 800; position: sticky !important; top: 42px !important; z-index: 29 !important; height: 34px; box-sizing: border-box; white-space: nowrap; padding: 0.25rem 0.55rem;" title="${w.title}">
                         ${w.shortName}
                       </th>
                     `;
@@ -1857,29 +1857,29 @@
                 </tr>
 
                 <!-- HÀNG TỔNG CỘNG ĐÓNG BĂNG TRÊN ĐẦU BẢNG (STICKY GRAND TOTAL ROW) -->
-                <tr class="wip-grand-total-row" style="position: sticky; top: 76px; z-index: 28; background: #0c182a !important; border-bottom: 2px solid #3b82f6; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);">
-                  <th colspan="4" style="text-align: right; padding: 0.5rem 0.85rem; font-size: 0.8rem; font-weight: 800; color: #f8fafc; border-right: 1px solid var(--border-glass); background: #0c182a !important;">
+                <tr class="wip-grand-total-row" style="position: sticky; top: 76px; z-index: 28; background: #0c182a; border-bottom: 2px solid #3b82f6; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);">
+                  <th colspan="4" style="text-align: right; padding: 0.5rem 0.85rem; font-size: 0.8rem; font-weight: 800; color: #f8fafc; border-right: 1px solid var(--border-glass); background: #0c182a;">
                     📊 TỔNG CỘNG (${(dataResult.totalItems || 0).toLocaleString('vi-VN')} Model Khớp Lọc):
                   </th>
                   <!-- KẾ HOẠCH -->
-                  <th class="font-mono" style="text-align: right; color: #60a5fa; font-size: 0.875rem; font-weight: 900; padding: 0.5rem 0.65rem; background: #0c182a !important;">
+                  <th class="font-mono" style="text-align: right; color: #60a5fa; font-size: 0.875rem; font-weight: 900; padding: 0.5rem 0.65rem; background: #0c182a;">
                     ${(stats.totalPlan || 0).toLocaleString('vi-VN')}
                   </th>
                   <!-- THỰC TẾ -->
-                  <th class="font-mono" style="text-align: right; color: #f8fafc; font-size: 0.875rem; font-weight: 900; padding: 0.5rem 0.65rem; background: #0c182a !important;">
+                  <th class="font-mono" style="text-align: right; color: #f8fafc; font-size: 0.875rem; font-weight: 900; padding: 0.5rem 0.65rem; background: #0c182a;">
                     ${(stats.totalFact || 0).toLocaleString('vi-VN')}
                   </th>
                   <!-- CHÊNH LỆCH (TỔNG CHÊNH LỆCH ĐÓNG BĂNG TRÊN ĐẦU CỘT GAP) -->
-                  <th class="font-mono" style="text-align: right; font-size: 0.925rem; font-weight: 900; padding: 0.5rem 0.65rem; background: ${stats.totalGap < 0 ? 'rgba(239, 68, 68, 0.25)' : (stats.totalGap > 0 ? 'rgba(16, 185, 129, 0.25)' : '#0c182a')} !important; color: ${stats.totalGap < 0 ? '#f87171' : (stats.totalGap > 0 ? '#34d399' : '#94a3b8')};">
+                  <th class="font-mono" style="text-align: right; font-size: 0.925rem; font-weight: 900; padding: 0.5rem 0.65rem; background: ${stats.totalGap < 0 ? 'rgba(239, 68, 68, 0.25)' : (stats.totalGap > 0 ? 'rgba(16, 185, 129, 0.25)' : '#0c182a')}; color: ${stats.totalGap < 0 ? '#f87171' : (stats.totalGap > 0 ? '#34d399' : '#94a3b8')};">
                     ${stats.totalGap > 0 ? '+' : ''}${(stats.totalGap || 0).toLocaleString('vi-VN')}
                   </th>
                   <!-- Specification Code & Last Step & 4 Cột BOM (6 cột) -->
-                  <th colspan="6" style="text-align: left; padding: 0.5rem 0.75rem; font-size: 0.75rem; color: #fbbf24; font-weight: 700; background: #0c182a !important;">
+                  <th colspan="6" style="text-align: left; padding: 0.5rem 0.75rem; font-size: 0.75rem; color: #fbbf24; font-weight: 700; background: #0c182a;">
                     ${stats.totalGap < 0 ? `⚠️ Thiếu hụt: ${Math.abs(stats.totalGap).toLocaleString('vi-VN')} pcs (${stats.deficitCount || 0} Model âm)` : `✅ Tiến độ đạt cân đối`}
                   </th>
                   ${showSfgCols ? `
                     <!-- 4 CỘT SFG -->
-                    <th colspan="4" style="text-align: center; color: #a1a1aa; font-size: 0.75rem; border-left: 2px solid rgba(245, 158, 11, 0.45); background: #0c182a !important;">—</th>
+                    <th colspan="4" style="text-align: center; color: #a1a1aa; font-size: 0.75rem; border-left: 2px solid rgba(245, 158, 11, 0.45); background: #0c182a;">—</th>
                   ` : ''}
                   <!-- CÁC CỘT TỒN KHO 1C THEO NHÓM KHO -->
                   ${activeWhList.map((w, wIdx) => {
@@ -1889,7 +1889,7 @@
                     }
                     const minW = w.id === 'all' ? '105px' : (w.id === 'whHardTest' ? '115px' : '95px');
                     return `
-                      <th class="font-mono" style="text-align: right; width: ${minW}; min-width: ${minW}; color: #34d399; font-size: 0.8rem; font-weight: 800; padding: 0.5rem 0.55rem; ${wIdx === 0 ? 'border-left: 2px solid #10b981;' : ''} background: #0c182a !important;">
+                      <th class="font-mono" style="text-align: right; width: ${minW}; min-width: ${minW}; color: #34d399; font-size: 0.8rem; font-weight: 800; padding: 0.5rem 0.55rem; ${wIdx === 0 ? 'border-left: 2px solid #10b981;' : ''} background: #0c182a;">
                         ${whTotal > 0 ? whTotal.toLocaleString('vi-VN') : '0'}
                       </th>
                     `;
@@ -1972,7 +1972,7 @@
                     const isSfg = cleanNomen.toLowerCase().startsWith('ajax');
 
                     const sfgCellStyle = isSfg 
-                      ? 'background: #facc15 !important; color: #0f172a !important; font-weight: 700;' 
+                      ? 'background: #facc15; color: #0f172a; font-weight: 700;' 
                       : '';
                     const sfgCodeStyle = isSfg 
                       ? 'color: #0f172a !important; font-weight: 800;' 
@@ -1990,7 +1990,7 @@
 
                     // Style riêng cho các ô tồn kho của nhóm kho
                     const sfgStockStyle = isSfg
-                      ? 'background: #facc15 !important; color: #0f172a !important; font-weight: 800; font-size: 0.8rem; text-align: right;'
+                      ? 'background: #facc15; color: #0f172a; font-weight: 800; font-size: 0.8rem; text-align: right;'
                       : 'text-align: right; background: rgba(16, 185, 129, 0.04); font-family: monospace; font-size: 0.775rem; font-weight: 700;';
 
                     const renderStockVal = (v) => {
@@ -2176,20 +2176,20 @@
 
                       <!-- DẢI CỘT BÊN PHẢI CỦA DÒNG SẢN PHẨM: Dải màu xám đậm rỗng nếu có BOM, hoặc hiển thị tồn kho nếu không có BOM -->
                       ${hasBom ? `
-                        <td style="background: #475569 !important; border: 1px solid #64748b; height: 26px;"></td>
-                        <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
-                        <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
-                        <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
+                        <td style="background: #475569; border: 1px solid #64748b; height: 26px;"></td>
+                        <td style="background: #475569; border: 1px solid #64748b;"></td>
+                        <td style="background: #475569; border: 1px solid #64748b;"></td>
+                        <td style="background: #475569; border: 1px solid #64748b;"></td>
                         ${showSfgCols ? `
-                          <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
-                          <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
-                          <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
-                          <td style="background: #475569 !important; border: 1px solid #64748b;"></td>
+                          <td style="background: #475569; border: 1px solid #64748b;"></td>
+                          <td style="background: #475569; border: 1px solid #64748b;"></td>
+                          <td style="background: #475569; border: 1px solid #64748b;"></td>
+                          <td style="background: #475569; border: 1px solid #64748b;"></td>
                         ` : ''}
                         ${activeWhList.map((w, wIdx) => {
                           const minW = w.id === 'all' ? '105px' : (w.id === 'whHardTest' ? '115px' : '95px');
                           return `
-                            <td style="background: #475569 !important; border: 1px solid #64748b; width: ${minW}; min-width: ${minW}; ${wIdx === 0 ? 'border-left: 2px solid rgba(16, 185, 129, 0.4);' : ''}"></td>
+                            <td style="background: #475569; border: 1px solid #64748b; width: ${minW}; min-width: ${minW}; ${wIdx === 0 ? 'border-left: 2px solid rgba(16, 185, 129, 0.4);' : ''}"></td>
                           `;
                         }).join('')}
                       ` : `

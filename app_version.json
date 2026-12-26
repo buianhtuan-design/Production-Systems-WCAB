@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.25.1420",
-  "updatedAt": "2026-12-25 14:20:00",
-  "note": "Tối ưu sâu giao diện Smartphone tràn viền tối đa không gian sử dụng cho từng vai trò Finisher / Feeder / Viewer / GLD: thu gọn thanh chuyển chế độ Lịch Sử SP thành 1 hàng ngang giúp mở Camera QR ngay không cần cuộn, khắc phục cắt ô ngày Từ->Đến và chồng chữ cột đóng băng bảng Lỗi Line x Ca, form 2 cột gọn cho Tạo Internal Order & NVL Lẻ."
+  "version": "2026.12.26.0835",
+  "updatedAt": "2026-12-26 08:35:00",
+  "note": "Hoàn thiện toàn diện giao diện Nền Sáng (Light Mode) chuẩn 3 màu Đen/Xanh/Đỏ từ Tab 1 đến Tab 8 (Kế Hoạch Tổng Thể, Năng Lực & Định Mức, Clips All, KPI Result thang màu Level 5->1, Lịch Sử Sản Xuất, Check Plan/Fact, Quản Lý Lịch Sử Sản Phẩm & 8 mục Quản Lý Nguyên Vật Liệu/WIP Control), xóa triệt để nền tối & chữ trắng/mờ trên nền sáng."
 }

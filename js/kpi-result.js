@@ -638,7 +638,7 @@
       1: { bg: 'rgba(239, 68, 68, 0.18)', text: '#f87171', border: 'rgba(239, 68, 68, 0.4)' }
     };
     const c = levelColors[level] || levelColors[1];
-    const levelBadgeHtml = `<span class="badge" style="background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; font-size: 0.7rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 4px;">Level ${level}</span>`;
+    const levelBadgeHtml = `<span class="badge kpi-lvl-badge kpi-lvl-${level}" style="background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; font-size: 0.7rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 4px;">Level ${level}</span>`;
     const conclusionBadgeHtml = isOk 
       ? `<span class="badge badge-green" style="font-size: 0.725rem; font-weight: 800; padding: 0.12rem 0.55rem; border-radius: 4px; box-shadow: 0 0 8px rgba(16, 185, 129, 0.25);">🟢 OK</span>`
       : `<span class="badge badge-red" style="font-size: 0.725rem; font-weight: 800; padding: 0.12rem 0.55rem; border-radius: 4px; box-shadow: 0 0 8px rgba(239, 68, 68, 0.25);">🔴 NG</span>`;
@@ -680,6 +680,11 @@
     const evalRes = evaluateKpiMetricLevel(metricKey, raw);
     if (evalTd) evalTd.innerHTML = evalRes.levelBadgeHtml;
     if (conclTd) conclTd.innerHTML = evalRes.conclusionBadgeHtml;
+    if (inputElem && inputElem.classList) {
+      inputElem.classList.remove('kpi-res-ok', 'kpi-res-ng');
+      if (evalRes.level === 5) inputElem.classList.add('kpi-res-ok');
+      else if (evalRes.level >= 1 && evalRes.level <= 4) inputElem.classList.add('kpi-res-ng');
+    }
   };
 
   /**
@@ -881,7 +886,7 @@
           <td class="td-level">${indConfig.l4}</td>
           <td class="td-level-5">${indConfig.l5}</td>
           <td class="td-yellow">
-            <input type="text" class="kpi-summary-result-input font-mono" 
+            <input type="text" class="kpi-summary-result-input font-mono ${evalObj.level === 5 ? 'kpi-res-ok' : (evalObj.level >= 1 && evalObj.level <= 4 ? 'kpi-res-ng' : '')}" 
                    data-process="${proc.key}" data-metric="${baseInd.key}" 
                    value="${displayVal}" 
                    ${canEditKpi ? `onchange="handleKpiSummaryResultChange(this, '${proc.key}', '${baseInd.key}')"` : 'disabled readonly style="pointer-events: none; opacity: 0.85; background: transparent; cursor: default;"'} 
@@ -2989,18 +2994,24 @@
     if (!val) return '<span style="color:#64748b;">—</span>';
     const low = val.toLowerCase();
     let style = 'background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35);';
+    let lvlCls = '';
     if (low.includes('5')) {
       style = 'background: rgba(16,185,129,0.22); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.55);';
+      lvlCls = 'kpi-lvl-badge kpi-lvl-5';
     } else if (low.includes('4')) {
       style = 'background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.5);';
+      lvlCls = 'kpi-lvl-badge kpi-lvl-4';
     } else if (low.includes('3')) {
       style = 'background: rgba(245,158,11,0.2); color: #fde047; border: 1px solid rgba(245,158,11,0.5);';
+      lvlCls = 'kpi-lvl-badge kpi-lvl-3';
     } else if (low.includes('2')) {
       style = 'background: rgba(249,115,22,0.22); color: #fdba74; border: 1px solid rgba(249,115,22,0.5);';
+      lvlCls = 'kpi-lvl-badge kpi-lvl-2';
     } else if (low.includes('1')) {
       style = 'background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);';
+      lvlCls = 'kpi-lvl-badge kpi-lvl-1';
     }
-    return `<span style="display:inline-block; padding: 0.14rem 0.5rem; border-radius: 5px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; ${style}">${escProd5Html(val)}</span>`;
+    return `<span class="${lvlCls}" style="display:inline-block; padding: 0.14rem 0.5rem; border-radius: 5px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; ${style}">${escProd5Html(val)}</span>`;
   }
 
   function getFilteredProd5Data() {
@@ -3192,13 +3203,15 @@
       'level 5': { fg: '#6ee7b7', bg: 'rgba(16, 185, 129, 0.16)', activeBg: 'rgba(16, 185, 129, 0.4)', bd: '#34d399' }
     };
     const cm = colorMap[lvlKey] || colorMap['level 3'];
+    const lvlNumMatch = String(lvlKey || '').match(/[1-5]/);
+    const lvlNum = lvlNumMatch ? lvlNumMatch[0] : '3';
     return `
       <td style="padding: 0.24rem 0.3rem; text-align: center; border-left: 1px solid rgba(51,65,85,0.45);">
         <button
           type="button"
           onclick="window.toggleKpiProd5MatrixCell('${type}', decodeURIComponent('${encKey}'), decodeURIComponent('${encLvl}'))"
           title="Bấm để xem danh sách ${count} Full name (${escProd5Html(rowKey)} • ${escProd5Html(lvlKey)})"
-          class="font-mono"
+          class="font-mono kpi-matrix-btn kpi-lvl-${lvlNum} ${isActive ? 'is-active' : ''}"
           style="width: 100%; min-width: 42px; padding: 0.22rem 0.35rem; border-radius: 6px; font-size: 0.8rem; font-weight: 900; cursor: pointer; background: ${isActive ? cm.activeBg : cm.bg}; color: ${isActive ? '#ffffff' : cm.fg}; border: ${isActive ? `2px solid ${cm.bd}` : `1px solid ${cm.bd}66`}; box-shadow: ${isActive ? `0 0 10px ${cm.bd}66` : 'none'}; transition: all 0.12s;"
         >
           ${count}
@@ -3281,6 +3294,9 @@
 
         return blk.rows.map((r, rIdx) => {
           const topBorder = rIdx === 0 ? 'border-top: 2px solid rgba(56, 189, 248, 0.38);' : 'border-top: 1px solid rgba(51, 65, 85, 0.45);';
+          const lvLowRow = String(r.bonusLevel || '').toLowerCase();
+          const factStatusCls = lvLowRow.includes('5') ? 'kpi-prod5-fact-ok' : (/[1-4]/.test(lvLowRow) ? 'kpi-prod5-fact-ng' : '');
+          const adjStatusCls = !isNaN(adjNum) ? (adjNum >= 100 ? 'kpi-prod5-adj-ok' : 'kpi-prod5-adj-ng') : '';
           return `
             <tr style="background: ${blockBg}; ${topBorder}">
               <td style="padding: 0.42rem 0.55rem; color: #93c5fd; font-weight: 700; white-space: nowrap;">${escProd5Html(r.department)}</td>
@@ -3289,15 +3305,15 @@
               <td style="padding: 0.42rem 0.6rem; color: #f8fafc; font-weight: 800; white-space: nowrap;">${escProd5Html(r.fullName)}</td>
               <td style="padding: 0.42rem 0.6rem; color: #fde047; font-weight: 700; white-space: nowrap;">${escProd5Html(r.indicator)}</td>
               <td style="padding: 0.42rem 0.45rem; text-align: center; color: #94a3b8; font-weight: 700;">${escProd5Html(r.unit)}</td>
-              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #fca5a5; white-space: nowrap;">${escProd5Html(r.b1)}</td>
-              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #fdba74; white-space: nowrap;">${escProd5Html(r.b2)}</td>
-              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #fde047; white-space: nowrap;">${escProd5Html(r.b3)}</td>
-              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #7dd3fc; white-space: nowrap;">${escProd5Html(r.b4)}</td>
-              <td class="font-mono" style="padding: 0.42rem 0.45rem; text-align: right; color: #6ee7b7; white-space: nowrap;">${escProd5Html(r.b5)}</td>
-              <td class="font-mono" style="padding: 0.42rem 0.55rem; text-align: right; font-weight: 900; color: #ffffff; background: rgba(250, 204, 21, 0.08); border-left: 1px solid rgba(250, 204, 21, 0.28); border-right: 1px solid rgba(250, 204, 21, 0.28); white-space: nowrap;">${escProd5Html(r.fact !== undefined && r.fact !== null && String(r.fact).trim() !== '' ? r.fact : '—')}</td>
+              <td class="font-mono kpi-border-1" style="padding: 0.42rem 0.45rem; text-align: right; color: #fca5a5; white-space: nowrap;">${escProd5Html(r.b1)}</td>
+              <td class="font-mono kpi-border-2" style="padding: 0.42rem 0.45rem; text-align: right; color: #fdba74; white-space: nowrap;">${escProd5Html(r.b2)}</td>
+              <td class="font-mono kpi-border-3" style="padding: 0.42rem 0.45rem; text-align: right; color: #fde047; white-space: nowrap;">${escProd5Html(r.b3)}</td>
+              <td class="font-mono kpi-border-4" style="padding: 0.42rem 0.45rem; text-align: right; color: #7dd3fc; white-space: nowrap;">${escProd5Html(r.b4)}</td>
+              <td class="font-mono kpi-border-5" style="padding: 0.42rem 0.45rem; text-align: right; color: #6ee7b7; white-space: nowrap;">${escProd5Html(r.b5)}</td>
+              <td class="font-mono ${factStatusCls}" style="padding: 0.42rem 0.55rem; text-align: right; font-weight: 900; color: #ffffff; background: rgba(250, 204, 21, 0.08); border-left: 1px solid rgba(250, 204, 21, 0.28); border-right: 1px solid rgba(250, 204, 21, 0.28); white-space: nowrap;">${escProd5Html(r.fact !== undefined && r.fact !== null && String(r.fact).trim() !== '' ? r.fact : '—')}</td>
               <td style="padding: 0.42rem 0.5rem; text-align: center; white-space: nowrap;">${getProd5BonusLevelBadge(r.bonusLevel)}</td>
               ${rIdx === 0 ? `
-                <td rowspan="${span}" class="font-mono" style="padding: 0.45rem 0.6rem; text-align: center; vertical-align: middle; font-size: 0.92rem; font-weight: 900; color: ${adjColor}; background: rgba(15, 23, 42, 0.72); border-left: 1px solid rgba(71, 85, 105, 0.55); white-space: nowrap;">
+                <td rowspan="${span}" class="font-mono ${adjStatusCls}" style="padding: 0.45rem 0.6rem; text-align: center; vertical-align: middle; font-size: 0.92rem; font-weight: 900; color: ${adjColor}; background: rgba(15, 23, 42, 0.72); border-left: 1px solid rgba(71, 85, 105, 0.55); white-space: nowrap;">
                   ${blk.adjVal ? `${escProd5Html(blk.adjVal)}%` : '—'}
                 </td>
               ` : ''}

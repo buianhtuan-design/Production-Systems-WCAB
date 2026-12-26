@@ -2519,7 +2519,8 @@
     const dateLabel = isRangeActive ? `Kỳ lọc: ${formatDateVN(store.fromDate)} ➔ ${formatDateVN(store.toDate)}` : 'Toàn bộ kế hoạch (All Plan)';
 
     titleEl.textContent = row.productName1C;
-    subEl.innerHTML = `Model: <strong>${row.model}</strong> | Mã bo mạch: <strong>${row.normKeyShort || 'N/A'}</strong> | ${dateLabel} | Đánh giá: <strong>${row.statusText}</strong>`;
+    const evalToneClass = row.statusBadgeClass === 'badge-danger' ? 'text-danger' : (row.statusBadgeClass === 'badge-success' ? 'text-success' : '');
+    subEl.innerHTML = `Model: <strong>${row.model}</strong> | Mã bo mạch: <strong>${row.normKeyShort || 'N/A'}</strong> | ${dateLabel} | Đánh giá: <strong class="clips-modal-eval ${evalToneClass}">${row.statusText}</strong>`;
 
     const stages = [
       { name: '1. SMD (Dán bề mặt)', plan: row.SMD.plan, fact: row.SMD.fact, gap: row.SMD.gap, rate: row.SMD.rate, color: '#38bdf8', items: row.SMD.items },
@@ -2542,6 +2543,7 @@
           const gapClass = st.gap < 0 ? 'text-danger' : (st.gap > 0 ? 'text-success' : 'text-muted');
           const gapPrefix = st.gap > 0 ? '+' : '';
           const rateFormatted = st.rate !== null && st.rate !== undefined ? st.rate.toFixed(1) + '%' : '-';
+          const rateToneClass = (st.rate !== null && st.rate !== undefined) ? (st.rate >= 90 ? 'text-success' : 'text-danger') : 'text-muted';
           return `
             <div class="chain-step-card">
               <div class="chain-step-header" style="border-left: 4px solid ${st.color};">
@@ -2550,7 +2552,7 @@
                   <span class="badge-modal-metric plan" title="Kế hoạch">Plan: <strong>${st.plan.toLocaleString('vi-VN')}</strong></span>
                   <span class="badge-modal-metric fact" title="Thực tế">Fact: <strong>${st.fact.toLocaleString('vi-VN')}</strong></span>
                   <span class="badge-modal-metric gap ${gapClass}" title="Chênh lệch Fact - Plan">Gap: <strong>${gapPrefix}${st.gap.toLocaleString('vi-VN')}</strong></span>
-                  <span class="badge-modal-metric rate" title="Tỉ lệ hoàn thành %">% HT: <strong>${rateFormatted}</strong></span>
+                  <span class="badge-modal-metric rate ${rateToneClass}" title="Tỉ lệ hoàn thành %">% HT: <strong>${rateFormatted}</strong></span>
                 </div>
               </div>
               <div class="chain-step-detail">

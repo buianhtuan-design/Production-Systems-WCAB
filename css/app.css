@@ -7867,11 +7867,11 @@ body[data-user-role="viewer"] .sim-line-input {
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(8px);
-  z-index: 10000;
+  z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 4.25rem 1rem 1rem 1rem;
 }
 
 .clips-modal-content {
@@ -7880,7 +7880,7 @@ body[data-user-role="viewer"] .sim-line-input {
   border-radius: 16px;
   width: 100%;
   max-width: 780px;
-  max-height: 90vh;
+  max-height: calc(100vh - 5.5rem);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -7963,9 +7963,19 @@ body[data-user-role="viewer"] .sim-line-input {
   color: var(--text-secondary);
 }
 
+.chain-step-detail .label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .chain-step-detail .val {
   color: #cbd5e1;
-  word-break: break-all;
+  word-break: break-word;
+}
+
+#kpiMasterTableMain input.kpi-target-input-scrap {
+  min-width: 68px !important;
+  width: 68px !important;
 }
 
 /* ==========================================================================
@@ -7982,15 +7992,15 @@ body[data-user-role="viewer"] .sim-line-input {
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* SINGLE-LINE OPTIMIZED CLIPS ALL SUMMARY BANNER (TỔNG HỢP 1 HÀNG DUY NHẤT - PHÓNG TO NỔI BẬT DỄ THEO DÕI) */
+/* SINGLE-LINE OPTIMIZED CLIPS ALL SUMMARY BANNER (TỰ ĐỘNG XUỐNG DÒNG GỌN GÀNG KHI KHÔNG ĐỦ RỘNG, KHÔNG CẮT XÉN) */
 .clips-summary-banner.clips-summary-single-line {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem 0.75rem;
   padding: 0.75rem 1rem;
   margin-bottom: 0.95rem;
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  overflow-x: visible;
   border: 1.8px solid rgba(99, 102, 241, 0.45);
   border-radius: 12px;
   box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -11786,6 +11796,11 @@ body[data-user-role="viewer"] .sim-line-input {
   margin-left: 0 !important;
   margin-right: 0 !important;
   box-sizing: border-box !important;
+}
+#tab-capacity .sim-dispatch-card,
+#tab-capacity .sim-dispatch-card .sim-shift-row,
+#tab-capacity .sim-dispatch-card .sim-line-toggle-chips {
+  flex-wrap: wrap !important;
 }
 
 /* ============================================================================

@@ -2921,3 +2921,1604 @@ html[data-theme="light"],
   fill: #000000 !important;
   font-family: Arial, Helvetica, sans-serif !important;
 }
+
+/* ============================================================================
+   8. HOÀN THIỆN NỀN SÁNG TAB KẾ HOẠCH TỔNG THỂ (#tab-datamass) & BẢNG DỮ LIỆU
+   - Xóa sạch nền tối SVG (🎯 100% Chuẩn, các hộp tối màu)
+   - Khôi phục ưu tiên tuyệt đối: Âm (-) = Đỏ (#cc0000), Dương (+) = Xanh (#0055cc)
+   - Giữ chuẩn 3 màu OVT (Ảnh 2): OT (#fde047), NB (#38bdf8), LB (#4ade80) chữ đen đậm
+   ============================================================================ */
+
+/* 8A. Xóa nền tối hộp "🎯 100% Chuẩn" và chuẩn hóa màu pill SVG biểu đồ Nhân lực */
+[data-theme="light"] .manpower-svg-wrap svg rect[fill*="8, 14, 29"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill*="15, 23, 42"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill*="30, 41, 59"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#0f172a"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#1e293b"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#111827"] {
+  fill: #ffffff !important;
+  stroke: #0055cc !important;
+  stroke-width: 1.2px !important;
+}
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#dc2626"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#ef4444"] {
+  fill: #fee2e2 !important;
+  stroke: #cc0000 !important;
+}
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#dc2626"] + text,
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#ef4444"] + text {
+  fill: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#059669"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#10b981"],
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#0284c7"] {
+  fill: #e0f2fe !important;
+  stroke: #0055cc !important;
+}
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#059669"] + text,
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#10b981"] + text,
+[data-theme="light"] .manpower-svg-wrap svg rect[fill="#0284c7"] + text {
+  fill: #0055cc !important;
+  font-weight: 800 !important;
+}
+
+/* 8B. ƯU TIÊN CAO NHẤT (ID #tab-datamass) CHO MÀU ÂM (-) = ĐỎ (#cc0000) TRONG MỌI Ô BẢNG & THẺ KPI */
+[data-theme="light"] #tab-datamass table tbody td[style*="var(--danger)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#ef4444"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#f87171"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#dc2626"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#ff0000"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#fca5a5"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="rgb(248, 113, 113)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="rgb(239, 68, 68)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.diff-neg:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.diff-negative:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.gap-neg:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.text-danger:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="var(--danger)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#ef4444"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#f87171"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#dc2626"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#ff0000"]:not([data-ves-custom="1"]),
+[data-theme="light"] #assemblyAdjustmentTable tr.adj-row-diff td[style*="#f87171"],
+[data-theme="light"] #assemblyAdjustmentTable tr.adj-row-diff-daily td[style*="#f87171"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="var(--danger)"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="#ef4444"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="#f87171"] {
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+
+/* 8C. ƯU TIÊN CAO NHẤT (ID #tab-datamass) CHO MÀU DƯƠNG (+) = XANH (#0055cc) TRONG MỌI Ô BẢNG & THẺ KPI */
+[data-theme="light"] #tab-datamass table tbody td[style*="var(--success)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#10b981"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#34d399"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#4ade80"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#22c55e"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#059669"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#16a34a"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#38bdf8"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#60a5fa"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="#0000ff"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="rgb(52, 211, 153)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td[style*="rgb(74, 222, 128)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.diff-pos:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.diff-positive:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.gap-pos:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td.text-success:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="var(--success)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#10b981"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#34d399"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#4ade80"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#22c55e"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-datamass table tbody td [style*="#059669"]:not([data-ves-custom="1"]),
+[data-theme="light"] #assemblyAdjustmentTable tr.adj-row-diff td[style*="#34d399"],
+[data-theme="light"] #assemblyAdjustmentTable tr.adj-row-diff td[style*="#4ade80"],
+[data-theme="light"] #assemblyAdjustmentTable tr.adj-row-diff-daily td[style*="#34d399"],
+[data-theme="light"] #assemblyAdjustmentTable tr.adj-row-diff-daily td[style*="#4ade80"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="var(--success)"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="#10b981"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="#34d399"],
+[data-theme="light"] #datamassInlineKpiSummary [style*="rgb(16, 185, 129)"] {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+
+/* 8D. GIỮ CHUẨN 3 MÀU KẾ HOẠCH ĐIỀU CHỈNH OVT (Ảnh 2): OT (#fde047), NB (#38bdf8), LB (#4ade80) + CHỮ ĐEN ĐẬM */
+[data-theme="light"] #assemblyAdjustmentTable tbody td.adj-cell-ot,
+[data-theme="light"] #assemblyAdjustmentTable tbody td.adj-cell-ot *,
+[data-theme="light"] #assemblyAdjustmentTable .adj-row-ot-lines td.sticky-col-summary-cell,
+[data-theme="light"] #assemblyAdjustmentTable .adj-row-ot-people td.sticky-col-summary-cell {
+  background: #fde047 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #assemblyAdjustmentTable tbody td.adj-cell-compoff,
+[data-theme="light"] #assemblyAdjustmentTable tbody td.adj-cell-compoff *,
+[data-theme="light"] #assemblyAdjustmentTable .adj-row-compoff-lines td.sticky-col-summary-cell,
+[data-theme="light"] #assemblyAdjustmentTable .adj-row-compoff-people td.sticky-col-summary-cell {
+  background: #38bdf8 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #assemblyAdjustmentTable tbody td.adj-cell-makeup,
+[data-theme="light"] #assemblyAdjustmentTable tbody td.adj-cell-makeup *,
+[data-theme="light"] #assemblyAdjustmentTable .adj-row-makeup-lines td.sticky-col-summary-cell,
+[data-theme="light"] #assemblyAdjustmentTable .adj-row-makeup-people td.sticky-col-summary-cell {
+  background: #4ade80 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+/* Nhãn cột đóng băng OVT luôn nền trắng chữ đen rõ ràng, không nền tối */
+[data-theme="light"] #assemblyAdjustmentTable tbody td.sticky-col-cell {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* ============================================================================
+   9. HOÀN THIỆN NỀN SÁNG TAB NĂNG LỰC & ĐỊNH MỨC SẢN XUẤT (#tab-capacity)
+   - Áp dụng cho cả 4 chế độ: Assembly (Ma trận / Lập KH) & Total Hardtest (Ma trận / Lập KH)
+   - Chuẩn 3 màu tuyệt đối: < target / âm / <85% = ĐỎ (#cc0000), > target / dương / 100% = XANH (#0055cc), = target / 85% = ĐEN (#000000)
+   ============================================================================ */
+
+/* 9A. ƯU TIÊN CAO NHẤT (ID #tab-capacity) CHO ÂM (-) / THIẾU / < 85% = ĐỎ (#cc0000) */
+[data-theme="light"] #tab-capacity table tbody td[style*="var(--danger)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#ef4444"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#f87171"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#dc2626"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#ff0000"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#fca5a5"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td.col-gap-neg:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td.diff-neg:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td.gap-neg:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="var(--danger)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#ef4444"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#f87171"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#dc2626"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#ff0000"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="var(--danger)"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="#f87171"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="#ef4444"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="var(--danger)"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="#f87171"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="#ef4444"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="var(--danger)"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="#f87171"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="#ef4444"],
+[data-theme="light"] #asmKipSummaryCardsGrid [style*="#fbbf24"],
+[data-theme="light"] #asmKipSummaryCardsGrid [style*="#f87171"],
+[data-theme="light"] #asmKipPlanAlertPanel [style*="#f87171"],
+[data-theme="light"] #asmKipPlanAlertPanel [style*="#fbbf24"] {
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+
+/* 9B. ƯU TIÊN CAO NHẤT (ID #tab-capacity) CHO DƯƠNG (+) / ĐẠT 100% = XANH (#0055cc) */
+[data-theme="light"] #tab-capacity table tbody td[style*="var(--success)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#10b981"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#34d399"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#4ade80"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#22c55e"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#38bdf8"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#60a5fa"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td[style*="#0000ff"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td.col-gap-pos:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td.diff-pos:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td.gap-pos:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="var(--success)"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#10b981"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#34d399"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#4ade80"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#38bdf8"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table tbody td [style*="#60a5fa"]:not([data-ves-custom="1"]),
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="var(--success)"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="#34d399"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="#38bdf8"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row th[style*="#60a5fa"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="var(--success)"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="#34d399"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="#38bdf8"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row td[style*="#60a5fa"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="var(--success)"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="#34d399"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="#38bdf8"],
+[data-theme="light"] #tab-capacity table thead tr.sim-sticky-totals-row [style*="#60a5fa"] {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+
+/* 9C. CHUẨN 3 MÀU PILL HIỆU SUẤT TRONG MA TRẬN LINE (.capacity-matrix-table) */
+[data-theme="light"] #tab-capacity .perf-pill-100 {
+  background: #e0f2fe !important;
+  color: #0055cc !important;
+  border: 1px solid #93c5fd !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-capacity .perf-pill-85 {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-capacity .perf-pill-70,
+[data-theme="light"] #tab-capacity .perf-pill-45 {
+  background: #fee2e2 !important;
+  color: #cc0000 !important;
+  border: 1px solid #fca5a5 !important;
+  font-weight: 800 !important;
+}
+
+/* 9D. CHỐNG TRÀN NGANG KHỐI TỔNG HỢP KH (📊 Tổng Hợp KH / Ca ngày / Ca đêm) TRONG SIMULATOR */
+[data-theme="light"] #tab-capacity .sim-dispatch-card {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+}
+[data-theme="light"] #tab-capacity .sim-dispatch-card .sim-shift-row {
+  flex-wrap: wrap !important;
+  gap: 0.35rem !important;
+}
+[data-theme="light"] #tab-capacity .sim-dispatch-card .sim-line-toggle-chips {
+  flex-wrap: wrap !important;
+}
+
+/* ============================================================================
+   10. HOÀN THIỆN NỀN SÁNG TAB TRA CỨU CLIPS ALL PLAN (#tab-clips-all-plan & #clipsDetailModal)
+   - Chuẩn 3 màu tuyệt đối: < target / âm / Pending / <90% = ĐỎ (#cc0000),
+     > target / dương / >=90% / Done = XANH (#0055cc), = target / trung tính = ĐEN (#000000)
+   - Loại bỏ nền tối / xám đục, chữ đen trên nền xanh đậm, và lỗi cắt xén ngang
+   ============================================================================ */
+
+/* 10A. THANH TỔNG HỢP CLIPS ALL: CHỐNG CẮT XÉN NGANG (WRAP GỌN GÀNG), NỀN SÁNG TỐI GIẢN */
+[data-theme="light"] #tab-clips-all-plan .clips-summary-banner.clips-summary-single-line {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  gap: 0.55rem 0.75rem !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-metrics-col,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pills-col {
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-title-col .summary-badge-icon {
+  background: #e0f2fe !important;
+  border: 1px solid #93c5fd !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-summary-banner .tag-meta.highlight-clip-green,
+[data-theme="light"] #tab-clips-all-plan .clips-summary-banner .tag-meta.highlight-clip-green strong {
+  background: #e0f2fe !important;
+  border-color: #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-success {
+  background: #ffffff !important;
+  border: 1.5px solid #93c5fd !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-success .pill-number,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-success .pill-pct {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-danger {
+  background: #ffffff !important;
+  border: 1.5px solid #fca5a5 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-danger .pill-label,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-danger .pill-number,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-danger .pill-pct {
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+
+/* 10B. NÚT CHÍNH NỀN XANH ĐẬM (Copy Google Sheet, Tất Cả, Active Pills) -> CHỮ TRẮNG TƯƠNG PHẢN CAO */
+[data-theme="light"] #tab-clips-all-plan #btnCopyClipsSheet,
+[data-theme="light"] #tab-clips-all-plan #btnCopyClipsSheet *,
+[data-theme="light"] #tab-clips-all-plan .btn-primary.clips-btn-action,
+[data-theme="light"] #tab-clips-all-plan .btn-primary.clips-btn-action *,
+[data-theme="light"] #tab-clips-all-plan .btn-metric-toggle.active,
+[data-theme="light"] #tab-clips-all-plan .btn-metric-toggle.active *,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.selected,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.selected *,
+[data-theme="light"] #tab-clips-all-plan .clips-pagination-bar .btn.active,
+[data-theme="light"] #tab-clips-all-plan .clips-pagination-bar .btn.active * {
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan #btnCopyClipsSheet svg,
+[data-theme="light"] #tab-clips-all-plan .btn-primary.clips-btn-action svg {
+  stroke: #ffffff !important;
+  background: transparent !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-danger.selected,
+[data-theme="light"] #tab-clips-all-plan .clips-sum-pill.pill-danger.selected * {
+  background-color: #fee2e2 !important;
+  border-color: #cc0000 !important;
+  color: #cc0000 !important;
+}
+
+/* 10C. DÒNG SẢN XUẤT (.step-pill): BỎ NỀN ĐEN/XÁM & CHỮ NEON -> NỀN TRẮNG, VIỀN XÁM NHẠT, CHỮ ĐEN */
+[data-theme="light"] #tab-clips-all-plan .clips-flow-legend {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  flex-wrap: wrap !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-flow-legend .step-pill {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-flow-legend .step-pill[title*="Clips All"],
+[data-theme="light"] #tab-clips-all-plan .clips-flow-legend .step-pill[title*="MasterBox"],
+[data-theme="light"] #tab-clips-all-plan .clips-flow-legend .step-pill-clips-end.active {
+  background: #e0f2fe !important;
+  border: 1.5px solid #0055cc !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-flow-legend .step-arrow {
+  color: #64748b !important;
+}
+
+/* 10D. BẢNG CLIPS ALL (.clips-table): CHUẨN 3 MÀU TUYỆT ĐỐI (ĐỎ #cc0000, XANH #0055cc, ĐEN #000000) */
+[data-theme="light"] #tab-clips-all-plan .clips-table thead th,
+[data-theme="light"] #tab-clips-all-plan .clips-table thead tr th,
+[data-theme="light"] #tab-clips-all-plan .clips-grand-total-row,
+[data-theme="light"] #tab-clips-all-plan .clips-grand-total-row th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-table .metric-plan,
+[data-theme="light"] #tab-clips-all-plan .clips-table .col-metric.metric-plan,
+[data-theme="light"] #tab-clips-all-plan .clips-table .sub-col.plan,
+[data-theme="light"] #tab-clips-all-plan .clips-table .grand-total-th.col-metric.metric-plan,
+[data-theme="light"] #tab-clips-all-plan .clips-table .gap-val.gap-pos,
+[data-theme="light"] #tab-clips-all-plan .clips-table .rate-ok,
+[data-theme="light"] #tab-clips-all-plan .clips-table .text-success {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-table .gap-val.gap-neg,
+[data-theme="light"] #tab-clips-all-plan .clips-table .rate-danger,
+[data-theme="light"] #tab-clips-all-plan .clips-table .rate-warning,
+[data-theme="light"] #tab-clips-all-plan .clips-table .text-warning.rate-warning,
+[data-theme="light"] #tab-clips-all-plan .clips-table .text-danger {
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .clips-table .gap-val.gap-zero,
+[data-theme="light"] #tab-clips-all-plan .clips-table .metric-fact,
+[data-theme="light"] #tab-clips-all-plan .clips-table .col-metric.metric-fact,
+[data-theme="light"] #tab-clips-all-plan .clips-table .sub-col.fact,
+[data-theme="light"] #tab-clips-all-plan .clips-table .grand-total-th.col-metric.metric-fact {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .badge-danger,
+[data-theme="light"] #tab-clips-all-plan .badge-deficit {
+  background: #fee2e2 !important;
+  border: 1.5px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-clips-all-plan .badge-success {
+  background: #e0f2fe !important;
+  border: 1.5px solid #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+
+/* 10E. MODAL CHI TIẾT (#clipsDetailModal): SCROLL GỌN TRONG VIEWPORT, BỎ PILL XÁM ĐỤC, CHUẨN 3 MÀU */
+[data-theme="light"] #clipsDetailModal .clips-modal-content {
+  background: #ffffff !important;
+  border: 2px solid #94a3b8 !important;
+  color: #000000 !important;
+  max-height: calc(100vh - 5.5rem) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22) !important;
+}
+[data-theme="light"] #clipsDetailModal .clips-modal-header {
+  background: #f8fafc !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  flex-shrink: 0 !important;
+}
+[data-theme="light"] #clipsDetailModal .clips-modal-body {
+  background: #ffffff !important;
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+}
+[data-theme="light"] #clipsDetailModal .clips-modal-sub .clips-modal-eval.text-danger {
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #clipsDetailModal .clips-modal-sub .clips-modal-eval.text-success {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #clipsDetailModal .chain-step-card {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+[data-theme="light"] #clipsDetailModal .chain-step-header {
+  background: #f8fafc !important;
+  border-radius: 6px !important;
+  padding: 0.45rem 0.65rem !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+}
+[data-theme="light"] #clipsDetailModal .chain-step-metrics {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.35rem !important;
+}
+[data-theme="light"] #clipsDetailModal .badge-modal-metric {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  padding: 0.18rem 0.5rem !important;
+  border-radius: 6px !important;
+}
+[data-theme="light"] #clipsDetailModal .badge-modal-metric strong {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.plan,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.plan strong {
+  color: #0055cc !important;
+  background: #f8fafc !important;
+}
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.gap.text-danger,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.gap.text-danger strong,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.rate.text-danger,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.rate.text-danger strong {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.gap.text-success,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.gap.text-success strong,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.rate.text-success,
+[data-theme="light"] #clipsDetailModal .badge-modal-metric.rate.text-success strong {
+  background: #e0f2fe !important;
+  border-color: #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #clipsDetailModal .chain-step-detail {
+  background: #ffffff !important;
+  padding-top: 0.35rem !important;
+}
+[data-theme="light"] #clipsDetailModal .chain-step-detail .label {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] #clipsDetailModal .chain-step-detail .val {
+  color: #000000 !important;
+  font-weight: 700 !important;
+  word-break: break-word !important;
+}
+
+/* ============================================================================
+   11. HOÀN THIỆN NỀN SÁNG TAB KPI RESULT (#tab-kpi-result)
+   - QUY TẮC LEVEL THEO YÊU CẦU:
+     • Level 5 (OK / Đạt): MÀU XANH (#0055cc, nền #dbeafe, viền #2563eb)
+     • Từ Level 4 giảm dần xuống Level 1 (KHÔNG ĐẠT / NG): THANG MÀU ĐỎ ĐẬM DẦN
+       - Level 4 (Nhẹ):      nền #fff5f5, viền #fecaca, chữ #ef4444
+       - Level 3 (Vừa):      nền #fee2e2, viền #fca5a5, chữ #dc2626
+       - Level 2 (Nặng):     nền #fecaca, viền #f87171, chữ #b91c1c
+       - Level 1 (Nghiêm trọng): nền #fca5a5, viền #cc0000, chữ #7f1d1d
+     • Chỉ số RESULT / FACT: Đạt Level 5 = XANH (#0055cc), dưới Level 5 = ĐỎ (#cc0000)
+   ============================================================================ */
+
+/* 11A. NÚT CHÍNH NỀN XANH ĐẬM (📤 Upload Data) -> CHỮ TRẮNG TƯƠNG PHẢN CAO */
+[data-theme="light"] #tab-kpi-result .btn-primary,
+[data-theme="light"] #tab-kpi-result .btn-primary *,
+[data-theme="light"] #tab-kpi-result button.btn-primary,
+[data-theme="light"] #tab-kpi-result button.btn-primary span {
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* 11B. THANG MÀU LEVEL 5 (XANH) -> LEVEL 4, 3, 2, 1 (ĐỎ ĐẬM DẦN) CHO TOÀN BỘ TAB KPI RESULT */
+[data-theme="light"] #tab-kpi-result .kpi-lvl-badge.kpi-lvl-5,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-5 {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-5.is-active {
+  background: #0055cc !important;
+  border: 2px solid #003d99 !important;
+  color: #ffffff !important;
+}
+[data-theme="light"] #tab-kpi-result .kpi-lvl-badge.kpi-lvl-4,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-4 {
+  background: #fff5f5 !important;
+  border: 1px solid #fecaca !important;
+  color: #ef4444 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-kpi-result .kpi-lvl-badge.kpi-lvl-3,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-3 {
+  background: #fee2e2 !important;
+  border: 1.5px solid #fca5a5 !important;
+  color: #dc2626 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-kpi-result .kpi-lvl-badge.kpi-lvl-2,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-2 {
+  background: #fecaca !important;
+  border: 1.5px solid #f87171 !important;
+  color: #b91c1c !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-kpi-result .kpi-lvl-badge.kpi-lvl-1,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-1 {
+  background: #fca5a5 !important;
+  border: 2px solid #cc0000 !important;
+  color: #7f1d1d !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-4.is-active,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-3.is-active,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-2.is-active,
+[data-theme="light"] #tab-kpi-result .kpi-matrix-btn.kpi-lvl-1.is-active {
+  background: #cc0000 !important;
+  border: 2px solid #7f1d1d !important;
+  color: #ffffff !important;
+}
+
+/* 11C. SECTION 1: BẢNG TỔNG HỢP CÁC CHỈ SỐ KPI (#kpiSummaryLevelTable) */
+[data-theme="light"] #tab-kpi-result #kpiSummaryLevelTable thead th,
+[data-theme="light"] #tab-kpi-result #kpiMasterTableMain thead th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-kpi-result #kpiSummaryLevelTable thead th.th-level-5,
+[data-theme="light"] #tab-kpi-result #kpiSummaryLevelTable tbody td.td-level-5 {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+/* Ô RESULT: Đạt Level 5 -> XANH (#0055cc), Dưới Level 5 (Level 1-4) -> ĐỎ (#cc0000) */
+[data-theme="light"] #tab-kpi-result input.kpi-summary-result-input.kpi-res-ok {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+  background: #f0f9ff !important;
+  border: 1.5px solid #93c5fd !important;
+}
+[data-theme="light"] #tab-kpi-result input.kpi-summary-result-input.kpi-res-ng {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+  background: #fff5f5 !important;
+  border: 1.5px solid #fca5a5 !important;
+}
+
+/* 11D. SECTION 2: BẢNG TỔNG HỢP CHỈ SỐ VẬN HÀNH TRỌNG YẾU (#kpiMasterTableMain) */
+[data-theme="light"] #tab-kpi-result #kpiMasterTableMain input.kpi-target-input-scrap {
+  min-width: 68px !important;
+  width: 68px !important;
+}
+[data-theme="light"] #tab-kpi-result input.kpi-target-input-att,
+[data-theme="light"] #tab-kpi-result input.kpi-target-input-scrap,
+[data-theme="light"] #tab-kpi-result input.kpi-target-input-blocked,
+[data-theme="light"] #tab-kpi-result td input[oninput*="Target"] {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+  background: #ffffff !important;
+  border: 1px solid #93c5fd !important;
+}
+[data-theme="light"] #tab-kpi-result .badge-green,
+[data-theme="light"] #tab-kpi-result .badge.badge-green {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-kpi-result .badge-red,
+[data-theme="light"] #tab-kpi-result .badge.badge-red,
+[data-theme="light"] #tab-kpi-result .badge-amber,
+[data-theme="light"] #tab-kpi-result .badge.badge-amber,
+[data-theme="light"] #tab-kpi-result .badge.badge-amber.kpi-eval-badge-prod {
+  background: #fee2e2 !important;
+  border: 1.5px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-kpi-result tr[data-is-sfpd="true"],
+[data-theme="light"] #tab-kpi-result tr[data-is-sfpd="true"] td,
+[data-theme="light"] #tab-kpi-result tr.tr-ave-summary,
+[data-theme="light"] #tab-kpi-result tr.tr-ave-summary td {
+  background: #f8fafc !important;
+  color: #000000 !important;
+  font-weight: 850 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* 11E. SECTION 3: TỔNG HỢP KẾT QUẢ KPI PROD5 VTP (#kpiSecProd5Summary) */
+[data-theme="light"] #kpiSecProd5Summary {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #000000 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary span[style*="#93c5fd"][style*="rgba(59, 130, 246"] {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary span[style*="#6ee7b7"][style*="rgba(16, 185, 129"] {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary span[style*="#93c5fd"]:not([style*="rgba("]),
+[data-theme="light"] #kpiSecProd5Summary span[style*="#cbd5e1"],
+[data-theme="light"] #kpiSecProd5Summary span[style*="#94a3b8"],
+[data-theme="light"] #kpiSecProd5Summary span[style*="#6ee7b7"]:not([style*="rgba("]),
+[data-theme="light"] #kpiSecProd5Summary span[style*="#fde047"]:not([style*="rgba("]) {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary #kpiProd5SearchInput::placeholder {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary button[id^="btnToggleKpi"],
+[data-theme="light"] #tab-kpi-result button[id^="btnToggleKpi"] {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* 2 Bảng Ma Trận Tổng Hợp (#kpiProd5SummaryMatrices): Level 5 Xanh, Level 4->1 Đỏ đậm dần */
+[data-theme="light"] #kpiProd5SummaryMatrices {
+  background: #f8fafc !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+}
+[data-theme="light"] #kpiProd5SummaryMatrices > div {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead tr,
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead tr {
+  background: #f1f5f9 !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead th,
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead th[style*="#fca5a5"],
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead th[style*="#fca5a5"] {
+  color: #7f1d1d !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead th[style*="#fdba74"],
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead th[style*="#fdba74"] {
+  color: #b91c1c !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead th[style*="#fde047"]:not(:first-child),
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead th[style*="#fde047"] {
+  color: #dc2626 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead th[style*="#7dd3fc"],
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead th[style*="#7dd3fc"] {
+  color: #ef4444 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable thead th[style*="#6ee7b7"],
+[data-theme="light"] #kpiProd5WorkcellMatrixTable thead th[style*="#6ee7b7"] {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5IndicatorMatrixTable tbody td:first-child,
+[data-theme="light"] #kpiProd5WorkcellMatrixTable tbody td:first-child {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* Panel DANH SÁCH FULL NAME (#kpiProd5AlertPeoplePanel) */
+[data-theme="light"] #kpiProd5AlertPeoplePanel {
+  background: #f8fafc !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel div[style*="cursor: pointer"] {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel div[style*="#93c5fd"] {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#cbd5e1"],
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#94a3b8"] {
+  color: #334155 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#fbbf24"] {
+  background: #fee2e2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#fca5a5"] {
+  background: #fca5a5 !important;
+  border: 1.5px solid #cc0000 !important;
+  color: #7f1d1d !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#fdba74"] {
+  background: #fecaca !important;
+  border: 1px solid #f87171 !important;
+  color: #b91c1c !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#fde047"] {
+  background: #fee2e2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #dc2626 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#7dd3fc"] {
+  background: #fff5f5 !important;
+  border: 1px solid #fecaca !important;
+  color: #ef4444 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#6ee7b7"],
+[data-theme="light"] #kpiProd5AlertPeoplePanel span[style*="#34d399"] {
+  background: #dbeafe !important;
+  border: 1px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel button[onclick*="copyKpiProd5AlertPeople"] {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiProd5AlertPeoplePanel button[onclick*="clearKpiProd5MatrixAndAlert"] {
+  background: #fee2e2 !important;
+  border: 1.5px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+
+/* Bảng Chi Tiết PROD5 VTP (14 cột): Fact & Adjusted % chuẩn 2 màu Đạt (Xanh) / Không đạt (Đỏ), Border 4->1 đỏ đậm dần */
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#facc15"] {
+  background: #dbeafe !important;
+  color: #0055cc !important;
+  border: 1.5px solid #2563eb !important;
+}
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#fca5a5"],
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-border-1 {
+  color: #7f1d1d !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#fdba74"],
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-border-2 {
+  color: #b91c1c !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#fde047"]:nth-child(9),
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-border-3 {
+  color: #dc2626 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#7dd3fc"],
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-border-4 {
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#6ee7b7"],
+[data-theme="light"] #kpiSecProd5Summary > #kpiSecProd5Body > div > table thead th[style*="#34d399"],
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-border-5 {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-prod5-fact-ok,
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-prod5-adj-ok {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-prod5-fact-ng,
+[data-theme="light"] #kpiSecProd5Summary table tbody td.kpi-prod5-adj-ng {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #kpiSecProd5Summary button[onclick*="toggleKpiProd5ShowAll"] {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+
+/* ============================================================================
+   12. HOÀN THIỆN NỀN SÁNG TAB LỊCH SỬ SẢN XUẤT (#tab-prod-history)
+   - Xóa hoàn toàn 3 vùng nền tối (.ph-stage-comparator-bar, .ph-date-inputs, code Mã Bo Mạch)
+   - Xóa nền vàng #fff3cc ở tiêu đề bảng & pill Cân bằng / GAP=0 / Mã gộp
+   - Nút chính/đang chọn nền xanh #0055cc -> chữ trắng #ffffff
+   - Chuẩn 3 màu tuyệt đối: GAP âm & Tỷ lệ <100% = ĐỎ (#cc0000), GAP dương & Tỷ lệ >100% = XANH (#0055cc), Cân bằng/0 = ĐEN (#000000)
+   ============================================================================ */
+
+/* 12A. XÓA NỀN TỐI SLATE/NAVY TRÊN THANH SO SÁNH, BỘ LỌC NGÀY & MÃ BO MẠCH */
+[data-theme="light"] #tab-prod-history .ph-stage-comparator-bar,
+[data-theme="light"] #tab-prod-history .ph-date-inputs {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+[data-theme="light"] #tab-prod-history .ph-stage-comparator-bar label,
+[data-theme="light"] #tab-prod-history .ph-stage-comparator-bar span,
+[data-theme="light"] #tab-prod-history .ph-date-inputs label,
+[data-theme="light"] #tab-prod-history .ph-date-inputs span {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-date-inputs button {
+  background: #ffffff !important;
+  border: 1px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-table td code {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* 12B. NÚT CHÍNH & NÚT ĐANG CHỌN NỀN XANH (#0055cc) -> CHỮ TRẮNG (#ffffff) */
+[data-theme="light"] #tab-prod-history .ph-preset-btn.active,
+[data-theme="light"] #tab-prod-history .ph-preset-btn.active *,
+[data-theme="light"] #tab-prod-history .ph-qfilter-btn.active,
+[data-theme="light"] #tab-prod-history .ph-qfilter-btn.active *,
+[data-theme="light"] #tab-prod-history .ph-btn-action.ph-btn-primary,
+[data-theme="light"] #tab-prod-history .ph-btn-action.ph-btn-primary *,
+[data-theme="light"] #tab-prod-history .ph-btn-primary,
+[data-theme="light"] #tab-prod-history .ph-btn-primary *,
+[data-theme="light"] #tab-prod-history .ph-pagination-bar .btn.active,
+[data-theme="light"] #tab-prod-history .ph-pagination-bar .btn.active * {
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* 12C. TIÊU ĐỀ BẢNG & HOVER SẠCH SẼ (XÁM NHẠT #f1f5f9, BỎ VÀNG #fff3cc) + ĐỔ BÓNG CỘT ĐÓNG BĂNG */
+[data-theme="light"] #tab-prod-history .ph-table thead th,
+[data-theme="light"] #tab-prod-history .ph-table th,
+[data-theme="light"] #tab-prod-history .ph-th-stage-a,
+[data-theme="light"] #tab-prod-history .ph-th-stage-b,
+[data-theme="light"] #tab-prod-history .ph-th-gap,
+[data-theme="light"] #tab-prod-history th.ph-col-stt,
+[data-theme="light"] #tab-prod-history th.ph-col-model {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 850 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-table tbody tr:hover td,
+[data-theme="light"] #tab-prod-history .ph-table tr:hover td.ph-col-stt,
+[data-theme="light"] #tab-prod-history .ph-table tr:hover td.ph-col-model {
+  background: #f0f9ff !important;
+}
+[data-theme="light"] #tab-prod-history .ph-table th.ph-col-model,
+[data-theme="light"] #tab-prod-history .ph-table td.ph-col-model {
+  box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* 12D. CHUẨN 3 MÀU TUYỆT ĐỐI CHO GAP, TỶ LỆ (%), ĐÁNH GIÁ & MÃ GỘP */
+[data-theme="light"] #tab-prod-history .ph-gap-neg,
+[data-theme="light"] #tab-prod-history .badge-flow-deficit {
+  background: #fee2e2 !important;
+  border: 1.5px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-gap-pos,
+[data-theme="light"] #tab-prod-history .badge-flow-excess {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-gap-zero,
+[data-theme="light"] #tab-prod-history .badge-flow-balanced {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-badge-multi {
+  background: #e0f2fe !important;
+  border: 1px solid #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-table td.ph-rate-neg {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-table td.ph-rate-pos {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-prod-history .ph-table td.ph-rate-zero {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* ============================================================================
+   13. HOÀN THIỆN NỀN SÁNG TAB CHECK PLAN / FACT (#tab-plan-fact-check & #pfcShiftModal)
+   - Chuẩn 3 màu tuyệt đối: âm (-)/thiếu/cảnh báo = ĐỎ (#cc0000),
+     dương (+)/đạt/vượt = XANH (#0055cc), = 0 / trung tính / Fact = ĐEN (#000000)
+   - Xóa hoàn toàn tiêu đề vàng #fff3cc, nền tối rgba(15,23,42,...), chữ mờ #93c5fd, nút xanh chữ đen
+   ============================================================================ */
+
+/* 13A. NÚT CHÍNH & SUB-TAB ACTIVE NỀN XANH (#0055cc) -> CHỮ TRẮNG (#ffffff) */
+[data-theme="light"] #tab-plan-fact-check .btn-primary,
+[data-theme="light"] #tab-plan-fact-check .btn-primary *,
+[data-theme="light"] #tab-plan-fact-check .pfc-subtab-btn.active,
+[data-theme="light"] #tab-plan-fact-check .pfc-subtab-btn.active *,
+[data-theme="light"] #pfcShiftModal .btn-primary,
+[data-theme="light"] #pfcShiftModal .btn-primary *,
+[data-theme="light"] #pfcShiftModal .pfc-subtab-btn.active,
+[data-theme="light"] #pfcShiftModal .pfc-subtab-btn.active * {
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* 13B. TIÊU ĐỀ BẢNG, STICKY GRAND TOTAL & MODAL HEADER: XÁM SÁNG (#f1f5f9), XÓA VÀNG #fff3cc */
+[data-theme="light"] #tab-plan-fact-check .datamass-table thead th,
+[data-theme="light"] #tab-plan-fact-check .datamass-table thead tr th,
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-row table thead th,
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content table thead th,
+[data-theme="light"] #pfcShiftModal .pfc-modal-header,
+[data-theme="light"] #pfcShiftModal table thead th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 850 !important;
+}
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row,
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th,
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row td {
+  background: #f8fafc !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-bottom: 2px solid #94a3b8 !important;
+  font-weight: 850 !important;
+}
+[data-theme="light"] #tab-plan-fact-check .datamass-table tbody tr.hover-row:hover td,
+[data-theme="light"] #tab-plan-fact-check .datamass-table tbody tr:hover td {
+  background: #f0f9ff !important;
+}
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-row > td,
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* 13C. XÓA CHỮ MỜ PASTEL (#93c5fd, #38bdf8, #cbd5e1, #94a3b8) TRÊN MODEL, SPEC, LINE */
+[data-theme="light"] #tab-plan-fact-check td div.font-mono[style*="#93c5fd"],
+[data-theme="light"] #tab-plan-fact-check td [style*="#93c5fd"],
+[data-theme="light"] #tab-plan-fact-check td [style*="#38bdf8"],
+[data-theme="light"] #tab-plan-fact-check td [style*="#cbd5e1"],
+[data-theme="light"] #tab-plan-fact-check td [style*="#94a3b8"],
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content [style*="#cbd5e1"],
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content [style*="#93c5fd"],
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content [style*="#38bdf8"] {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content span[style*="148, 163, 184"] {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #000000 !important;
+}
+
+/* 13D. CHUẨN 3 MÀU TUYỆT ĐỐI: ÂM / THIẾU / CẢNH BÁO = ĐỎ (#cc0000) */
+[data-theme="light"] #tab-plan-fact-check table td[style*="#f87171"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#ef4444"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#fca5a5"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#dc2626"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#ff0000"],
+[data-theme="light"] #tab-plan-fact-check table th[style*="#f87171"],
+[data-theme="light"] #tab-plan-fact-check table th[style*="#ef4444"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#f87171"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#ef4444"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#fca5a5"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#dc2626"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#ff0000"],
+[data-theme="light"] #tab-plan-fact-check table th [style*="#f87171"],
+[data-theme="light"] #tab-plan-fact-check table th [style*="#ef4444"],
+[data-theme="light"] #tab-plan-fact-check .gap-neg,
+[data-theme="light"] #pfcShiftModal table td[style*="#f87171"],
+[data-theme="light"] #pfcShiftModal table td[style*="#ef4444"],
+[data-theme="light"] #pfcShiftModal table td [style*="#f87171"],
+[data-theme="light"] #pfcShiftModal table td [style*="#ef4444"] {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+/* Hộp cảnh báo Tuần trước đẩy sang & Chưa cập nhật ca & lý do (bỏ màu kem/vàng -> Đỏ nhạt #fee2e2) */
+[data-theme="light"] #tab-plan-fact-check td [style*="239, 68, 68"],
+[data-theme="light"] #tab-plan-fact-check td [style*="245, 158, 11"],
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content [style*="245, 158, 11"],
+[data-theme="light"] #pfcShiftModal [style*="245, 158, 11"] {
+  background: #fee2e2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-plan-fact-check td [style*="239, 68, 68"] *,
+[data-theme="light"] #tab-plan-fact-check td [style*="239, 68, 68"] span,
+[data-theme="light"] #tab-plan-fact-check td [style*="239, 68, 68"] span[style*="#ffffff"],
+[data-theme="light"] #tab-plan-fact-check td [style*="239, 68, 68"] span[style*="#fff"],
+[data-theme="light"] #tab-plan-fact-check td [style*="245, 158, 11"] *,
+[data-theme="light"] #tab-plan-fact-check .pfc-timeline-drawer-content [style*="245, 158, 11"] *,
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th[style*="#f87171"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th[style*="#ef4444"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th [style*="#f87171"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th [style*="#ef4444"] {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-plan-fact-check td span.badge[style*="239, 68, 68"] {
+  white-space: nowrap !important;
+}
+
+/* QUY TẮC BẢO VỆ TOÀN CỤC NỀN SÁNG: CẤM TUYỆT ĐỐI CHỮ TRẮNG (#fff/#ffffff/#f8fafc) TRÊN NỀN SÁNG TRONG BẢNG & BADGE */
+[data-theme="light"] table td [style*="color: #fff"]:not(.btn-primary):not(.active),
+[data-theme="light"] table td [style*="color:#fff"]:not(.btn-primary):not(.active),
+[data-theme="light"] table td [style*="color: #ffffff"]:not(.btn-primary):not(.active),
+[data-theme="light"] table td [style*="color:#ffffff"]:not(.btn-primary):not(.active),
+[data-theme="light"] table td [style*="color: #f8fafc"]:not(.btn-primary):not(.active),
+[data-theme="light"] table td [style*="color:#f8fafc"]:not(.btn-primary):not(.active),
+[data-theme="light"] .badge [style*="color: #fff"],
+[data-theme="light"] .badge [style*="color: #ffffff"] {
+  color: #000000 !important;
+}
+[data-theme="light"] table td [style*="239, 68, 68"] [style*="color: #fff"],
+[data-theme="light"] table td [style*="239, 68, 68"] [style*="color: #ffffff"],
+[data-theme="light"] .badge[style*="239, 68, 68"] [style*="color: #fff"],
+[data-theme="light"] .badge[style*="239, 68, 68"] [style*="color: #ffffff"] {
+  color: #cc0000 !important;
+}
+
+/* 13E. CHUẨN 3 MÀU TUYỆT ĐỐI: DƯƠNG (+) / ĐẠT / VƯỢT KẾ HOẠCH = XANH (#0055cc) */
+[data-theme="light"] #tab-plan-fact-check table td[style*="#34d399"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#10b981"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#4ade80"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#22c55e"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#6ee7b7"],
+[data-theme="light"] #tab-plan-fact-check table td[style*="#60a5fa"],
+[data-theme="light"] #tab-plan-fact-check table th[style*="#34d399"],
+[data-theme="light"] #tab-plan-fact-check table th[style*="#10b981"],
+[data-theme="light"] #tab-plan-fact-check table th[style*="#60a5fa"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#34d399"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#10b981"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#4ade80"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#22c55e"],
+[data-theme="light"] #tab-plan-fact-check table td [style*="#6ee7b7"],
+[data-theme="light"] #tab-plan-fact-check table th [style*="#34d399"],
+[data-theme="light"] #tab-plan-fact-check table th [style*="#10b981"],
+[data-theme="light"] #tab-plan-fact-check .gap-pos,
+[data-theme="light"] #pfcShiftModal table td[style*="#34d399"],
+[data-theme="light"] #pfcShiftModal table td[style*="#10b981"],
+[data-theme="light"] #pfcShiftModal table td [style*="#34d399"],
+[data-theme="light"] #pfcShiftModal table td [style*="#10b981"] {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-plan-fact-check td div[style*="16, 185, 129"],
+[data-theme="light"] #tab-plan-fact-check td span[style*="16, 185, 129"],
+[data-theme="light"] #tab-plan-fact-check td div[style*="52, 211, 153"] {
+  background: #dbeafe !important;
+  border: 1px solid #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-plan-fact-check td div[style*="16, 185, 129"] *,
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th[style*="#34d399"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th[style*="#10b981"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th[style*="#60a5fa"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th [style*="#34d399"],
+[data-theme="light"] #tab-plan-fact-check .sticky-grand-total-row th [style*="#10b981"] {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+
+/* 13F. TỐI ƯU KHOẢNG TRỐNG & ĐỘ RỘNG Ô NGÀY BẮT ĐẦU GAP */
+[data-theme="light"] #tab-plan-fact-check .datamass-table td,
+[data-theme="light"] #tab-plan-fact-check .datamass-table th {
+  padding: 0.42rem 0.5rem !important;
+}
+
+/* ============================================================================
+   14. HOÀN THIỆN NỀN SÁNG TAB QUẢN LÝ LỊCH SỬ SẢN PHẨM (#tab-product-qr-history)
+   - Áp dụng đồng bộ cho cả Mode 1 (Người nhập Data) & Mode 2 (Admin & Viewer)
+   - Xóa hoàn toàn chữ trắng/hồng nhạt/xanh mờ (#fca5a5, #7dd3fc, #38bdf8, #cbd5e1) trên nền sáng
+   - Nút chính & chip đang chọn nền xanh (#0055cc) -> chữ trắng (#ffffff)
+   - Chuẩn 3 màu tuyệt đối: Lỗi / Đang sửa / Cảnh báo 2h = ĐỎ (#cc0000),
+     Đạt / Đã sửa / Xác nhận = XANH (#0055cc), Trung tính = ĐEN (#000000)
+   ============================================================================ */
+
+/* 14A. NÚT CHÍNH & CHIP ĐANG CHỌN NỀN XANH (#0055cc) -> CHỮ TRẮNG (#ffffff) */
+[data-theme="light"] #tab-product-qr-history .prh-quick-chip.active,
+[data-theme="light"] #tab-product-qr-history .btn.btn-primary,
+[data-theme="light"] #tab-product-qr-history button.btn-primary,
+[data-theme="light"] #tab-product-qr-history .ph-subview-btn.active,
+[data-theme="light"] #tab-product-qr-history button.ph-subview-btn[style*="linear-gradient"],
+[data-theme="light"] #tab-product-qr-history button[style*="#059669"],
+[data-theme="light"] #tab-product-qr-history button[style*="#0284c7"],
+[data-theme="light"] #tab-product-qr-history #btnStartPhQrScanner,
+[data-theme="light"] #tab-product-qr-history button[id*="QrScanner"] {
+  background: #0055cc !important;
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-product-qr-history .prh-quick-chip.active *,
+[data-theme="light"] #tab-product-qr-history .btn.btn-primary *,
+[data-theme="light"] #tab-product-qr-history button.btn-primary *,
+[data-theme="light"] #tab-product-qr-history .ph-subview-btn.active *,
+[data-theme="light"] #tab-product-qr-history button.ph-subview-btn[style*="linear-gradient"] *,
+[data-theme="light"] #tab-product-qr-history button[style*="#059669"] *,
+[data-theme="light"] #tab-product-qr-history button[style*="#0284c7"] *,
+[data-theme="light"] #tab-product-qr-history #btnStartPhQrScanner *,
+[data-theme="light"] #tab-product-qr-history button[id*="QrScanner"] * {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-product-qr-history .prh-quick-chip.active.prh-quick-chip-warning {
+  background-color: #cc0000 !important;
+  border-color: #cc0000 !important;
+  color: #ffffff !important;
+}
+[data-theme="light"] #tab-product-qr-history .prh-quick-chip.active.prh-quick-chip-warning * {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+[data-theme="light"] #tab-product-qr-history button.ph-subview-btn[style*="linear-gradient"] .ph-subview-active-pill,
+[data-theme="light"] #tab-product-qr-history .ph-subview-btn.active .ph-subview-active-pill,
+[data-theme="light"] #tab-product-qr-history .ph-subview-btn.active .badge {
+  background: #ffffff !important;
+  color: #0055cc !important;
+  border-color: #ffffff !important;
+}
+
+/* 14B. XÓA CHỮ MỜ PASTEL (#fca5a5, #7dd3fc, #38bdf8, #cbd5e1) TRÊN NỀN SÁNG */
+/* Cảnh báo khóa 2h (Mode 1 & Mode 2) -> ĐỎ ĐẬM (#cc0000) trên nền đỏ nhạt #fee2e2 */
+[data-theme="light"] #tab-product-qr-history [style*="color: #fca5a5"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#fca5a5"],
+[data-theme="light"] #tab-product-qr-history [style*="color: #f87171"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#f87171"],
+[data-theme="light"] #tab-product-qr-history [style*="239, 68, 68"] [style*="#38bdf8"],
+[data-theme="light"] #tab-product-qr-history [style*="239, 68, 68"] [style*="#fca5a5"] {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+/* Nhãn ngày & Kíp A/B/C/D -> XANH (#0055cc) hoặc ĐEN (#000000) rõ nét */
+[data-theme="light"] #tab-product-qr-history span[style*="#7dd3fc"],
+[data-theme="light"] #tab-product-qr-history [style*="56, 189, 248"][style*="#7dd3fc"] {
+  background: #dbeafe !important;
+  border: 1px solid #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-product-qr-history table tbody td:first-child span {
+  color: #0055cc !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  background: transparent !important;
+}
+[data-theme="light"] #tab-product-qr-history [style*="color: #34d399"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#34d399"],
+[data-theme="light"] #tab-product-qr-history [style*="color: #6ee7b7"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#6ee7b7"],
+[data-theme="light"] #tab-product-qr-history [style*="color: #2dd4bf"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#2dd4bf"] {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-product-qr-history label[style*="#38bdf8"],
+[data-theme="light"] #tab-product-qr-history span[style*="color: #38bdf8"]:not([style*="rgba("]),
+[data-theme="light"] #tab-product-qr-history div[style*="color: #38bdf8"],
+[data-theme="light"] #tab-product-qr-history h3[style*="#38bdf8"],
+[data-theme="light"] #tab-product-qr-history h4[style*="#38bdf8"] {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* 14C. MA TRẬN KHU VỰC × CA/KÍP & BẢNG LỊCH SỬ CHI TIẾT: SẠCH NỀN TỐI, BỎ VÀNG #fff3cc */
+[data-theme="light"] #tab-product-qr-history table thead th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 850 !important;
+}
+[data-theme="light"] #tab-product-qr-history table tbody td[style*="15, 23, 42"] {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+}
+[data-theme="light"] #tab-product-qr-history table tbody td[style*="15, 23, 42"] span[style*="#cbd5e1"] {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-product-qr-history table tbody td[style*="15, 23, 42"] span[style*="#f87171"] {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+[data-theme="light"] #tab-product-qr-history table tbody tr:hover td {
+  background: #f0f9ff !important;
+}
+/* Bỏ ô vuông đen ở chú thích "Kíp nghỉ làm" */
+[data-theme="light"] #tab-product-qr-history span[style*="#0f172a"][style*="width"],
+[data-theme="light"] #tab-product-qr-history span[style*="15, 23, 42"][style*="display: inline-block"] {
+  background: #cbd5e1 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* 14D. XÓA NỀN KEM/VÀNG & TÍM -> CHUẨN 3 MÀU (ĐỎ #cc0000, XANH #0055cc, ĐEN #000000) */
+/* Đang sửa / Cảnh báo / Chờ XN -> ĐỎ (#cc0000) trên nền đỏ nhạt #fee2e2 */
+[data-theme="light"] #tab-product-qr-history span[style*="245, 158, 11"],
+[data-theme="light"] #tab-product-qr-history .badge-warning,
+[data-theme="light"] #tab-product-qr-history [style*="color: #fbbf24"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#fbbf24"],
+[data-theme="light"] #tab-product-qr-history [style*="color: #f59e0b"] {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+/* Bỏ nền kem/vàng ở card DANH SÁCH ĐANG SỬA CHỮA & notice bar -> nền sáng sạch */
+[data-theme="light"] #tab-product-qr-history div[style*="245, 158, 11"] {
+  background: #fff5f5 !important;
+  border-color: #fca5a5 !important;
+  color: #000000 !important;
+}
+/* Bỏ màu tím (#a855f7, #c084fc, #8b5cf6, #a78bfa) ở KPI & Số lần phát sinh -> XANH (#0055cc) */
+[data-theme="light"] #tab-product-qr-history [style*="#a855f7"],
+[data-theme="light"] #tab-product-qr-history [style*="#c084fc"],
+[data-theme="light"] #tab-product-qr-history [style*="#8b5cf6"],
+[data-theme="light"] #tab-product-qr-history [style*="#a78bfa"],
+[data-theme="light"] #tab-product-qr-history span[style*="192, 132, 252"] {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-product-qr-history [style*="color: #fb923c"],
+[data-theme="light"] #tab-product-qr-history [style*="color:#fb923c"] {
+  color: #cc0000 !important;
+  font-weight: 800 !important;
+}
+/* Nút / Badge Đã sửa / Xác nhận (xanh lá cũ #34d399, #10b981) -> XANH DƯƠNG (#0055cc) trên #dbeafe */
+[data-theme="light"] #tab-product-qr-history button[style*="16, 185, 129"],
+[data-theme="light"] #tab-product-qr-history span[style*="16, 185, 129"],
+[data-theme="light"] #tab-product-qr-history button[style*="2, 132, 199"] {
+  background: #dbeafe !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+/* Thanh Pareto Progress Bar: Xanh dương (#0055cc) cho phân bố chung, Đỏ (#cc0000) cho lỗi */
+[data-theme="light"] #tab-product-qr-history div[style*="background: linear-gradient"][style*="#10b981"],
+[data-theme="light"] #tab-product-qr-history div[style*="background: #10b981"],
+[data-theme="light"] #tab-product-qr-history div[style*="background:#10b981"],
+[data-theme="light"] #tab-product-qr-history div[style*="background: #34d399"] {
+  background: #0055cc !important;
+}
+[data-theme="light"] #tab-product-qr-history div[style*="background: linear-gradient"][style*="#f59e0b"],
+[data-theme="light"] #tab-product-qr-history div[style*="background: linear-gradient"][style*="#fb923c"],
+[data-theme="light"] #tab-product-qr-history div[style*="background: #f59e0b"],
+[data-theme="light"] #tab-product-qr-history div[style*="background:#f59e0b"],
+[data-theme="light"] #tab-product-qr-history div[style*="background: #fb923c"],
+[data-theme="light"] #tab-product-qr-history div[style*="background:#fb923c"] {
+  background: #cc0000 !important;
+}
+
+/* ============================================================================
+   15. HOÀN THIỆN NỀN SÁNG TAB QUẢN LÝ NGUYÊN VẬT LIỆU (#tab-material-mgmt & #wipContainer)
+   - Áp dụng đồng bộ cho TOÀN BỘ 8 MỤC CON (1. Tra cứu NVL -> 8. WIP Control 1C)
+   - Xóa hoàn toàn nền tối (#0c182a, #0f172a, #1e293b, #475569, rgba(15,23,42,...))
+   - Xóa chữ vàng mờ (#fef08a), pastel mờ (#93c5fd, #6ee7b7, #7dd3fc), vàng #fff3cc/#facc15
+   - Nút sub-tab đang chọn & nút chính nền xanh (#0055cc) -> chữ trắng (#ffffff)
+   - Chuẩn 3 màu tuyệt đối: Thiếu/Âm/Cảnh báo = ĐỎ (#cc0000), Đủ/Dương/Đạt = XANH (#0055cc), Trung tính = ĐEN (#000000)
+   ============================================================================ */
+
+/* 15A. SUB-TAB ĐANG CHỌN (CẢ 8 MỤC + SUB-TAB CON) & NÚT CHÍNH -> NỀN XANH (#0055cc), CHỮ TRẮNG (#ffffff) */
+[data-theme="light"] #tab-material-mgmt .mat-subtab-btn.active,
+[data-theme="light"] #tab-material-mgmt .mat-subtab-btn[style*="linear-gradient"],
+[data-theme="light"] #tab-material-mgmt .wip-subtab-btn.active,
+[data-theme="light"] #tab-material-mgmt .btn-primary,
+[data-theme="light"] #tab-material-mgmt button.btn-primary,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #0284c7"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #2563eb"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #059669"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #10b981"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #16a34a"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #6d28d9"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #7c3aed"],
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #0ea5e9"],
+[data-theme="light"] #tab-material-mgmt button[style*="background: #0284c7"],
+[data-theme="light"] #tab-material-mgmt button[style*="background: #2563eb"],
+[data-theme="light"] #tab-material-mgmt button[style*="background: #16a34a"],
+[data-theme="light"] #tab-material-mgmt button[style*="background: #059669"],
+[data-theme="light"] #tab-material-mgmt button.active {
+  background: #0055cc !important;
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-material-mgmt .mat-subtab-btn.active *,
+[data-theme="light"] #tab-material-mgmt .mat-subtab-btn[style*="linear-gradient"] *,
+[data-theme="light"] #tab-material-mgmt .wip-subtab-btn.active *,
+[data-theme="light"] #tab-material-mgmt .btn-primary *,
+[data-theme="light"] #tab-material-mgmt button.btn-primary *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #0284c7"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #2563eb"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #059669"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #10b981"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #16a34a"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #6d28d9"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #7c3aed"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="linear-gradient(135deg, #0ea5e9"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="background: #0284c7"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="background: #2563eb"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="background: #16a34a"] *,
+[data-theme="light"] #tab-material-mgmt button[style*="background: #059669"] *,
+[data-theme="light"] #tab-material-mgmt button.active * {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* 15B. XÓA HOÀN TOÀN NỀN TỐI (#0c182a, #0f172a, #1e293b, #475569, rgba(15,23,42,...)) TRONG CẢ 8 MỤC */
+[data-theme="light"] #tab-material-mgmt [style*="#0c182a"],
+[data-theme="light"] #tab-material-mgmt [style*="#0f172a"],
+[data-theme="light"] #tab-material-mgmt [style*="#1e293b"],
+[data-theme="light"] #tab-material-mgmt [style*="#475569"],
+[data-theme="light"] #tab-material-mgmt [style*="15, 23, 42"],
+[data-theme="light"] #tab-material-mgmt [style*="30, 41, 59"],
+[data-theme="light"] #tab-material-mgmt [style*="2, 6, 23"],
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row,
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row td,
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row th {
+  background: #f8fafc !important;
+  background-color: #f8fafc !important;
+  background-image: none !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+}
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row td,
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row th {
+  border-bottom: 2px solid #94a3b8 !important;
+  font-weight: 850 !important;
+}
+
+/* 15C. XÓA CHỮ VÀNG MỜ (#fef08a) & PASTEL MỜ (#93c5fd, #7dd3fc, #6ee7b7, #cbd5e1, #94a3b8) */
+[data-theme="light"] #tab-material-mgmt [style*="color: #fef08a"],
+[data-theme="light"] #tab-material-mgmt [style*="color:#fef08a"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #fde047"],
+[data-theme="light"] #tab-material-mgmt [style*="color:#fde047"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #cbd5e1"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #94a3b8"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #e2e8f0"] {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-material-mgmt [style*="color: #93c5fd"],
+[data-theme="light"] #tab-material-mgmt [style*="color:#93c5fd"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #7dd3fc"],
+[data-theme="light"] #tab-material-mgmt [style*="color:#7dd3fc"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #38bdf8"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #6ee7b7"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #34d399"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #10b981"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #4ade80"] {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-material-mgmt [style*="color: #f87171"],
+[data-theme="light"] #tab-material-mgmt [style*="color:#f87171"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #fca5a5"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #ef4444"],
+[data-theme="light"] #tab-material-mgmt [style*="color: #fb923c"] {
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+
+/* 15D. MỤC 1 & MỤC 2: KHO CÔNG ĐOẠN ƯU TIÊN (⭐ B workcell ASSEMBLY VTP) & PILL PHÂN BỐ KHO */
+[data-theme="light"] #tab-material-mgmt [style*="rgba(245, 158, 11, 0.26)"],
+[data-theme="light"] #tab-material-mgmt [style*="border: 1.5px solid #fbbf24"] {
+  background: #dbeafe !important;
+  background-image: none !important;
+  border: 1.5px solid #2563eb !important;
+  color: #0055cc !important;
+}
+[data-theme="light"] #tab-material-mgmt [style*="rgba(245, 158, 11, 0.26)"] *,
+[data-theme="light"] #tab-material-mgmt [style*="border: 1.5px solid #fbbf24"] * {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+[data-theme="light"] #tab-material-mgmt [style*="rgba(245, 158, 11, 0.26)"] span[style*="#0f172a"],
+[data-theme="light"] #tab-material-mgmt [style*="rgba(245, 158, 11, 0.26)"] span[style*="#1e293b"],
+[data-theme="light"] #tab-material-mgmt [style*="border: 1.5px solid #fbbf24"] span[style*="15, 23, 42"] {
+  background: #ffffff !important;
+  border: 1px solid #2563eb !important;
+  color: #0055cc !important;
+}
+
+/* 15E. MỤC 8 (WIP CONTROL) & TẤT CẢ BẢNG TRONG #tab-material-mgmt: TIÊU ĐỀ XÁM NHẠT #f1f5f9, BỎ VÀNG #fff3cc/#facc15 */
+[data-theme="light"] #tab-material-mgmt table thead th,
+[data-theme="light"] #tab-material-mgmt .wip-table thead th,
+[data-theme="light"] #tab-material-mgmt .wip-table thead tr th {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 850 !important;
+}
+[data-theme="light"] #tab-material-mgmt table tbody tr:hover td {
+  background: #f0f9ff !important;
+}
+/* Bỏ nền vàng chói (#facc15, #fde047, #fef08a, #fff3cc) ở các dòng con SFG trong WIP Control */
+[data-theme="light"] #tab-material-mgmt .wip-table tbody td[style*="#facc15"],
+[data-theme="light"] #tab-material-mgmt .wip-table tbody td[style*="#fde047"],
+[data-theme="light"] #tab-material-mgmt .wip-table tbody td[style*="250, 204, 21"],
+[data-theme="light"] #tab-material-mgmt .wip-table tbody td[style*="234, 179, 8"] {
+  background: #f0f9ff !important;
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+/* Ô tổng GAP âm trong WIP Grand Total Row -> Đỏ (#cc0000) trên nền đỏ nhạt #fee2e2 */
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row td[style*="239, 68, 68"],
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row td[style*="#f87171"],
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row [style*="#f87171"],
+[data-theme="light"] #tab-material-mgmt tr.wip-grand-total-row [style*="#fca5a5"] {
+  background: #fee2e2 !important;
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}
+/* Chuẩn 3 màu cho badge Thiếu/Cảnh báo (Đỏ) & Đủ/Thừa/Đạt (Xanh) trong Mục 2, 6, 7, 8 */
+[data-theme="light"] #tab-material-mgmt span[style*="239, 68, 68"],
+[data-theme="light"] #tab-material-mgmt div[style*="239, 68, 68"] {
+  background: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #cc0000 !important;
+}
+[data-theme="light"] #tab-material-mgmt span[style*="16, 185, 129"],
+[data-theme="light"] #tab-material-mgmt span[style*="59, 130, 246"] {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+  color: #0055cc !important;
+}
+[data-theme="light"] #tab-material-mgmt span[style*="168, 85, 247"],
+[data-theme="light"] #tab-material-mgmt span[style*="192, 132, 252"] {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+}
+
+/* 15F. TĂNG ĐỘ ƯU TIÊN TUYỆT ĐỐI (html[data-theme="light"] body) CHO CÁC NÚT XANH CHỮ TRẮNG & PILL TỐI KHÔNG CÁCH */
+html[data-theme="light"] body #tab-product-qr-history button[onclick*="handleStartCameraForMobileInput"],
+html[data-theme="light"] body #tab-product-qr-history button[onclick*="handleOpenSummaryQrLookupModal"],
+html[data-theme="light"] body #tab-product-qr-history button[onclick*="switchProductHistorySubView"],
+html[data-theme="light"] body #tab-product-qr-history button.btn.btn-primary,
+html[data-theme="light"] body #tab-material-mgmt .mat-subtab-btn[style*="linear-gradient"],
+html[data-theme="light"] body #tab-material-mgmt label[style*="linear-gradient(135deg, #059669"],
+html[data-theme="light"] body #tab-material-mgmt label[style*="linear-gradient(135deg, #0284c7"],
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #059669"],
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #0284c7"],
+html[data-theme="light"] body #tab-material-mgmt button.wip-subtab-btn.active,
+html[data-theme="light"] body #tab-material-mgmt button.wip-subtab-btn.is-sfg,
+html[data-theme="light"] body #tab-material-mgmt button.btn-primary,
+html[data-theme="light"] body #tab-material-mgmt .btn-primary {
+  background: #0055cc !important;
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] body #tab-product-qr-history button[onclick*="handleStartCameraForMobileInput"] *,
+html[data-theme="light"] body #tab-product-qr-history button[onclick*="handleOpenSummaryQrLookupModal"] *,
+html[data-theme="light"] body #tab-product-qr-history button[onclick*="switchProductHistorySubView"] *,
+html[data-theme="light"] body #tab-product-qr-history button.btn.btn-primary span,
+html[data-theme="light"] body #tab-product-qr-history button.btn.btn-primary *,
+html[data-theme="light"] body #tab-material-mgmt .mat-subtab-btn[style*="linear-gradient"] *,
+html[data-theme="light"] body #tab-material-mgmt label[style*="linear-gradient(135deg, #059669"] *,
+html[data-theme="light"] body #tab-material-mgmt label[style*="linear-gradient(135deg, #0284c7"] *,
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #059669"] *,
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #0284c7"] *,
+html[data-theme="light"] body #tab-material-mgmt button.wip-subtab-btn.active *,
+html[data-theme="light"] body #tab-material-mgmt button.wip-subtab-btn.is-sfg *,
+html[data-theme="light"] body #tab-material-mgmt button.btn-primary *,
+html[data-theme="light"] body #tab-material-mgmt .btn-primary * {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+/* Xử lý pill tối không có dấu cách rgba(15,23,42,0.75) (VD: số 27 ở Mục 1) */
+html[data-theme="light"] body #tab-material-mgmt [style*="15,23,42"],
+html[data-theme="light"] body #tab-material-mgmt [style*="30,41,59"],
+html[data-theme="light"] body #tab-material-mgmt [style*="2,6,23"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid #2563eb !important;
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+/* Khóa cứng màu sáng sạch cho toàn bộ header phụ & dòng Tổng cộng của WIP Control (Mục 8) */
+html[data-theme="light"] body #tab-material-mgmt th.wip-sfg-sub-header,
+html[data-theme="light"] body #tab-material-mgmt th.wip-stock-sub-header,
+html[data-theme="light"] body #tab-material-mgmt th.wip-stock-group-header,
+html[data-theme="light"] body #tab-material-mgmt tr.wip-header-subrow th,
+html[data-theme="light"] body #tab-material-mgmt tr.wip-grand-total-row th,
+html[data-theme="light"] body #tab-material-mgmt .wip-table thead th {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 850 !important;
+}
+html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#60a5fa"],
+html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#34d399"] {
+  color: #0055cc !important;
+  font-weight: 900 !important;
+}
+html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="239, 68, 68"],
+html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#f87171"],
+html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#fbbf24"] {
+  background: #fee2e2 !important;
+  color: #cc0000 !important;
+  font-weight: 900 !important;
+}

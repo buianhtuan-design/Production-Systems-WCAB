@@ -3565,7 +3565,7 @@ function applyThemeMode(theme) {
       lightLink = document.createElement('link');
       lightLink.id = 'app-light-stylesheet';
       lightLink.rel = 'stylesheet';
-      lightLink.href = 'css/app-light-theme.css?v=20261224_light_arial_v6';
+      lightLink.href = 'css/app-light-theme.css?v=20261225_mat_light_v21';
       document.head.appendChild(lightLink);
     }
   } else {
