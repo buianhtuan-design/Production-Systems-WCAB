@@ -4498,6 +4498,7 @@ html[data-theme="light"] body #tab-material-mgmt [style*="2,6,23"] {
   font-weight: 900 !important;
 }
 /* Khóa cứng màu sáng sạch cho toàn bộ header phụ & dòng Tổng cộng của WIP Control (Mục 8) */
+html[data-theme="light"] body #tab-material-mgmt th.wip-sfg-group-header,
 html[data-theme="light"] body #tab-material-mgmt th.wip-sfg-sub-header,
 html[data-theme="light"] body #tab-material-mgmt th.wip-stock-sub-header,
 html[data-theme="light"] body #tab-material-mgmt th.wip-stock-group-header,
@@ -4509,6 +4510,33 @@ html[data-theme="light"] body #tab-material-mgmt .wip-table thead th {
   color: #000000 !important;
   border: 1px solid #cbd5e1 !important;
   font-weight: 850 !important;
+}
+
+/* 15G. BẢO VỆ SMARTPHONE NỀN SÁNG: CẤM TUYỆT ĐỐI #mobileSidebarBackdrop CHE MỜ MÀN HÌNH KHI ĐÓNG */
+html[data-theme="light"] body #mobileSidebarBackdrop:not(.mobile-open),
+html[data-theme="light"] body .mobile-sidebar-backdrop:not(.mobile-open) {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-theme="light"] body #tab-material-mgmt .mat-subtab-btn.active,
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #2563eb"],
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #6d28d9"],
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #7c3aed"] {
+  background: #0055cc !important;
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] body #tab-material-mgmt .mat-subtab-btn.active *,
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #2563eb"] *,
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #6d28d9"] *,
+html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(135deg, #7c3aed"] * {
+  background: transparent !important;
+  color: #ffffff !important;
 }
 html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#60a5fa"],
 html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#34d399"] {

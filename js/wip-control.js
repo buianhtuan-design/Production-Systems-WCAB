@@ -1782,7 +1782,7 @@
                   <th rowspan="2" style="width: 80px; text-align: center; background: rgba(245, 158, 11, 0.05); color: #fbbf24;">Catagory</th>
                   ${showSfgCols ? `
                     <!-- NHÓM CỘT MỚI: TRA CỨU SFG NGAY BÊN CẠNH CỘT CATAGORY -->
-                    <th colspan="4" class="wip-sfg-group-header" style="text-align: center; background: #1f1708 !important; color: #fbbf24; font-weight: 800; font-size: 0.775rem; border-left: 2px solid #f59e0b; border-bottom: 1px solid rgba(245, 158, 11, 0.45); padding: 0.35rem 0.65rem; letter-spacing: 0.03em; position: sticky !important; top: 0 !important; z-index: 30 !important; height: 42px; box-sizing: border-box;">
+                    <th colspan="4" class="wip-sfg-group-header" style="text-align: center; background: #1f1708; color: #fbbf24; font-weight: 800; font-size: 0.775rem; border-left: 2px solid #f59e0b; border-bottom: 1px solid rgba(245, 158, 11, 0.45); padding: 0.35rem 0.65rem; letter-spacing: 0.03em; position: sticky !important; top: 0 !important; z-index: 30 !important; height: 42px; box-sizing: border-box;">
                       <span>🔍 TRA CỨU SFG (CÔNG ĐOẠN TRƯỚC)</span>
                     </th>
                   ` : ''}
