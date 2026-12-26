@@ -455,6 +455,70 @@
   const TOOL_MODE_KEY = 'AJAX_ADJ_TOOL_MODE';
   const storedToolMode = localStorage.getItem(TOOL_MODE_KEY) || 'AUTO';
 
+  function getAdjLoggedInUserMeta() {
+    try {
+      if (window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function') {
+        const u = window.UserAuth.getCurrentUser();
+        if (u && (u.fullName || u.name || u.username)) {
+          return {
+            fullName: String(u.fullName || u.name || u.username).trim(),
+            username: String(u.username || '').trim(),
+            role: String(u.position || u.role || '').trim()
+          };
+        }
+      }
+    } catch (e) {}
+    return { fullName: 'Bùi Anh Tuấn', username: 'admin', role: 'Admin' };
+  }
+
+  function getAdjShiftMetaFromDate(dateObj) {
+    const d = dateObj instanceof Date && !isNaN(dateObj.getTime()) ? dateObj : new Date();
+    const h = d.getHours();
+    const isDay = (h >= 8 && h < 20);
+    const pad = n => String(n).padStart(2, '0');
+    const dateStr = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    const timeStr = `${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    const prodDateObj = (!isDay && h < 8) ? new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1) : d;
+    const prodIso = `${prodDateObj.getFullYear()}-${pad(prodDateObj.getMonth() + 1)}-${pad(prodDateObj.getDate())}`;
+    const rot = (typeof window.getShiftRotation === 'function') ? window.getShiftRotation(prodIso) : { day: 'A', night: 'B' };
+    const activeKip = isDay ? rot.day : rot.night;
+    const shiftStr = isDay ? `☀️ Ca Ngày (Kíp ${activeKip})` : `🌙 Ca Đêm (Kíp ${activeKip})`;
+    return { dateStr, timeStr, shiftStr, isDay, prodIso, activeKip, rot };
+  }
+
+  function getAdjEffectivePlannerName() {
+    const st = window.AssemblyAdjustmentStore;
+    if (st && st._manualPlannerOverride) return st._manualPlannerOverride;
+    const u = getAdjLoggedInUserMeta();
+    if (u && u.fullName) return u.fullName;
+    return (st && st.plannerName) ? st.plannerName : 'Bùi Anh Tuấn';
+  }
+
+  function getAdjLatestTimeShiftInfo() {
+    // Luôn hiển thị thời gian thực tế hiện tại (Ngày / Giờ / Ca / Kíp sản xuất) khi truy cập
+    const nowMeta = getAdjShiftMetaFromDate(new Date());
+    return {
+      dateStr: nowMeta.dateStr,
+      timeStr: nowMeta.timeStr,
+      shiftStr: nowMeta.shiftStr
+    };
+  }
+
+  function startAdjLiveClock() {
+    if (window._adjPlanLiveClockTimer) return;
+    window._adjPlanLiveClockTimer = setInterval(() => {
+      const dateEl = document.getElementById('adjPlanDateBadge');
+      const timeEl = document.getElementById('adjPlanTimeBadge');
+      const shiftEl = document.getElementById('adjPlanShiftBadge');
+      if (!dateEl && !timeEl && !shiftEl) return;
+      const t = getAdjShiftMetaFromDate(new Date());
+      if (dateEl) dateEl.textContent = t.dateStr;
+      if (timeEl) timeEl.textContent = t.timeStr;
+      if (shiftEl) shiftEl.textContent = t.shiftStr;
+    }, 1000);
+  }
+  startAdjLiveClock();
+
   window.AssemblyAdjustmentStore = {
     selectedStage: validStage,
     otMap: loadStoredOtMap(validStage),
@@ -731,9 +795,28 @@
       store.plannerName = cleanPlan.planner;
       localStorage.setItem(PLANNER_KEY, cleanPlan.planner);
     }
-    if (cleanPlan.planDate) {
-      store.planDate = shortenYear26(cleanPlan.planDate);
+    if (cleanPlan.dateStr || cleanPlan.planDate) {
+      store.planDate = shortenYear26(cleanPlan.dateStr || cleanPlan.planDate);
+      store._lastCompletedDateStr = cleanPlan.dateStr || cleanPlan.planDate;
       localStorage.setItem(PLAN_DATE_KEY, store.planDate);
+    }
+    if (cleanPlan.timeStr) {
+      store._lastCompletedTimeStr = cleanPlan.timeStr;
+    }
+    if (cleanPlan.shiftStr) {
+      store._lastCompletedShiftStr = cleanPlan.shiftStr;
+    } else if (cleanPlan.timeStr) {
+      const hh = parseInt(String(cleanPlan.timeStr).split(':')[0], 10);
+      if (!isNaN(hh)) store._lastCompletedShiftStr = (hh >= 8 && hh < 20) ? '☀️ Ca Ngày' : '🌙 Ca Đêm';
+    }
+    // Tự động gộp vào Lịch Sử Plan của các user đang hoạt động nếu chưa có
+    if (cleanPlan.id) {
+      if (!Array.isArray(store.history)) store.history = [];
+      if (!store.history.some(h => h && h.id === cleanPlan.id)) {
+        store.history.unshift(cleanPlan);
+        if (store.history.length > 30) store.history = store.history.slice(0, 30);
+        saveHistoryPlans(store.history);
+      }
     }
     if (cleanPlan.customFromDate && cleanPlan.customToDate && (isManual || (!store.customFromDate && !store.customToDate))) {
       store.customFromDate = normalizeDateKey(cleanPlan.customFromDate);
@@ -1714,29 +1797,36 @@
 
           <!-- Quick Action Buttons Toolbar -->
           <div style="display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
-            <!-- Người lập Plan -->
-            ${canPlan ? `
-              <button type="button" class="btn btn-secondary sim-btn-planner" onclick="window.handleEditAssemblyAdjPlannerName()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Bấm để cập nhật tên Người lập Plan">
-                <span>👤 Người lập: <strong id="adjPlannerBadgeName" style="color: #fbbf24;">${escapeHtml(store.plannerName)}</strong></span>
-                <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
-              </button>
-            ` : `
-              <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Người lập Plan (Cần quyền Admin hoặc được phê duyệt để đổi)">
-                <span>👤 Người lập: <strong id="adjPlannerBadgeName" style="color: #fbbf24;">${escapeHtml(store.plannerName)}</strong></span>
-              </div>
-            `}
-
-            <!-- Ngày lập Plan -->
-            ${canPlan ? `
-              <button type="button" class="btn btn-secondary" onclick="window.handleEditAssemblyAdjPlanDate()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Bấm để chỉnh sửa Ngày lập Plan">
-                <span>📅 Ngày lập: <strong id="adjPlanDateBadge" style="color: #38bdf8;">${escapeHtml(shortenYear26(store.planDate))}</strong></span>
-                <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
-              </button>
-            ` : `
-              <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Ngày lập Plan (Cần quyền Admin hoặc được phê duyệt để đổi)">
-                <span>📅 Ngày lập: <strong id="adjPlanDateBadge" style="color: #38bdf8;">${escapeHtml(shortenYear26(store.planDate))}</strong></span>
-              </div>
-            `}
+            <!-- Người lập Plan (tự động theo User đăng nhập) -->
+            ${(() => {
+              const effPlanner = getAdjEffectivePlannerName();
+              const effTime = getAdjLatestTimeShiftInfo();
+              return canPlan ? `
+                <button type="button" class="btn btn-secondary sim-btn-planner" onclick="window.handleEditAssemblyAdjPlannerName()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Tự động lấy theo User đăng nhập — Bấm để sửa tay nếu cần">
+                  <span>👤 Người lập: <strong id="adjPlannerBadgeName" style="color: #fbbf24;">${escapeHtml(effPlanner)}</strong></span>
+                  <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
+                </button>
+                <button type="button" class="btn btn-secondary adj-plan-datetime-badge" onclick="window.handleEditAssemblyAdjPlanDate()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer; white-space: nowrap;" title="Ngày / Giờ / Ca lập Kế Hoạch Điều Chỉnh — Bấm để chỉnh sửa Ngày lập nếu cần">
+                  <span>📅 <strong id="adjPlanDateBadge" style="color: #38bdf8;">${escapeHtml(effTime.dateStr)}</strong></span>
+                  <span style="opacity: 0.6;">•</span>
+                  <span>⏰ <strong id="adjPlanTimeBadge">${escapeHtml(effTime.timeStr)}</strong></span>
+                  <span style="opacity: 0.6;">•</span>
+                  <span><strong id="adjPlanShiftBadge">${escapeHtml(effTime.shiftStr)}</strong></span>
+                  <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
+                </button>
+              ` : `
+                <div style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default;" title="Người lập Plan (Tự động theo User đăng nhập)">
+                  <span>👤 Người lập: <strong id="adjPlannerBadgeName" style="color: #fbbf24;">${escapeHtml(effPlanner)}</strong></span>
+                </div>
+                <div class="adj-plan-datetime-badge" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.5); cursor: default; white-space: nowrap;" title="Ngày / Giờ / Ca lập Kế Hoạch Điều Chỉnh">
+                  <span>📅 <strong id="adjPlanDateBadge" style="color: #38bdf8;">${escapeHtml(effTime.dateStr)}</strong></span>
+                  <span style="opacity: 0.6;">•</span>
+                  <span>⏰ <strong id="adjPlanTimeBadge">${escapeHtml(effTime.timeStr)}</strong></span>
+                  <span style="opacity: 0.6;">•</span>
+                  <span><strong id="adjPlanShiftBadge">${escapeHtml(effTime.shiftStr)}</strong></span>
+                </div>
+              `;
+            })()}
 
             <!-- Lưu Tạm -->
             ${canPlan ? `
@@ -2470,12 +2560,13 @@
       return;
     }
     const store = window.AssemblyAdjustmentStore;
-    const current = store.plannerName || 'Lê Ngọc Duy GLD';
+    const current = getAdjEffectivePlannerName();
     const newName = window.prompt('Nhập họ tên Người lập Plan (Kế hoạch Điều Chỉnh Line OT):', current);
     if (newName !== null) {
       const clean = newName.trim();
-      const finalName = clean || 'Lê Ngọc Duy GLD';
+      const finalName = clean || getAdjLoggedInUserMeta().fullName || 'Bùi Anh Tuấn';
       store.plannerName = finalName;
+      store._manualPlannerOverride = finalName;
       localStorage.setItem(PLANNER_KEY, finalName);
       window.renderAssemblyAdjustmentPlan(window.__LATEST_SCHEDULE__, window.__LATEST_MP_STAGES__);
       if (window.showToast) {
@@ -2613,17 +2704,33 @@
       } catch (e) {}
     }
 
+    const loggedAdjUser = getAdjLoggedInUserMeta();
+    const adjShiftMeta = getAdjShiftMetaFromDate(now);
+    const finalAdjPlanner = getAdjEffectivePlannerName();
+    store.plannerName = finalAdjPlanner;
+    store.planDate = shortenYear26(adjShiftMeta.dateStr);
+    store._lastCompletedDateStr = adjShiftMeta.dateStr;
+    store._lastCompletedTimeStr = adjShiftMeta.timeStr;
+    store._lastCompletedShiftStr = adjShiftMeta.shiftStr;
+    try {
+      localStorage.setItem(PLANNER_KEY, finalAdjPlanner);
+      localStorage.setItem(PLAN_DATE_KEY, store.planDate);
+    } catch (e) {}
+
     const record = {
       id: planId,
       stage: currentStage,
       stageName: STAGE_CONFIGS[currentStage]?.name || currentStage,
-      planner: store.plannerName || 'Lê Ngọc Duy GLD',
-      planDate: shortenYear26(store.planDate || getTodayFormatted()),
+      planner: finalAdjPlanner,
+      plannerUsername: loggedAdjUser.username || '',
+      plannerRole: loggedAdjUser.role || '',
+      planDate: shortenYear26(adjShiftMeta.dateStr),
       customFromDate: saveFrom,
       customToDate: saveTo,
       completedAt: now.toISOString(),
-      timeStr: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
-      dateStr: shortenYear26(now.toLocaleDateString('vi-VN')),
+      timeStr: adjShiftMeta.timeStr,
+      dateStr: adjShiftMeta.dateStr,
+      shiftStr: adjShiftMeta.shiftStr,
       otCount,
       otMap: JSON.parse(JSON.stringify(store.otMap || {})),
       allStagesOtMap,
@@ -2833,14 +2940,23 @@
             </div>
           ` : `
             <div style="display: flex; flex-direction: column; gap: 0.65rem;">
-              ${history.map((h, idx) => `
+              ${history.map((h, idx) => {
+                let shiftLabel = h.shiftStr || '';
+                if (!shiftLabel && h.timeStr) {
+                  const hh = parseInt(String(h.timeStr).split(':')[0], 10);
+                  if (!isNaN(hh)) shiftLabel = (hh >= 8 && hh < 20) ? '☀️ Ca Ngày' : '🌙 Ca Đêm';
+                }
+                const userMetaTxt = (h.plannerUsername || h.plannerRole)
+                  ? ` (${h.plannerUsername ? `@${h.plannerUsername}` : ''}${h.plannerUsername && h.plannerRole ? ' • ' : ''}${h.plannerRole || ''})`
+                  : '';
+                return `
                 <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-glass, #334155); border-radius: 8px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
                   <div>
                     <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                       <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-weight: 800; font-size: 0.72rem;">#${history.length - idx}</span>
                       <span class="badge" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; font-weight: 700; font-size: 0.72rem;">${escapeHtml(h.stageName || h.stage || 'ASSEMBLY')}</span>
-                      <strong style="color: #fbbf24; font-size: 0.88rem;">👤 ${escapeHtml(h.planner || 'User')}</strong>
-                      <span style="color: var(--text-muted); font-size: 0.78rem;">📅 ${escapeHtml(shortenYear26(h.planDate || h.dateStr))} lúc ${h.timeStr || ''}</span>
+                      <strong style="color: #fbbf24; font-size: 0.88rem;">👤 ${escapeHtml(h.planner || 'User')}<span style="font-weight: 600; font-size: 0.75rem; opacity: 0.85;">${escapeHtml(userMetaTxt)}</span></strong>
+                      <span style="color: var(--text-muted); font-size: 0.78rem;">📅 ${escapeHtml(shortenYear26(h.dateStr || h.planDate))} • ⏰ ${escapeHtml(h.timeStr || '')}${shiftLabel ? ` • <strong>${escapeHtml(shiftLabel)}</strong>` : ''}</span>
                     </div>
                     <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.25rem;">
                       ⚡ <strong style="color: #fde047;">${h.otCount || 0} ca OT</strong> • 🛌 <strong style="color: #38bdf8;">${h.compOffCount || 0} ca Nghỉ Bù</strong> • 🔄 <strong style="color: #4ade80;">${h.makeUpCount || 0} ca Làm Bù</strong>
@@ -2861,7 +2977,8 @@
                     `}
                   </div>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           `}
         </div>

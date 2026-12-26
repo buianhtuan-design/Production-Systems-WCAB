@@ -2289,7 +2289,86 @@
     }
   };
 
+  function getLoggedInSimUserMeta() {
+    try {
+      if (window.UserAuth && typeof window.UserAuth.getCurrentUser === 'function') {
+        const u = window.UserAuth.getCurrentUser();
+        if (u && (u.fullName || u.name || u.username)) {
+          return {
+            fullName: String(u.fullName || u.name || u.username).trim(),
+            username: String(u.username || '').trim(),
+            role: String(u.position || u.role || '').trim()
+          };
+        }
+      }
+    } catch (e) {}
+    return { fullName: 'Bùi Anh Tuấn', username: 'admin', role: 'Admin' };
+  }
+
+  function getSimShiftMetaFromDate(dateObj) {
+    const d = dateObj instanceof Date && !isNaN(dateObj.getTime()) ? dateObj : new Date();
+    const h = d.getHours();
+    const isDay = (h >= 8 && h < 20);
+    const pad = n => String(n).padStart(2, '0');
+    const dateStr = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+    const timeStr = `${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    // Ngày sản xuất cho Ca Đêm sau 00:00 - 07:59 thuộc ca đêm ngày hôm trước
+    const prodDateObj = (!isDay && h < 8) ? new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1) : d;
+    const prodIso = `${prodDateObj.getFullYear()}-${pad(prodDateObj.getMonth() + 1)}-${pad(prodDateObj.getDate())}`;
+    const rot = (typeof window.getShiftRotation === 'function') ? window.getShiftRotation(prodIso) : { day: 'A', night: 'B' };
+    const activeKip = isDay ? rot.day : rot.night;
+    const shiftStr = isDay ? `☀️ Ca Ngày (Kíp ${activeKip})` : `🌙 Ca Đêm (Kíp ${activeKip})`;
+    return { dateStr, timeStr, shiftStr, isDay, prodIso, activeKip, rot };
+  }
+
+  function getSimLatestPlanTimeInfo() {
+    // Luôn hiển thị thời gian thực tế hiện tại (Ngày / Giờ / Ca / Kíp) khi truy cập
+    return Object.assign(getSimShiftMetaFromDate(new Date()), { isLiveClock: true });
+  }
+
+  function startSimLiveClock() {
+    if (window._simPlanLiveClockTimer) return;
+    window._simPlanLiveClockTimer = setInterval(() => {
+      const badge = document.getElementById('simPlanDateTimeShiftBadge');
+      if (!badge) return;
+      const t = getSimShiftMetaFromDate(new Date());
+      const dateEl = badge.querySelector('.sim-live-date');
+      const timeEl = badge.querySelector('.sim-live-time');
+      const shiftEl = badge.querySelector('.sim-live-shift');
+      if (dateEl) dateEl.textContent = t.dateStr;
+      if (timeEl) timeEl.textContent = t.timeStr;
+      if (shiftEl) shiftEl.textContent = t.shiftStr;
+    }, 1000);
+  }
+  startSimLiveClock();
+
+  function getSimAutoScheduleForDate(dateKeyStr) {
+    const pad = n => String(n).padStart(2, '0');
+    let targetIso = '';
+    if (dateKeyStr && /^\d{4}-\d{2}-\d{2}/.test(String(dateKeyStr))) {
+      targetIso = String(dateKeyStr).slice(0, 10);
+    } else {
+      const now = new Date();
+      targetIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
+    const rot = (typeof window.getShiftRotation === 'function') ? window.getShiftRotation(targetIso) : { day: 'A', night: 'B' };
+    const dayKip = rot.day || 'A';
+    const nightKip = rot.night || 'B';
+    return {
+      targetIso,
+      dayKip,
+      nightKip,
+      dayLines: [`1${dayKip}`, `2${dayKip}`, `3${dayKip}`],
+      nightLines: [`1${nightKip}`, `2${nightKip}`, `3${nightKip}`]
+    };
+  }
+
   function getSimPlannerName() {
+    if (window.AppStore && window.AppStore._simManualPlannerOverride) {
+      return window.AppStore._simManualPlannerOverride;
+    }
+    const u = getLoggedInSimUserMeta();
+    if (u && u.fullName) return u.fullName;
     if (!window.AppStore) return 'Bùi Anh Tuấn';
     return (window.AppStore.simPlannerName !== undefined && window.AppStore.simPlannerName !== null)
       ? window.AppStore.simPlannerName
@@ -2650,11 +2729,23 @@
 
   function renderSimPlanActionButtonsHtml(plannerName, simHistoryCount) {
     const canEdit = window.UserAuth ? window.UserAuth.canEdit() : true;
+    const effectivePlanner = getSimPlannerName() || plannerName;
+    const tInfo = getSimLatestPlanTimeInfo();
+    const timePillHtml = `
+      <div id="simPlanDateTimeShiftBadge" class="sim-plan-datetime-badge" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.75); white-space: nowrap;" title="Thời gian thực tế hiện tại (Ngày / Giờ / Ca / Kíp sản xuất tự động cập nhật)">
+        <span>📅 <strong class="sim-live-date">${tInfo.dateStr}</strong></span>
+        <span style="opacity: 0.6;">•</span>
+        <span>⏰ <strong class="sim-live-time">${tInfo.timeStr}</strong></span>
+        <span style="opacity: 0.6;">•</span>
+        <span><strong class="sim-live-shift">${tInfo.shiftStr}</strong></span>
+      </div>
+    `;
     if (!canEdit) {
       return `
-        <div class="btn btn-secondary sim-btn-planner" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border-color: rgba(148, 163, 184, 0.35); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: default;" title="Người lập Kế hoạch">
-          <span>👤 Người lập Plan: <strong id="simPlannerBadgeName" style="color: #fbbf24;">${plannerName}</strong></span>
+        <div class="btn btn-secondary sim-btn-planner" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #94a3b8; border-color: rgba(148, 163, 184, 0.35); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: default;" title="Người lập Kế hoạch (Tự động theo User đăng nhập)">
+          <span>👤 Người lập Plan: <strong id="simPlannerBadgeName" style="color: #fbbf24;">${effectivePlanner}</strong></span>
         </div>
+        ${timePillHtml}
         <span class="badge" style="background: rgba(148, 163, 184, 0.15); color: #94a3b8; font-size: 0.725rem; padding: 0.25rem 0.55rem; border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 6px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.25rem;">👁️ Chế độ Viewer (Chỉ xem)</span>
         <button type="button" class="btn btn-secondary sim-btn-history" onclick="handleOpenSimPlanHistoryModal()" style="padding: 0.2rem 0.6rem; font-size: 0.725rem; font-weight: 700; color: #fbbf24; border-color: rgba(251, 191, 36, 0.45); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; background: rgba(251, 191, 36, 0.1);" title="Xem lại lịch sử các lần lập kế hoạch">
           <span>📜 Lịch Sử Plan</span>
@@ -2666,10 +2757,11 @@
       `;
     }
     return `
-      <button type="button" class="btn btn-secondary sim-btn-planner" onclick="handleEditPlannerName()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Bấm để cập nhật tên Người lập Plan">
-        <span>👤 Người lập Plan: <strong id="simPlannerBadgeName" style="color: #fbbf24;">${plannerName}</strong></span>
+      <button type="button" class="btn btn-secondary sim-btn-planner" onclick="handleEditPlannerName()" style="padding: 0.2rem 0.65rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 6px; background: rgba(15, 23, 42, 0.8); cursor: pointer;" title="Tự động lấy theo User đăng nhập — Bấm để sửa tay nếu cần">
+        <span>👤 Người lập Plan: <strong id="simPlannerBadgeName" style="color: #fbbf24;">${effectivePlanner}</strong></span>
         <span style="font-size: 0.65rem; opacity: 0.8;">✏️</span>
       </button>
+      ${timePillHtml}
       <button type="button" class="btn btn-secondary sim-btn-draft" onclick="handleSaveSimPlanDraft()" style="padding: 0.2rem 0.6rem; font-size: 0.725rem; font-weight: 700; color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 6px; background: rgba(56, 189, 248, 0.12);" title="Lưu tạm tiến độ lập kế hoạch để không bị mất dữ liệu khi refresh">
         <span>💾 Lưu Tạm</span>
       </button>
@@ -2864,10 +2956,15 @@
       });
     }
 
-    if (window.AppStore.simWorkingLinesDay === undefined || !window.AppStore._simLinesManualConfigured) {
-      window.AppStore.simWorkingLinesDay = [];
-      window.AppStore.simWorkingLinesNight = [];
+    // Tự động xác định Ca/Kíp làm việc theo lịch nhà máy cho ngày mục tiêu (hoặc hôm nay thực tế)
+    const activeAutoSchedule = getSimAutoScheduleForDate(
+      window.AppStore.simTargetDate || window.AppStore.simToDate || getSimShiftMetaFromDate(new Date()).prodIso
+    );
+    if (window.AppStore._simLinesManualDateKey !== activeAutoSchedule.targetIso) {
+      window.AppStore.simWorkingLinesDay = [...activeAutoSchedule.dayLines];
+      window.AppStore.simWorkingLinesNight = [...activeAutoSchedule.nightLines];
       window.AppStore._simLinesManualConfigured = true;
+      window.AppStore._simLinesManualDateKey = activeAutoSchedule.targetIso;
     }
 
     const workingLinesDaySet = new Set(window.AppStore.simWorkingLinesDay || []);
@@ -4562,9 +4659,9 @@
           <div style="display: flex; flex-direction: column; gap: 0.3rem; flex: 0 0 auto;">
             <!-- Ca Ngày (Day Shift) -->
             <div class="sim-shift-row" style="margin-bottom: 0; padding: 0.25rem 0.6rem; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.25); flex-wrap: nowrap;">
-              <span class="sim-shift-badge-day" style="font-weight: 800; min-width: 130px; justify-content: center; padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+              <span class="sim-shift-badge-day" style="font-weight: 800; min-width: 155px; justify-content: center; padding: 0.2rem 0.5rem; font-size: 0.75rem;" title="Tự động theo lịch Ca/Kíp ngày ${activeAutoSchedule.targetIso}: Ca Ngày là Kíp ${activeAutoSchedule.dayKip}">
                 <span>☀️</span>
-                <span>CA NGÀY (10.83h)</span>
+                <span>CA NGÀY (10.83h) • Kíp ${activeAutoSchedule.dayKip}</span>
               </span>
 
               <div class="sim-line-toggle-chips" style="display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: nowrap;">
@@ -4601,9 +4698,9 @@
 
             <!-- Ca Đêm (Night Shift) -->
             <div class="sim-shift-row" style="margin-bottom: 0; padding: 0.25rem 0.6rem; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(0, 0, 0, 0.25); flex-wrap: nowrap;">
-              <span class="sim-shift-badge-night" style="font-weight: 800; min-width: 130px; justify-content: center; padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+              <span class="sim-shift-badge-night" style="font-weight: 800; min-width: 155px; justify-content: center; padding: 0.2rem 0.5rem; font-size: 0.75rem;" title="Tự động theo lịch Ca/Kíp ngày ${activeAutoSchedule.targetIso}: Ca Đêm là Kíp ${activeAutoSchedule.nightKip}">
                 <span>🌙</span>
-                <span>CA ĐÊM (10.58h)</span>
+                <span>CA ĐÊM (10.58h) • Kíp ${activeAutoSchedule.nightKip}</span>
               </span>
 
               <div class="sim-line-toggle-chips" style="display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: nowrap;">
@@ -7052,15 +7149,14 @@
       if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền đổi tên người lập Plan!');
       return;
     }
-    const currentName = (window.AppStore.simPlannerName !== undefined && window.AppStore.simPlannerName !== null)
-      ? window.AppStore.simPlannerName
-      : (localStorage.getItem('AJAX_SIM_PLANNER_NAME') || 'Bùi Anh Tuấn');
+    const currentName = getSimPlannerName();
 
     const newName = window.prompt('Nhập họ tên Người lập Plan:', currentName);
     if (newName !== null) {
       const trimmed = newName.trim();
-      const finalName = trimmed || 'Bùi Anh Tuấn';
+      const finalName = trimmed || getLoggedInSimUserMeta().fullName || 'Bùi Anh Tuấn';
       window.AppStore.simPlannerName = finalName;
+      window.AppStore._simManualPlannerOverride = finalName;
       try {
         localStorage.setItem('AJAX_SIM_PLANNER_NAME', finalName);
       } catch (e) {
@@ -10249,16 +10345,31 @@
       }
     }
 
+    const remoteShiftTxt = remotePlan.shiftStr || (remotePlan.timeStr ? ((parseInt(String(remotePlan.timeStr).split(':')[0], 10) >= 8 && parseInt(String(remotePlan.timeStr).split(':')[0], 10) < 20) ? '☀️ Ca Ngày' : '🌙 Ca Đêm') : '');
     window.AppStore._pendingRemotePlan = remotePlan;
     window.AppStore._hasPendingRemotePlan = true;
-    window.AppStore._pendingRemotePlanDesc = `Người lập: <strong>${remotePlan.planner || 'Thành viên'}</strong> • Hoàn thành lúc: <strong>${remotePlan.dateStr || ''} ${remotePlan.timeStr || ''}</strong> • ${remotePlan.modelsCount || 0} Model (${(remotePlan.grandPlan || 0).toLocaleString('vi-VN')} pcs)`;
+    window.AppStore._pendingRemotePlanDesc = `Người lập: <strong>${remotePlan.planner || 'Thành viên'}</strong> • Hoàn thành lúc: <strong>${remotePlan.dateStr || ''} • ${remotePlan.timeStr || ''}${remoteShiftTxt ? ` • ${remoteShiftTxt}` : ''}</strong> • ${remotePlan.modelsCount || 0} Model (${(remotePlan.grandPlan || 0).toLocaleString('vi-VN')} pcs)`;
 
-    // Tự động cập nhật ngay lập tức cho Admin và các User (trừ khi cố ý tắt _autoSyncRemotePlan)
+    // Tự động lưu bản ghi vào Lịch Sử Plan của user đang mở web nếu chưa có
+    try {
+      let localHist = JSON.parse(localStorage.getItem('AJAX_SIM_PLAN_HISTORY') || '[]');
+      if (!Array.isArray(localHist)) localHist = [];
+      if (remotePlan.id && !localHist.some(h => h && h.id === remotePlan.id)) {
+        localHist.unshift(remotePlan);
+        if (localHist.length > 30) localHist = localHist.slice(0, 30);
+        localStorage.setItem('AJAX_SIM_PLAN_HISTORY', JSON.stringify(localHist));
+      }
+    } catch (e) {}
+
+    // Tự động cập nhật ngay lập tức cho TẤT CẢ các User đang hoạt động (trừ khi cố ý tắt _autoSyncRemotePlan)
     const currentRole = window.UserAuth && typeof window.UserAuth.getCurrentRole === 'function' ? window.UserAuth.getCurrentRole() : 'admin';
     const isAdmin = currentRole === 'admin';
     if (isAdmin || window.AppStore._autoSyncRemotePlan !== false) {
       console.log('⚡ [Auto Sync] Tự động cập nhật kế hoạch mới từ:', remotePlan.planner);
       window.handleApplyLatestCompletedPlan(true, true);
+      if (window.showToast) {
+        window.showToast('info', `🔔 Đã tự động đồng bộ Kế Hoạch SX mới nhất từ [${remotePlan.planner || 'Thành viên'}] (${remotePlan.dateStr || ''} • ${remotePlan.timeStr || ''}${remoteShiftTxt ? ` • ${remoteShiftTxt}` : ''})!`);
+      }
     } else {
       const banner = document.getElementById('simNewPlanBanner');
       const desc = document.getElementById('simBannerDesc');
@@ -10563,18 +10674,22 @@
     }
 
     const now = new Date();
-    const dateStr = now.toLocaleDateString('vi-VN');
-    const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const shiftMeta = getSimShiftMetaFromDate(now);
+    const dateStr = shiftMeta.dateStr;
+    const timeStr = shiftMeta.timeStr;
+    const shiftStr = shiftMeta.shiftStr;
+    const loggedUser = getLoggedInSimUserMeta();
+    const finalPlannerName = getSimPlannerName() || plannerName;
     const stageDisplay = isHardtestStage ? 'TOTAL HARDTEST' : (window.AppStore.simStageFilter || 'ASSEMBLY');
 
     const confirmMsg = `XÁC NHẬN HOÀN THÀNH KẾ HOẠCH SẢN XUẤT:\n\n` +
-      `• Người lập Plan: ${plannerName}\n` +
-      `• Ngày / Giờ lập: ${dateStr} ${timeStr}\n` +
+      `• Người lập Plan: ${finalPlannerName}${loggedUser.username ? ` (@${loggedUser.username})` : ''}\n` +
+      `• Ngày / Giờ / Ca lập: ${dateStr} • ${timeStr} • ${shiftStr}\n` +
       `• Công đoạn: ${stageDisplay}\n` +
       `• Tổng số Model: ${modelsCount} ${isHardtestStage ? 'Mã' : 'Model'}\n` +
       `• Tổng sản lượng Kế hoạch: ${grandPlan.toLocaleString('vi-VN')} pcs\n` +
       `• Đã xếp Ca Ngày: ${grandPlanDay.toLocaleString('vi-VN')} pcs | Ca Đêm: ${grandPlanNight.toLocaleString('vi-VN')} pcs\n\n` +
-      `Kế hoạch sẽ được lưu vào mục LỊCH SỬ và đồng bộ ngay cho TẤT CẢ các User khác trên hệ thống!`;
+      `Kế hoạch sẽ được lưu đầy đủ vào mục LỊCH SỬ và tự động đồng bộ ngay cho TẤT CẢ các User đang hoạt động!`;
 
     if (!window.confirm(confirmMsg)) return;
 
@@ -10584,7 +10699,10 @@
       createdAt: now.toISOString(),
       dateStr: dateStr,
       timeStr: timeStr,
-      planner: plannerName,
+      shiftStr: shiftStr,
+      planner: finalPlannerName,
+      plannerUsername: loggedUser.username || '',
+      plannerRole: loggedUser.role || '',
       stage: isHardtestStage ? 'TOTAL_HARDTEST' : (window.AppStore.simStageFilter || 'ASSEMBLY'),
       modelsCount,
       grandPlan,
@@ -10594,7 +10712,7 @@
       workingLinesDay: [...(window.AppStore.simWorkingLinesDay || [])],
       workingLinesNight: [...(window.AppStore.simWorkingLinesNight || [])],
       snapshot: {
-        plannerName,
+        plannerName: finalPlannerName,
         selectedCapacityStage: isHardtestStage ? 'TOTAL_HARDTEST' : 'ASSEMBLY',
         stageFilter: window.AppStore.simStageFilter || 'ASSEMBLY',
         simFromDate: window.AppStore.simFromDate || window.AppStore.fromDate,
@@ -10634,8 +10752,11 @@
     window.AppStore._lastSyncedPlanMeta = {
       id: historyItem.id,
       planner: historyItem.planner,
+      plannerUsername: historyItem.plannerUsername,
+      plannerRole: historyItem.plannerRole,
       dateStr: historyItem.dateStr,
       timeStr: historyItem.timeStr,
+      shiftStr: historyItem.shiftStr,
       modelsCount: historyItem.modelsCount,
       grandPlan: historyItem.grandPlan,
       grandPlanDay: historyItem.grandPlanDay,
@@ -11142,18 +11263,25 @@
     const rowsHtml = filtered.map((h, idx) => {
       const dayLinesStr = (h.workingLinesDay && h.workingLinesDay.length > 0) ? h.workingLinesDay.join(', ') : 'Chưa chọn';
       const nightLinesStr = (h.workingLinesNight && h.workingLinesNight.length > 0) ? h.workingLinesNight.join(', ') : 'Chưa chọn';
+      let shiftBadge = h.shiftStr || '';
+      if (!shiftBadge && h.timeStr) {
+        const hh = parseInt(String(h.timeStr).split(':')[0], 10);
+        if (!isNaN(hh)) shiftBadge = (hh >= 8 && hh < 20) ? '☀️ Ca Ngày' : '🌙 Ca Đêm';
+      }
 
       return `
         <tr>
           <td style="text-align: center; font-weight: 800; color: #94a3b8; font-family: monospace;">${idx + 1}</td>
           <td>
             <div style="font-weight: 700; color: #f8fafc; font-size: 0.825rem;">📅 ${h.dateStr}</div>
-            <div style="font-size: 0.725rem; color: #94a3b8; font-family: monospace;">🕒 ${h.timeStr}</div>
+            <div style="font-size: 0.725rem; color: #94a3b8; font-family: monospace;">⏰ ${h.timeStr || ''}</div>
+            ${shiftBadge ? `<div style="font-size: 0.7rem; font-weight: 800; color: #38bdf8; margin-top: 2px;">${shiftBadge}</div>` : ''}
           </td>
           <td>
             <div style="font-weight: 800; color: #38bdf8; display: inline-flex; align-items: center; gap: 0.25rem;">
               <span>👤</span> <span>${h.planner || 'Chưa đặt tên'}</span>
             </div>
+            ${(h.plannerUsername || h.plannerRole) ? `<div style="font-size: 0.7rem; color: #94a3b8; margin-top: 2px;">${h.plannerUsername ? `@${h.plannerUsername}` : ''}${h.plannerUsername && h.plannerRole ? ' • ' : ''}${h.plannerRole || ''}</div>` : ''}
           </td>
           <td style="text-align: center;">
             <span class="badge" style="background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); font-size: 0.725rem; font-weight: 700;">

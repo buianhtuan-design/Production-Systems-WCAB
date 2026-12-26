@@ -3565,7 +3565,7 @@ function applyThemeMode(theme) {
       lightLink = document.createElement('link');
       lightLink.id = 'app-light-stylesheet';
       lightLink.rel = 'stylesheet';
-      lightLink.href = 'css/app-light-theme.css?v=20261226_mobile_light_v22';
+      lightLink.href = 'css/app-light-theme.css?v=20261226_planner_shift_v24';
       document.head.appendChild(lightLink);
     }
   } else {

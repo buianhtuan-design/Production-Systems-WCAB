@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.26.0846",
-  "updatedAt": "2026-12-26 08:46:00",
-  "note": "Hoàn thiện toàn diện giao diện Nền Sáng (Light Mode) chuẩn 3 màu Đen/Xanh/Đỏ từ Tab 1 đến Tab 8 trên cả Desktop & Smartphone (khắc phục lớp mờ #mobileSidebarBackdrop trên điện thoại nền sáng và tiêu đề nhóm SFG trong WIP Control)."
+  "version": "2026.12.26.0950",
+  "updatedAt": "2026-12-26 09:50:00",
+  "note": "Cập nhật tự động Người lập Plan theo User đang đăng nhập, đồng hồ thời gian thực Ngày / Giờ / Ca / Kíp sản xuất, tự động bật Line Ca Ngày & Ca Đêm theo lịch Ca/Kíp nhà máy, tự động đồng bộ đa người dùng & ghi đầy đủ vào Lịch Sử Plan cho cả Lập Kế Hoạch Sản Xuất và Kế Hoạch Điều Chỉnh Overtime."
 }

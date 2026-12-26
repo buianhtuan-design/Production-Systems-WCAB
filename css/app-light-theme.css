@@ -4538,6 +4538,59 @@ html[data-theme="light"] body #tab-material-mgmt button[style*="linear-gradient(
   background: transparent !important;
   color: #ffffff !important;
 }
+
+/* 15H. NÚT HOÀN THÀNH PLAN (ẢNH 1 & ẢNH 2) & PILL NGÀY-GIỜ-CA NỀN SÁNG RÕ NÉT */
+html[data-theme="light"] body #tab-capacity button.sim-btn-complete,
+html[data-theme="light"] body #tab-datamass button[onclick*="handleCompleteAssemblyAdjPlan"] {
+  background: #0055cc !important;
+  background-color: #0055cc !important;
+  background-image: none !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] body #tab-capacity button.sim-btn-complete *,
+html[data-theme="light"] body #tab-datamass button[onclick*="handleCompleteAssemblyAdjPlan"] * {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] body #simPlanDateTimeShiftBadge,
+html[data-theme="light"] body .adj-plan-datetime-badge {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+html[data-theme="light"] body #simPlanDateTimeShiftBadge strong,
+html[data-theme="light"] body .adj-plan-datetime-badge strong {
+  color: #0055cc !important;
+  font-weight: 800 !important;
+}
+/* Làm sạch nền sáng cho 2 Modal Lịch Sử Lập Kế Hoạch (#simPlanHistoryModal & #assemblyAdjHistoryModal) */
+html[data-theme="light"] body #assemblyAdjHistoryModal [style*="15, 23, 42"],
+html[data-theme="light"] body #simPlanHistoryModal [style*="15, 23, 42"],
+html[data-theme="light"] body #simPlanHistoryModal [style*="30, 41, 59"] {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+}
+html[data-theme="light"] body #simPlanHistoryModal table thead th {
+  background: #f1f5f9 !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+html[data-theme="light"] body #assemblyAdjHistoryModal button.btn-primary,
+html[data-theme="light"] body #simPlanHistoryModal button.btn-primary {
+  background: #0055cc !important;
+  border-color: #0055cc !important;
+  color: #ffffff !important;
+}
+html[data-theme="light"] body #assemblyAdjHistoryModal button.btn-primary *,
+html[data-theme="light"] body #simPlanHistoryModal button.btn-primary * {
+  background: transparent !important;
+  color: #ffffff !important;
+}
 html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#60a5fa"],
 html[data-theme="light"] body #tab-material-mgmt .wip-table thead tr.wip-grand-total-row th[style*="#34d399"] {
   color: #0055cc !important;
