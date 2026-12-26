@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-26 16:47:34",
-  "version": 20261226164734,
+  "timestamp": "2026-12-26 16:50:22",
+  "version": 20261226165022,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -2749,7 +2749,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.78",
+        "fact": "98.79",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
@@ -3550,8 +3550,8 @@
         "b5": ">= 99,89",
         "fact": "99.93",
         "bonusLevel": "level 5",
-        "adjustedPremium": "74",
-        "personAdjustedPremium": "74"
+        "adjustedPremium": "54",
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -3568,7 +3568,7 @@
         "fact": "103.53",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -3582,10 +3582,10 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.44",
-        "bonusLevel": "level 5",
+        "fact": "78.72",
+        "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -3602,7 +3602,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -3619,7 +3619,7 @@
         "fact": "91",
         "bonusLevel": "level 2",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -3636,7 +3636,7 @@
         "fact": "0.0287",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -22216,8 +22216,8 @@
         "b5": ">= 99,89",
         "fact": "99.93",
         "bonusLevel": "level 5",
-        "adjustedPremium": "74",
-        "personAdjustedPremium": "74"
+        "adjustedPremium": "54",
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -22234,7 +22234,7 @@
         "fact": "103.53",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -22248,10 +22248,10 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "97.44",
-        "bonusLevel": "level 5",
+        "fact": "78.72",
+        "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -22268,7 +22268,7 @@
         "fact": "0",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -22285,7 +22285,7 @@
         "fact": "91",
         "bonusLevel": "level 2",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell B",
@@ -22302,7 +22302,7 @@
         "fact": "0.0287",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "74"
+        "personAdjustedPremium": "54"
       },
       {
         "department": "Workcell UEA",
@@ -23387,7 +23387,7 @@
         "b3": ">= 91,32",
         "b4": ">= 93,66",
         "b5": ">= 96",
-        "fact": "98.78",
+        "fact": "98.79",
         "bonusLevel": "level 5",
         "adjustedPremium": "",
         "personAdjustedPremium": "70"
