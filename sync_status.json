@@ -1,9 +1,9 @@
 {
   "success": true,
-  "timestamp": "2026-12-27 10:55:39",
-  "version": 202612271055,
-  "download_seconds": 30.36,
-  "total_seconds": 31.9,
+  "timestamp": "2026-12-27 10:59:29",
+  "version": 202612271059,
+  "download_seconds": 182.25,
+  "total_seconds": 183.82,
   "items_count": 1640,
   "dates_count": 135,
   "weeks_count": 20,
