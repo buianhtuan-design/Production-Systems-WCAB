@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1798487739371",
+    "fullName": "Lê Văn Khánh",
+    "employeeId": "000014972",
+    "position": "Feeder",
+    "team": "Assembly",
+    "username": "Lê Khánh",
+    "password": "12345678",
+    "requestedRole": "📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer",
+    "note": "",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-28 19:55:39"
+  },
+  {
     "id": "REQ_1798439216196",
     "fullName": "VU THANH DAT",
     "employeeId": "15741",
