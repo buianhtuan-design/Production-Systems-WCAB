@@ -771,5 +771,21 @@
     "updatedAt": "2026-12-25T04:02:47.540Z",
     "profileUpdatedV2": true,
     "profileUpdatedAt": "2026-12-25T09:01:21.586Z"
+  },
+  {
+    "username": "VU THANH DAT",
+    "fullName": "VU THANH DAT",
+    "employeeId": "15741",
+    "position": "Feeder",
+    "team": "ASSEMBLY LINE 2D",
+    "role": "feeder",
+    "roles": [
+      "feeder",
+      "viewer"
+    ],
+    "password": "123456789",
+    "status": "active",
+    "description": "Feeder - ASSEMBLY LINE 2D",
+    "createdAt": "2026-12-28T08:52:40.278Z"
   }
 ]
