@@ -787,5 +787,21 @@
     "status": "active",
     "description": "Feeder - ASSEMBLY LINE 2D",
     "createdAt": "2026-12-28T08:52:40.278Z"
+  },
+  {
+    "username": "VU DINH XUYEN",
+    "fullName": "VU DINH XUYEN",
+    "employeeId": "14307",
+    "position": "Feeder",
+    "team": "LINE 1D",
+    "role": "feeder",
+    "roles": [
+      "feeder",
+      "viewer"
+    ],
+    "password": "123456789",
+    "status": "active",
+    "description": "Feeder - LINE 1D",
+    "createdAt": "2026-12-28T08:52:46.798Z"
   }
 ]
