@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-29 09:01:49",
-  "version": 20261229090149,
+  "timestamp": "2026-12-29 10:06:00",
+  "version": 20261229100600,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -31579,7 +31579,7 @@
       "area": "FNI",
       "cl": "",
       "generator": "DIP",
-      "responsible": "[VTP] Workcell UEA-DIP-Team 1 B",
+      "responsible": "",
       "nonConformance": "Wrong Lens: Correct is lens 8Mp/2.8 mm\n-> wrong: 8Mp/4mm",
       "qty": "3933",
       "detectedQty": "1",
