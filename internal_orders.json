@@ -1,1 +1,79 @@
-[]
+[
+  {
+    "id": "io_1798518593021_hbz0",
+    "name": "VTN00009556",
+    "workcell": "WCA",
+    "stage": "HARD TEST",
+    "line": "HT 1A",
+    "kip": "A",
+    "assignedGldName": "Lê Ngọc Duy",
+    "receiver": "Nguyễn Thành Long",
+    "receiverUsername": "long2703",
+    "receivedAt": "2026-12-29 11:29:53",
+    "workDate": "2026-12-29",
+    "shift": "DAY",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-29 13:51:29",
+    "status": "WAIT_CONFIRM",
+    "confirmedBy": "",
+    "confirmedAt": "",
+    "approvedBy": "",
+    "approvedAt": "",
+    "note": "cấp liệu đầu ca",
+    "items": [
+      {
+        "id": "ioi_1798519322688_6bm8",
+        "artCode": "000131114",
+        "normCode": "131114",
+        "nomenclature": "[Sticker][4b]_SSJ_CE_QR_EU_black_v5",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 2400,
+        "recid": "4000000255915",
+        "receivedAt": "2026-12-29 11:42:02",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      },
+      {
+        "id": "ioi_1798519106121_t1dk",
+        "artCode": "000012935",
+        "normCode": "12935",
+        "nomenclature": "Signal loop for MPO",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 1500,
+        "recid": "4000000277843",
+        "receivedAt": "2026-12-29 11:38:26",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      },
+      {
+        "id": "ioi_1798519006062_v3rb",
+        "artCode": "000106400",
+        "normCode": "106400",
+        "nomenclature": "[Sticker]_MTRJ_NF2P_Incert_CE_QR_EU_white_v1",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 309,
+        "recid": "4004000549031",
+        "receivedAt": "2026-12-29 11:36:46",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      },
+      {
+        "id": "ioi_1798518646205_n6zo",
+        "artCode": "000057069",
+        "normCode": "57069",
+        "nomenclature": "[Sticker][4b]_SSJ_CE_QR_IN_white_v1",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 145,
+        "recid": "4004000524631",
+        "receivedAt": "2026-12-29 11:30:46",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      }
+    ],
+    "submittedForConfirmAt": "2026-12-29 13:51:29"
+  }
+]
