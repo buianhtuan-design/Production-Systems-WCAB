@@ -40,21 +40,14 @@ DATA_FILE_PATHS = [
     'bom_data.json',
     'kpi_data.json',
     'issue_record_data.json',
-    'sync_status.json',
-    'assembly_completed_plan_latest.json',
-    'assembly_plan_history.json',
-    'overtime_adjustment_latest.json',
-    'overtime_adjustment_history.json',
-    'cloud_sync_config.json',
-    'partial_materials.json',
-    'internal_orders.json',
-    'internal_order_roles.json',
-    'material_photo_catalog.json',
-    'material_photo_requests.json',
-    'product_repair_history.json',
-    'product_repair_history_archive.json',
-    'visual_styles_config.json'
+    'sync_status.json'
 ]
+# LƯU Ý BẢO VỆ DỮ LIỆU NGƯỜI DÙNG (CLOUD-AUTHORITATIVE):
+# Tuyệt đối KHÔNG đưa các file dữ liệu do User/KTV/Feeder/GLD nhập trực tiếp
+# (product_repair_history.json, internal_orders.json, partial_materials.json,
+#  assembly_completed_plan_latest.json, overtime_adjustment_latest.json, ...)
+# vào DATA_FILE_PATHS của auto_push_data_to_github() để tránh Auto-sync Google Sheets
+# ghi đè ngược làm mất dữ liệu mới nhất từ các user trên GitHub Pages / Smartphone!
 
 def load_credentials():
     if not os.path.exists(CREDENTIALS_FILE):
