@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-29 08:49:46",
-  "version": 20261229084946,
+  "timestamp": "2026-12-29 08:52:10",
+  "version": 20261229085210,
   "totalItems": 571,
   "items": [
     {
@@ -15882,11 +15882,11 @@
       "impact": "Dừng line chờ FNI xác nhận",
       "impactDate": "12/13/2026",
       "reporter": "chu.thi.thanh.thanh@ajax.systems",
-      "department": "QD - Chất lượng",
+      "department": "Production",
       "corrective": "",
       "status": "Hoàn thành",
-      "correctiveOwner": "chu.thi.thanh.thanh@ajax.systems",
-      "correctiveDate": "12/23/2026",
+      "correctiveOwner": "do.t@ajax.systems",
+      "correctiveDate": "12/29/2026",
       "preventive": "",
       "preventiveStatus": "",
       "agingTime": "",
