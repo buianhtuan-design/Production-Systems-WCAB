@@ -576,7 +576,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 18221.0,
-      "sheetFact": 16686.0,
+      "sheetFact": 16796.0,
       "done": 1,
       "isDone": true
     },
@@ -616,7 +616,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 14087.0,
-      "sheetFact": 8307.0,
+      "sheetFact": 8514.0,
       "done": 0,
       "isDone": false
     },
@@ -906,7 +906,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
       "plan": 7628.0,
-      "sheetFact": 5188.0,
+      "sheetFact": 5574.0,
       "done": 0,
       "isDone": false
     },
@@ -1376,7 +1376,7 @@
       "agg": "",
       "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
       "plan": 1964.0,
-      "sheetFact": 261.0,
+      "sheetFact": 552.0,
       "done": 0,
       "isDone": false
     },
@@ -1636,9 +1636,9 @@
       "agg": "",
       "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
       "plan": 8825.0,
-      "sheetFact": 7850.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 8105.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "",
@@ -2356,7 +2356,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (9AU) white вулична сирена",
       "plan": 949.0,
-      "sheetFact": 29.0,
+      "sheetFact": 338.0,
       "done": 0,
       "isDone": false
     },
@@ -2366,7 +2366,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (9NA) black вулична сирена",
       "plan": 190.0,
-      "sheetFact": 0.0,
+      "sheetFact": 115.0,
       "done": 0,
       "isDone": false
     },
@@ -3278,7 +3278,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
       "plan": 18221.0,
-      "sheetFact": 16686.0,
+      "sheetFact": 16796.0,
       "done": 1,
       "isDone": true
     },
@@ -3318,7 +3318,7 @@
       "agg": "",
       "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
       "plan": 14087.0,
-      "sheetFact": 8307.0,
+      "sheetFact": 8514.0,
       "done": 0,
       "isDone": false
     },
@@ -3608,7 +3608,7 @@
       "agg": "",
       "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
       "plan": 7628.0,
-      "sheetFact": 5188.0,
+      "sheetFact": 5574.0,
       "done": 0,
       "isDone": false
     },
@@ -4078,7 +4078,7 @@
       "agg": "",
       "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
       "plan": 1964.0,
-      "sheetFact": 261.0,
+      "sheetFact": 552.0,
       "done": 0,
       "isDone": false
     },
@@ -4338,9 +4338,9 @@
       "agg": "",
       "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
       "plan": 8825.0,
-      "sheetFact": 7850.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 8105.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою": {
       "category": "",
@@ -5058,7 +5058,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (9AU) white вулична сирена",
       "plan": 949.0,
-      "sheetFact": 29.0,
+      "sheetFact": 338.0,
       "done": 0,
       "isDone": false
     },
@@ -5068,7 +5068,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (9NA) black вулична сирена",
       "plan": 190.0,
-      "sheetFact": 0.0,
+      "sheetFact": 115.0,
       "done": 0,
       "isDone": false
     },
@@ -5405,15 +5405,15 @@
   },
   "totalItems": 270,
   "qtyAllDevice": 270,
-  "qtyDoneDevice": 186,
-  "qtyNotDoneDevice": 84,
-  "clipAllPlant": "68.9%",
-  "clipAllPlantPct": 68.9,
+  "qtyDoneDevice": 187,
+  "qtyNotDoneDevice": 83,
+  "clipAllPlant": "69.3%",
+  "clipAllPlantPct": 69.3,
   "totalPlan": 404667.0,
-  "totalSheetFact": 333001.0,
+  "totalSheetFact": 334674.0,
   "hasPlanCount": 225,
-  "gt90Count": 186,
-  "lt90Count": 84,
+  "gt90Count": 187,
+  "lt90Count": 83,
   "history": {
     "months": [
       "2026-10",
@@ -11080,14 +11080,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-29 15:45:40",
+        "archivedAt": "2026-12-29 15:47:12",
         "totalItems": 270,
         "totalPlan": 404667.0,
-        "totalSheetFact": 333001.0,
+        "totalSheetFact": 334674.0,
         "qtyAllDevice": 270,
-        "qtyDoneDevice": 186,
-        "qtyNotDoneDevice": 84,
-        "clipAllPlant": "68.9%",
+        "qtyDoneDevice": 187,
+        "qtyNotDoneDevice": 83,
+        "clipAllPlant": "69.3%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -11665,7 +11665,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 18221.0,
-            "sheetFact": 16686.0,
+            "sheetFact": 16796.0,
             "done": 1,
             "isDone": true
           },
@@ -11705,7 +11705,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 14087.0,
-            "sheetFact": 8307.0,
+            "sheetFact": 8514.0,
             "done": 0,
             "isDone": false
           },
@@ -11995,7 +11995,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
             "plan": 7628.0,
-            "sheetFact": 5188.0,
+            "sheetFact": 5574.0,
             "done": 0,
             "isDone": false
           },
@@ -12465,7 +12465,7 @@
             "agg": "",
             "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
             "plan": 1964.0,
-            "sheetFact": 261.0,
+            "sheetFact": 552.0,
             "done": 0,
             "isDone": false
           },
@@ -12725,9 +12725,9 @@
             "agg": "",
             "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
             "plan": 8825.0,
-            "sheetFact": 7850.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 8105.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "",
@@ -13445,7 +13445,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (9AU) white вулична сирена",
             "plan": 949.0,
-            "sheetFact": 29.0,
+            "sheetFact": 338.0,
             "done": 0,
             "isDone": false
           },
@@ -13455,7 +13455,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (9NA) black вулична сирена",
             "plan": 190.0,
-            "sheetFact": 0.0,
+            "sheetFact": 115.0,
             "done": 0,
             "isDone": false
           },
@@ -14367,7 +14367,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
             "plan": 18221.0,
-            "sheetFact": 16686.0,
+            "sheetFact": 16796.0,
             "done": 1,
             "isDone": true
           },
@@ -14407,7 +14407,7 @@
             "agg": "",
             "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
             "plan": 14087.0,
-            "sheetFact": 8307.0,
+            "sheetFact": 8514.0,
             "done": 0,
             "isDone": false
           },
@@ -14697,7 +14697,7 @@
             "agg": "",
             "device": "Ajax Hub 2 4G (8EU/ECG) ASP white охоронна централь",
             "plan": 7628.0,
-            "sheetFact": 5188.0,
+            "sheetFact": 5574.0,
             "done": 0,
             "isDone": false
           },
@@ -15167,7 +15167,7 @@
             "agg": "",
             "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
             "plan": 1964.0,
-            "sheetFact": 261.0,
+            "sheetFact": 552.0,
             "done": 0,
             "isDone": false
           },
@@ -15427,9 +15427,9 @@
             "agg": "",
             "device": "Ajax MotionCam HDR (PhOD) Jeweller (8EU) ASP white датчик руху з камерою",
             "plan": 8825.0,
-            "sheetFact": 7850.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 8105.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax MotionCam Outdoor (8EU) ASP white датчик руху з камерою": {
             "category": "",
@@ -16147,7 +16147,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (9AU) white вулична сирена",
             "plan": 949.0,
-            "sheetFact": 29.0,
+            "sheetFact": 338.0,
             "done": 0,
             "isDone": false
           },
@@ -16157,7 +16157,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (9NA) black вулична сирена",
             "plan": 190.0,
-            "sheetFact": 0.0,
+            "sheetFact": 115.0,
             "done": 0,
             "isDone": false
           },
