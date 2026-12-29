@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1798582567226",
+    "fullName": "NGUYỄN ĐÌNH ĐƯỢC",
+    "employeeId": "000015015",
+    "position": "Feeder",
+    "team": "WC B",
+    "username": "NGUYEN DINH DUOC",
+    "password": "123456",
+    "requestedRole": "📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer",
+    "note": "FEEDER LINE 1B A PHÂN QUYỀN GIÚP",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-29 22:16:07"
+  },
+  {
     "id": "REQ_1798582482466",
     "fullName": "đỗ thị mai",
     "employeeId": "000014723",
