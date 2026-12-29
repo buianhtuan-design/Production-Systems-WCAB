@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.2055",
-  "updatedAt": "2026-12-29 20:55:00",
-  "note": "Đồng bộ liên tục 2 chiều Kế Hoạch Sản Xuất mới nhất (Local <-> GitHub Cloud <-> Smartphone) trong Tab Năng Lực & Định Mức Sản Xuất, và sửa link nút Check WIP mở trực tiếp Mục 8 Kiểm Soát Tồn Kho 1C (WIP) đúng Model & Công đoạn."
+  "version": "2026.12.29.2110",
+  "updatedAt": "2026-12-29 21:10:00",
+  "note": "Khắc phục triệt để lỗi ghi đè Kíp/Line làm việc (Kíp D/C ghi đè Kíp A/B của Plan mới nhất) và lỗi cột Fact Ca Ngày / Fact Ca Đêm lấy nhầm ngày cũ thay vì ngày kế hoạch mới nhất (simToDate)."
 }

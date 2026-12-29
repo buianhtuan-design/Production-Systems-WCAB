@@ -2974,14 +2974,20 @@
       });
     }
 
-    // Tự động xác định Ca/Kíp làm việc theo lịch nhà máy cho ngày mục tiêu (hoặc hôm nay thực tế)
-    const activeAutoSchedule = getSimAutoScheduleForDate(
-      window.AppStore.simTargetDate || window.AppStore.simToDate || getSimShiftMetaFromDate(new Date()).prodIso
-    );
-    if (window.AppStore._simLinesManualDateKey !== activeAutoSchedule.targetIso) {
+    // Tự động xác định Ca/Kíp làm việc theo lịch nhà máy cho ngày kế hoạch hiện tại:
+    // Khi xem Lũy kế (CUMULATIVE), ngày chạy hiện tại là simToDate (VD: 29/12 -> Kíp A / Kíp B), không lấy nhầm simTargetDate cũ!
+    const effectiveScheduleDateIso = (simScope === 'SINGLE')
+      ? (window.AppStore.simTargetDate || window.AppStore.simToDate || getSimShiftMetaFromDate(new Date()).prodIso)
+      : (window.AppStore.simToDate || window.AppStore.simTargetDate || getSimShiftMetaFromDate(new Date()).prodIso);
+    const activeAutoSchedule = getSimAutoScheduleForDate(effectiveScheduleDateIso);
+    const hasConfiguredLines = (Array.isArray(window.AppStore.simWorkingLinesDay) && window.AppStore.simWorkingLinesDay.length > 0)
+      || (Array.isArray(window.AppStore.simWorkingLinesNight) && window.AppStore.simWorkingLinesNight.length > 0);
+    if (!hasConfiguredLines || (window.AppStore._simLinesManualDateKey && window.AppStore._simLinesManualDateKey !== activeAutoSchedule.targetIso && !window.AppStore._simLinesFromSyncedPlan)) {
       window.AppStore.simWorkingLinesDay = [...activeAutoSchedule.dayLines];
       window.AppStore.simWorkingLinesNight = [...activeAutoSchedule.nightLines];
       window.AppStore._simLinesManualConfigured = true;
+      window.AppStore._simLinesManualDateKey = activeAutoSchedule.targetIso;
+    } else if (!window.AppStore._simLinesManualDateKey) {
       window.AppStore._simLinesManualDateKey = activeAutoSchedule.targetIso;
     }
 
@@ -3272,17 +3278,23 @@
 
       const manualPlanNight = window.AppStore.simManualPlanNight && window.AppStore.simManualPlanNight[rowKey];
 
-      // Fact Ca Ngày & Ca Đêm (Cố định lấy từ Sheet Data Mass)
+      // Fact Ca Ngày & Ca Đêm (Cố định lấy từ Sheet Data Mass theo ĐÚNG ngày kế hoạch hiện tại: simToDate cho Lũy kế, simTargetDate cho 1 ngày)
       let factDayFromData = null;
       let factNightFromData = null;
-      const targetDateIso = (window.AppStore && window.AppStore.toISODate) ? window.AppStore.toISODate(simTargetDate) : simTargetDate;
-      const todayIso = (todayPlanRef && todayPlanRef.todayIso) || targetDateIso;
+      const toIsoFn = (d) => (window.AppStore && window.AppStore.toISODate) ? window.AppStore.toISODate(d) : d;
+      const targetDateIso = toIsoFn(simTargetDate);
+      const toDateIso = toIsoFn(simToDate);
+      const todayIso = (todayPlanRef && todayPlanRef.todayIso) || toDateIso || targetDateIso;
+      const primaryFactDateIso = (simScope === 'SINGLE')
+        ? (targetDateIso || toDateIso || todayIso)
+        : (toDateIso || todayIso || targetDateIso);
 
       if (Array.isArray(it.daily) && it.daily.length > 0) {
-        const matchEntry = it.daily.find(d => {
-          const dIso = (window.AppStore && window.AppStore.toISODate) ? window.AppStore.toISODate(d.date) : d.date;
-          return dIso === targetDateIso || dIso === todayIso;
-        }) || (simScope === 'SINGLE' ? it.daily[0] : null);
+        const findDailyByIso = (iso) => iso ? it.daily.find(d => toIsoFn(d.date) === iso) : null;
+        const matchEntry = findDailyByIso(primaryFactDateIso)
+          || findDailyByIso(todayIso)
+          || findDailyByIso(targetDateIso)
+          || (simScope === 'SINGLE' ? it.daily[0] : it.daily[it.daily.length - 1]);
 
         if (matchEntry) {
           if (matchEntry.factDay !== undefined && matchEntry.factDay !== null) factDayFromData = Number(matchEntry.factDay);
@@ -3291,17 +3303,17 @@
       }
 
       if (factDayFromData === null && it.factDay && typeof it.factDay === 'object') {
-        const dKey = Object.keys(it.factDay).find(k => {
-          const kIso = (window.AppStore && window.AppStore.toISODate) ? window.AppStore.toISODate(k) : k;
-          return kIso === targetDateIso || kIso === todayIso;
-        });
+        const keys = Object.keys(it.factDay);
+        const dKey = keys.find(k => toIsoFn(k) === primaryFactDateIso)
+          || keys.find(k => toIsoFn(k) === todayIso)
+          || keys.find(k => toIsoFn(k) === targetDateIso);
         if (dKey && it.factDay[dKey] !== undefined) factDayFromData = Number(it.factDay[dKey]);
       }
       if (factNightFromData === null && it.factNight && typeof it.factNight === 'object') {
-        const dKey = Object.keys(it.factNight).find(k => {
-          const kIso = (window.AppStore && window.AppStore.toISODate) ? window.AppStore.toISODate(k) : k;
-          return kIso === targetDateIso || kIso === todayIso;
-        });
+        const keys = Object.keys(it.factNight);
+        const dKey = keys.find(k => toIsoFn(k) === primaryFactDateIso)
+          || keys.find(k => toIsoFn(k) === todayIso)
+          || keys.find(k => toIsoFn(k) === targetDateIso);
         if (dKey && it.factNight[dKey] !== undefined) factNightFromData = Number(it.factNight[dKey]);
       }
 
@@ -10600,14 +10612,22 @@
       window.AppStore.simToDate = s.simToDate;
       window.AppStore.toDate = s.simToDate;
     }
-    if (s.simTargetDate) window.AppStore.simTargetDate = s.simTargetDate;
     if (s.simScope) window.AppStore.simScope = s.simScope;
+    if (s.simScope === 'SINGLE' && s.simTargetDate) {
+      window.AppStore.simTargetDate = s.simTargetDate;
+    } else if (s.simToDate) {
+      window.AppStore.simTargetDate = s.simToDate;
+    } else if (s.simTargetDate) {
+      window.AppStore.simTargetDate = s.simTargetDate;
+    }
     if (s.simPlanStatusFilter) window.AppStore.simPlanStatusFilter = s.simPlanStatusFilter;
     if (s.simGroupFilter) window.AppStore.simGroupFilter = s.simGroupFilter;
     if (s.simSearchVal !== undefined) window.AppStore.simSearchVal = s.simSearchVal;
     if (s.simWorkingLinesDay) window.AppStore.simWorkingLinesDay = [...s.simWorkingLinesDay];
     if (s.simWorkingLinesNight) window.AppStore.simWorkingLinesNight = [...s.simWorkingLinesNight];
     window.AppStore._simLinesManualConfigured = true;
+    window.AppStore._simLinesFromSyncedPlan = true;
+    window.AppStore._simLinesManualDateKey = (window.AppStore.toISODate ? window.AppStore.toISODate(window.AppStore.simToDate || window.AppStore.simTargetDate) : (window.AppStore.simToDate || window.AppStore.simTargetDate)) || '';
     window.AppStore.simManualLinesDay = { ...(s.simManualLinesDay || {}) };
     window.AppStore.simManualLinesNight = { ...(s.simManualLinesNight || {}) };
     window.AppStore.simLineOverridesDay = { ...(s.simLineOverridesDay || {}) };
@@ -11176,14 +11196,22 @@
       window.AppStore.simToDate = s.simToDate;
       window.AppStore.toDate = s.simToDate;
     }
-    if (s.simTargetDate) window.AppStore.simTargetDate = s.simTargetDate;
     if (s.simScope) window.AppStore.simScope = s.simScope;
+    if (s.simScope === 'SINGLE' && s.simTargetDate) {
+      window.AppStore.simTargetDate = s.simTargetDate;
+    } else if (s.simToDate) {
+      window.AppStore.simTargetDate = s.simToDate;
+    } else if (s.simTargetDate) {
+      window.AppStore.simTargetDate = s.simTargetDate;
+    }
     if (s.simPlanStatusFilter) window.AppStore.simPlanStatusFilter = s.simPlanStatusFilter;
     if (s.simGroupFilter) window.AppStore.simGroupFilter = s.simGroupFilter;
     if (s.simSearchVal !== undefined) window.AppStore.simSearchVal = s.simSearchVal;
     if (s.simWorkingLinesDay) window.AppStore.simWorkingLinesDay = [...s.simWorkingLinesDay];
     if (s.simWorkingLinesNight) window.AppStore.simWorkingLinesNight = [...s.simWorkingLinesNight];
     window.AppStore._simLinesManualConfigured = true;
+    window.AppStore._simLinesFromSyncedPlan = true;
+    window.AppStore._simLinesManualDateKey = (window.AppStore.toISODate ? window.AppStore.toISODate(window.AppStore.simToDate || window.AppStore.simTargetDate) : (window.AppStore.simToDate || window.AppStore.simTargetDate)) || '';
     window.AppStore.simManualLinesDay = { ...(s.simManualLinesDay || {}) };
     window.AppStore.simManualLinesNight = { ...(s.simManualLinesNight || {}) };
     window.AppStore.simLineOverridesDay = { ...(s.simLineOverridesDay || {}) };
