@@ -5664,14 +5664,14 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-29 21:25:44",
+      "archivedAt": "2026-12-30 01:48:37",
       "totalItems": 270,
       "totalPlan": 404667.0,
-      "totalSheetFact": 333895.0,
+      "totalSheetFact": 335482.0,
       "qtyAllDevice": 270,
-      "qtyDoneDevice": 187,
-      "qtyNotDoneDevice": 83,
-      "clipAllPlant": "69.3%",
+      "qtyDoneDevice": 188,
+      "qtyNotDoneDevice": 82,
+      "clipAllPlant": "69.6%",
       "items": [
         {
           "category": "Comfort and productivity",
@@ -6279,7 +6279,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 597.0,
-          "sheetFact": 343.0,
+          "sheetFact": 394.0,
           "done": 0,
           "isDone": false
         },
@@ -7049,7 +7049,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 552.0,
+          "sheetFact": 873.0,
           "done": 0,
           "isDone": false
         },
@@ -7979,7 +7979,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 19436.0,
+          "sheetFact": 19961.0,
           "done": 0,
           "isDone": false
         },
@@ -8039,9 +8039,9 @@
           "agg": "",
           "device": "Ajax StreetSiren (9NA) black вулична сирена",
           "plan": 190.0,
-          "sheetFact": 115.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 189.0,
+          "done": 1,
+          "isDone": true
         },
         {
           "category": "",
@@ -8059,7 +8059,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (9NA) white вулична сирена",
           "plan": 1249.0,
-          "sheetFact": -2.0,
+          "sheetFact": 614.0,
           "done": 0,
           "isDone": false
         },
@@ -8981,7 +8981,7 @@
           "agg": "",
           "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
           "plan": 597.0,
-          "sheetFact": 343.0,
+          "sheetFact": 394.0,
           "done": 0,
           "isDone": false
         },
@@ -9751,7 +9751,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 552.0,
+          "sheetFact": 873.0,
           "done": 0,
           "isDone": false
         },
@@ -10681,7 +10681,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 19436.0,
+          "sheetFact": 19961.0,
           "done": 0,
           "isDone": false
         },
@@ -10741,9 +10741,9 @@
           "agg": "",
           "device": "Ajax StreetSiren (9NA) black вулична сирена",
           "plan": 190.0,
-          "sheetFact": 115.0,
-          "done": 0,
-          "isDone": false
+          "sheetFact": 189.0,
+          "done": 1,
+          "isDone": true
         },
         "Ajax StreetSiren (9NA) UPC white вулична сирена": {
           "category": "",
@@ -10761,7 +10761,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (9NA) white вулична сирена",
           "plan": 1249.0,
-          "sheetFact": -2.0,
+          "sheetFact": 614.0,
           "done": 0,
           "isDone": false
         },
