@@ -1,5 +1,43 @@
 [
   {
+    "id": "io_1798516219341_0s1s",
+    "name": "VTN00009712",
+    "workcell": "WCB",
+    "stage": "HARD TEST",
+    "line": "HT 1A",
+    "kip": "A",
+    "assignedGldName": "Lê Ngọc Duy",
+    "receiver": "Nguyễn Thành Long",
+    "receiverUsername": "long2703",
+    "receivedAt": "2026-12-29 10:50:19",
+    "workDate": "2026-12-29",
+    "shift": "DAY",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-29 13:52:15",
+    "status": "WAIT_CONFIRM",
+    "confirmedBy": "",
+    "confirmedAt": "",
+    "approvedBy": "",
+    "approvedAt": "",
+    "note": "cấp liệu đầu ca",
+    "items": [
+      {
+        "id": "ioi_1798516311884_idzl",
+        "artCode": "000015306",
+        "normCode": "15306",
+        "nomenclature": "Zip-Lock pack 80*120mm",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 5600,
+        "recid": "4004000444982",
+        "receivedAt": "2026-12-29 10:51:51",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      }
+    ],
+    "submittedForConfirmAt": "2026-12-29 13:52:15"
+  },
+  {
     "id": "io_1798516452228_2ua1",
     "name": "VTN00009701",
     "workcell": "WCB",
