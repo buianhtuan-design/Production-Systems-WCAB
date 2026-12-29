@@ -585,7 +585,9 @@
     "description": "Leader - HARD TEST 1B",
     "createdAt": "2026-12-06T05:10:19.430Z",
     "updatedAt": "2026-12-25T02:56:12.602Z",
-    "note": ""
+    "note": "Leader - HARD TEST 1B",
+    "profileUpdatedV2": true,
+    "profileUpdatedAt": "2026-12-29T15:18:51.464Z"
   },
   {
     "username": "Pham.dinh.hanh",
