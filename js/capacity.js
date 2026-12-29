@@ -2240,23 +2240,27 @@
   };
 
   /**
-   * Chuyển từ bảng Capacity Planning sang tab WIP Control và lọc đúng Model + Công đoạn tương ứng
+   * Chuyển từ bảng Capacity Planning sang Tab Quản Lý Nguyên Vật Liệu -> Mục 8 (Kiểm Soát Tồn Kho 1C - WIP Control)
+   * và lọc đúng Model + Công đoạn + Khoảng ngày tương ứng
    */
   window.handleCheckModelWip = function(stageEnc, modelGroupEnc, product1CEnc, gapQty, fromDateStr, toDateStr) {
-    const stage = decodeURIComponent(stageEnc || 'ASSEMBLY').trim() || 'ASSEMBLY';
+    const rawStage = decodeURIComponent(stageEnc || 'ASSEMBLY').trim() || 'ASSEMBLY';
+    const stage = (rawStage.toUpperCase() === 'TOTAL_HARDTEST' || rawStage.toUpperCase() === 'HARDTEST') ? 'HARD TEST' : rawStage;
     const modelGroup = decodeURIComponent(modelGroupEnc || '').trim();
     const product1C = decodeURIComponent(product1CEnc || '').trim();
     const wipSearchText = product1C || modelGroup;
 
     if (!window.WipStore) window.WipStore = {};
+    window.WipStore.activeSubView = 'PLAN_WIP';
     window.WipStore.stageFilter = stage;
     window.WipStore.modelFilter = 'ALL';
     window.WipStore.lastStepFilter = 'ALL';
     window.WipStore.statusFilter = 'ALL';
-    window.WipStore.gapFilter = (Number(gapQty) !== 0) ? 'HAS_GAP' : 'ALL';
+    window.WipStore.gapFilter = 'ALL';
     window.WipStore.sortBy = 'GAP_ASC';
     window.WipStore.warehouseFilter = 'ALL';
     window.WipStore.search = wipSearchText;
+    window.WipStore.specCodeSearch = '';
     window.WipStore.pageIndex = 0;
 
     if (fromDateStr) window.WipStore.fromDate = fromDateStr;
@@ -2268,24 +2272,38 @@
       localStorage.setItem('AJAX_WIP_STORE_STATE', JSON.stringify(window.WipStore));
     } catch (e) {}
 
-    const wipNavLink = document.querySelector('.nav-link[data-tab="wip"]');
-    if (wipNavLink && typeof wipNavLink.click === 'function') {
-      wipNavLink.click();
+    // Đặt sub-tab Mục 8 (wip_control) trước khi mở Tab Quản Lý Nguyên Vật Liệu
+    try {
+      localStorage.setItem('AJAX_MAT_ACTIVE_SUBFUNC_V1', 'wip_control');
+    } catch (e) {}
+    if (window.MaterialMgmtState) {
+      window.MaterialMgmtState.activeSubFunc = 'wip_control';
+    }
+
+    const matNavLink = document.querySelector('.nav-link[data-tab="material-mgmt"]');
+    if (matNavLink && typeof matNavLink.click === 'function') {
+      matNavLink.click();
     } else {
       document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      const tabWip = document.getElementById('tab-wip');
-      if (tabWip) tabWip.classList.add('active');
-      if (typeof window.renderWipControlView === 'function') {
-        window.renderWipControlView('wipContainer');
-      }
+      const tabMat = document.getElementById('tab-material-mgmt');
+      if (tabMat) tabMat.classList.add('active');
     }
 
-    try {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (e) {}
+    // Đảm bảo Mục 8 Kiểm Soát Tồn Kho 1C (WIP) được kích hoạt và render lại với bộ lọc Model mới nhất
+    setTimeout(() => {
+      if (typeof window.setMatSubFunc === 'function') {
+        window.setMatSubFunc('wip_control');
+      } else if (typeof window.renderWipControlView === 'function') {
+        window.renderWipControlView('wipContainer');
+      }
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {}
+    }, 35);
+
     if (typeof window.showToast === 'function') {
-      window.showToast('info', `📦 Đang kiểm tra WIP [${stage}]: ${wipSearchText}`);
+      window.showToast('info', `📦 Đang mở Mục 8 Kiểm Soát Tồn Kho 1C (WIP) [${stage}]: ${wipSearchText}`);
     }
   };
 
@@ -10251,7 +10269,9 @@
     };
   }
 
-  async function fetchCompletedPlanBundle() {
+  let _lastGithubPlanCheckAt = 0;
+
+  async function fetchCompletedPlanBundle(forceFresh = false) {
     const isGitHubPages = typeof window !== 'undefined' && window.location && /\.github\.io$/i.test(window.location.hostname || '');
     const cloudUrl = await resolveCloudSyncConfigAsync();
 
@@ -10263,14 +10283,23 @@
       ? safeFetchJson(cloudUrl + (cloudUrl.includes('?') ? '&' : '?') + 'action=get&t=' + Date.now())
       : Promise.resolve(null);
 
-    const [apiData, cloudData] = await Promise.all([apiPromise, cloudPromise]);
+    // Luôn kiểm tra thêm GitHub Cloud (dùng ETag If-None-Match 304 = 0 quota) cho CẢ Web Local lẫn GitHub Pages / Smartphone
+    // để đảm bảo kế hoạch mới nhất lập từ bất kỳ thiết bị nào cũng đồng bộ ngay lập tức!
+    const nowTs = Date.now();
+    const shouldCheckGithub = isGitHubPages || forceFresh || (nowTs - _lastGithubPlanCheckAt >= 8000);
+    if (shouldCheckGithub) _lastGithubPlanCheckAt = nowTs;
+    const ghPromise = shouldCheckGithub
+      ? fetchStaticCompletedPlanFallback()
+      : Promise.resolve(null);
 
-    let staticData = null;
+    const [apiData, cloudData, ghData] = await Promise.all([apiPromise, cloudPromise, ghPromise]);
+
+    let staticData = ghData;
     const hasApi = !!(apiData && apiData.success);
     if (hasApi && apiData.lanUrl && window.AppStore) {
       window.AppStore._detectedLanUrl = apiData.lanUrl;
     }
-    if (!hasApi) {
+    if (!hasApi && !staticData) {
       staticData = await fetchStaticCompletedPlanFallback();
     }
 
@@ -10289,16 +10318,20 @@
     const newestPlan = pickNewestPlan(candidates);
     const mergedHistory = Array.from(histMap.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
-    // Nếu Web Local nhận được bản Cloud mới hơn bản Local -> tự đồng bộ ngược xuống /api/completed-plan
-    if (!isGitHubPages && hasApi && cloudData && cloudData.latestPlan && cloudData.latestPlan.id) {
+    // Nếu Web Local nhận được bản Cloud/GitHub mới hơn bản Local -> tự đồng bộ ngược xuống /api/completed-plan
+    const remoteCandidate = pickNewestPlan([
+      cloudData && cloudData.latestPlan ? cloudData.latestPlan : null,
+      staticData && staticData.latestPlan ? staticData.latestPlan : null
+    ]);
+    if (!isGitHubPages && hasApi && remoteCandidate && remoteCandidate.id) {
       const apiMs = (apiData.latestPlan && apiData.latestPlan.createdAt) ? Date.parse(apiData.latestPlan.createdAt) : 0;
-      const cloudMs = cloudData.latestPlan.createdAt ? Date.parse(cloudData.latestPlan.createdAt) : 0;
-      if (!isNaN(cloudMs) && (isNaN(apiMs) || cloudMs > apiMs)) {
+      const remoteMs = remoteCandidate.createdAt ? Date.parse(remoteCandidate.createdAt) : 0;
+      if (!isNaN(remoteMs) && (isNaN(apiMs) || remoteMs > apiMs)) {
         try {
           fetch('/api/completed-plan', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(cloudData.latestPlan)
+            body: JSON.stringify(remoteCandidate)
           }).catch(() => {});
         } catch (e) {}
       }
@@ -10311,7 +10344,7 @@
       history: mergedHistory,
       lanUrl: (apiData && apiData.lanUrl) || (window.AppStore && window.AppStore._detectedLanUrl) || '',
       cloudUrl: cloudUrl || '',
-      source: cloudData && cloudData.latestPlan === newestPlan ? 'cloud' : (hasApi ? 'api' : 'static')
+      source: (staticData && staticData.latestPlan === newestPlan) ? 'github' : (cloudData && cloudData.latestPlan === newestPlan ? 'cloud' : (hasApi ? 'api' : 'static'))
     };
   }
 
@@ -10426,7 +10459,7 @@
       }
     }, 300);
 
-    // Tự động kiểm tra ngay khi người dùng quay lại cửa sổ trình duyệt
+    // Tự động kiểm tra ngay khi người dùng quay lại cửa sổ trình duyệt hoặc chuyển sang tab Capacity
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && window.handleCheckAndSyncCompletedPlan) {
         window.handleCheckAndSyncCompletedPlan(false);
@@ -10438,18 +10471,19 @@
       }
     });
 
-    // Polling ngầm liên tục mỗi 3 giây
+    // Polling ngầm liên tục mỗi 8 giây khi tab đang mở (ETag 304 = 0 quota)
     setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
       if (window.handleCheckAndSyncCompletedPlan) {
         window.handleCheckAndSyncCompletedPlan(false);
       }
-    }, 3000);
+    }, 8000);
   };
 
   window.handleAutoCheckLatestCompletedPlanOnLoad = function() {
     if (!window.AppStore) return;
     initAppliedPlanIdOnce();
-    fetchCompletedPlanBundle()
+    fetchCompletedPlanBundle(true)
       .then(data => {
         if (!data || !data.success) return;
         if (Array.isArray(data.history) || data.latestPlan) {
@@ -10458,11 +10492,22 @@
         if (!data.latestPlan) return;
         const remotePlan = data.latestPlan;
         const currentAppliedId = getCurrentTabAppliedPlanId();
+        const hasRemoteEntries = Boolean(
+          remotePlan.snapshot && (
+            Object.keys(remotePlan.snapshot.simManualPlanDay || {}).length > 0 ||
+            Object.keys(remotePlan.snapshot.simManualPlanNight || {}).length > 0
+          )
+        );
+        const hasLocalEntries = Boolean(
+          Object.keys(window.AppStore.simManualPlanDay || {}).length > 0 ||
+          Object.keys(window.AppStore.simManualPlanNight || {}).length > 0
+        );
 
-        // Bản kế hoạch trên server khác với bản hiện tại đang hiển thị -> Tự động nạp ngay
-        if (remotePlan.id && remotePlan.id !== currentAppliedId) {
-          console.log('⚡ [Auto Load] Phát hiện kế hoạch mới từ máy chủ, tự động áp dụng:', remotePlan.planner);
-          handleIncomingCompletedPlan(remotePlan, false);
+        // Luôn đồng bộ bản kế hoạch mới nhất nếu khác ID hoặc bộ nhớ hiện tại đang rỗng/chưa nạp đủ dữ liệu plan
+        if (remotePlan.id && (remotePlan.id !== currentAppliedId || (hasRemoteEntries && !hasLocalEntries))) {
+          console.log('⚡ [Auto Load] Phát hiện kế hoạch mới nhất từ máy chủ/Cloud, tự động áp dụng:', remotePlan.planner);
+          window.AppStore._pendingRemotePlan = remotePlan;
+          window.handleApplyLatestCompletedPlan(true, true);
         } else if (remotePlan.id) {
           window.AppStore._lastSyncedPlanMeta = {
             id: remotePlan.id,
@@ -10481,8 +10526,8 @@
 
   window.handleForceSyncLatestPlan = function() {
     if (!window.AppStore) return;
-    if (window.showToast) window.showToast('info', '🔄 Đang kiểm tra và nạp bản kế hoạch mới nhất từ máy chủ...');
-    fetchCompletedPlanBundle()
+    if (window.showToast) window.showToast('info', '🔄 Đang kiểm tra và nạp bản kế hoạch mới nhất từ máy chủ & Cloud...');
+    fetchCompletedPlanBundle(true)
       .then(data => {
         if (!data || !data.success || !data.latestPlan) {
           if (window.showToast) window.showToast('warning', 'Chưa có bản kế hoạch nào được hoàn thành trên máy chủ.');
@@ -10500,7 +10545,7 @@
 
   window.handleCheckAndSyncCompletedPlan = function(isManualClick = false) {
     if (!window.AppStore) return;
-    fetchCompletedPlanBundle()
+    fetchCompletedPlanBundle(Boolean(isManualClick))
       .then(data => {
         if (!data || !data.success) return;
         if (Array.isArray(data.history) || data.latestPlan) {
