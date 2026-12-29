@@ -1,18 +1,18 @@
 {
-  "id": "PLAN_1798553278658_vtvv",
-  "createdAt": "2026-12-29T14:07:57.938Z",
+  "id": "PLAN_1798554132898_ylrg",
+  "createdAt": "2026-12-29T14:22:11.515Z",
   "dateStr": "29/12/2026",
-  "timeStr": "21:07:57",
+  "timeStr": "21:22:11",
   "shiftStr": "🌙 Ca Đêm (Kíp B)",
   "planner": "Nguyen Tuan Lich",
   "plannerUsername": "Lich Nguyen",
   "plannerRole": "Group LD",
-  "stage": "ASSEMBLY",
-  "modelsCount": 39,
-  "grandPlan": 19070,
-  "grandFact": 10235,
+  "stage": "TOTAL_HARDTEST",
+  "modelsCount": 10,
+  "grandPlan": 20097,
+  "grandFact": 13267,
   "grandPlanDay": 0,
-  "grandPlanNight": 7169,
+  "grandPlanNight": 6436,
   "workingLinesDay": [
     "1A",
     "2A",
@@ -25,11 +25,11 @@
   ],
   "snapshot": {
     "plannerName": "Nguyen Tuan Lich",
-    "selectedCapacityStage": "ASSEMBLY",
+    "selectedCapacityStage": "TOTAL_HARDTEST",
     "stageFilter": "ASSEMBLY",
-    "simFromDate": "2026-12-28",
+    "simFromDate": "2026-12-24",
     "simToDate": "2026-12-29",
-    "simTargetDate": "2026-12-28",
+    "simTargetDate": "2026-12-29",
     "simScope": "CUMULATIVE",
     "simPlanStatusFilter": "GAP_NEGATIVE",
     "simGroupFilter": "ALL",
@@ -1552,7 +1552,15 @@
         "HARD TEST___LeaksProtect 8EU white___Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_white_HRD___WCB": 280,
         "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_9NA_white_HRD___WCB": 740,
         "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8IN_white_HRD___WCB": 2235,
-        "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 1002
+        "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 0,
+        "FOCUS___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 0,
+        "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": 0,
+        "HARD TEST___HomeSiren white___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_white_HRD___WCB": 0,
+        "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP___WCB": 0,
+        "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.PIR.001v5_DIP___WCB": 0,
+        "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.MBR.001v5_868 Mhz_MPOJ_EU_white_HRD___WCB": 0,
+        "HARD TEST___MultiTransmitter___Ajax, MTR.001.MBR.000v1b_MTRJ_EU_2/3ЕОL_Incert_white_HRD___WCB": 0,
+        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8EU_white_HRD___WCB": 0
       },
       "hardtestManualTbNight": {
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 0,
@@ -1575,7 +1583,7 @@
         "HARD TEST___HomeSiren black___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_black_HRD": 2,
         "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_white_HRD___WCA": 1,
         "HARD TEST___MotionProtect Plus (8xx)___Ajax, CP_M_v4c_Combi_Motion Plus_MPPJ_EU_white_HRD___WCB": 2,
-        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8EU_white_HRD___WCB": 3,
+        "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8EU_white_HRD___WCB": 7,
         "HARD TEST___HomeSiren black___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_black_HRD___WCB": 4,
         "HARD TEST___DualCurtain Outdoor (8XX)___Ajax, DCO.001.MBR.001v5_DCOJ_8EU_white_HRD___WCB": 3,
         "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8MA_white_HRD___WCB": 8,
@@ -1593,7 +1601,7 @@
         "FOCUS___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 4,
         "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP___WCB": 5,
         "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.PIR.001v5_DIP___WCB": 2,
-        "HARD TEST___MultiTransmitter___Ajax, MTR.001.MBR.000v1b_MTRJ_EU_2/3ЕОL_Incert_white_HRD___WCB": 4
+        "HARD TEST___MultiTransmitter___Ajax, MTR.001.MBR.000v1b_MTRJ_EU_2/3ЕОL_Incert_white_HRD___WCB": 6
       },
       "hardtestManualManNight": {
         "OPTICS ASM___MotionCam Outdoor (PhOD)___Ajax, MCO.001.OVB.001v8_DIP___WCB": 0,
@@ -1610,7 +1618,7 @@
         "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_WL_white_HRD___WCA": 1,
         "HARD TEST___NVR white (8ch EU)___Ajax, NVR.003.MBR.001v5_[MASS_R7-04Q]_NVR_8сh_8EU_white_HRD___WCA": 1,
         "HARD TEST___Hub 2 Plus___Ajax, HB2.008.MBR.001v1_H2P_ECG_8EU_black_HRD___WCA": 1,
-        "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 0,
+        "HARD TEST___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_HRD___WCA": 2,
         "HARD TEST___StreetSiren white___Ajax, SS.005.MBR.001v2_SSJ_8EU_white_HRD": 2,
         "OPTICS ASM___MotionCam HDR OSB___Ajax, CAM.008.OSB.001v5_DIP": 2,
         "HARD TEST___HomeSiren black___Ajax, HS.001.MBR.001_v4_868 Mhz_HSJ_8EU_black_HRD": 1,
@@ -1670,7 +1678,9 @@
         "HARD TEST___MultiTransmitter___Ajax, MTR.001.MBR.000v1b_MTRJ_8MA_2/3ЕОL_white_HRD___WCB": 125,
         "HARD TEST___MultiTransmitter___Ajax, MTR.001.MBR.000v1b_MTRJ_8MA_2/3ЕОL_black_HRD___WCB": 5,
         "HARD TEST___DoorProtect Plus v5 8xx___Ajax, DPP.011.MBR.001v5_8IN_white_HRD___WCB": 1230,
-        "HARD TEST___LeaksProtect 8EU white___Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_white_HRD___WCB": 20
+        "HARD TEST___LeaksProtect 8EU white___Ajax, LeaksProtect_v8_868 Mhz_LPJ_8EU_WL_white_HRD___WCB": 20,
+        "HARD TEST___MotionProtect Outdoor___Ajax, MPO.001.MBR.001v5_868 Mhz_MPOJ_EU_white_HRD___WCB": 6,
+        "HARD TEST___MultiTransmitter___Ajax, MTR.001.MBR.000v1b_MTRJ_EU_2/3ЕОL_Incert_white_HRD___WCB": 400
       },
       "hardtestManualTb": {
         "HARD TEST___MotionCam HDR (8xx) black___Ajax, CAM.008.PIR.001v3_black_HRD___WCA": 0,
