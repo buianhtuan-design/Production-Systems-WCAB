@@ -815,5 +815,21 @@
     "status": "active",
     "description": "Feeder - LINE 1D",
     "createdAt": "2026-12-28T08:52:46.798Z"
+  },
+  {
+    "username": "Lê Khánh",
+    "fullName": "Lê Văn Khánh",
+    "employeeId": "000014972",
+    "position": "Feeder",
+    "team": "Assembly",
+    "role": "feeder",
+    "roles": [
+      "feeder",
+      "viewer"
+    ],
+    "password": "12345678",
+    "status": "active",
+    "description": "Feeder - Assembly",
+    "createdAt": "2026-12-29T06:41:57.956Z"
   }
 ]
