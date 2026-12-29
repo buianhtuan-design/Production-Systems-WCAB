@@ -1,8 +1,8 @@
 {
   "success": true,
-  "timestamp": "2026-12-29 11:50:09",
-  "version": 20261229115009,
-  "totalItems": 571,
+  "timestamp": "2026-12-29 11:51:38",
+  "version": 20261229115138,
+  "totalItems": 572,
   "items": [
     {
       "id": "9c12697c",
@@ -16562,6 +16562,35 @@
       "dateOnly": "12/29/2026",
       "deptScope": "SFPD",
       "stageGroup": "HARD TEST"
+    },
+    {
+      "id": "45404a68",
+      "date": "12/29/2026 11:47:46",
+      "shift": "Shift A",
+      "workcell": "Workcell B",
+      "location": "ASSEMBLY",
+      "product": "HUB",
+      "priority": "Critial - Quan trọng",
+      "category": "Quality - Chất lượng",
+      "fourM": "Man - Con Người",
+      "issueName": "Lắp ráp nhần tem bản mạch",
+      "description": "Tem bản mạch và tem vỏ không khớp nhau",
+      "impact": "Không test được công đoạn sau gây NG",
+      "impactDate": "12/29/2026",
+      "reporter": "nguyen.thi.huong@ajax.systems",
+      "department": "Production",
+      "corrective": "",
+      "status": "",
+      "correctiveOwner": "",
+      "correctiveDate": "",
+      "preventive": "",
+      "preventiveStatus": "",
+      "agingTime": "",
+      "deviationNo": "",
+      "weekNo": "W53",
+      "dateOnly": "12/29/2026",
+      "deptScope": "SFPD",
+      "stageGroup": "ASSEMBLY"
     }
   ]
 }
