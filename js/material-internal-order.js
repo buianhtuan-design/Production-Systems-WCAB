@@ -74,7 +74,16 @@
     reqRoleReceiver: true,
     reqRoleConfirmer: false,
     reqRoleApprover: false,
-    reqRoleNote: ''
+    reqRoleNote: '',
+    // Nhận diện lô nhiều ảnh tem WMS cùng lúc
+    camMode: 'single', // 'single' | 'batch' | 'sheet'
+    batchCapturedQueue: [], // [{ id, dataUrl, thumbDataUrl, name }]
+    batchScanStatus: '',
+    batchScanResults: [],
+    // Chụp & nhận diện Tờ Phiếu Internal Order (Накладная на перемещение)
+    isScanningPrintedSheet: false,
+    printedSheetScanStatus: '',
+    printedSheetPreview: null
   };
 
   window.MatInternalOrderState = IoState;
@@ -446,6 +455,7 @@
       IoState.camStream = null;
     }
     IoState.isCamOpen = false;
+    IoState.camMode = 'single';
   }
 
   /* ========================================================================
@@ -531,12 +541,27 @@
                 rawHit = tryCanvasQr(cs);
               }
 
+              // Pass 4: Khử chói túi bóng & tăng tương phản cục bộ trước khi giải mã QR
+              if (!rawHit) {
+                try {
+                  const cg = enhanceWmsCanvasForGlare(c, 'glare', 0);
+                  rawHit = tryCanvasQr(cg);
+                } catch (eQrG) {}
+              }
+
               if (rawHit) {
                 qrParsed = parseQrPayload(rawHit);
               }
             }
 
-            resolve({ ocrDataUrl, thumbDataUrl, qrParsed });
+            // Tạo thêm ảnh đã khử chói/tăng sắc nét để OCR đọc tốt qua màng túi bóng & ánh sáng chói
+            let glareEnhancedDataUrl = ocrDataUrl;
+            try {
+              const cg2 = enhanceWmsCanvasForGlare(c, 'glare', 0);
+              glareEnhancedDataUrl = cg2.toDataURL('image/jpeg', 0.9);
+            } catch (eEnh) {}
+
+            resolve({ ocrDataUrl, glareEnhancedDataUrl, thumbDataUrl, qrParsed, imgWidth: w, imgHeight: h, sourceCanvas: c });
           } catch (err) { reject(err); }
         };
         img.onerror = () => reject(new Error('Không thể đọc ảnh tem.'));
@@ -552,50 +577,455 @@
     });
   }
 
+  /* ========================================================================
+   * KHỬ CHÓI MÀNG TÚI BÓNG, TĂNG SẮC NÉT & OCR CLIENT-SIDE (TESSERACT.JS FALLBACK)
+   * ======================================================================== */
+  function enhanceWmsCanvasForGlare(srcCanvasOrImg, mode = 'glare', rotateDeg = 0) {
+    const sw = srcCanvasOrImg.naturalWidth || srcCanvasOrImg.width || 1000;
+    const sh = srcCanvasOrImg.naturalHeight || srcCanvasOrImg.height || 750;
+    const maxDim = mode === 'sheet' ? 2000 : 1500;
+    let tw = sw;
+    let th = sh;
+    if (tw > maxDim || th > maxDim) {
+      const r = Math.min(maxDim / tw, maxDim / th);
+      tw = Math.max(1, Math.round(tw * r));
+      th = Math.max(1, Math.round(th * r));
+    }
+
+    const rot = ((rotateDeg % 360) + 360) % 360;
+    const swap = (rot === 90 || rot === 270);
+    const out = document.createElement('canvas');
+    out.width = swap ? th : tw;
+    out.height = swap ? tw : th;
+    const ctx = out.getContext('2d', { willReadFrequently: true });
+
+    ctx.save();
+    if (rot === 90) {
+      ctx.translate(out.width, 0);
+      ctx.rotate(Math.PI / 2);
+    } else if (rot === 180) {
+      ctx.translate(out.width, out.height);
+      ctx.rotate(Math.PI);
+    } else if (rot === 270) {
+      ctx.translate(0, out.height);
+      ctx.rotate(-Math.PI / 2);
+    }
+    ctx.drawImage(srcCanvasOrImg, 0, 0, tw, th);
+    ctx.restore();
+
+    const w = out.width;
+    const h = out.height;
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const n = w * h;
+    const gray = new Uint8Array(n);
+
+    // 1. Chuyển xám + nén vùng lóa bóng đèn trên màng túi bóng (highlight glare suppression)
+    const hist = new Uint32Array(256);
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      let g = Math.round(0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]);
+      if (g > 230) g = 230 + Math.round((g - 230) * 0.35);
+      gray[i] = g;
+      hist[g]++;
+    }
+
+    // 2. Kéo dãn tương phản theo phân vị 3% - 97% (loại nhiễu lóa chói)
+    let lo = 0, hi = 255, acc = 0;
+    const loTarget = Math.floor(n * 0.03);
+    const hiTarget = Math.floor(n * 0.97);
+    for (let v = 0; v < 256; v++) {
+      acc += hist[v];
+      if (acc >= loTarget) { lo = v; break; }
+    }
+    acc = 0;
+    for (let v = 255; v >= 0; v--) {
+      acc += hist[v];
+      if (acc >= (n - hiTarget)) { hi = v; break; }
+    }
+    const span = Math.max(20, hi - lo);
+    const stretched = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      let v = Math.round(((gray[i] - lo) * 255) / span);
+      if (v < 0) v = 0;
+      else if (v > 255) v = 255;
+      stretched[i] = v;
+    }
+
+    if (mode === 'adaptive') {
+      // Ngưỡng thích nghi cục bộ bằng Integral Image (xử lý bóng đổ & lóa không đều trên túi bóng)
+      const integral = new Float64Array((w + 1) * (h + 1));
+      for (let y = 1; y <= h; y++) {
+        let rowSum = 0;
+        const srcRow = (y - 1) * w;
+        const curRow = y * (w + 1);
+        const prevRow = (y - 1) * (w + 1);
+        for (let x = 1; x <= w; x++) {
+          rowSum += stretched[srcRow + (x - 1)];
+          integral[curRow + x] = integral[prevRow + x] + rowSum;
+        }
+      }
+      const rad = 14;
+      const C = 11;
+      for (let y = 0; y < h; y++) {
+        const y1 = Math.max(0, y - rad);
+        const y2 = Math.min(h - 1, y + rad);
+        const r1 = y1 * (w + 1);
+        const r2 = (y2 + 1) * (w + 1);
+        for (let x = 0; x < w; x++) {
+          const x1 = Math.max(0, x - rad);
+          const x2 = Math.min(w - 1, x + rad);
+          const area = (x2 - x1 + 1) * (y2 - y1 + 1);
+          const sum = integral[r2 + (x2 + 1)] - integral[r1 + (x2 + 1)] - integral[r2 + x1] + integral[r1 + x1];
+          const mean = sum / area;
+          const idx = y * w + x;
+          const val = stretched[idx] < (mean - C) ? 0 : 255;
+          const p = idx * 4;
+          d[p] = d[p + 1] = d[p + 2] = val;
+          d[p + 3] = 255;
+        }
+      }
+    } else {
+      // Unsharp mask 3x3 giúp nét chữ in trên phiếu/tem WMS cực sắc nét
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = y * w + x;
+          const center = stretched[idx];
+          const avg = (
+            stretched[idx - w - 1] + stretched[idx - w] + stretched[idx - w + 1] +
+            stretched[idx - 1] + stretched[idx + 1] +
+            stretched[idx + w - 1] + stretched[idx + w] + stretched[idx + w + 1]
+          ) * 0.125;
+          let sharp = Math.round(center + (center - avg) * 1.45);
+          if (sharp < 0) sharp = 0;
+          else if (sharp > 255) sharp = 255;
+          const p = idx * 4;
+          d[p] = d[p + 1] = d[p + 2] = sharp;
+          d[p + 3] = 255;
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    return out;
+  }
+
+  let _ioTesseractLoadPromise = null;
+  function ensureIoTesseractLoaded() {
+    if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+      return Promise.resolve(window.Tesseract);
+    }
+    if (_ioTesseractLoadPromise) return _ioTesseractLoadPromise;
+    _ioTesseractLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.async = true;
+      s.onload = () => {
+        if (window.Tesseract) resolve(window.Tesseract);
+        else reject(new Error('Tesseract loaded without global object'));
+      };
+      s.onerror = () => {
+        _ioTesseractLoadPromise = null;
+        reject(new Error('Không tải được bộ OCR Tesseract'));
+      };
+      document.head.appendChild(s);
+    });
+    return _ioTesseractLoadPromise;
+  }
+
+  async function runClientSideOcr(dataUrl, lang = 'eng') {
+    try {
+      const Tess = await ensureIoTesseractLoaded();
+      const res = await Tess.recognize(dataUrl, lang);
+      return (res && res.data && res.data.text) ? String(res.data.text) : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function repairOcrDigits(rawToken) {
+    return String(rawToken || '')
+      .replace(/[OoQqDd]/g, '0')
+      .replace(/[Il|!]/g, '1')
+      .replace(/[Zz]/g, '2')
+      .replace(/[Ss]/g, '5')
+      .replace(/[Gg]/g, '6')
+      .replace(/[Bb]/g, '8')
+      .replace(/[^0-9]/g, '');
+  }
+
+  function parseWmsLabelOcrText(rawText) {
+    const text = String(rawText || '');
+    const out = { artCode: '', recid: '', quantity: '', labelDate: '', nomenclature: '' };
+    if (!text.trim()) return out;
+
+    // 1. Art / Mã 1C (9 chữ số bắt đầu bằng 000...)
+    const artMatch = text.match(/(?:Art|Code|Mã|Ma)[\s.:#-]*([0-9OoIl|SsBbGgZz]{5,11})/i)
+      || text.match(/\b(0{2,5}[0-9OoIl|SsBbGgZz]{4,7})\b/);
+    if (artMatch) {
+      const digits = repairOcrDigits(artMatch[1]);
+      if (digits.length >= 5 && digits.length <= 10) {
+        out.artCode = padCode9(digits);
+      }
+    }
+
+    // 2. RECID (chuỗi 10-16 chữ số)
+    const recidMatch = text.match(/RECID[\s.:#-]*([0-9OoIl|]{9,18})/i)
+      || text.match(/\b(400\d{8,13})\b/);
+    if (recidMatch) {
+      out.recid = repairOcrDigits(recidMatch[1]);
+    }
+
+    // 3. Quantity
+    const qtyMatch = text.match(/(?:Quantity|Qty|SL|So\s*luong|Кол-во|Количество)[\s.:#-]*([0-9][0-9\s,.]*)/i)
+      || text.match(/\b([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{1,6})\s*(?:pcs|pieces|pc|шт)\b/i);
+    if (qtyMatch) {
+      const qClean = String(qtyMatch[1]).replace(/\s+/g, '').replace(/,(?=\d{3}\b)/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+      if (Number(qClean) > 0) out.quantity = qClean;
+    }
+
+    // 4. Date (DD.MM.YYYY hoặc DD/MM/YYYY)
+    const dateMatch = text.match(/\b(\d{2}[./-]\d{2}[./-]\d{4})\b/);
+    if (dateMatch) {
+      out.labelDate = dateMatch[1].replace(/[/-]/g, '.');
+    }
+    return out;
+  }
+
+  function parsePrintedInternalOrderText(rawText) {
+    const text = String(rawText || '');
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+    // 1. Mã Internal Order (VD: Internal order VTN00009558) & Số phiếu (№ 53646)
+    let orderCode = '';
+    let docNo = '';
+    const mIo = text.match(/Internal\s*order\s*[:#-]?\s*([A-Z0-9]{4,16})/i)
+      || text.match(/\b(VTN\d{5,12})\b/i);
+    if (mIo) orderCode = mIo[1].toUpperCase();
+    const mDoc = text.match(/(?:№|No\.?|N°|#)\s*(\d{4,8})\b/i);
+    if (mDoc) docNo = mDoc[1];
+
+    const orderName = orderCode
+      ? (docNo ? `${orderCode} (№ ${docNo})` : orderCode)
+      : (docNo ? `IO-${docNo}` : '');
+
+    // 2. Workcell & Công đoạn từ dòng Получатель (VD: B workcell ASSEMBLY VTP)
+    let workcell = '';
+    const mWc = text.match(/\b([AB])\s*workcell\b/i)
+      || text.match(/\bWC\s*([AB])\b/i)
+      || text.match(/workcell\s*([AB])\b/i);
+    if (mWc) workcell = `WC${mWc[1].toUpperCase()}`;
+
+    let stage = '';
+    const upper = text.toUpperCase();
+    if (upper.includes('ASSEMBLY')) stage = 'ASSEMBLY';
+    else if (upper.includes('HARD TEST') || upper.includes('HARDTEST')) stage = 'HARDTEST';
+    else if (upper.includes('LONG TEST')) stage = 'LONGTEST';
+    else if (upper.includes('LAQ')) stage = 'LAQ';
+    else if (upper.includes('PKG') || upper.includes('PACK')) stage = 'PKG';
+    else if (upper.includes('DIP')) stage = 'DIP';
+    else if (upper.includes('SMT') || upper.includes('SMD')) stage = 'SMT';
+
+    // 3. Quét tất cả các dòng bảng (№ | Code | Товар | Количество)
+    // Hỗ trợ cả 3 kiểu OCR: theo từng hàng ngang, nhiều dòng/ô, hoặc đọc theo từng cột dọc (Apple Vision)
+    const items = [];
+    const seenCodes = new Set();
+
+    const extractQtyFromStr = (str) => {
+      if (!str) return 0;
+      const mP = String(str).match(/(\d{1,3}(?:[.,\s]\d{3})+|\d{1,6}(?:[.,]\d+)?)\s*(?:Pieces|Piece|Pcs|pc|шт|Pce|Pleces|P1eces)/i);
+      if (mP) {
+        const qStr = mP[1].replace(/\s+/g, '').replace(/,(?=\d{3}\b)/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+        return Number(qStr) || 0;
+      }
+      return 0;
+    };
+
+    const findCodeInLine = (line) => {
+      const tokens = String(line || '').split(/\s+/);
+      for (let i = 0; i < tokens.length; i++) {
+        const cleaned = repairOcrDigits(tokens[i]);
+        if (cleaned.length === 9 && cleaned.startsWith('00')) {
+          return { code: cleaned, codeIdx: i, tokens };
+        }
+        if (cleaned.length >= 6 && cleaned.length <= 9 && /^0{2,5}\d{3,6}$/.test(cleaned)) {
+          const cand9 = padCode9(cleaned);
+          const master = lookupNomenclatureByArt(cand9);
+          if (master && master.nomenclature) {
+            return { code: cand9, codeIdx: i, tokens };
+          }
+        }
+      }
+      return null;
+    };
+
+    // Thu thập toàn bộ chuỗi "X Pieces" theo đúng thứ tự xuất hiện (dùng cho trường hợp OCR đọc theo cột dọc)
+    const allPiecesQtys = [];
+    lines.forEach(ln => {
+      const re = /(\d{1,3}(?:[.,\s]\d{3})+|\d{1,6}(?:[.,]\d+)?)\s*(?:Pieces|Piece|Pcs|pc|шт|Pce|Pleces|P1eces)/gi;
+      let m;
+      while ((m = re.exec(ln)) !== null) {
+        const qStr = m[1].replace(/\s+/g, '').replace(/,(?=\d{3}\b)/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+        const n = Number(qStr) || 0;
+        if (n > 0) allPiecesQtys.push(n);
+      }
+    });
+
+    for (let li = 0; li < lines.length; li++) {
+      const hit = findCodeInLine(lines[li]);
+      if (!hit) continue;
+      const foundCode = hit.code;
+      const restOfLine = hit.tokens.slice(hit.codeIdx + 1).join(' ');
+
+      // Tìm SL ngay trên cùng dòng
+      let qty = extractQtyFromStr(restOfLine);
+      if (!qty) {
+        const tailNums = restOfLine.match(/(\d{1,3}(?:[.,]\d{3})+|\d{1,6})\s*$/);
+        if (tailNums) {
+          const qStr = tailNums[1].replace(/,(?=\d{3}\b)/g, '').replace(/\.(?=\d{3}\b)/g, '');
+          qty = Number(qStr) || 0;
+        }
+      }
+      // Nếu cùng dòng chưa có SL -> tìm tối đa 3 dòng kế tiếp (trước khi gặp mã 1C tiếp theo)
+      if (!qty) {
+        for (let look = 1; look <= 3 && (li + look) < lines.length; look++) {
+          if (findCodeInLine(lines[li + look])) break;
+          const qNext = extractQtyFromStr(lines[li + look]);
+          if (qNext > 0) {
+            qty = qNext;
+            break;
+          }
+        }
+      }
+
+      const master = lookupNomenclatureByArt(foundCode);
+      const fallbackNom = restOfLine
+        .replace(/(\d{1,3}(?:[.,\s]\d{3})+|\d{1,6}(?:[.,]\d+)?)\s*(?:Pieces|Piece|Pcs|pc|шт|Pce|Pleces|P1eces)?\s*$/i, '')
+        .trim();
+
+      if (seenCodes.has(foundCode)) {
+        const prev = items.find(x => x.artCode === foundCode);
+        if (prev && qty > 0 && prev.quantity === 0) prev.quantity = qty;
+        continue;
+      }
+      seenCodes.add(foundCode);
+      items.push({
+        artCode: foundCode,
+        nomenclature: (master && master.nomenclature) || fallbackNom || `Mã 1C ${foundCode}`,
+        quantity: qty,
+        matchedMaster: Boolean(master && master.nomenclature)
+      });
+    }
+
+    // Nếu đa số mã chưa khớp SL (do OCR đọc theo từng cột dọc: cột Code xong mới tới cột Quantity) -> map theo thứ tự cột
+    const missingQtyCount = items.filter(it => !it.quantity || it.quantity <= 0).length;
+    if (items.length > 0 && missingQtyCount >= Math.ceil(items.length * 0.5) && allPiecesQtys.length >= Math.ceil(items.length * 0.5)) {
+      items.forEach((it, idx) => {
+        if ((!it.quantity || it.quantity <= 0) && allPiecesQtys[idx]) {
+          it.quantity = allPiecesQtys[idx];
+        }
+      });
+    }
+    items.forEach(it => {
+      if (!it.quantity || it.quantity <= 0) it.quantity = 1;
+    });
+
+    return { orderName, orderCode, docNo, workcell, stage, items };
+  }
+
+  async function extractSingleLabelData(fileOrDataUrl) {
+    const { ocrDataUrl, glareEnhancedDataUrl, thumbDataUrl, qrParsed, sourceCanvas } = await readImageToDataUrlAndQr(fileOrDataUrl);
+    let ocrParsed = null;
+    let usedClientOcr = false;
+
+    // 1. Thử OCR server Local (macOS Vision) với ảnh đã khử chói trước
+    try {
+      const resp = await fetch('/api/ocr-internal-label', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dataUrl: glareEnhancedDataUrl || ocrDataUrl })
+      });
+      if (resp && resp.ok) {
+        const data = await resp.json();
+        if (data && data.success && data.parsed) ocrParsed = data.parsed;
+      }
+    } catch (e) {}
+
+    // 2. Nếu chưa có đủ Art / Qty (trên GitHub Pages / Smartphone hoặc ảnh chói màng túi bóng) -> chạy Client OCR 2 pass
+    const hasArt0 = Boolean((ocrParsed && ocrParsed.artCode) || qrParsed.artCode);
+    const hasQty0 = Boolean((ocrParsed && ocrParsed.quantity) || qrParsed.quantity);
+    if (!hasArt0 || !hasQty0) {
+      usedClientOcr = true;
+      const t1 = await runClientSideOcr(glareEnhancedDataUrl || ocrDataUrl, 'eng');
+      let cParsed = parseWmsLabelOcrText(t1);
+
+      // Pass 2: Ngưỡng thích nghi cục bộ (chống lóa túi bóng) nếu Pass 1 vẫn thiếu Art
+      if (!cParsed.artCode && sourceCanvas) {
+        try {
+          const cAdapt = enhanceWmsCanvasForGlare(sourceCanvas, 'adaptive', 0);
+          const t2 = await runClientSideOcr(cAdapt.toDataURL('image/png'), 'eng');
+          const cParsed2 = parseWmsLabelOcrText(t2);
+          cParsed = {
+            artCode: cParsed.artCode || cParsed2.artCode,
+            recid: cParsed.recid || cParsed2.recid,
+            quantity: cParsed.quantity || cParsed2.quantity,
+            labelDate: cParsed.labelDate || cParsed2.labelDate,
+            nomenclature: cParsed.nomenclature || cParsed2.nomenclature
+          };
+        } catch (eAd) {}
+      }
+
+      ocrParsed = {
+        artCode: (ocrParsed && ocrParsed.artCode) || cParsed.artCode,
+        recid: (ocrParsed && ocrParsed.recid) || cParsed.recid,
+        quantity: (ocrParsed && ocrParsed.quantity) || cParsed.quantity,
+        labelDate: (ocrParsed && ocrParsed.labelDate) || cParsed.labelDate,
+        nomenclature: (ocrParsed && ocrParsed.nomenclature) || cParsed.nomenclature,
+        qrRaw: (ocrParsed && ocrParsed.qrRaw) || ''
+      };
+    }
+
+    const artCode = (ocrParsed && ocrParsed.artCode) || qrParsed.artCode || '';
+    const recid = (ocrParsed && ocrParsed.recid) || qrParsed.recid || '';
+    const quantity = (ocrParsed && ocrParsed.quantity) || qrParsed.quantity || '1';
+    const labelDate = (ocrParsed && ocrParsed.labelDate) || todayDotStr();
+    const masterInfo = lookupNomenclatureByArt(artCode);
+    const nomenclature = masterInfo.nomenclature || (ocrParsed && ocrParsed.nomenclature) || '';
+
+    const sources = [];
+    if (qrParsed.qrRaw || (ocrParsed && ocrParsed.qrRaw)) sources.push('QR 1C');
+    if (ocrParsed && (ocrParsed.artCode || ocrParsed.quantity)) sources.push(usedClientOcr ? 'OCR Khử Chói' : 'OCR Vision');
+    if (masterInfo.nomenclature) sources.push('Chuẩn hóa 1C');
+
+    return {
+      thumbDataUrl,
+      artCode: artCode ? padCode9(artCode) : '',
+      nomenclature,
+      labelDate,
+      quantity: String(quantity || '1'),
+      recid,
+      scanSource: sources.length > 0 ? sources.join(' + ') : 'Nhập tay / Kiểm tra lại'
+    };
+  }
+
   async function analyzeLabelImage(fileOrDataUrl) {
     IoState.isScanning = true;
     rerender();
     try {
-      const { ocrDataUrl, thumbDataUrl, qrParsed } = await readImageToDataUrlAndQr(fileOrDataUrl);
-      let ocrParsed = null;
-      try {
-        const resp = await fetch('/api/ocr-internal-label', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ dataUrl: ocrDataUrl })
-        });
-        if (resp && resp.ok) {
-          const data = await resp.json();
-          if (data && data.success && data.parsed) ocrParsed = data.parsed;
-        }
-      } catch (e) {}
+      const res = await extractSingleLabelData(fileOrDataUrl);
 
-      const artCode = (ocrParsed && ocrParsed.artCode) || qrParsed.artCode || '';
-      const recid = (ocrParsed && ocrParsed.recid) || qrParsed.recid || '';
-      const quantity = (ocrParsed && ocrParsed.quantity) || qrParsed.quantity || '1';
-      const labelDate = (ocrParsed && ocrParsed.labelDate) || todayDotStr();
-      const masterInfo = lookupNomenclatureByArt(artCode);
-      const nomenclature = masterInfo.nomenclature || (ocrParsed && ocrParsed.nomenclature) || '';
+      IoState.draftThumbUrl = res.thumbDataUrl;
+      IoState.draftArtCode = res.artCode;
+      IoState.draftNomenclature = res.nomenclature;
+      IoState.draftDate = res.labelDate;
+      IoState.draftQuantity = res.quantity;
+      IoState.draftRecid = res.recid;
+      IoState.draftScanSource = res.scanSource;
 
-      IoState.draftThumbUrl = thumbDataUrl;
-      IoState.draftArtCode = artCode ? padCode9(artCode) : '';
-      IoState.draftNomenclature = nomenclature;
-      IoState.draftDate = labelDate;
-      IoState.draftQuantity = String(quantity || '');
-      IoState.draftRecid = recid;
-
-      const sources = [];
-      if (qrParsed.qrRaw || (ocrParsed && ocrParsed.qrRaw)) sources.push('QR 1C');
-      if (ocrParsed) sources.push('OCR Vision');
-      if (masterInfo.nomenclature) sources.push('Chuẩn hóa 1C');
-      IoState.draftScanSource = sources.length > 0 ? sources.join(' + ') : 'Nhập tay / Kiểm tra lại';
-
-      const dup = findDuplicateRecid(recid);
+      const dup = findDuplicateRecid(res.recid);
       if (window.showToast) {
         if (dup) {
-          window.showToast('error', `⛔ CHẶN TRÙNG RECID ${recid}! Tem này đã được xác nhận trong phiếu "${dup.orderName}" — không thể xác nhận lại.`);
-        } else if (artCode) {
-          window.showToast('success', `✅ Nhận diện tem: Art ${padCode9(artCode)} • SL ${quantity} • Date ${labelDate}`);
+          window.showToast('error', `⛔ CHẶN TRÙNG RECID ${res.recid}! Tem này đã được xác nhận trong phiếu "${dup.orderName}" — không thể xác nhận lại.`);
+        } else if (res.artCode) {
+          window.showToast('success', `✅ Nhận diện tem: Art ${res.artCode} • SL ${res.quantity} • Date ${res.labelDate}`);
         } else {
           window.showToast('warning', '⚠️ Chưa đọc rõ mã Art trên tem — vui lòng chụp lại rõ hơn hoặc nhập tay.');
         }
@@ -611,6 +1041,16 @@
   function rerender() {
     if (typeof window.renderMaterialManagementView === 'function') {
       window.renderMaterialManagementView();
+    }
+    if (IoState.isCamOpen && IoState.camStream) {
+      setTimeout(() => {
+        const videoId = IoState.camMode === 'sheet' ? 'matIoSheetCamVideo' : 'matIoCamVideo';
+        const v = document.getElementById(videoId);
+        if (v && v.srcObject !== IoState.camStream) {
+          v.srcObject = IoState.camStream;
+          v.play().catch(() => {});
+        }
+      }, 25);
     }
   }
 
@@ -756,17 +1196,97 @@
                   📸 Chụp Camera ĐT
                   <input id="matIoNativeCamFallback" type="file" accept="image/*" capture="environment" onchange="window.handleMatIoLabelFile(this)" style="display: none;" />
                 </label>
-                <button type="button" onclick="window.toggleMatIoCamera()" style="padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: ${IoState.isCamOpen ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.16)'}; color: ${IoState.isCamOpen ? '#fca5a5' : '#34d399'}; border: 1px solid ${IoState.isCamOpen ? '#ef4444' : 'rgba(16,185,129,0.5)'};">
-                  ${IoState.isCamOpen ? '⏹️ Đóng Camera Trực Tiếp' : '📷 Camera Trực Tiếp'}
+                <button type="button" onclick="window.toggleMatIoCamera()" style="padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: ${IoState.isCamOpen && IoState.camMode === 'single' ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.16)'}; color: ${IoState.isCamOpen && IoState.camMode === 'single' ? '#fca5a5' : '#34d399'}; border: 1px solid ${IoState.isCamOpen && IoState.camMode === 'single' ? '#ef4444' : 'rgba(16,185,129,0.5)'};">
+                  ${IoState.isCamOpen && IoState.camMode === 'single' ? '⏹️ Đóng Camera Trực Tiếp' : '📷 Camera Trực Tiếp'}
                 </button>
                 <label style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.18); color: #38bdf8; border: 1px solid rgba(56,189,248,0.48);">
                   🖼️ Chọn Ảnh Thư Viện
                   <input id="matIoLabelFileInput" type="file" accept="image/*" onchange="window.handleMatIoLabelFile(this)" style="display: none;" />
                 </label>
+                <button id="btnMatIoBatchCamToggle" type="button" onclick="window.toggleMatIoBatchCamera()" style="padding: 0.5rem 0.95rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 900; cursor: pointer; background: ${IoState.isCamOpen && IoState.camMode === 'batch' ? 'rgba(239,68,68,0.24)' : 'linear-gradient(135deg, #4f46e5, #7c3aed)'}; color: ${IoState.isCamOpen && IoState.camMode === 'batch' ? '#fca5a5' : '#fff'}; border: 1px solid ${IoState.isCamOpen && IoState.camMode === 'batch' ? '#ef4444' : '#a78bfa'}; box-shadow: 0 3px 10px rgba(124,58,237,0.3);">
+                  ${IoState.isCamOpen && IoState.camMode === 'batch' ? '⏹️ Đóng Camera Chụp Lô' : '📸 Chụp Nhiều Ảnh Tem (Lô)'}
+                </button>
+                <label id="btnMatIoBatchMultiLabel" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(124,58,237,0.18); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.5);">
+                  📚 Chọn Nhiều Ảnh (Thư viện)
+                  <input id="matIoBatchFilesInput" type="file" accept="image/*" multiple onchange="window.handleMatIoBatchFiles(this)" style="display: none;" />
+                </label>
               </div>
             </div>
 
-            ${IoState.isCamOpen ? `
+            ${IoState.isCamOpen && IoState.camMode === 'batch' ? `
+              <div id="matIoBatchCamBox" style="margin-bottom: 0.8rem; background: #020617; border: 1.5px solid rgba(167,139,250,0.65); border-radius: 12px; padding: 0.7rem; max-width: 620px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
+                  <div style="font-size: 0.8rem; font-weight: 900; color: #c4b5fd;">📸 CHỤP LIÊN TIẾP NHIỀU TEM WMS (${(IoState.batchCapturedQueue || []).length} ảnh đã chụp)</div>
+                  <button type="button" onclick="window.toggleMatIoBatchCamera()" style="padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);">⏹️ Đóng</button>
+                </div>
+                <video id="matIoCamVideo" autoplay playsinline muted style="width: 100%; max-height: 300px; border-radius: 9px; background: #000; object-fit: cover;"></video>
+                <div style="margin-top: 0.55rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;">
+                  <button id="btnMatIoSnapBatchFrame" type="button" onclick="window.captureMatIoBatchFrame()" style="padding: 0.52rem 1.2rem; min-height: 44px; border-radius: 9px; font-size: 0.84rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border: 1px solid #a78bfa;">
+                    📸 Chụp Thêm Tem (+1)
+                  </button>
+                  ${(IoState.batchCapturedQueue || []).length > 0 ? `
+                    <button id="btnMatIoProcessBatchQueue" type="button" onclick="window.processMatIoBatchQueue()" style="padding: 0.52rem 1.2rem; min-height: 44px; border-radius: 9px; font-size: 0.84rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399;">
+                      🚀 Quét &amp; Nhận Diện Tất Cả (${IoState.batchCapturedQueue.length} ảnh)
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="window.switchMatIoCamFacing()" style="padding: 0.48rem 0.85rem; min-height: 44px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);">🔄 Đổi Camera</button>
+                </div>
+                ${(IoState.batchCapturedQueue || []).length > 0 ? `
+                  <div style="margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid rgba(71,85,105,0.5);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem;">
+                      <span style="font-size: 0.73rem; font-weight: 800; color: #94a3b8;">Ảnh đã chụp chờ nhận diện (${IoState.batchCapturedQueue.length}):</span>
+                      <button type="button" onclick="window.clearMatIoBatchQueue()" style="padding: 0.16rem 0.48rem; border-radius: 5px; font-size: 0.7rem; font-weight: 700; cursor: pointer; background: rgba(100,116,139,0.35); color: #cbd5e1; border: none;">🗑️ Xóa tất cả</button>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                      ${IoState.batchCapturedQueue.map((qItem, qIdx) => `
+                        <div style="position: relative; width: 68px; height: 52px;">
+                          <img src="${qItem.thumbDataUrl}" alt="Tem ${qIdx + 1}" style="width: 68px; height: 52px; object-fit: cover; border-radius: 6px; border: 1.5px solid #a78bfa;" />
+                          <span style="position: absolute; bottom: 2px; left: 3px; background: rgba(2,6,23,0.82); color: #fff; font-size: 0.64rem; font-weight: 900; padding: 0 3px; border-radius: 3px;">#${qIdx + 1}</span>
+                          <button type="button" onclick="window.removeMatIoBatchQueueItem(${qIdx})" title="Xóa ảnh này" style="position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 999px; background: #ef4444; color: #fff; border: none; font-size: 0.65rem; font-weight: 900; cursor: pointer; line-height: 1;">✕</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            ${IoState.batchScanStatus ? `
+              <div id="matIoBatchProgressBanner" style="padding: 0.65rem 0.85rem; border-radius: 9px; background: rgba(124,58,237,0.16); border: 1.5px solid rgba(167,139,250,0.55); color: #ddd6fe; font-weight: 800; font-size: 0.8rem; margin-bottom: 0.65rem;">
+                ⏳ ${escapeHtml(IoState.batchScanStatus)}
+              </div>
+            ` : ''}
+
+            ${Array.isArray(IoState.batchScanResults) && IoState.batchScanResults.length > 0 ? `
+              <div id="matIoBatchResultsBox" style="padding: 0.7rem 0.85rem; border-radius: 10px; background: rgba(15,23,42,0.92); border: 1px solid rgba(167,139,250,0.45); margin-bottom: 0.7rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
+                  <div style="font-size: 0.78rem; font-weight: 900; color: #c4b5fd;">📚 KẾT QUẢ QUÉT LÔ NHIỀU ẢNH TEM WMS (${IoState.batchScanResults.length} ảnh)</div>
+                  <button type="button" onclick="window.clearMatIoBatchResults()" style="padding: 0.22rem 0.55rem; border-radius: 6px; font-size: 0.71rem; font-weight: 800; cursor: pointer; background: rgba(100,116,139,0.35); color: #cbd5e1; border: none;">✕ Đóng</button>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 0.32rem; max-height: 190px; overflow-y: auto;">
+                  ${IoState.batchScanResults.map((br, bIdx) => {
+                    const color = br.status === 'ADDED' ? '#34d399' : (br.status === 'DUP' ? '#f87171' : '#fbbf24');
+                    const icon = br.status === 'ADDED' ? '✅' : (br.status === 'DUP' ? '⛔' : '⚠️');
+                    return `
+                      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.35rem 0.55rem; border-radius: 7px; background: rgba(30,41,59,0.65); border: 1px solid rgba(71,85,105,0.5); font-size: 0.74rem;">
+                        <div style="display: flex; align-items: center; gap: 0.45rem; flex: 1 1 220px;">
+                          ${br.thumbDataUrl ? `<img src="${br.thumbDataUrl}" style="width: 34px; height: 26px; object-fit: cover; border-radius: 4px; border: 1px solid ${color};" />` : ''}
+                          <div>
+                            <span style="color: ${color}; font-weight: 900;">${icon} ${escapeHtml(br.fileName || ('Ảnh ' + (bIdx + 1)))}</span>
+                            <span style="color: #cbd5e1; margin-left: 0.35rem;">${escapeHtml(br.message || '')}</span>
+                          </div>
+                        </div>
+                        ${br.status === 'REVIEW' ? `
+                          <button type="button" onclick="window.loadMatIoBatchResultToDraft(${bIdx})" style="padding: 0.24rem 0.58rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: rgba(245,158,11,0.22); color: #fbbf24; border: 1px solid rgba(245,158,11,0.5);">✏️ Nạp vào form sửa</button>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${IoState.isCamOpen && IoState.camMode === 'single' ? `
               <div style="margin-bottom: 0.75rem; background: #020617; border: 1.5px solid rgba(16,185,129,0.55); border-radius: 10px; padding: 0.55rem; text-align: center; max-width: 500px;">
                 <video id="matIoCamVideo" autoplay playsinline muted style="width: 100%; max-height: 270px; border-radius: 8px; background: #000; object-fit: cover;"></video>
                 <div style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;">
@@ -1183,9 +1703,111 @@
                 <input type="text" value="${escapeHtml(IoState.newOrderNote)}" oninput="window.setMatIoField('newOrderNote', this.value)" placeholder="VD: Cấp liệu đầu ca ngày cho Line 2B..." style="width: 100%; box-sizing: border-box; min-height: 40px; background: rgba(15,23,42,0.96); border: 1px solid rgba(100,116,139,0.5); border-radius: 8px; padding: 0.42rem 0.75rem; color: #f8fafc; font-size: 0.83rem;" />
               </div>
             </div>
-            <button id="btnCreateMatInternalOrder" type="button" onclick="window.createMatInternalOrder()" style="padding: 0.6rem 1.4rem; min-height: 46px; border-radius: 10px; font-size: 0.88rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.35);">
-              🚀 Tạo Phiếu Nháp &amp; Bắt Đầu Chụp Tem Nhận Hàng
-            </button>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+              <button id="btnCreateMatInternalOrder" type="button" onclick="window.createMatInternalOrder()" style="padding: 0.6rem 1.4rem; min-height: 46px; border-radius: 10px; font-size: 0.88rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399; box-shadow: 0 4px 14px rgba(16,185,129,0.35);">
+                🚀 Tạo Phiếu Nháp &amp; Bắt Đầu Chụp Tem Nhận Hàng
+              </button>
+              <button id="btnMatIoScanPrintedSheetCam" type="button" onclick="window.toggleMatIoSheetCamera()" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem 1.25rem; min-height: 46px; border-radius: 10px; font-size: 0.86rem; font-weight: 900; cursor: pointer; background: ${IoState.isCamOpen && IoState.camMode === 'sheet' ? 'rgba(239,68,68,0.24)' : 'linear-gradient(135deg, #0284c7, #2563eb)'}; color: ${IoState.isCamOpen && IoState.camMode === 'sheet' ? '#fca5a5' : '#fff'}; border: 1px solid ${IoState.isCamOpen && IoState.camMode === 'sheet' ? '#ef4444' : '#38bdf8'}; box-shadow: 0 4px 14px rgba(37,99,235,0.35);">
+                ${IoState.isCamOpen && IoState.camMode === 'sheet' ? '⏹️ Đóng Camera Tờ Phiếu' : '📄 Chụp Tờ Phiếu Internal Order'}
+              </button>
+              <input id="matIoPrintedSheetCamInput" type="file" accept="image/*" capture="environment" onchange="window.handleMatIoPrintedSheetFile(this)" style="display: none;" />
+              <label id="btnMatIoScanPrintedSheetGallery" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.6rem 1.05rem; min-height: 46px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1.5px solid rgba(56,189,248,0.5);">
+                🖼️ Chọn Ảnh Tờ Phiếu IO
+                <input id="matIoPrintedSheetFileInput" type="file" accept="image/*" onchange="window.handleMatIoPrintedSheetFile(this)" style="display: none;" />
+              </label>
+            </div>
+
+            ${IoState.isCamOpen && IoState.camMode === 'sheet' ? `
+              <div id="matIoSheetCamBox" style="margin-top: 0.85rem; background: #020617; border: 1.5px solid rgba(56,189,248,0.65); border-radius: 12px; padding: 0.75rem; max-width: 680px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
+                  <div style="font-size: 0.82rem; font-weight: 900; color: #38bdf8;">📄 CAMERA CHỤP TỜ PHIẾU INTERNAL ORDER (Đặt thẳng toàn bộ bảng mã 1C vào khung hình)</div>
+                  <button type="button" onclick="window.toggleMatIoSheetCamera()" style="padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5);">⏹️ Đóng</button>
+                </div>
+                <video id="matIoSheetCamVideo" autoplay playsinline muted style="width: 100%; max-height: 360px; border-radius: 9px; background: #000; object-fit: cover;"></video>
+                <div style="margin-top: 0.55rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;">
+                  <button id="btnMatIoCaptureSheetNow" type="button" onclick="window.captureMatIoPrintedSheetFrame()" style="padding: 0.55rem 1.35rem; min-height: 44px; border-radius: 9px; font-size: 0.85rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: 1px solid #38bdf8;">
+                    📸 Chụp &amp; Đọc Tờ Phiếu Ngay
+                  </button>
+                  <button type="button" onclick="window.switchMatIoCamFacing()" style="padding: 0.5rem 0.9rem; min-height: 44px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45);">🔄 Đổi Camera</button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${IoState.isScanningPrintedSheet ? `
+              <div id="matIoPrintedSheetProgress" style="margin-top: 0.85rem; padding: 0.75rem 0.95rem; border-radius: 10px; background: rgba(56,189,248,0.14); border: 1.5px solid rgba(56,189,248,0.5); color: #38bdf8; font-weight: 800; font-size: 0.83rem;">
+                ⏳ ${escapeHtml(IoState.printedSheetScanStatus || 'Đang nhận diện tờ phiếu Internal Order (tự động xoay & khử chói)...')}
+              </div>
+            ` : ''}
+
+            ${IoState.printedSheetPreview ? (() => {
+              const pv = IoState.printedSheetPreview;
+              const pvItems = Array.isArray(pv.items) ? pv.items : [];
+              const pvTotalQty = pvItems.reduce((acc, it) => acc + (Number(it.quantity) || 0), 0);
+              return `
+                <div id="matIoPrintedSheetPreviewBox" style="margin-top: 0.95rem; padding: 0.95rem 1.05rem; border-radius: 12px; background: rgba(15,23,42,0.92); border: 1.5px solid rgba(56,189,248,0.55);">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.7rem;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                      ${pv.thumbDataUrl ? `<img src="${pv.thumbDataUrl}" alt="Tờ phiếu IO" style="width: 68px; height: 52px; object-fit: cover; border-radius: 7px; border: 1.5px solid #38bdf8;" />` : ''}
+                      <div>
+                        <div style="font-size: 0.9rem; font-weight: 900; color: #38bdf8;">📄 KẾT QUẢ NHẬN DIỆN TỜ PHIẾU INTERNAL ORDER (${pvItems.length} mã NVL • Tổng SL: ${formatNumber(pvTotalQty)})</div>
+                        <div style="font-size: 0.74rem; color: #94a3b8; margin-top: 0.12rem;">
+                          Nguồn: <strong style="color:#34d399;">${escapeHtml(pv.source || 'OCR')}</strong>
+                          ${pv.orderName ? ` • Phiếu: <strong style="color:#f8fafc;">${escapeHtml(pv.orderName)}</strong>` : ''}
+                          ${pv.workcell ? ` • WC: <strong style="color:#38bdf8;">${escapeHtml(pv.workcell)}</strong>` : ''}
+                          ${pv.stage ? ` • CĐ: <strong style="color:#c084fc;">${escapeHtml(pv.stage)}</strong>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                      <button id="btnCreateMatIoFromPrintedSheet" type="button" onclick="window.createMatIoFromPrintedSheet()" style="padding: 0.48rem 1.05rem; min-height: 40px; border-radius: 9px; font-size: 0.82rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: 1px solid #34d399;">
+                        ✅ Tạo Phiếu Nháp Từ Tờ Phiếu Này (${pvItems.length} mã)
+                      </button>
+                      <button type="button" onclick="window.clearMatIoSheetPreview()" style="padding: 0.45rem 0.8rem; min-height: 40px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer; background: rgba(100,116,139,0.38); color: #cbd5e1; border: 1px solid rgba(100,116,139,0.5);">
+                        ✕ Hủy
+                      </button>
+                    </div>
+                  </div>
+                  ${pvItems.length === 0 ? `
+                    <div style="padding: 0.85rem; border-radius: 8px; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); color: #fde68a; font-size: 0.8rem; font-weight: 700;">
+                      ⚠️ Chưa tách được dòng mã 1C nào từ ảnh tờ phiếu. Bạn có thể chụp lại rõ nét / thẳng góc hơn hoặc tạo phiếu nháp thủ công ở nút bên trái.
+                    </div>
+                  ` : `
+                    <div style="max-height: 42vh; overflow: auto; border: 1px solid rgba(51,65,85,0.8); border-radius: 9px;">
+                      <table style="width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.77rem;">
+                        <thead>
+                          <tr style="background: #1e293b;">
+                            <th style="position: sticky; top: 0; z-index: 6; background: #1e293b; padding: 0.45rem; text-align: center; color: #94a3b8; width: 38px;">STT</th>
+                            <th style="position: sticky; top: 0; z-index: 6; background: #1e293b; padding: 0.45rem 0.55rem; text-align: left; color: #38bdf8; width: 120px;">Mã 1C Code</th>
+                            <th style="position: sticky; top: 0; z-index: 6; background: #1e293b; padding: 0.45rem 0.55rem; text-align: left; color: #f8fafc;">Tên NVL / SFG (Tự khớp 1C Master)</th>
+                            <th style="position: sticky; top: 0; z-index: 6; background: #1e293b; padding: 0.45rem 0.55rem; text-align: right; color: #34d399; width: 110px;">Số Lượng</th>
+                            <th style="position: sticky; top: 0; z-index: 6; background: #1e293b; padding: 0.45rem; text-align: center; color: #f87171; width: 46px;">Xóa</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${pvItems.map((it, pIdx) => `
+                            <tr style="border-bottom: 1px solid rgba(51,65,85,0.45); background: ${pIdx % 2 === 0 ? 'rgba(15,23,42,0.55)' : 'rgba(30,41,59,0.32)'};">
+                              <td style="padding: 0.36rem; text-align: center; color: #94a3b8; font-weight: 700;">${pIdx + 1}</td>
+                              <td style="padding: 0.32rem 0.45rem;">
+                                <input type="text" value="${escapeHtml(it.artCode)}" onchange="window.updateMatIoSheetPreviewItem(${pIdx}, 'artCode', this.value)" style="width: 105px; background: #0f172a; border: 1px solid rgba(56,189,248,0.5); border-radius: 6px; padding: 0.25rem 0.4rem; color: #38bdf8; font-family: monospace; font-weight: 900; font-size: 0.78rem;" />
+                              </td>
+                              <td style="padding: 0.32rem 0.45rem;">
+                                <input type="text" value="${escapeHtml(it.nomenclature)}" onchange="window.updateMatIoSheetPreviewItem(${pIdx}, 'nomenclature', this.value)" style="width: 100%; box-sizing: border-box; background: #0f172a; border: 1px solid rgba(100,116,139,0.45); border-radius: 6px; padding: 0.25rem 0.45rem; color: #f8fafc; font-weight: 600; font-size: 0.77rem;" />
+                              </td>
+                              <td style="padding: 0.32rem 0.45rem; text-align: right;">
+                                <input type="number" step="any" value="${escapeHtml(it.quantity)}" onchange="window.updateMatIoSheetPreviewItem(${pIdx}, 'quantity', this.value)" style="width: 92px; text-align: right; background: #0f172a; border: 1px solid rgba(16,185,129,0.5); border-radius: 6px; padding: 0.25rem 0.4rem; color: #34d399; font-family: monospace; font-weight: 900; font-size: 0.8rem;" />
+                              </td>
+                              <td style="padding: 0.32rem; text-align: center;">
+                                <button type="button" onclick="window.removeMatIoSheetPreviewItem(${pIdx})" title="Xóa dòng này" style="background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.45); border-radius: 5px; padding: 0.18rem 0.42rem; font-size: 0.72rem; cursor: pointer;">✕</button>
+                              </td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  `}
+                </div>
+              `;
+            })() : ''}
           `}
         </div>
 
@@ -1972,33 +2594,525 @@
     try { inputEl.value = ''; } catch (e) {}
   };
 
-  window.toggleMatIoCamera = async function () {
-    if (IoState.isCamOpen) { stopIoCamera(); rerender(); return; }
+  window.clearMatIoBatchResults = function () {
+    IoState.batchScanResults = [];
+    IoState.batchScanStatus = '';
+    rerender();
+  };
+
+  window.loadMatIoBatchResultToDraft = function (idx) {
+    const br = (IoState.batchScanResults || [])[idx];
+    if (!br) return;
+    IoState.draftArtCode = br.artCode || '';
+    IoState.draftNomenclature = br.nomenclature || '';
+    IoState.draftDate = br.labelDate || '';
+    IoState.draftQuantity = br.quantity || '';
+    IoState.draftRecid = br.recid || '';
+    IoState.draftThumbUrl = br.thumbDataUrl || '';
+    IoState.draftScanSource = br.source || 'Quét lô';
+    rerender();
+  };
+
+  async function runMatIoBatchSources(entries) {
+    if (!Array.isArray(entries) || !entries.length) return;
+    const order = findAnyOrderById(IoState.activeOrderId);
+    if (!order) {
+      if (window.showToast) window.showToast('warning', 'Vui lòng mở một phiếu Internal Order trước khi quét lô.');
+      return;
+    }
+
+    IoState.isScanning = true;
+    IoState.batchScanResults = [];
+    let addedCount = 0;
+    let dupCount = 0;
+    let reviewCount = 0;
+    const receiverLabel = getCurrentUserLabel();
+
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      const fileName = entry.name || `Tem #${i + 1}`;
+      IoState.batchScanStatus = `Đang khử chói & nhận diện tem ${i + 1}/${entries.length}: ${fileName}...`;
+      rerender();
+      try {
+        const res = await extractSingleLabelData(entry.source);
+        const art = padCode9(res.artCode || '');
+        const qty = Number(res.quantity) || 0;
+        const recid = String(res.recid || '').trim();
+        const nom = res.nomenclature || (art ? (lookupNomenclatureByArt(art)?.nomenclature || '') : '');
+
+        if (recid) {
+          const dupHit = findDuplicateRecid(recid, '');
+          if (dupHit) {
+            dupCount++;
+            IoState.batchScanResults.push({
+              fileName,
+              status: 'DUP',
+              thumbDataUrl: res.thumbDataUrl || '',
+              artCode: art,
+              nomenclature: nom,
+              quantity: qty ? String(qty) : '',
+              labelDate: res.labelDate || '',
+              recid,
+              source: res.source || '',
+              message: `Trùng RECID ${recid} (đã có ở "${dupHit.orderName}") — đã tự chặn.`
+            });
+            continue;
+          }
+        }
+
+        if (art && qty > 0) {
+          const newItem = {
+            id: `ioi_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            artCode: art,
+            nomenclature: nom || `Mã 1C ${art}`,
+            labelDate: res.labelDate || '',
+            quantity: qty,
+            recid,
+            thumbDataUrl: res.thumbDataUrl || '',
+            receivedBy: receiverLabel,
+            receivedAt: nowDateTimeStr()
+          };
+          if (!Array.isArray(order.items)) order.items = [];
+          order.items.unshift(newItem);
+          order.updatedAt = nowDateTimeStr();
+          addedCount++;
+          IoState.batchScanResults.push({
+            fileName,
+            status: 'ADDED',
+            thumbDataUrl: res.thumbDataUrl || '',
+            artCode: art,
+            nomenclature: newItem.nomenclature,
+            quantity: String(qty),
+            labelDate: newItem.labelDate,
+            recid,
+            source: res.source || '',
+            message: `Đã nhận: ${art} • SL ${formatNumber(qty)}${recid ? ' • RECID ' + recid : ''} (${res.source})`
+          });
+        } else {
+          reviewCount++;
+          IoState.batchScanResults.push({
+            fileName,
+            status: 'REVIEW',
+            thumbDataUrl: res.thumbDataUrl || '',
+            artCode: art,
+            nomenclature: nom,
+            quantity: qty ? String(qty) : '',
+            labelDate: res.labelDate || '',
+            recid,
+            source: res.source || '',
+            message: `Ảnh bị lóa/mờ (${art ? 'Art ' + art : 'chưa rõ Art'}, ${qty > 0 ? 'SL ' + qty : 'chưa rõ SL'}) — bấm "Nạp vào form sửa".`
+          });
+        }
+      } catch (err) {
+        reviewCount++;
+        IoState.batchScanResults.push({
+          fileName,
+          status: 'REVIEW',
+          thumbDataUrl: '',
+          artCode: '',
+          nomenclature: '',
+          quantity: '',
+          labelDate: '',
+          recid: '',
+          source: 'Lỗi đọc ảnh',
+          message: `Không đọc được ảnh (${err && err.message ? err.message : 'lỗi ảnh'}).`
+        });
+      }
+    }
+
+    IoState.isScanning = false;
+    IoState.batchScanStatus = '';
+    if (addedCount > 0) {
+      if (isLocalDraftOrder(order)) {
+        order.draftSavedAt = nowDateTimeStr();
+        saveLocalCache();
+      } else {
+        await persistOrderAction({ action: 'upsert_order', order });
+      }
+    }
+    if (window.showToast) {
+      window.showToast(
+        addedCount > 0 ? 'success' : 'warning',
+        `📚 Quét lô ${entries.length} ảnh hoàn tất: ✅ +${addedCount} tem vào phiếu${dupCount ? `, ⛔ ${dupCount} trùng RECID` : ''}${reviewCount ? `, ⚠️ ${reviewCount} cần kiểm tra lại` : ''}.`
+      );
+    }
+    rerender();
+  }
+
+  window.handleMatIoBatchFiles = async function (inputEl) {
+    const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+    if (!files.length) return;
+    await runMatIoBatchSources(files.map(f => ({ name: f.name, source: f })));
+    try { inputEl.value = ''; } catch (e) {}
+  };
+
+  window.captureMatIoBatchFrame = function () {
+    const v = document.getElementById('matIoCamVideo');
+    if (!v || !v.videoWidth) {
+      if (window.showToast) window.showToast('warning', 'Camera đang khởi động, vui lòng đợi 1 giây rồi bấm chụp lại.');
+      return;
+    }
+    const c = document.createElement('canvas');
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    const dataUrl = c.toDataURL('image/jpeg', 0.92);
+
+    const tc = document.createElement('canvas');
+    const ts = Math.min(1, 180 / Math.max(c.width, c.height));
+    tc.width = Math.max(1, Math.round(c.width * ts));
+    tc.height = Math.max(1, Math.round(c.height * ts));
+    tc.getContext('2d').drawImage(c, 0, 0, tc.width, tc.height);
+    const thumbDataUrl = tc.toDataURL('image/jpeg', 0.7);
+
+    if (!Array.isArray(IoState.batchCapturedQueue)) IoState.batchCapturedQueue = [];
+    const idx = IoState.batchCapturedQueue.length + 1;
+    IoState.batchCapturedQueue.push({
+      id: `q_${Date.now()}_${idx}`,
+      name: `Ảnh chụp tem #${idx}`,
+      dataUrl,
+      thumbDataUrl
+    });
+    if (window.showToast) window.showToast('info', `📸 Đã chụp ảnh #${idx} — tiếp tục chụp thêm hoặc bấm "Quét & Nhận Diện Tất Cả".`);
+    rerender();
+  };
+
+  window.removeMatIoBatchQueueItem = function (idx) {
+    if (!Array.isArray(IoState.batchCapturedQueue)) return;
+    IoState.batchCapturedQueue.splice(idx, 1);
+    rerender();
+  };
+
+  window.clearMatIoBatchQueue = function () {
+    IoState.batchCapturedQueue = [];
+    rerender();
+  };
+
+  window.processMatIoBatchQueue = async function () {
+    const queue = Array.isArray(IoState.batchCapturedQueue) ? IoState.batchCapturedQueue.slice() : [];
+    if (!queue.length) return;
+    stopIoCamera();
+    IoState.batchCapturedQueue = [];
+    await runMatIoBatchSources(queue.map(q => ({ name: q.name, source: q.dataUrl })));
+  };
+
+  // CHỤP / NHẬN DIỆN TỜ PHIẾU INTERNAL ORDER (A4)
+  async function processPrintedSheetSource(fileOrDataUrl) {
+    if (!fileOrDataUrl) return;
+
+    IoState.isScanningPrintedSheet = true;
+    IoState.printedSheetScanStatus = 'Đang nạp ảnh tờ phiếu Internal Order...';
+    rerender();
+
+    try {
+      // Load ảnh vào canvas gốc (max 2200px để giữ chữ bảng sắc nét)
+      const imgObj = await new Promise((resolve, reject) => {
+        const loadSrc = (src) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = src;
+        };
+        if (typeof fileOrDataUrl === 'string') {
+          loadSrc(fileOrDataUrl);
+        } else {
+          const reader = new FileReader();
+          reader.onload = () => loadSrc(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(fileOrDataUrl);
+        }
+      });
+
+      const baseCanvas = document.createElement('canvas');
+      const maxDim = 2200;
+      const scale = Math.min(1, maxDim / Math.max(imgObj.width || 1, imgObj.height || 1));
+      baseCanvas.width = Math.max(1, Math.round((imgObj.width || 1) * scale));
+      baseCanvas.height = Math.max(1, Math.round((imgObj.height || 1) * scale));
+      baseCanvas.getContext('2d').drawImage(imgObj, 0, 0, baseCanvas.width, baseCanvas.height);
+
+      // Tạo thumbnail xem trước
+      const tCanvas = document.createElement('canvas');
+      const tScale = Math.min(1, 320 / Math.max(baseCanvas.width, baseCanvas.height));
+      tCanvas.width = Math.max(1, Math.round(baseCanvas.width * tScale));
+      tCanvas.height = Math.max(1, Math.round(baseCanvas.height * tScale));
+      tCanvas.getContext('2d').drawImage(baseCanvas, 0, 0, tCanvas.width, tCanvas.height);
+      const thumbDataUrl = tCanvas.toDataURL('image/jpeg', 0.72);
+
+      // Helper chạy OCR 1 góc xoay (ưu tiên macOS Vision Local, fallback Client Tesseract.js v5)
+      const ocrSheetAtAngle = async (deg, useServer) => {
+        const enhCanvas = enhanceWmsCanvasForGlare(baseCanvas, 'sheet', deg);
+        const dataUrl = enhCanvas.toDataURL('image/jpeg', 0.92);
+        let rawText = '';
+        let source = '';
+
+        if (useServer) {
+          try {
+            const resp = await fetch('/api/ocr-internal-label', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ dataUrl })
+            });
+            if (resp && resp.ok) {
+              const data = await resp.json();
+              if (data && data.success && data.parsed && Array.isArray(data.parsed.rawLines)) {
+                rawText = data.parsed.rawLines.join('\n');
+                source = `Vision OCR (xoay ${deg}°)`;
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (!rawText) {
+          rawText = await runClientSideOcr(dataUrl, 'eng');
+          source = `Client OCR Khử Chói (xoay ${deg}°)`;
+        }
+        const parsed = parsePrintedInternalOrderText(rawText);
+        return { parsed, rawText, source, deg };
+      };
+
+      // Tự động thử các góc xoay: nếu ảnh dọc (height > width) nhưng tờ phiếu in ngang -> ưu tiên 0°, 270°, 90°
+      const anglesToTry = [0, 270, 90];
+      let best = null;
+      let serverAvailable = true;
+
+      for (let ai = 0; ai < anglesToTry.length; ai++) {
+        const deg = anglesToTry[ai];
+        IoState.printedSheetScanStatus = `Đang đọc tờ phiếu Internal Order (thử góc xoay ${deg}° — bước ${ai + 1}/${anglesToTry.length})...`;
+        rerender();
+        const attempt = await ocrSheetAtAngle(deg, serverAvailable);
+        if (attempt.source.startsWith('Client OCR')) serverAvailable = false;
+
+        const score = (attempt.parsed.items.length * 10)
+          + (attempt.parsed.orderCode ? 5 : 0)
+          + (attempt.parsed.workcell ? 3 : 0)
+          + (attempt.parsed.stage ? 2 : 0);
+
+        if (!best || score > best.score) {
+          best = { ...attempt, score };
+        }
+        // Nếu đã đọc được rõ ràng (>= 3 mã hoặc có cả orderCode & items) thì dừng sớm cho nhanh
+        if (attempt.parsed.items.length >= 3 && attempt.parsed.orderCode) break;
+      }
+
+      const parsed = (best && best.parsed) || { orderName: '', workcell: '', stage: '', items: [] };
+      if (parsed.orderName) IoState.newOrderName = parsed.orderName;
+      if (parsed.workcell && WORKCELL_OPTIONS.includes(parsed.workcell)) IoState.newOrderWorkcell = parsed.workcell;
+      if (parsed.stage && STAGE_OPTIONS.includes(parsed.stage)) IoState.newOrderStage = parsed.stage;
+
+      IoState.printedSheetPreview = {
+        orderName: parsed.orderName || IoState.newOrderName || defaultOrderName(),
+        workcell: parsed.workcell || IoState.newOrderWorkcell || 'WCB',
+        stage: parsed.stage || IoState.newOrderStage || 'ASSEMBLY',
+        items: parsed.items || [],
+        thumbDataUrl,
+        source: (best && best.source) || 'OCR',
+        rawText: (best && best.rawText) || ''
+      };
+
+      if (window.showToast) {
+        window.showToast(
+          parsed.items.length > 0 ? 'success' : 'warning',
+          parsed.items.length > 0
+            ? `📄 Đã nhận diện tờ phiếu "${IoState.printedSheetPreview.orderName}" với ${parsed.items.length} mã NVL! Kiểm tra nhanh rồi bấm "Tạo Phiếu Nháp Từ Tờ Phiếu Này".`
+            : '⚠️ Đã đọc ảnh nhưng chưa tách được bảng mã 1C. Hãy kiểm tra hoặc chụp lại thẳng góc, đủ sáng hơn.'
+        );
+      }
+    } catch (err) {
+      if (window.showToast) window.showToast('error', `❌ Lỗi đọc ảnh tờ phiếu: ${err && err.message ? err.message : err}`);
+    } finally {
+      IoState.isScanningPrintedSheet = false;
+      IoState.printedSheetScanStatus = '';
+      rerender();
+    }
+  }
+
+  window.handleMatIoPrintedSheetFile = async function (inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    await processPrintedSheetSource(file);
+    try { inputEl.value = ''; } catch (e) {}
+  };
+
+  window.captureMatIoPrintedSheetFrame = async function () {
+    const v = document.getElementById('matIoSheetCamVideo');
+    if (!v || !v.videoWidth) {
+      if (window.showToast) window.showToast('warning', 'Camera đang khởi động, vui lòng đợi 1 giây rồi bấm chụp lại.');
+      return;
+    }
+    const c = document.createElement('canvas');
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    const dataUrl = c.toDataURL('image/jpeg', 0.94);
+    stopIoCamera();
+    await processPrintedSheetSource(dataUrl);
+  };
+
+  window.updateMatIoSheetPreviewItem = function (idx, field, val) {
+    if (!IoState.printedSheetPreview || !Array.isArray(IoState.printedSheetPreview.items)) return;
+    const item = IoState.printedSheetPreview.items[idx];
+    if (!item) return;
+    if (field === 'artCode') {
+      const code = padCode9(val);
+      item.artCode = code || String(val || '').trim();
+      const master = lookupNomenclatureByArt(item.artCode);
+      if (master && master.nomenclature) item.nomenclature = master.nomenclature;
+    } else if (field === 'quantity') {
+      item.quantity = Number(val) || 0;
+    } else {
+      item[field] = val;
+    }
+    rerender();
+  };
+
+  window.removeMatIoSheetPreviewItem = function (idx) {
+    if (!IoState.printedSheetPreview || !Array.isArray(IoState.printedSheetPreview.items)) return;
+    IoState.printedSheetPreview.items.splice(idx, 1);
+    rerender();
+  };
+
+  window.clearMatIoSheetPreview = function () {
+    IoState.printedSheetPreview = null;
+    rerender();
+  };
+
+  window.createMatIoFromPrintedSheet = async function () {
+    if (!hasIoRole('receiver')) {
+      if (window.showToast) window.showToast('error', '⛔ Bạn chưa có quyền Nhận Internal Order.');
+      return;
+    }
+    const pv = IoState.printedSheetPreview;
+    if (!pv || !Array.isArray(pv.items) || pv.items.length === 0) {
+      if (window.showToast) window.showToast('warning', 'Không có mã NVL nào từ tờ phiếu để tạo Internal Order.');
+      return;
+    }
+
+    const name = (IoState.newOrderName || pv.orderName || '').trim() || defaultOrderName();
+    const receiver = (IoState.newOrderReceiver || '').trim() || getCurrentUserLabel();
+    const lineVal = (IoState.newOrderLine || '').trim();
+    const nowStr = nowDateTimeStr();
+    const ws = computeWorkDateAndShift(nowStr);
+    const chosenShiftLabel = (IoState.newOrderShift || '').trim() || ws.shiftLabel;
+    const chosenShift = chosenShiftLabel.includes('Đêm') ? 'NIGHT' : 'DAY';
+    const resolvedGld = IoState.newOrderAssignedGld
+      || (window.ApprovalScopeHelper && window.ApprovalScopeHelper.resolveGldForScope([lineVal, receiver].filter(Boolean).join(' '))?.fullName)
+      || '';
+    const scopeInfo = (window.ApprovalScopeHelper && typeof window.ApprovalScopeHelper.extractScope === 'function')
+      ? window.ApprovalScopeHelper.extractScope([lineVal, receiver].filter(Boolean).join(' '))
+      : { line: '', kip: '' };
+
+    const items = pv.items
+      .filter(it => (it.artCode || '').trim())
+      .map((it, idx) => ({
+        id: `ioi_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+        artCode: padCode9(it.artCode) || String(it.artCode).trim(),
+        nomenclature: String(it.nomenclature || '').trim() || `Mã 1C ${it.artCode}`,
+        labelDate: ws.workDate || '',
+        quantity: Number(it.quantity) || 1,
+        recid: '',
+        thumbDataUrl: '',
+        receivedBy: receiver,
+        receivedAt: nowStr
+      }));
+
+    const newOrder = {
+      id: `io_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name,
+      workcell: IoState.newOrderWorkcell || pv.workcell || 'WCB',
+      stage: IoState.newOrderStage || pv.stage || 'ASSEMBLY',
+      line: lineVal,
+      kip: scopeInfo.kip || '',
+      assignedGldName: resolvedGld,
+      receiver,
+      receiverUsername: getCurrentUsername(),
+      receivedAt: nowStr,
+      workDate: ws.workDate,
+      shift: chosenShift,
+      shiftLabel: chosenShiftLabel,
+      updatedAt: nowStr,
+      draftSavedAt: nowStr,
+      status: 'DRAFT',
+      isLocalDraft: true,
+      confirmedBy: '',
+      confirmedAt: '',
+      approvedBy: '',
+      approvedAt: '',
+      note: (IoState.newOrderNote || '').trim() || `Tạo tự động từ ảnh tờ phiếu IO (${pv.source || 'OCR'})`,
+      items
+    };
+
+    IoState.draftOrders.unshift(newOrder);
+    IoState.activeOrderId = newOrder.id;
+    IoState.newOrderName = '';
+    IoState.newOrderNote = '';
+    IoState.printedSheetPreview = null;
+    saveLocalCache();
+    if (window.showToast) {
+      window.showToast('success', `✅ Đã tạo phiếu nháp "${name}" gồm ${items.length} mã NVL từ tờ phiếu IO! Hãy kiểm tra lại rồi ấn "📤 Hoàn Thành Nhập".`);
+    }
+    rerender();
+  };
+
+  async function startIoCameraStream(mode, idealW, idealH, fallbackInputId) {
     stopIoCamera();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      const fb = document.getElementById('matIoNativeCamFallback');
+      if (window.showToast) window.showToast('warning', 'Trình duyệt không hỗ trợ Camera trực tiếp — đang mở chụp ảnh từ thiết bị...');
+      const fb = fallbackInputId ? document.getElementById(fallbackInputId) : null;
       if (fb) fb.click();
       return;
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: IoState.camFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: IoState.camFacingMode },
+          width: { ideal: idealW || 1280 },
+          height: { ideal: idealH || 720 }
+        },
+        audio: false
+      });
       IoState.camStream = stream;
+      IoState.camMode = mode || 'single';
       IoState.isCamOpen = true;
       rerender();
       setTimeout(() => {
-        const v = document.getElementById('matIoCamVideo');
+        const videoId = IoState.camMode === 'sheet' ? 'matIoSheetCamVideo' : 'matIoCamVideo';
+        const v = document.getElementById(videoId);
         if (v) { v.srcObject = stream; v.play().catch(() => {}); }
       }, 60);
     } catch (e) {
-      const fb = document.getElementById('matIoNativeCamFallback');
+      if (window.showToast) {
+        window.showToast('warning', '⚠️ Không mở được Camera trực tiếp (vui lòng cấp quyền Camera trên trình duyệt) — chuyển sang chọn ảnh dự phòng.');
+      }
+      const fb = fallbackInputId ? document.getElementById(fallbackInputId) : null;
       if (fb) fb.click();
     }
+  }
+
+  window.toggleMatIoCamera = async function () {
+    if (IoState.isCamOpen && IoState.camMode === 'single') { stopIoCamera(); rerender(); return; }
+    await startIoCameraStream('single', 1280, 720, 'matIoNativeCamFallback');
+  };
+
+  window.toggleMatIoBatchCamera = async function () {
+    if (IoState.isCamOpen && IoState.camMode === 'batch') { stopIoCamera(); rerender(); return; }
+    await startIoCameraStream('batch', 1280, 720, 'matIoBatchFilesInput');
+  };
+
+  window.toggleMatIoSheetCamera = async function () {
+    if (IoState.isCamOpen && IoState.camMode === 'sheet') { stopIoCamera(); rerender(); return; }
+    await startIoCameraStream('sheet', 1920, 1080, 'matIoPrintedSheetCamInput');
   };
 
   window.switchMatIoCamFacing = async function () {
+    const prevMode = IoState.camMode || 'single';
     IoState.camFacingMode = IoState.camFacingMode === 'environment' ? 'user' : 'environment';
-    IoState.isCamOpen = false;
-    await window.toggleMatIoCamera();
+    if (prevMode === 'sheet') {
+      await startIoCameraStream('sheet', 1920, 1080, 'matIoPrintedSheetCamInput');
+    } else if (prevMode === 'batch') {
+      await startIoCameraStream('batch', 1280, 720, 'matIoBatchFilesInput');
+    } else {
+      await startIoCameraStream('single', 1280, 720, 'matIoNativeCamFallback');
+    }
   };
 
   window.captureMatIoCamFrame = async function () {
@@ -2039,7 +3153,7 @@
       const tabEl = document.getElementById('tab-material-mgmt');
       if (!tabEl || !tabEl.classList.contains('active')) return;
       if (!window.MaterialMgmtState || window.MaterialMgmtState.activeSubFunc !== 'internal_order') return;
-      if (IoState.isCamOpen || IoState.isScanning) return;
+      if (IoState.isCamOpen || IoState.isScanning || IoState.isScanningPrintedSheet) return;
       const ae = document.activeElement;
       if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
       loadAllFromServer(true);

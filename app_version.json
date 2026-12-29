@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.1445",
-  "updatedAt": "2026-12-29 14:45:00",
-  "note": "Khắc phục triệt để đồng bộ dữ liệu Quản Lý Lịch Sử Sản Phẩm & toàn hệ thống lên GitHub Cloud (dùng ETag If-None-Match 304 tốn 0 API quota + tự động đẩy Outbox bị kẹt), đồng thời khắc phục quyền Group LD tạo Internal Order & tự động cập nhật quyền tài khoản mới nhất trên mọi thiết bị."
+  "version": "2026.12.29.1720",
+  "updatedAt": "2026-12-29 17:20:00",
+  "note": "Nâng cấp Mục 6 Internal Order: Camera trực tiếp chụp tờ phiếu Internal Order A4 (tự xoay & tách bảng mã 1C/SL), Camera trực tiếp chụp liên tiếp nhiều ảnh tem WMS (lô) + chọn nhiều ảnh thư viện, tăng cường OCR khử chói chống phản quang túi bóng (Local Vision + Client Tesseract.js v5) và khôi phục đầy đủ dữ liệu Lịch Sử Sản Phẩm Ca Đêm 28/12."
 }
