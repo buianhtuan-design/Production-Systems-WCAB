@@ -1,5 +1,43 @@
 [
   {
+    "id": "io_1798517971295_giup",
+    "name": "VTN00009695",
+    "workcell": "WCA",
+    "stage": "HARD TEST",
+    "line": "HT 1A",
+    "kip": "A",
+    "assignedGldName": "Lê Ngọc Duy",
+    "receiver": "Nguyễn Thành Long",
+    "receiverUsername": "long2703",
+    "receivedAt": "2026-12-29 11:19:31",
+    "workDate": "2026-12-29",
+    "shift": "DAY",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-29 13:51:46",
+    "status": "WAIT_CONFIRM",
+    "confirmedBy": "",
+    "confirmedAt": "",
+    "approvedBy": "",
+    "approvedAt": "",
+    "note": "cấp liệu đầu ca",
+    "items": [
+      {
+        "id": "ioi_1798518043469_3fqm",
+        "artCode": "000091501",
+        "normCode": "91501",
+        "nomenclature": "[Sticker]_HB_4G_CE_QR_EU_white",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 1350,
+        "recid": "4004000542854",
+        "receivedAt": "2026-12-29 11:20:43",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      }
+    ],
+    "submittedForConfirmAt": "2026-12-29 13:51:46"
+  },
+  {
     "id": "io_1798518593021_hbz0",
     "name": "VTN00009556",
     "workcell": "WCA",
