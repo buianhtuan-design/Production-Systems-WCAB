@@ -798,12 +798,16 @@
   // ==========================================
   async function readGitHubJsonArray(apiUrl) {
     try {
+      // Ưu tiên dùng githubFetchJsonFileFresh có ETag (If-None-Match -> HTTP 304 tốn 0 API quota!)
+      if (typeof window.githubFetchJsonFileFresh === 'function') {
+        const fresh = await window.githubFetchJsonFileFresh(apiUrl);
+        if (Array.isArray(fresh)) return fresh;
+      }
       const ghHeaders = { 'Accept': 'application/vnd.github+json' };
       const ghTok = (typeof window.getGhSyncToken === 'function') ? window.getGhSyncToken() : '';
       if (ghTok) ghHeaders['Authorization'] = `token ${ghTok}`;
 
-      const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      const res = await fetch(`${apiUrl}?ref=main&t=${bust}`, {
+      const res = await fetch(`${apiUrl}?ref=main`, {
         cache: 'no-store',
         headers: ghHeaders
       });
@@ -1247,7 +1251,10 @@
     await loadRepairArchiveOnce();
     // Tự động đẩy lại các bản ghi KTV còn tồn trong Outbox lên Cloud trước khi kéo bản mới nhất
     await flushPendingRepairOutbox();
-    await loadRepairDeleteRequests();
+    // Chỉ tải danh sách yêu cầu xóa khi mở ở chế độ Tổng hợp / lần nạp chủ động (tiết kiệm 50% request)
+    if (!silent || (window.ProductHistoryState && window.ProductHistoryState.subViewMode !== 'input')) {
+      await loadRepairDeleteRequests();
+    }
 
     const isGh = isGitHubPagesOrigin();
     const apiPromise = !isGh
@@ -1383,12 +1390,20 @@
     if (_productRepairPollingStarted) return;
     _productRepairPollingStarted = true;
 
+    // Ngay khi khởi động: đẩy ngay các bản ghi còn kẹt trong Outbox của điện thoại lên Cloud chung
+    setTimeout(() => { flushPendingRepairOutbox(); }, 1800);
+
     setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
       const tabEl = document.getElementById('tab-product-qr-history');
-      if (!tabEl || !tabEl.classList.contains('active')) return;
+      if (!tabEl || !tabEl.classList.contains('active')) {
+        // Vẫn âm thầm đẩy Outbox nếu người dùng đang ở tab khác nhưng có dữ liệu chưa lên Cloud
+        flushPendingRepairOutbox();
+        return;
+      }
       if (window.ProductHistoryState && window.ProductHistoryState.isCameraScanning) return;
       loadProductRepairHistory(true);
-    }, 6000);
+    }, 15000);
 
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('online', () => {

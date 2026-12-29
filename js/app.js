@@ -505,6 +505,9 @@ window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutator
       });
 
       if (putRes.ok) {
+        if (window._ghFreshEtagCache instanceof Map) {
+          window._ghFreshEtagCache.delete(apiUrl);
+        }
         return { ok: true, data: updatedList };
       }
 
@@ -527,35 +530,68 @@ window.githubUpdateJsonFileWithRetry = async function(apiUrl, commitMsg, mutator
 };
 
 // ============================================================================
-// HELPER ĐỌC & GHI JSON THỜI GIAN THỰC QUA GITHUB CONTENTS API (CÓ TOKEN -> 5.000 REQ/H, 0s CACHE)
+// HELPER ĐỌC & GHI JSON THỜI GIAN THỰC QUA GITHUB CONTENTS API
+// - Dùng If-None-Match (ETag) -> HTTP 304 Not Modified TỐN 0 QUOTA API (không bao giờ cạn 5.000 req/h!)
+// - Tự động fallback sang raw.githubusercontent.com nếu gặp 403/429
 // ============================================================================
+window._ghFreshEtagCache = window._ghFreshEtagCache || new Map();
+
 window.githubFetchJsonFileFresh = async function(filenameOrApiUrl) {
   try {
     const token = typeof window.getGhSyncToken === 'function' ? window.getGhSyncToken() : '';
     const baseApi = 'https://api.github.com/repos/buianhtuan-design/Production-Systems-WCAB/contents/';
-    const apiUrl = /^https?:\/\//i.test(String(filenameOrApiUrl || ''))
-      ? String(filenameOrApiUrl)
-      : (baseApi + encodeURIComponent(String(filenameOrApiUrl || '').replace(/^\.?\//, '')));
-    const bust = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    const sep = apiUrl.includes('?') ? '&' : '?';
+    const rawStr = String(filenameOrApiUrl || '').trim();
+    const apiUrl = /^https?:\/\//i.test(rawStr)
+      ? rawStr.split('?')[0]
+      : (baseApi + encodeURIComponent(rawStr.replace(/^\.?\//, '')));
+    const fileNameOnly = apiUrl.replace(baseApi, '').split('?')[0];
+    const cacheKey = apiUrl;
+    const cached = window._ghFreshEtagCache.get(cacheKey);
+
     const headers = { 'Accept': 'application/vnd.github+json' };
     if (token) headers['Authorization'] = `token ${token}`;
+    if (cached && cached.etag) {
+      headers['If-None-Match'] = cached.etag;
+    }
 
-    const res = await fetch(`${apiUrl}${sep}ref=main&t=${bust}`, {
+    const res = await fetch(`${apiUrl}?ref=main`, {
       cache: 'no-store',
       headers
     });
-    if (!res || !res.ok) return null;
+
+    // HTTP 304 Not Modified -> dữ liệu chưa đổi, tốn 0 API quota!
+    if (res && res.status === 304 && cached && cached.data !== undefined) {
+      return cached.data;
+    }
+
+    // Nếu lỡ chạm rate limit 403/429 -> fallback ngay sang raw.githubusercontent.com (không giới hạn quota)
+    if (!res || res.status === 403 || res.status === 429) {
+      try {
+        const rawUrl = `https://raw.githubusercontent.com/buianhtuan-design/Production-Systems-WCAB/main/${fileNameOnly}?t=${Date.now()}`;
+        const rawRes = await fetch(rawUrl, { cache: 'no-store' });
+        if (rawRes && rawRes.ok) {
+          const parsedRaw = await rawRes.json();
+          window._ghFreshEtagCache.set(cacheKey, { etag: cached ? cached.etag : '', data: parsedRaw, ts: Date.now() });
+          return parsedRaw;
+        }
+      } catch (eRaw) {}
+      return cached ? cached.data : null;
+    }
+
+    if (!res.ok) return cached ? cached.data : null;
+    const etag = res.headers ? (res.headers.get('ETag') || res.headers.get('etag') || '') : '';
     const meta = await res.json();
     let b64 = String((meta && meta.content) || '').replace(/\s+/g, '');
     if ((!b64 || (meta && meta.encoding === 'none')) && meta && meta.git_url) {
-      const blobRes = await fetch(meta.git_url, { cache: 'no-store', headers });
+      const blobHeaders = { 'Accept': 'application/vnd.github+json' };
+      if (token) blobHeaders['Authorization'] = `token ${token}`;
+      const blobRes = await fetch(meta.git_url, { cache: 'no-store', headers: blobHeaders });
       if (blobRes && blobRes.ok) {
         const blobData = await blobRes.json();
         b64 = String((blobData && blobData.content) || '').replace(/\s+/g, '');
       }
     }
-    if (!b64) return null;
+    if (!b64) return cached ? cached.data : null;
     const binStr = atob(b64);
     let text = '';
     if (typeof TextDecoder !== 'undefined') {
@@ -565,7 +601,9 @@ window.githubFetchJsonFileFresh = async function(filenameOrApiUrl) {
     } else {
       text = decodeURIComponent(escape(binStr));
     }
-    return JSON.parse(text);
+    const parsed = JSON.parse(text);
+    window._ghFreshEtagCache.set(cacheKey, { etag, data: parsed, ts: Date.now() });
+    return parsed;
   } catch (e) {
     return null;
   }
@@ -647,7 +685,12 @@ window.githubUpdateJsonAnyWithRetry = async function(filenameOrApiUrl, commitMsg
         headers: { ...headers, 'Content-Type': 'application/json' },
         body: JSON.stringify(bodyPayload)
       });
-      if (putRes.ok) return { ok: true, data: nextData };
+      if (putRes.ok) {
+        if (window._ghFreshEtagCache instanceof Map) {
+          window._ghFreshEtagCache.delete(apiUrl);
+        }
+        return { ok: true, data: nextData };
+      }
       if (putRes.status === 409 || putRes.status === 422) {
         await new Promise(r => setTimeout(r, 350 * attempt + Math.floor(Math.random() * 250)));
         continue;
@@ -2044,17 +2087,38 @@ window.UserAuth = {
 
   canConfirmRepair: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld');
+    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('planner') || roles.includes('editor');
   },
 
   canReceiveIO: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('feeder') || roles.includes('io_receiver');
+    if (roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('ld') || roles.includes('feeder') || roles.includes('io_receiver') || roles.includes('planner') || roles.includes('editor')) {
+      return true;
+    }
+    // Bảo vệ bổ sung cho các tài khoản Group LD / Leader / Feeder đã đăng nhập trước khi chuẩn hóa role
+    try {
+      const u = this.getCurrentUser();
+      const posTxt = String((u && (u.position || u.description || u.role)) || '').toLowerCase();
+      if (posTxt.includes('group ld') || posTxt.includes('gr leader') || posTxt.includes('group leader') || /\bgld\b/.test(posTxt) || /\bleader\b/.test(posTxt) || /\blld\b/.test(posTxt) || posTxt.includes('feeder')) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
   },
 
   canConfirmIO: function() {
     const roles = this.getRoles();
-    return roles.includes('admin') || roles.includes('support') || roles.includes('gld');
+    if (roles.includes('admin') || roles.includes('support') || roles.includes('gld') || roles.includes('planner') || roles.includes('editor')) {
+      return true;
+    }
+    try {
+      const u = this.getCurrentUser();
+      const posTxt = String((u && (u.position || u.description || u.role)) || '').toLowerCase();
+      if (posTxt.includes('group ld') || posTxt.includes('gr leader') || posTxt.includes('group leader') || /\bgld\b/.test(posTxt)) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
   },
 
   canApproveIO: function() {
@@ -2111,6 +2175,59 @@ window.UserAuth = {
       role: role || 'viewer',
       roles: roles
     };
+  },
+
+  refreshSessionFromCloud: async function() {
+    try {
+      const cur = this.getCurrentUser();
+      const uname = cur && cur.username ? String(cur.username).trim().toLowerCase() : '';
+      if (!uname || uname === 'admin' || uname === 'viewer') return false;
+      let usersList = null;
+      if (typeof window.githubFetchJsonFileFresh === 'function') {
+        usersList = await window.githubFetchJsonFileFresh('users_config.json');
+      }
+      if (!Array.isArray(usersList)) {
+        const res = await fetch('./users_config.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null);
+        if (res && res.ok) usersList = await res.json().catch(() => null);
+      }
+      if (!Array.isArray(usersList)) return false;
+      const matched = usersList.find(u => u && String(u.username || '').trim().toLowerCase() === uname);
+      if (!matched) return false;
+      const nextRoles = window.normalizeUserRolesList(matched.roles, matched.role || 'viewer');
+      const nextPrimary = window.getPrimaryRoleFromList(nextRoles, 'viewer');
+      const prevRolesJson = JSON.stringify(this.getRoles());
+      const updatedUser = {
+        ...cur,
+        username: matched.username || cur.username,
+        fullName: matched.fullName || cur.fullName,
+        employeeId: matched.employeeId || cur.employeeId || '',
+        position: matched.position || cur.position || '',
+        team: matched.team || cur.team || '',
+        description: matched.description || cur.description || '',
+        role: nextPrimary,
+        roles: nextRoles
+      };
+      try {
+        localStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(updatedUser));
+        localStorage.setItem('AJAX_USER_ROLES', JSON.stringify(nextRoles));
+        localStorage.setItem('AJAX_USER_ROLE', nextPrimary);
+        sessionStorage.setItem('AJAX_CURRENT_USER_INFO', JSON.stringify(updatedUser));
+        sessionStorage.setItem('AJAX_USER_ROLES', JSON.stringify(nextRoles));
+        sessionStorage.setItem('AJAX_USER_ROLE', nextPrimary);
+      } catch (e) {}
+      if (prevRolesJson !== JSON.stringify(nextRoles)) {
+        console.log('🔄 [UserAuth] Tự động đồng bộ quyền mới từ Cloud cho user:', updatedUser.username, nextRoles);
+        if (typeof window.applyUserAuthUIPermissions === 'function') window.applyUserAuthUIPermissions();
+        if (typeof window.renderMaterialManagementView === 'function' && document.getElementById('tab-material-mgmt')?.classList.contains('active')) {
+          window.renderMaterialManagementView();
+        }
+        if (typeof window.renderProductHistoryView === 'function' && document.getElementById('tab-product-qr-history')?.classList.contains('active')) {
+          window.renderProductHistoryView();
+        }
+        return true;
+      }
+    } catch (e) {}
+    return false;
   },
 
   setRoles: function(rolesInput, remember) {
@@ -11773,6 +11890,13 @@ window.handleUpdateUserRole = async function(username, newRoleOrRoles, opts = {}
     window.addEventListener('online', () => {
       checkAppVersionForUpdate();
     });
+
+    // Tự động đồng bộ quyền tài khoản mới nhất từ Cloud ngay khi mở trang (không bị kẹt quyền cũ trên điện thoại)
+    setTimeout(() => {
+      if (window.UserAuth && typeof window.UserAuth.refreshSessionFromCloud === 'function') {
+        window.UserAuth.refreshSessionFromCloud();
+      }
+    }, 1500);
 
     // Kiểm tra lần đầu sau khi tải trang 8 giây
     setTimeout(() => {

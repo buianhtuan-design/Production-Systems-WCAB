@@ -184,6 +184,14 @@
         if (typeof window.UserAuth.canReceiveIO === 'function' && window.UserAuth.canReceiveIO()) set.add('receiver');
         if (typeof window.UserAuth.canConfirmIO === 'function' && window.UserAuth.canConfirmIO()) set.add('confirmer');
         if (typeof window.UserAuth.canApproveIO === 'function' && window.UserAuth.canApproveIO()) set.add('approver');
+        if (typeof window.UserAuth.hasRole === 'function') {
+          if (window.UserAuth.hasRole('gld') || window.UserAuth.hasRole('ld') || window.UserAuth.hasRole('feeder') || window.UserAuth.hasRole('planner')) {
+            set.add('receiver');
+          }
+          if (window.UserAuth.hasRole('gld') || window.UserAuth.hasRole('planner')) {
+            set.add('confirmer');
+          }
+        }
       }
     } catch (e) {}
     const uname = getCurrentUsername();

@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.26.0950",
-  "updatedAt": "2026-12-26 09:50:00",
-  "note": "Cập nhật tự động Người lập Plan theo User đang đăng nhập, đồng hồ thời gian thực Ngày / Giờ / Ca / Kíp sản xuất, tự động bật Line Ca Ngày & Ca Đêm theo lịch Ca/Kíp nhà máy, tự động đồng bộ đa người dùng & ghi đầy đủ vào Lịch Sử Plan cho cả Lập Kế Hoạch Sản Xuất và Kế Hoạch Điều Chỉnh Overtime."
+  "version": "2026.12.29.1445",
+  "updatedAt": "2026-12-29 14:45:00",
+  "note": "Khắc phục triệt để đồng bộ dữ liệu Quản Lý Lịch Sử Sản Phẩm & toàn hệ thống lên GitHub Cloud (dùng ETag If-None-Match 304 tốn 0 API quota + tự động đẩy Outbox bị kẹt), đồng thời khắc phục quyền Group LD tạo Internal Order & tự động cập nhật quyền tài khoản mới nhất trên mọi thiết bị."
 }
