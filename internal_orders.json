@@ -1,5 +1,43 @@
 [
   {
+    "id": "io_1798516452228_2ua1",
+    "name": "VTN00009701",
+    "workcell": "WCB",
+    "stage": "HARD TEST",
+    "line": "HT 1A",
+    "kip": "A",
+    "assignedGldName": "Lê Ngọc Duy",
+    "receiver": "Nguyễn Thành Long",
+    "receiverUsername": "long2703",
+    "receivedAt": "2026-12-29 10:54:12",
+    "workDate": "2026-12-29",
+    "shift": "DAY",
+    "shiftLabel": "Ca Ngày",
+    "updatedAt": "2026-12-29 13:52:09",
+    "status": "WAIT_CONFIRM",
+    "confirmedBy": "",
+    "confirmedAt": "",
+    "approvedBy": "",
+    "approvedAt": "",
+    "note": "cấp liệu đầu giờ",
+    "items": [
+      {
+        "id": "ioi_1798516547468_rvx5",
+        "artCode": "000079148",
+        "normCode": "79148",
+        "nomenclature": "Lens for camera TY-6073 Lens with IR-CUT Toyo",
+        "isSfg": false,
+        "labelDate": "29.12.2026",
+        "quantity": 5900,
+        "recid": "4004000406888",
+        "receivedAt": "2026-12-29 10:55:47",
+        "receivedBy": "Nguyễn Thành Long",
+        "thumbDataUrl": ""
+      }
+    ],
+    "submittedForConfirmAt": "2026-12-29 13:52:09"
+  },
+  {
     "id": "io_1798516688349_dd1m",
     "name": "VTN00009681",
     "workcell": "WCB",
