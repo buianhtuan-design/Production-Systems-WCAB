@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-29 08:46:10",
-  "version": 20261229084610,
+  "timestamp": "2026-12-29 08:49:46",
+  "version": 20261229084946,
   "totalItems": 571,
   "items": [
     {
@@ -15650,7 +15650,7 @@
       "impact": "Có thể gây bong gãy linh kiện trên mạch",
       "impactDate": "12/12/2026",
       "reporter": "nguyen.thi.thu.huong@ajax.systems",
-      "department": "QD - Chất lượng",
+      "department": "Production",
       "corrective": "Sản xuất đã kiểm tra trên Confluence nhưng không có tiêu chuẩn lưu trữ bảng mạch của ASM. Khi xác nhận vấn đề với QI có yêu cầu QI cung cấp tài liệu để đào tạo OP ngay tại thời điểm đó thì được QI phản hồi \"Tại sao phải cung cấp, sản xuất tự đi tìm\"",
       "status": "",
       "correctiveOwner": "",
@@ -16375,11 +16375,11 @@
       "impact": "Tecktime thao tác",
       "impactDate": "12/18/2026",
       "reporter": "chu.thi.thanh.thanh@ajax.systems",
-      "department": "QD - Chất lượng",
+      "department": "Production",
       "corrective": "Liên lạc bộ phận liên quan ra xác nhận",
       "status": "Hoàn thành",
-      "correctiveOwner": "chu.thi.thanh.thanh@ajax.systems",
-      "correctiveDate": "12/23/2026",
+      "correctiveOwner": "do.t@ajax.systems",
+      "correctiveDate": "12/29/2026",
       "preventive": "",
       "preventiveStatus": "",
       "agingTime": "",
