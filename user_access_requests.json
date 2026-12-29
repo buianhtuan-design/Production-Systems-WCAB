@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1798582482466",
+    "fullName": "đỗ thị mai",
+    "employeeId": "000014723",
+    "position": "Feeder",
+    "team": "WC B",
+    "username": "DO THI MAI",
+    "password": "123456",
+    "requestedRole": "📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer",
+    "note": "FEEDER LINE HIỆP A PHÂN QUYỀN GIÚP",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-29 22:14:42"
+  },
+  {
     "id": "REQ_1798531263579",
     "fullName": "Trương Hoàng Anh",
     "employeeId": "11627",
