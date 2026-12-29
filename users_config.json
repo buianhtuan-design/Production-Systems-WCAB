@@ -744,8 +744,10 @@
     "status": "active",
     "description": "Leader - Assembly 3B",
     "createdAt": "2026-12-24T06:02:57.452Z",
-    "note": "",
-    "updatedAt": "2026-12-25T02:55:57.303Z"
+    "note": "Leader - Assembly 3B",
+    "updatedAt": "2026-12-25T02:55:57.303Z",
+    "profileUpdatedV2": true,
+    "profileUpdatedAt": "2026-12-29T20:38:47.908Z"
   },
   {
     "username": "vu viet a",
