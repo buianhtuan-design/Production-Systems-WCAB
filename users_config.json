@@ -628,8 +628,10 @@
     "status": "active",
     "description": "Feeder - HARD TEST 1A",
     "createdAt": "2026-12-08T09:35:07.528Z",
-    "note": "",
-    "updatedAt": "2026-12-25T03:18:27.785Z"
+    "note": "Feeder - HARD TEST 1A",
+    "updatedAt": "2026-12-25T03:18:27.785Z",
+    "profileUpdatedV2": true,
+    "profileUpdatedAt": "2026-12-30T05:29:57.617Z"
   },
   {
     "username": "Hue123",
