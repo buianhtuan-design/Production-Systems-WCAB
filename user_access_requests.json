@@ -9,12 +9,18 @@
     "password": "123456",
     "requestedRole": "🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)",
     "note": "a cấp quyền giúp e ạ.",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ld",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-30 14:06:28",
     "rejectReason": "",
-    "createdAt": "2026-12-30 13:21:59"
+    "createdAt": "2026-12-30 13:21:59",
+    "assignedRoles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1798622045718",
