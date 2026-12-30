@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-30 16:13:35",
-  "version": 20261230161335,
+  "timestamp": "2026-12-30 16:15:33",
+  "version": 20261230161533,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -31583,6 +31583,19 @@
       "nonConformance": "Wrong Lens: Correct is lens 8Mp/2.8 mm\n-> wrong: 8Mp/4mm",
       "qty": "3933",
       "detectedQty": "1",
+      "defectPct": "100.00%"
+    },
+    {
+      "date": "29.12.2026",
+      "unblockDate": "",
+      "device": "Fireprotect 2 RB & EN54 Fireprotect",
+      "area": "Calibration",
+      "cl": "",
+      "generator": "Long Test",
+      "responsible": "[VTP] Workcell Fire-Assembly-Team 1 A",
+      "nonConformance": "Wrong test program selected for Smoke Chamber No.2\nTest Software File Name: OK: Fix 0.3 - Use Wrong test program NG: Fix smoke test.",
+      "qty": "1076",
+      "detectedQty": "1076",
       "defectPct": "100.00%"
     }
   ],
