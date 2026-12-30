@@ -451,7 +451,216 @@
     return getCurrentUserRole() === 'admin' || getCurrentUserRole() === 'support';
   }
 
-  const LD_CONFIRM_WINDOW_MS = 2 * 60 * 60 * 1000; // 2 giờ làm việc
+  const LD_CONFIRM_CONFIG_STORAGE_KEY = 'AJAX_PRH_LD_CONFIRM_CONFIG_V1';
+  let _ldConfirmConfig = {
+    enabled: true,
+    windowMinutes: 120, // Mặc định 2 giờ làm việc (120 phút)
+    updatedAt: '',
+    updatedBy: ''
+  };
+  let _ldConfirmPanelOpen = false;
+  let _ldConfirmDraftMinutes = 120;
+  let _ldConfirmDraftEnabled = true;
+  let _ldConfirmLastFetchAt = 0;
+
+  // Khôi phục cache cấu hình thời gian xác nhận LD/GLD ngay khi mở trang
+  try {
+    const rawCfg = localStorage.getItem(LD_CONFIRM_CONFIG_STORAGE_KEY);
+    if (rawCfg) {
+      const parsedCfg = JSON.parse(rawCfg);
+      if (parsedCfg && typeof parsedCfg === 'object') {
+        _ldConfirmConfig.enabled = parsedCfg.enabled !== false;
+        const m = Number(parsedCfg.windowMinutes);
+        if (Number.isFinite(m) && m >= 5 && m <= 1440) _ldConfirmConfig.windowMinutes = Math.round(m);
+        _ldConfirmConfig.updatedAt = String(parsedCfg.updatedAt || '');
+        _ldConfirmConfig.updatedBy = String(parsedCfg.updatedBy || '');
+      }
+    }
+  } catch (e) {}
+
+  function getLdConfirmConfig() {
+    return _ldConfirmConfig;
+  }
+
+  function isLdConfirmLockEnabled() {
+    return _ldConfirmConfig.enabled !== false;
+  }
+
+  function getLdConfirmWindowMs() {
+    const mins = Math.max(5, Math.min(1440, Number(_ldConfirmConfig.windowMinutes) || 120));
+    return mins * 60 * 1000;
+  }
+
+  function formatLdConfirmWindowLabel(minsInput, compact = false) {
+    const mins = Math.max(5, Math.min(1440, Number(minsInput || _ldConfirmConfig.windowMinutes) || 120));
+    if (mins < 60) return compact ? `${mins}p` : `${mins} phút`;
+    const hrs = mins / 60;
+    const hrStr = Number.isInteger(hrs) ? String(hrs) : hrs.toFixed(1).replace(/\.0$/, '');
+    return compact ? `${hrStr}h` : `${hrStr} giờ`;
+  }
+
+  function applyLdConfirmConfigObject(cfgObj, shouldRerender = false) {
+    if (!cfgObj || typeof cfgObj !== 'object') return false;
+    const nextEnabled = cfgObj.enabled !== false;
+    const rawMins = Number(cfgObj.windowMinutes);
+    const nextMins = (Number.isFinite(rawMins) && rawMins >= 5 && rawMins <= 1440) ? Math.round(rawMins) : 120;
+    const nextUpdatedAt = String(cfgObj.updatedAt || '');
+    const nextUpdatedBy = String(cfgObj.updatedBy || '');
+    const changed = (
+      _ldConfirmConfig.enabled !== nextEnabled ||
+      _ldConfirmConfig.windowMinutes !== nextMins ||
+      _ldConfirmConfig.updatedAt !== nextUpdatedAt
+    );
+    _ldConfirmConfig = {
+      enabled: nextEnabled,
+      windowMinutes: nextMins,
+      updatedAt: nextUpdatedAt,
+      updatedBy: nextUpdatedBy
+    };
+    try {
+      localStorage.setItem(LD_CONFIRM_CONFIG_STORAGE_KEY, JSON.stringify(_ldConfirmConfig));
+    } catch (e) {}
+    if (changed && shouldRerender && typeof window.renderProductHistoryView === 'function') {
+      const tabEl = document.getElementById('tab-product-qr-history');
+      if (tabEl && tabEl.classList.contains('active')) {
+        window.renderProductHistoryView();
+      }
+    }
+    return changed;
+  }
+
+  async function loadLdConfirmConfigFromServer(force = false) {
+    const now = Date.now();
+    if (!force && (now - _ldConfirmLastFetchAt < 12000)) return _ldConfirmConfig;
+    _ldConfirmLastFetchAt = now;
+    try {
+      if (!isGitHubPagesOrigin()) {
+        const resp = await fetch('/api/ld-confirm-config?t=' + now, { cache: 'no-store' });
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          if (data && data.success && data.config) {
+            applyLdConfirmConfigObject(data.config, true);
+            return _ldConfirmConfig;
+          }
+        }
+      }
+    } catch (e) {}
+
+    // GitHub Pages / Smartphone hoặc fallback đọc từ GitHub Cloud (ETag 304 = 0 quota)
+    try {
+      if (typeof window.githubFetchJsonFileFresh === 'function') {
+        const ghCfg = await window.githubFetchJsonFileFresh('ld_confirm_config.json');
+        if (ghCfg && typeof ghCfg === 'object') {
+          applyLdConfirmConfigObject(ghCfg, true);
+          return _ldConfirmConfig;
+        }
+      }
+    } catch (e) {}
+
+    try {
+      const resp2 = await fetch('./ld_confirm_config.json?t=' + now, { cache: 'no-store' });
+      if (resp2 && resp2.ok) {
+        const staticCfg = await resp2.json();
+        if (staticCfg && typeof staticCfg === 'object') {
+          applyLdConfirmConfigObject(staticCfg, true);
+        }
+      }
+    } catch (e) {}
+    return _ldConfirmConfig;
+  }
+
+  window.togglePrhLdConfirmConfigPanel = function() {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('error', '⛔ Chỉ tài khoản Admin mới có quyền điều chỉnh thời gian quy định xác nhận LD/GLD!');
+      return;
+    }
+    _ldConfirmPanelOpen = !_ldConfirmPanelOpen;
+    if (_ldConfirmPanelOpen) {
+      _ldConfirmDraftMinutes = _ldConfirmConfig.windowMinutes || 120;
+      _ldConfirmDraftEnabled = _ldConfirmConfig.enabled !== false;
+    }
+    window.renderProductHistoryView();
+  };
+
+  window.setPrhLdConfirmPresetMinutes = function(mins) {
+    const val = Math.max(5, Math.min(1440, Number(mins) || 120));
+    _ldConfirmDraftMinutes = val;
+    const inp = document.getElementById('prhLdConfirmMinutesInput');
+    if (inp) inp.value = String(val);
+    window.renderProductHistoryView();
+  };
+
+  window.handlePrhLdConfirmDraftInput = function(field, val) {
+    if (field === 'minutes') {
+      const n = Number(val);
+      if (Number.isFinite(n)) _ldConfirmDraftMinutes = n;
+    } else if (field === 'enabled') {
+      _ldConfirmDraftEnabled = Boolean(val);
+      window.renderProductHistoryView();
+    }
+  };
+
+  window.savePrhLdConfirmConfig = async function() {
+    if (getCurrentUserRole() !== 'admin') {
+      if (window.showToast) window.showToast('error', '⛔ Chỉ tài khoản Admin mới có quyền lưu cài đặt này!');
+      return;
+    }
+    const inp = document.getElementById('prhLdConfirmMinutesInput');
+    const rawVal = inp ? Number(inp.value) : Number(_ldConfirmDraftMinutes);
+    if (!Number.isFinite(rawVal) || rawVal < 5 || rawVal > 1440) {
+      if (window.showToast) window.showToast('warning', '⚠️ Vui lòng nhập thời gian hợp lệ từ 5 phút đến 1440 phút (24 giờ).');
+      return;
+    }
+    const mins = Math.round(rawVal);
+    const enabled = Boolean(_ldConfirmDraftEnabled);
+    const adminName = (window.UserAuth && window.UserAuth.getCurrentUser && window.UserAuth.getCurrentUser()?.fullName) || 'Admin';
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    const nextCfg = {
+      enabled,
+      windowMinutes: mins,
+      updatedAt: nowStr,
+      updatedBy: adminName
+    };
+
+    applyLdConfirmConfigObject(nextCfg, false);
+    let syncedTarget = '';
+
+    if (!isGitHubPagesOrigin()) {
+      try {
+        const resp = await fetch('/api/ld-confirm-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nextCfg)
+        });
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          if (data && data.success && data.config) {
+            applyLdConfirmConfigObject(data.config, false);
+            syncedTarget = 'Local & GitHub Cloud';
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (!syncedTarget && typeof window.githubUpdateJsonAnyWithRetry === 'function') {
+      try {
+        const ghRes = await window.githubUpdateJsonAnyWithRetry(
+          'ld_confirm_config.json',
+          `Admin config: LD/GLD confirm window = ${mins}p (${enabled ? 'ON' : 'OFF'})`,
+          () => nextCfg,
+          nextCfg
+        );
+        if (ghRes && ghRes.ok) syncedTarget = 'GitHub Cloud';
+      } catch (e) {}
+    }
+
+    _ldConfirmPanelOpen = false;
+    window.renderProductHistoryView();
+    if (window.showToast) {
+      const modeTxt = enabled ? `khóa nhập mới sau ${formatLdConfirmWindowLabel(mins)}` : `tạm tắt khóa (chỉ cảnh báo sau ${formatLdConfirmWindowLabel(mins)})`;
+      window.showToast('success', `✅ Admin đã cập nhật quy định xác nhận LD/GLD: ${modeTxt}${syncedTarget ? ' — đã đồng bộ ' + syncedTarget : ''}!`);
+    }
+  };
 
   function getRecordAgeMsForLdGate(rec) {
     if (!rec) return 0;
@@ -482,8 +691,10 @@
     });
   }
 
-  function getOverdueUnconfirmedRepairRecords() {
-    return getPendingUnconfirmedTodayRecords().filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
+  function getOverdueUnconfirmedRepairRecords(ignoreEnabledFlag = false) {
+    if (!ignoreEnabledFlag && !isLdConfirmLockEnabled()) return [];
+    const winMs = getLdConfirmWindowMs();
+    return getPendingUnconfirmedTodayRecords().filter(r => getRecordAgeMsForLdGate(r) >= winMs);
   }
 
   function getLdGateRoleLabel() {
@@ -1403,6 +1614,7 @@
       }
       if (window.ProductHistoryState && window.ProductHistoryState.isCameraScanning) return;
       loadProductRepairHistory(true);
+      loadLdConfirmConfigFromServer(false);
     }, 15000);
 
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -2883,21 +3095,25 @@
             />
           </div>
 
-          <!-- CẢNH BÁO & KHÓA NHẬP SAU 2 GIỜ NẾU CHƯA CÓ XÁC NHẬN CỦA LD / GLD -->
+          <!-- CẢNH BÁO & KHÓA NHẬP THEO THỜI GIAN QUY ĐỊNH XÁC NHẬN CỦA LD / GLD -->
           ${(() => {
+            const winMs = getLdConfirmWindowMs();
+            const winLbl = formatLdConfirmWindowLabel();
+            const winCompact = formatLdConfirmWindowLabel(null, true);
+            const lockEnabled = isLdConfirmLockEnabled();
             const pendingToday = getPendingUnconfirmedTodayRecords();
-            const overdueList = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
-            const isLockedByLd2h = !(draft && draft.editingRecordId) && overdueList.length > 0;
+            const overdueList = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= winMs);
+            const isLockedByLd2h = lockEnabled && !(draft && draft.editingRecordId) && overdueList.length > 0;
             if (isLockedByLd2h) {
               const oldestAgeMin = Math.max(...overdueList.map(r => Math.floor(getRecordAgeMsForLdGate(r) / 60000)));
               const oldestHrs = (oldestAgeMin / 60).toFixed(1);
               return `
                 <div id="prhLd2hLockBanner" style="margin-top: 0.45rem; padding: 0.75rem 0.9rem; border-radius: 9px; background: rgba(239, 68, 68, 0.2); border: 1.5px solid #ef4444; color: #fecaca; font-size: 0.8rem;">
                   <div style="font-weight: 900; color: #fca5a5; margin-bottom: 0.3rem;">
-                    🔒 ĐÃ KHÓA NHẬP SẢN PHẨM MỚI — QUÁ 2 GIỜ CHƯA CÓ XÁC NHẬN CỦA LD / GLD!
+                    🔒 ĐÃ KHÓA NHẬP SẢN PHẨM MỚI — QUÁ ${winLbl.toUpperCase()} CHƯA CÓ XÁC NHẬN CỦA LD / GLD!
                   </div>
                   <div style="line-height: 1.45; margin-bottom: 0.5rem;">
-                    Hiện có <strong>${overdueList.length} sản phẩm lỗi</strong> trong ca/ngày hôm nay đã quá 2 giờ làm việc (lâu nhất <strong>${oldestHrs}h</strong>) nhưng chưa có xác nhận của <strong>LD / GLD</strong>. Vui lòng báo <strong>LD / GLD</strong> xác nhận để mở khóa nhập tiếp!
+                    Hiện có <strong>${overdueList.length} sản phẩm lỗi</strong> trong ca/ngày hôm nay đã quá <strong>${winLbl}</strong> làm việc (lâu nhất <strong>${oldestHrs}h</strong>) nhưng chưa có xác nhận của <strong>LD / GLD</strong>. Vui lòng báo <strong>LD / GLD</strong> xác nhận để mở khóa nhập tiếp!
                   </div>
                   <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
                     ${canUserConfirmRepair() ? `
@@ -2914,10 +3130,13 @@
             }
             if (pendingToday.length > 0) {
               const oldestAgeMs = Math.max(...pendingToday.map(r => getRecordAgeMsForLdGate(r)));
-              const remainMin = Math.max(1, Math.ceil((LD_CONFIRM_WINDOW_MS - oldestAgeMs) / 60000));
+              const remainMin = Math.max(0, Math.ceil((winMs - oldestAgeMs) / 60000));
+              const statusDesc = !lockEnabled
+                ? `(Admin đang tắt khóa nhập — chỉ cảnh báo sau ${winCompact})`
+                : (remainMin > 0 ? `(còn <strong>~${remainMin} phút</strong> trước ngưỡng khóa ${winCompact})` : `(đã quá ngưỡng ${winCompact})`);
               return `
                 <div style="margin-top: 0.45rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; font-size: 0.76rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem;">
-                  <span>⏳ Hôm nay có <strong>${pendingToday.length} sản phẩm lỗi</strong> chờ LD/GLD xác nhận (còn <strong>~${remainMin} phút</strong> trước ngưỡng khóa 2h).</span>
+                  <span>⏳ Hôm nay có <strong>${pendingToday.length} sản phẩm lỗi</strong> chờ LD/GLD xác nhận ${statusDesc}.</span>
                   ${canUserConfirmRepair() ? `
                     <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('TODAY')" style="padding: 0.26rem 0.65rem; border-radius: 5px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 800; font-size: 0.72rem; cursor: pointer;">
                       ✅ ${getLdGateRoleLabel()} Xác Nhận (${pendingToday.length})
@@ -2933,6 +3152,7 @@
           <div style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
             ${(() => {
               const batchSuffix = isBatchMode ? ` (${batchItems.length} MÃ QR)` : '';
+              const winCompactUp = formatLdConfirmWindowLabel(null, true).toUpperCase();
               const isLockedByLd2h = !(draft && draft.editingRecordId) && getOverdueUnconfirmedRepairRecords().length > 0;
               const disabledAttr = isLockedByLd2h ? 'disabled' : '';
               const lockOpacity = isLockedByLd2h ? 'opacity: 0.45; cursor: not-allowed;' : 'cursor: pointer;';
@@ -2946,7 +3166,7 @@
                 >
                   <div style="display: flex; align-items: center; gap: 0.4rem;">
                     <span style="font-size: 1.15rem;">${isLockedByLd2h ? '🔒' : '🔧'}</span>
-                    <span>${isLockedByLd2h ? 'BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU 2H)' : `1. LƯU TIẾP NHẬN${batchSuffix} ➔ TRẠNG THÁI: ĐANG SỬA`}</span>
+                    <span>${isLockedByLd2h ? `BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU ${winCompactUp})` : `1. LƯU TIẾP NHẬN${batchSuffix} ➔ TRẠNG THÁI: ĐANG SỬA`}</span>
                   </div>
                   <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">${isBatchMode ? '(Lưu toàn bộ loạt mã QR đã quét với cùng lỗi này vào danh sách Đang sửa)' : '(Quét QR & Nhập lỗi trước, lưu vào danh sách đang sửa)'}</div>
                 </button>
@@ -2960,7 +3180,7 @@
                 >
                   <div style="display: flex; align-items: center; gap: 0.4rem;">
                     <span style="font-size: 1.15rem;">${isLockedByLd2h ? '🔒' : '✅'}</span>
-                    <span>${isLockedByLd2h ? 'BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU 2H)' : `2. HOÀN TẤT${batchSuffix} ➔ ĐÃ SỬA XONG (OK - INPUT LINE)`}</span>
+                    <span>${isLockedByLd2h ? `BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU ${winCompactUp})` : `2. HOÀN TẤT${batchSuffix} ➔ ĐÃ SỬA XONG (OK - INPUT LINE)`}</span>
                   </div>
                   <div style="font-size: 0.72rem; opacity: 0.9; font-weight: 600;">(Đã tìm ra nguyên nhân &amp; cách xử lý đạt chuẩn, hồi phục về chuyền)</div>
                 </button>
@@ -2973,7 +3193,7 @@
                   style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; font-size: 0.9rem; font-weight: 800; border: none; ${lockOpacity} display: flex; align-items: center; justify-content: center; gap: 0.4rem; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35);"
                 >
                   <span>${isLockedByLd2h ? '🔒' : '🗑️'}</span>
-                  <span>${isLockedByLd2h ? 'BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU 2H)' : `3. KHÔNG SỬA ĐƯỢC${batchSuffix} ➔ BÁO HỦY PHẾ PHẨM (SCRAP)`}</span>
+                  <span>${isLockedByLd2h ? `BỊ KHÓA (CHỜ LD/GLD XÁC NHẬN SAU ${winCompactUp})` : `3. KHÔNG SỬA ĐƯỢC${batchSuffix} ➔ BÁO HỦY PHẾ PHẨM (SCRAP)`}</span>
                 </button>
               `;
             })()}
@@ -4132,36 +4352,85 @@
 
           ${currentUserRole === 'admin' ? renderAdminBatchEditToolbar(filtered, issueAreaFilterOptions, lineFilterOptions, repairersList) : ''}
 
-          <!-- THANH XÁC NHẬN SẢN PHẨM LỖI CỦA LD / GLD (CHU KỲ 2 GIỜ) -->
+          <!-- THANH XÁC NHẬN SẢN PHẨM LỖI CỦA LD / GLD (THỜI GIAN QUY ĐỊNH LINH HOẠT DO ADMIN CÀI ĐẶT) -->
           ${(() => {
+            const winMs = getLdConfirmWindowMs();
+            const winLbl = formatLdConfirmWindowLabel();
+            const winCompact = formatLdConfirmWindowLabel(null, true);
+            const lockEnabled = isLdConfirmLockEnabled();
+            const isAdminOnly = getCurrentUserRole() === 'admin';
             const unconfFiltered = filtered.filter(r => r && !r.ldConfirmed);
             const pendingToday = getPendingUnconfirmedTodayRecords();
-            const overdueToday = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS);
+            const overdueToday = pendingToday.filter(r => getRecordAgeMsForLdGate(r) >= winMs);
             const canConfirm = canUserConfirmRepair();
+            const presets = [
+              { m: 30, label: '30p' },
+              { m: 60, label: '1h' },
+              { m: 120, label: '2h' },
+              { m: 180, label: '3h' },
+              { m: 240, label: '4h' },
+              { m: 360, label: '6h' },
+              { m: 480, label: '8h' },
+              { m: 720, label: '12h' }
+            ];
             return `
-              <div id="ldGldConfirmToolbar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; padding: 0.55rem 0.95rem; background: ${overdueToday.length > 0 ? 'rgba(239,68,68,0.14)' : 'rgba(15,23,42,0.85)'}; border-bottom: 1px solid ${overdueToday.length > 0 ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.22)'}; font-size: 0.78rem;">
+              <div id="ldGldConfirmToolbar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; padding: 0.55rem 0.95rem; background: ${overdueToday.length > 0 && lockEnabled ? 'rgba(239,68,68,0.14)' : 'rgba(15,23,42,0.85)'}; border-bottom: 1px solid ${overdueToday.length > 0 && lockEnabled ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.22)'}; font-size: 0.78rem;">
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
-                  <span style="font-weight: 900; color: #38bdf8;">🎖️ XÁC NHẬN LD / GLD (QUY ĐỊNH 2 GIỜ):</span>
-                  <span style="padding: 0.14rem 0.55rem; border-radius: 999px; font-weight: 800; background: ${overdueToday.length > 0 ? 'rgba(239,68,68,0.25)' : 'rgba(16,185,129,0.16)'}; color: ${overdueToday.length > 0 ? '#fca5a5' : '#34d399'}; border: 1px solid ${overdueToday.length > 0 ? '#ef4444' : 'rgba(16,185,129,0.4)'};">
-                    ${overdueToday.length > 0 ? `🔴 ${overdueToday.length} SP quá 2h (Đang khóa nhập mới)` : '🟢 Không có SP quá 2h'}
+                  <span style="font-weight: 900; color: #38bdf8;">🎖️ XÁC NHẬN LD / GLD (QUY ĐỊNH ${winLbl.toUpperCase()}):</span>
+                  <span style="padding: 0.14rem 0.55rem; border-radius: 999px; font-weight: 800; background: ${!lockEnabled ? 'rgba(245,158,11,0.18)' : (overdueToday.length > 0 ? 'rgba(239,68,68,0.25)' : 'rgba(16,185,129,0.16)')}; color: ${!lockEnabled ? '#fbbf24' : (overdueToday.length > 0 ? '#fca5a5' : '#34d399')}; border: 1px solid ${!lockEnabled ? 'rgba(245,158,11,0.5)' : (overdueToday.length > 0 ? '#ef4444' : 'rgba(16,185,129,0.4)')};">
+                    ${!lockEnabled ? `🔓 Tắt khóa (Chỉ cảnh báo • ${overdueToday.length} SP quá ${winCompact})` : (overdueToday.length > 0 ? `🔴 ${overdueToday.length} SP quá ${winCompact} (Đang khóa nhập mới)` : `🟢 Không có SP quá ${winCompact}`)}
                   </span>
                   <span style="color: #fbbf24; font-weight: 700;">⏳ Chờ XN hôm nay: ${pendingToday.length} • Trong bảng lọc: ${unconfFiltered.length}</span>
                 </div>
-                ${canConfirm && (pendingToday.length > 0 || unconfFiltered.length > 0) ? `
-                  <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
-                    ${pendingToday.length > 0 ? `
-                      <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('TODAY')" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
-                        ✅ ${getLdGateRoleLabel()} Xác Nhận Hôm Nay (${pendingToday.length})
-                      </button>
-                    ` : ''}
-                    ${unconfFiltered.length > 0 ? `
-                      <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('FILTERED')" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid #38bdf8; background: rgba(2,132,199,0.3); color: #e0f2fe; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
-                        ✅ Xác Nhận Bảng Lọc (${unconfFiltered.length})
-                      </button>
-                    ` : ''}
-                  </div>
-                ` : ''}
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;">
+                  ${isAdminOnly ? `
+                    <button id="btnAdminLdConfirmSettings" type="button" onclick="window.togglePrhLdConfirmConfigPanel()" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid rgba(245,158,11,0.6); background: ${_ldConfirmPanelOpen ? 'rgba(245,158,11,0.32)' : 'rgba(245,158,11,0.16)'}; color: #fbbf24; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
+                      ⚙️ Cài đặt thời gian XN (${winCompact})
+                    </button>
+                  ` : ''}
+                  ${canConfirm && pendingToday.length > 0 ? `
+                    <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('TODAY')" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
+                      ✅ ${getLdGateRoleLabel()} Xác Nhận Hôm Nay (${pendingToday.length})
+                    </button>
+                  ` : ''}
+                  ${canConfirm && unconfFiltered.length > 0 ? `
+                    <button type="button" onclick="window.handleBulkConfirmRepairsByLdGld('FILTERED')" style="padding: 0.3rem 0.75rem; border-radius: 6px; border: 1px solid #38bdf8; background: rgba(2,132,199,0.3); color: #e0f2fe; font-weight: 800; font-size: 0.74rem; cursor: pointer;">
+                      ✅ Xác Nhận Bảng Lọc (${unconfFiltered.length})
+                    </button>
+                  ` : ''}
+                </div>
               </div>
+              ${isAdminOnly && _ldConfirmPanelOpen ? `
+                <div id="prhLdConfirmConfigPanel" style="padding: 0.75rem 0.95rem; background: rgba(15,23,42,0.94); border-bottom: 1.5px solid rgba(245,158,11,0.55); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; font-size: 0.78rem;">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+                    <span style="font-weight: 900; color: #fbbf24;">⚙️ ADMIN CÀI ĐẶT THỜI GIAN QUY ĐỊNH XÁC NHẬN LD / GLD:</span>
+                    <label style="display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; font-weight: 800; color: ${_ldConfirmDraftEnabled ? '#34d399' : '#f87171'}; padding: 0.22rem 0.55rem; border-radius: 6px; border: 1px solid ${_ldConfirmDraftEnabled ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)'}; background: ${_ldConfirmDraftEnabled ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)'};">
+                      <input id="prhLdConfirmEnabledCheckbox" type="checkbox" ${_ldConfirmDraftEnabled ? 'checked' : ''} onchange="window.handlePrhLdConfirmDraftInput('enabled', this.checked)" />
+                      ${_ldConfirmDraftEnabled ? '🔒 Bật khóa nhập mới khi quá hạn' : '🔓 Tạm tắt khóa (Chỉ cảnh báo)'}
+                    </label>
+                    <div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.28rem;">
+                      ${presets.map(p => `
+                        <button type="button" onclick="window.setPrhLdConfirmPresetMinutes(${p.m})" style="padding: 0.22rem 0.5rem; border-radius: 5px; font-size: 0.73rem; font-weight: 800; cursor: pointer; border: 1px solid ${Number(_ldConfirmDraftMinutes) === p.m ? '#38bdf8' : 'rgba(148,163,184,0.35)'}; background: ${Number(_ldConfirmDraftMinutes) === p.m ? 'rgba(2,132,199,0.38)' : 'rgba(30,41,59,0.8)'}; color: ${Number(_ldConfirmDraftMinutes) === p.m ? '#ffffff' : '#cbd5e1'};">
+                          ${p.label}
+                        </button>
+                      `).join('')}
+                    </div>
+                    <div style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                      <span style="color: #94a3b8; font-weight: 700;">Tùy chỉnh:</span>
+                      <input id="prhLdConfirmMinutesInput" type="number" min="5" max="1440" step="5" value="${Number(_ldConfirmDraftMinutes) || 120}" oninput="window.handlePrhLdConfirmDraftInput('minutes', this.value)" style="width: 74px; padding: 0.24rem 0.45rem; border-radius: 6px; border: 1px solid rgba(56,189,248,0.55); background: #0f172a; color: #38bdf8; font-family: monospace; font-weight: 900; text-align: right; font-size: 0.8rem;" />
+                      <span style="color: #cbd5e1; font-weight: 700;">phút (${formatLdConfirmWindowLabel(_ldConfirmDraftMinutes)})</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;">
+                    <button id="btnSavePrhLdConfirmConfig" type="button" onclick="window.savePrhLdConfirmConfig()" style="padding: 0.34rem 0.85rem; border-radius: 6px; border: 1px solid #34d399; background: #059669; color: #fff; font-weight: 900; font-size: 0.76rem; cursor: pointer;">
+                      💾 Lưu &amp; Đồng Bộ Tất Cả User
+                    </button>
+                    <button type="button" onclick="window.togglePrhLdConfirmConfigPanel()" style="padding: 0.34rem 0.65rem; border-radius: 6px; border: 1px solid rgba(148,163,184,0.4); background: rgba(71,85,105,0.45); color: #e2e8f0; font-weight: 700; font-size: 0.75rem; cursor: pointer;">
+                      ✕ Đóng
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
             `;
           })()}
 
@@ -4411,11 +4680,12 @@
                           <div style="font-size: 0.66rem; color: #94a3b8; margin-top: 0.12rem;">${r.ldConfirmedBy || ''}</div>
                           ${r.ldConfirmedAt ? `<div style="font-size: 0.62rem; color: #64748b; font-family: monospace;">${r.ldConfirmedAt}</div>` : ''}
                         ` : (() => {
-                          const isOver2h = getRecordAgeMsForLdGate(r) >= LD_CONFIRM_WINDOW_MS && resolveRecordProductionDateShift(r).prodDate === getTodayProdDateStrForLdGate();
+                          const isOver2h = getRecordAgeMsForLdGate(r) >= getLdConfirmWindowMs() && resolveRecordProductionDateShift(r).prodDate === getTodayProdDateStrForLdGate();
+                          const winCompactRow = formatLdConfirmWindowLabel(null, true);
                           return `
                             <div style="margin-bottom: 0.22rem;">
                               <span style="display: inline-block; padding: 0.12rem 0.45rem; border-radius: 999px; font-size: 0.69rem; font-weight: 800; background: ${isOver2h ? 'rgba(239,68,68,0.22)' : 'rgba(245,158,11,0.16)'}; color: ${isOver2h ? '#fca5a5' : '#fbbf24'}; border: 1px solid ${isOver2h ? '#ef4444' : 'rgba(245,158,11,0.45)'};">
-                                ${isOver2h ? '🔴 Quá 2h • Chờ LD/GLD' : '⏳ Chờ LD/GLD'}
+                                ${isOver2h ? `🔴 Quá ${winCompactRow} • Chờ LD/GLD` : '⏳ Chờ LD/GLD'}
                               </span>
                             </div>
                             ${canUserConfirmRepair() ? `
@@ -6095,7 +6365,7 @@
     if (!(_dCheck && _dCheck.editingRecordId)) {
       const overdue = getOverdueUnconfirmedRepairRecords();
       if (overdue.length > 0) {
-        const msg = `🔒 KHÔNG THỂ NHẬP THÊM SẢN PHẨM MỚI! Hiện có ${overdue.length} sản phẩm lỗi hôm nay đã quá 2 giờ làm việc nhưng chưa được LD / GLD xác nhận. Vui lòng báo LD / GLD xác nhận để mở khóa!`;
+        const msg = `🔒 KHÔNG THỂ NHẬP THÊM SẢN PHẨM MỚI! Hiện có ${overdue.length} sản phẩm lỗi hôm nay đã quá ${formatLdConfirmWindowLabel()} làm việc nhưng chưa được LD / GLD xác nhận. Vui lòng báo LD / GLD xác nhận để mở khóa!`;
         if (window.showToast) window.showToast('error', msg);
         alert(msg);
         return;
@@ -6182,7 +6452,7 @@
     if (!(_dCheck2 && _dCheck2.editingRecordId)) {
       const overdue = getOverdueUnconfirmedRepairRecords();
       if (overdue.length > 0) {
-        const msg = `🔒 KHÔNG THỂ NHẬP THÊM SẢN PHẨM MỚI! Hiện có ${overdue.length} sản phẩm lỗi hôm nay đã quá 2 giờ làm việc nhưng chưa được LD / GLD xác nhận. Vui lòng báo LD / GLD xác nhận để mở khóa!`;
+        const msg = `🔒 KHÔNG THỂ NHẬP THÊM SẢN PHẨM MỚI! Hiện có ${overdue.length} sản phẩm lỗi hôm nay đã quá ${formatLdConfirmWindowLabel()} làm việc nhưng chưa được LD / GLD xác nhận. Vui lòng báo LD / GLD xác nhận để mở khóa!`;
         if (window.showToast) window.showToast('error', msg);
         alert(msg);
         return;
@@ -8363,13 +8633,14 @@
   };
 
   window.handleReloadProductHistory = async function() {
-    await loadProductRepairHistory();
+    await Promise.all([loadProductRepairHistory(), loadLdConfirmConfigFromServer(true)]);
     window.renderProductHistoryView();
     if (window.showToast) window.showToast('success', '🔄 Đã làm mới dữ liệu lịch sử sản phẩm');
   };
 
   // Tự động tải dữ liệu & bật đồng bộ real-time khi trang khởi động
   document.addEventListener('DOMContentLoaded', () => {
+    loadLdConfirmConfigFromServer(true);
     loadProductRepairHistory();
     startProductRepairAutoSync();
   });

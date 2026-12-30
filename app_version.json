@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.2110",
-  "updatedAt": "2026-12-29 21:10:00",
-  "note": "Khắc phục triệt để lỗi ghi đè Kíp/Line làm việc (Kíp D/C ghi đè Kíp A/B của Plan mới nhất) và lỗi cột Fact Ca Ngày / Fact Ca Đêm lấy nhầm ngày cũ thay vì ngày kế hoạch mới nhất (simToDate)."
+  "version": "2026.12.30.1525",
+  "updatedAt": "2026-12-30 15:25:00",
+  "note": "Thêm chức năng dành riêng cho Admin cài đặt linh hoạt thời gian quy định xác nhận của LD/GLD (từ 5 phút đến 24 giờ, nút chọn nhanh 30p/1h/2h/3h/4h/6h/8h/12h và bật/tắt khóa nhập mới) trong Tab Quản Lý Lịch Sử Sản Phẩm, tự động đồng bộ toàn hệ thống."
 }
