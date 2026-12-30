@@ -841,5 +841,23 @@
     "status": "active",
     "description": "Feeder - Assembly",
     "createdAt": "2026-12-29T06:41:57.956Z"
+  },
+  {
+    "username": "NGUYEN THI HIEN",
+    "fullName": "NGUYỄN THỊ HIÊN",
+    "employeeId": "000011720",
+    "position": "Leader",
+    "team": "Assembly 1B",
+    "role": "ld",
+    "roles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Leader - Assembly 1B",
+    "createdAt": "2026-12-30T01:28:57.669Z"
   }
 ]
