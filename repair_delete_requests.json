@@ -1,5 +1,21 @@
 [
   {
+    "id": "DEL_REQ_1798665924147",
+    "recordId": "PRH_1798663668265_0",
+    "qrCode": "31bfb198141",
+    "model": "Streetsire white eu",
+    "stage": "ASSEMBLY",
+    "line": "Line 2B",
+    "workcell": "WCA",
+    "defectDesc": "Chưa quét công đoạn trước",
+    "result": "OK",
+    "requester": "Nguyen Tuan Lich",
+    "reason": "Quét nhầm qr",
+    "status": "PENDING",
+    "createdAt": "2026-12-30T21:25:24.147Z",
+    "timestamp": "2026-12-30 04:25:24"
+  },
+  {
     "id": "DEL_REQ_1798665922582",
     "recordId": "PRH_1798663668265_0",
     "qrCode": "31bfb198141",
