@@ -893,5 +893,21 @@
     "status": "active",
     "description": "Feeder - WC B",
     "createdAt": "2026-12-30T01:29:09.957Z"
+  },
+  {
+    "username": "NGUYEN DINH DUOC",
+    "fullName": "NGUYỄN ĐÌNH ĐƯỢC",
+    "employeeId": "000015015",
+    "position": "Feeder",
+    "team": "WC B",
+    "role": "feeder",
+    "roles": [
+      "feeder",
+      "viewer"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Feeder - WC B",
+    "createdAt": "2026-12-30T01:29:12.954Z"
   }
 ]
