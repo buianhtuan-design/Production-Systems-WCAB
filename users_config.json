@@ -859,5 +859,23 @@
     "status": "active",
     "description": "Leader - Assembly 1B",
     "createdAt": "2026-12-30T01:28:57.669Z"
+  },
+  {
+    "username": "TRUONG HOANG ANH",
+    "fullName": "TRƯƠNG HOÀNG ANH",
+    "employeeId": "000011627",
+    "position": "Leader",
+    "team": "WC B",
+    "role": "ld",
+    "roles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Leader - WC B",
+    "createdAt": "2026-12-30T01:29:03.537Z"
   }
 ]
