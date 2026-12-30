@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1798622045718",
+    "fullName": "Trương Hoàng Anh",
+    "employeeId": "Ajax-11627",
+    "position": "Leader",
+    "team": "Assembly",
+    "username": "Trương Hoàng Anh",
+    "password": "123456",
+    "requestedRole": "🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)",
+    "note": "KTV leader line 2B",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-30 09:14:05"
+  },
+  {
     "id": "REQ_1798583927433",
     "fullName": "NGUYỄN THỊ HIÊN",
     "employeeId": "000011720",
