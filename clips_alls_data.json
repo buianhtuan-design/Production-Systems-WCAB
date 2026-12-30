@@ -986,7 +986,7 @@
       "agg": "Hub 2 Plus",
       "device": "Ajax Hub 2 Plus (8EU/ECG) ASP black охоронна централь",
       "plan": 602.0,
-      "sheetFact": 3.0,
+      "sheetFact": 23.0,
       "done": 0,
       "isDone": false
     },
@@ -2246,7 +2246,7 @@
       "agg": "",
       "device": "Ajax HomeSiren (8EU) ASP white сирена",
       "plan": 20776.0,
-      "sheetFact": 19133.0,
+      "sheetFact": 19491.0,
       "done": 1,
       "isDone": true
     },
@@ -2386,7 +2386,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (9NA) white вулична сирена",
       "plan": 1249.0,
-      "sheetFact": 700.0,
+      "sheetFact": 908.0,
       "done": 0,
       "isDone": false
     },
@@ -3688,7 +3688,7 @@
       "agg": "Hub 2 Plus",
       "device": "Ajax Hub 2 Plus (8EU/ECG) ASP black охоронна централь",
       "plan": 602.0,
-      "sheetFact": 3.0,
+      "sheetFact": 23.0,
       "done": 0,
       "isDone": false
     },
@@ -4948,7 +4948,7 @@
       "agg": "",
       "device": "Ajax HomeSiren (8EU) ASP white сирена",
       "plan": 20776.0,
-      "sheetFact": 19133.0,
+      "sheetFact": 19491.0,
       "done": 1,
       "isDone": true
     },
@@ -5088,7 +5088,7 @@
       "agg": "",
       "device": "Ajax StreetSiren (9NA) white вулична сирена",
       "plan": 1249.0,
-      "sheetFact": 700.0,
+      "sheetFact": 908.0,
       "done": 0,
       "isDone": false
     },
@@ -5410,7 +5410,7 @@
   "clipAllPlant": "74.4%",
   "clipAllPlantPct": 74.4,
   "totalPlan": 404667.0,
-  "totalSheetFact": 355160.0,
+  "totalSheetFact": 355746.0,
   "hasPlanCount": 225,
   "gt90Count": 201,
   "lt90Count": 69,
@@ -11080,10 +11080,10 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-30 18:00:33",
+        "archivedAt": "2026-12-30 21:04:55",
         "totalItems": 270,
         "totalPlan": 404667.0,
-        "totalSheetFact": 355160.0,
+        "totalSheetFact": 355746.0,
         "qtyAllDevice": 270,
         "qtyDoneDevice": 201,
         "qtyNotDoneDevice": 69,
@@ -12075,7 +12075,7 @@
             "agg": "Hub 2 Plus",
             "device": "Ajax Hub 2 Plus (8EU/ECG) ASP black охоронна централь",
             "plan": 602.0,
-            "sheetFact": 3.0,
+            "sheetFact": 23.0,
             "done": 0,
             "isDone": false
           },
@@ -13335,7 +13335,7 @@
             "agg": "",
             "device": "Ajax HomeSiren (8EU) ASP white сирена",
             "plan": 20776.0,
-            "sheetFact": 19133.0,
+            "sheetFact": 19491.0,
             "done": 1,
             "isDone": true
           },
@@ -13475,7 +13475,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (9NA) white вулична сирена",
             "plan": 1249.0,
-            "sheetFact": 700.0,
+            "sheetFact": 908.0,
             "done": 0,
             "isDone": false
           },
@@ -14777,7 +14777,7 @@
             "agg": "Hub 2 Plus",
             "device": "Ajax Hub 2 Plus (8EU/ECG) ASP black охоронна централь",
             "plan": 602.0,
-            "sheetFact": 3.0,
+            "sheetFact": 23.0,
             "done": 0,
             "isDone": false
           },
@@ -16037,7 +16037,7 @@
             "agg": "",
             "device": "Ajax HomeSiren (8EU) ASP white сирена",
             "plan": 20776.0,
-            "sheetFact": 19133.0,
+            "sheetFact": 19491.0,
             "done": 1,
             "isDone": true
           },
@@ -16177,7 +16177,7 @@
             "agg": "",
             "device": "Ajax StreetSiren (9NA) white вулична сирена",
             "plan": 1249.0,
-            "sheetFact": 700.0,
+            "sheetFact": 908.0,
             "done": 0,
             "isDone": false
           },
