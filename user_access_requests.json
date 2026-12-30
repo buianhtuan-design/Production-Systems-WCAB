@@ -9,12 +9,18 @@
     "password": "123456",
     "requestedRole": "🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)",
     "note": "KTV leader line 2B",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "ld",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-30 09:21:32",
     "rejectReason": "",
-    "createdAt": "2026-12-30 09:14:05"
+    "createdAt": "2026-12-30 09:14:05",
+    "assignedRoles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1798583927433",
