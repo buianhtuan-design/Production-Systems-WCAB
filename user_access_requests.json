@@ -97,12 +97,16 @@
     "password": "123456",
     "requestedRole": "📦 Feeder — Nhận Internal Order (IO) & Quản lý NVL Lẻ + Viewer",
     "note": "FEEDER LINE HIỆP A PHÂN QUYỀN GIÚP",
-    "status": "PENDING",
-    "assignedRole": "",
-    "reviewedBy": "",
-    "reviewedAt": "",
+    "status": "APPROVED",
+    "assignedRole": "feeder",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-30 01:29:18",
     "rejectReason": "",
-    "createdAt": "2026-12-29 22:14:42"
+    "createdAt": "2026-12-29 22:14:42",
+    "assignedRoles": [
+      "feeder",
+      "viewer"
+    ]
   },
   {
     "id": "REQ_1798531263579",
