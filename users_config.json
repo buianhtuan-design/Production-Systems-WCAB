@@ -127,7 +127,7 @@
   },
   {
     "username": "pham.trong",
-    "fullName": "Pham Trong",
+    "fullName": "Phạm Nhật Trọng",
     "employeeId": "18034",
     "position": "Finisher",
     "team": "Assembly 3B",
@@ -140,8 +140,10 @@
       "finisher",
       "viewer"
     ],
-    "note": "",
-    "updatedAt": "2026-12-25T04:03:32.140Z"
+    "note": "Finisher - Assembly 3B",
+    "updatedAt": "2026-12-25T04:03:32.140Z",
+    "profileUpdatedV2": true,
+    "profileUpdatedAt": "2026-12-30T12:23:29.997Z"
   },
   {
     "username": "trương.hoang.anh@ajax.systems",
