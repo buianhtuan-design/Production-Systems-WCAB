@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-30 15:28:28",
-  "version": 20261230152828,
+  "timestamp": "2026-12-30 15:29:46",
+  "version": 20261230152946,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -6948,7 +6948,7 @@
         "b3": "<= 0,0417",
         "b4": "<= 0,0407",
         "b5": "<= 0,0387",
-        "fact": "0.1348",
+        "fact": "0.0672",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
         "personAdjustedPremium": "85"
