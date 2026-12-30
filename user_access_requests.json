@@ -1,5 +1,22 @@
 [
   {
+    "id": "REQ_1798636919469",
+    "fullName": "nguyễn thị hiên",
+    "employeeId": "000011720",
+    "position": "Leader",
+    "team": "Assembly 1B",
+    "username": "hien",
+    "password": "123456",
+    "requestedRole": "🎖️ Leader — Viewer + Finisher + Feeder + Xác nhận lịch sử sửa chữa (2h)",
+    "note": "a cấp quyền giúp e ạ.",
+    "status": "PENDING",
+    "assignedRole": "",
+    "reviewedBy": "",
+    "reviewedAt": "",
+    "rejectReason": "",
+    "createdAt": "2026-12-30 13:21:59"
+  },
+  {
     "id": "REQ_1798622045718",
     "fullName": "Trương Hoàng Anh",
     "employeeId": "Ajax-11627",
