@@ -929,5 +929,23 @@
     "status": "active",
     "description": "Feeder - WC B",
     "createdAt": "2026-12-30T01:29:21.906Z"
+  },
+  {
+    "username": "Trương Hoàng Anh",
+    "fullName": "Trương Hoàng Anh",
+    "employeeId": "Ajax-11627",
+    "position": "Leader",
+    "team": "Assembly",
+    "role": "ld",
+    "roles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Leader - Assembly",
+    "createdAt": "2026-12-30T09:21:35.141Z"
   }
 ]
