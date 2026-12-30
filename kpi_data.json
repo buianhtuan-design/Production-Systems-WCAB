@@ -1,7 +1,7 @@
 {
   "success": true,
-  "timestamp": "2026-12-30 17:08:56",
-  "version": 20261230170856,
+  "timestamp": "2026-12-30 17:12:17",
+  "version": 20261230171217,
   "kpiSummary": [
     {
       "month": "Nov - 2026",
@@ -524,7 +524,7 @@
         "b5": ">= 85",
         "fact": "68",
         "bonusLevel": "level 2",
-        "adjustedPremium": "25",
+        "adjustedPremium": "50",
         "personAdjustedPremium": "94"
       },
       {
@@ -12815,8 +12815,8 @@
         "b5": ">= 98",
         "fact": "103.88",
         "bonusLevel": "level 5",
-        "adjustedPremium": "44",
-        "personAdjustedPremium": "44"
+        "adjustedPremium": "50",
+        "personAdjustedPremium": "50"
       },
       {
         "department": "Workcell B",
@@ -12833,7 +12833,7 @@
         "fact": "62.7",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "44"
+        "personAdjustedPremium": "50"
       },
       {
         "department": "Workcell B",
@@ -12850,7 +12850,7 @@
         "fact": "2",
         "bonusLevel": "level 3",
         "adjustedPremium": "",
-        "personAdjustedPremium": "44"
+        "personAdjustedPremium": "50"
       },
       {
         "department": "Workcell B",
@@ -12867,7 +12867,7 @@
         "fact": "91",
         "bonusLevel": "level 2",
         "adjustedPremium": "",
-        "personAdjustedPremium": "44"
+        "personAdjustedPremium": "50"
       },
       {
         "department": "Workcell B",
@@ -12884,7 +12884,7 @@
         "fact": "0.0422",
         "bonusLevel": "level 1",
         "adjustedPremium": "",
-        "personAdjustedPremium": "44"
+        "personAdjustedPremium": "50"
       },
       {
         "department": "Workcell UEA",
