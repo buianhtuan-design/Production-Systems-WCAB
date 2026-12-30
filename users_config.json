@@ -949,5 +949,23 @@
     "status": "active",
     "description": "Leader - Assembly",
     "createdAt": "2026-12-30T09:21:35.141Z"
+  },
+  {
+    "username": "hien",
+    "fullName": "nguyễn thị hiên",
+    "employeeId": "000011720",
+    "position": "Leader",
+    "team": "Assembly 1B",
+    "role": "ld",
+    "roles": [
+      "ld",
+      "feeder",
+      "finisher",
+      "viewer"
+    ],
+    "password": "123456",
+    "status": "active",
+    "description": "Leader - Assembly 1B",
+    "createdAt": "2026-12-30T14:06:31.647Z"
   }
 ]
