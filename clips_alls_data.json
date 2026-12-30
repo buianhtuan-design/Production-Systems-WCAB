@@ -2496,7 +2496,7 @@
       "agg": "",
       "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 2784.0,
-      "sheetFact": 2190.0,
+      "sheetFact": 2230.0,
       "done": 0,
       "isDone": false
     },
@@ -2536,7 +2536,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 1276.0,
-      "sheetFact": 473.0,
+      "sheetFact": 737.0,
       "done": 0,
       "isDone": false
     },
@@ -5198,7 +5198,7 @@
       "agg": "",
       "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 2784.0,
-      "sheetFact": 2190.0,
+      "sheetFact": 2230.0,
       "done": 0,
       "isDone": false
     },
@@ -5238,7 +5238,7 @@
       "agg": "",
       "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
       "plan": 1276.0,
-      "sheetFact": 473.0,
+      "sheetFact": 737.0,
       "done": 0,
       "isDone": false
     },
@@ -5410,7 +5410,7 @@
   "clipAllPlant": "74.4%",
   "clipAllPlantPct": 74.4,
   "totalPlan": 404667.0,
-  "totalSheetFact": 354856.0,
+  "totalSheetFact": 355160.0,
   "hasPlanCount": 225,
   "gt90Count": 201,
   "lt90Count": 69,
@@ -11080,10 +11080,10 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-30 17:46:07",
+        "archivedAt": "2026-12-30 17:48:43",
         "totalItems": 270,
         "totalPlan": 404667.0,
-        "totalSheetFact": 354856.0,
+        "totalSheetFact": 355160.0,
         "qtyAllDevice": 270,
         "qtyDoneDevice": 201,
         "qtyNotDoneDevice": 69,
@@ -13585,7 +13585,7 @@
             "agg": "",
             "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 2784.0,
-            "sheetFact": 2190.0,
+            "sheetFact": 2230.0,
             "done": 0,
             "isDone": false
           },
@@ -13625,7 +13625,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 1276.0,
-            "sheetFact": 473.0,
+            "sheetFact": 737.0,
             "done": 0,
             "isDone": false
           },
@@ -16287,7 +16287,7 @@
             "agg": "",
             "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 2784.0,
-            "sheetFact": 2190.0,
+            "sheetFact": 2230.0,
             "done": 0,
             "isDone": false
           },
@@ -16327,7 +16327,7 @@
             "agg": "",
             "device": "Ajax BulletCam (8 Mp/2.8 mm) ASP white відеокамера спостереження",
             "plan": 1276.0,
-            "sheetFact": 473.0,
+            "sheetFact": 737.0,
             "done": 0,
             "isDone": false
           },
