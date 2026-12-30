@@ -29,9 +29,11 @@
     "result": "OK",
     "requester": "Nguyen Tuan Lich",
     "reason": "Quét nhầm qr",
-    "status": "PENDING",
+    "status": "APPROVED",
     "createdAt": "2026-12-30T21:25:22.582Z",
-    "timestamp": "2026-12-30 04:25:22"
+    "timestamp": "2026-12-30 04:25:22",
+    "reviewedBy": "Bùi Anh Tuấn (Admin)",
+    "reviewedAt": "2026-12-30 06:17:27"
   },
   {
     "id": "DEL_REQ_1798493627556",
