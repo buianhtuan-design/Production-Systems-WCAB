@@ -183,7 +183,297 @@
     {
       "category": "FireDetectors",
       "group": "FireDetectors",
-      "agg": "FireProtect 2",
+      "agg": "EN54 FireProtect",
+      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
+      "plan": 196.0,
+      "sheetFact": 202.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
+      "plan": 83.0,
+      "sheetFact": 85.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
+      "plan": 65.0,
+      "sheetFact": 56.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
+      "plan": 1.0,
+      "sheetFact": 0.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 0.0,
+      "sheetFact": 3.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 1398.0,
+      "sheetFact": 1388.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 28.0,
+      "sheetFact": 28.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 15.0,
+      "sheetFact": 15.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 2.0,
+      "sheetFact": 2.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
+      "plan": 294.0,
+      "sheetFact": 1.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
+      "plan": 18221.0,
+      "sheetFact": 17451.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
+      "plan": 1175.0,
+      "sheetFact": 49.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
+      "plan": 528.0,
+      "sheetFact": -23.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 597.0,
+      "sheetFact": 399.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 14087.0,
+      "sheetFact": 9477.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 112.0,
+      "sheetFact": 101.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 457.0,
+      "sheetFact": 473.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "EN54 Manual Call Point",
+      "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
+      "plan": 456.0,
+      "sheetFact": 456.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
+      "plan": 8.0,
+      "sheetFact": 10.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
+      "plan": 20.0,
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
+      "plan": 20.0,
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
+      "plan": 13223.0,
+      "sheetFact": 3279.0,
+      "done": 0,
+      "isDone": false
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
+      "plan": 19.0,
+      "sheetFact": 19.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
+      "plan": 126.0,
+      "sheetFact": 124.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
+      "plan": 3.0,
+      "sheetFact": 3.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
+      "plan": 243.0,
+      "sheetFact": 247.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
+      "plan": 59.0,
+      "sheetFact": 59.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
+      "plan": 0.0,
+      "sheetFact": -1.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
+      "plan": 100.0,
+      "sheetFact": 100.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
+      "agg": "FireProtect 2 RB",
       "device": "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу",
       "plan": 150.0,
       "sheetFact": 149.0,
@@ -473,297 +763,7 @@
     {
       "category": "",
       "group": "",
-      "agg": "FireProtect EN54",
-      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
-      "plan": 196.0,
-      "sheetFact": 202.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
-      "plan": 83.0,
-      "sheetFact": 85.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
-      "plan": 65.0,
-      "sheetFact": 56.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
-      "plan": 1.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 0.0,
-      "sheetFact": 3.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 1398.0,
-      "sheetFact": 1388.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 28.0,
-      "sheetFact": 28.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 15.0,
-      "sheetFact": 15.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 2.0,
-      "sheetFact": 2.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
-      "plan": 294.0,
-      "sheetFact": 1.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
-      "plan": 18221.0,
-      "sheetFact": 17451.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
-      "plan": 1175.0,
-      "sheetFact": 49.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
-      "plan": 528.0,
-      "sheetFact": -23.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 597.0,
-      "sheetFact": 399.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 14087.0,
-      "sheetFact": 9477.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 112.0,
-      "sheetFact": 101.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 457.0,
-      "sheetFact": 473.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
-      "plan": 456.0,
-      "sheetFact": 456.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
-      "plan": 8.0,
-      "sheetFact": 10.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
-      "plan": 20.0,
-      "sheetFact": 20.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
-      "plan": 20.0,
-      "sheetFact": 20.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
-      "plan": 13223.0,
-      "sheetFact": 3279.0,
-      "done": 0,
-      "isDone": false
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
-      "plan": 19.0,
-      "sheetFact": 19.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
-      "plan": 126.0,
-      "sheetFact": 124.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
-      "plan": 3.0,
-      "sheetFact": 3.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
-      "plan": 243.0,
-      "sheetFact": 247.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
-      "plan": 59.0,
-      "sheetFact": 59.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
-      "plan": 0.0,
-      "sheetFact": -1.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
-      "plan": 100.0,
-      "sheetFact": 100.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "",
+      "agg": "Type4 Manual Call Point",
       "device": "Ajax Type4 Manual Call Point (8EU) ASP ручний пожежний сповіщувач",
       "plan": 315.0,
       "sheetFact": 314.0,
@@ -1856,7 +1856,7 @@
       "agg": "MotionProtect Outdoor",
       "device": "Ajax MotionProtect Outdoor (8EU) ASP white датчик руху",
       "plan": 3963.0,
-      "sheetFact": 3927.0,
+      "sheetFact": 4227.0,
       "done": 1,
       "isDone": true
     },
@@ -2083,6 +2083,16 @@
     {
       "category": "",
       "group": "",
+      "agg": "",
+      "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
+      "plan": 0.0,
+      "sheetFact": 2.0,
+      "done": 1,
+      "isDone": true
+    },
+    {
+      "category": "",
+      "group": "",
       "agg": "DoorProtect Plus",
       "device": "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття",
       "plan": 353.0,
@@ -2217,16 +2227,6 @@
       "device": "Ajax DoorProtect Plus (9SA) white датчик відкриття",
       "plan": 80.0,
       "sheetFact": 90.0,
-      "done": 1,
-      "isDone": true
-    },
-    {
-      "category": "",
-      "group": "",
-      "agg": "DoorProtect U",
-      "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
-      "plan": 0.0,
-      "sheetFact": 2.0,
       "done": 1,
       "isDone": true
     },
@@ -2386,9 +2386,9 @@
       "agg": "",
       "device": "Ajax StreetSiren (9NA) white вулична сирена",
       "plan": 1249.0,
-      "sheetFact": 908.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 1168.0,
+      "done": 1,
+      "isDone": true
     },
     {
       "category": "VideoSurveillance",
@@ -2413,7 +2413,7 @@
     {
       "category": "",
       "group": "",
-      "agg": "JunctionBox (136×47)",
+      "agg": "JunctionBox",
       "device": "Ajax JunctionBox (136×47) ASP black коробка для кріплення камери",
       "plan": 0.0,
       "sheetFact": 25.0,
@@ -2882,10 +2882,300 @@
       "done": 0,
       "isDone": false
     },
-    "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу": {
+    "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий": {
       "category": "FireDetectors",
       "group": "FireDetectors",
-      "agg": "FireProtect 2",
+      "agg": "EN54 FireProtect",
+      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
+      "plan": 196.0,
+      "sheetFact": 202.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
+      "plan": 83.0,
+      "sheetFact": 85.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
+      "plan": 65.0,
+      "sheetFact": 56.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
+      "plan": 1.0,
+      "sheetFact": 0.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 0.0,
+      "sheetFact": 3.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 1398.0,
+      "sheetFact": 1388.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 28.0,
+      "sheetFact": 28.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 15.0,
+      "sheetFact": 15.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+      "plan": 2.0,
+      "sheetFact": 2.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
+      "plan": 294.0,
+      "sheetFact": 1.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
+      "plan": 18221.0,
+      "sheetFact": 17451.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
+      "plan": 1175.0,
+      "sheetFact": 49.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
+      "plan": 528.0,
+      "sheetFact": -23.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 597.0,
+      "sheetFact": 399.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 14087.0,
+      "sheetFact": 9477.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 112.0,
+      "sheetFact": 101.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+      "plan": 457.0,
+      "sheetFact": 473.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "EN54 Manual Call Point",
+      "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
+      "plan": 456.0,
+      "sheetFact": 456.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
+      "plan": 8.0,
+      "sheetFact": 10.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
+      "plan": 20.0,
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
+      "plan": 20.0,
+      "sheetFact": 20.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
+      "plan": 13223.0,
+      "sheetFact": 3279.0,
+      "done": 0,
+      "isDone": false
+    },
+    "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
+      "plan": 19.0,
+      "sheetFact": 19.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
+      "plan": 126.0,
+      "sheetFact": 124.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
+      "plan": 3.0,
+      "sheetFact": 3.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
+      "plan": 243.0,
+      "sheetFact": 247.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
+      "plan": 59.0,
+      "sheetFact": 59.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (White) (9NA) ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
+      "plan": 0.0,
+      "sheetFact": -1.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
+      "plan": 100.0,
+      "sheetFact": 100.0,
+      "done": 1,
+      "isDone": true
+    },
+    "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу": {
+      "category": "",
+      "group": "",
+      "agg": "FireProtect 2 RB",
       "device": "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу",
       "plan": 150.0,
       "sheetFact": 149.0,
@@ -3172,300 +3462,10 @@
       "done": 0,
       "isDone": false
     },
-    "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий": {
-      "category": "",
-      "group": "",
-      "agg": "FireProtect EN54",
-      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
-      "plan": 196.0,
-      "sheetFact": 202.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
-      "plan": 83.0,
-      "sheetFact": 85.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
-      "plan": 65.0,
-      "sheetFact": 56.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
-      "plan": 1.0,
-      "sheetFact": 0.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 0.0,
-      "sheetFact": 3.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 1398.0,
-      "sheetFact": 1388.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 28.0,
-      "sheetFact": 28.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 15.0,
-      "sheetFact": 15.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-      "plan": 2.0,
-      "sheetFact": 2.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
-      "plan": 294.0,
-      "sheetFact": 1.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
-      "plan": 18221.0,
-      "sheetFact": 17451.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
-      "plan": 1175.0,
-      "sheetFact": 49.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
-      "plan": 528.0,
-      "sheetFact": -23.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 597.0,
-      "sheetFact": 399.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 14087.0,
-      "sheetFact": 9477.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 112.0,
-      "sheetFact": 101.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-      "plan": 457.0,
-      "sheetFact": 473.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
-      "plan": 456.0,
-      "sheetFact": 456.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
-      "plan": 8.0,
-      "sheetFact": 10.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
-      "plan": 20.0,
-      "sheetFact": 20.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
-      "plan": 20.0,
-      "sheetFact": 20.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
-      "plan": 13223.0,
-      "sheetFact": 3279.0,
-      "done": 0,
-      "isDone": false
-    },
-    "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
-      "plan": 19.0,
-      "sheetFact": 19.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
-      "plan": 126.0,
-      "sheetFact": 124.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
-      "plan": 3.0,
-      "sheetFact": 3.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
-      "plan": 243.0,
-      "sheetFact": 247.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
-      "plan": 59.0,
-      "sheetFact": 59.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (White) (9NA) ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
-      "plan": 0.0,
-      "sheetFact": -1.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач": {
-      "category": "",
-      "group": "",
-      "agg": "",
-      "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
-      "plan": 100.0,
-      "sheetFact": 100.0,
-      "done": 1,
-      "isDone": true
-    },
     "Ajax Type4 Manual Call Point (8EU) ASP ручний пожежний сповіщувач": {
       "category": "",
       "group": "",
-      "agg": "",
+      "agg": "Type4 Manual Call Point",
       "device": "Ajax Type4 Manual Call Point (8EU) ASP ручний пожежний сповіщувач",
       "plan": 315.0,
       "sheetFact": 314.0,
@@ -4558,7 +4558,7 @@
       "agg": "MotionProtect Outdoor",
       "device": "Ajax MotionProtect Outdoor (8EU) ASP white датчик руху",
       "plan": 3963.0,
-      "sheetFact": 3927.0,
+      "sheetFact": 4227.0,
       "done": 1,
       "isDone": true
     },
@@ -4782,6 +4782,16 @@
       "done": 1,
       "isDone": true
     },
+    "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття": {
+      "category": "",
+      "group": "",
+      "agg": "",
+      "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
+      "plan": 0.0,
+      "sheetFact": 2.0,
+      "done": 1,
+      "isDone": true
+    },
     "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття": {
       "category": "",
       "group": "",
@@ -4919,16 +4929,6 @@
       "device": "Ajax DoorProtect Plus (9SA) white датчик відкриття",
       "plan": 80.0,
       "sheetFact": 90.0,
-      "done": 1,
-      "isDone": true
-    },
-    "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття": {
-      "category": "",
-      "group": "",
-      "agg": "DoorProtect U",
-      "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
-      "plan": 0.0,
-      "sheetFact": 2.0,
       "done": 1,
       "isDone": true
     },
@@ -5088,9 +5088,9 @@
       "agg": "",
       "device": "Ajax StreetSiren (9NA) white вулична сирена",
       "plan": 1249.0,
-      "sheetFact": 908.0,
-      "done": 0,
-      "isDone": false
+      "sheetFact": 1168.0,
+      "done": 1,
+      "isDone": true
     },
     "Ajax Adapter for Ajax JunctionBox (136×47) ASP black адаптер коробки для кріплення камери": {
       "category": "VideoSurveillance",
@@ -5115,7 +5115,7 @@
     "Ajax JunctionBox (136×47) ASP black коробка для кріплення камери": {
       "category": "",
       "group": "",
-      "agg": "JunctionBox (136×47)",
+      "agg": "JunctionBox",
       "device": "Ajax JunctionBox (136×47) ASP black коробка для кріплення камери",
       "plan": 0.0,
       "sheetFact": 25.0,
@@ -5405,15 +5405,15 @@
   },
   "totalItems": 270,
   "qtyAllDevice": 270,
-  "qtyDoneDevice": 201,
-  "qtyNotDoneDevice": 69,
-  "clipAllPlant": "74.4%",
-  "clipAllPlantPct": 74.4,
+  "qtyDoneDevice": 202,
+  "qtyNotDoneDevice": 68,
+  "clipAllPlant": "74.8%",
+  "clipAllPlantPct": 74.8,
   "totalPlan": 404667.0,
-  "totalSheetFact": 355746.0,
+  "totalSheetFact": 356306.0,
   "hasPlanCount": 225,
-  "gt90Count": 201,
-  "lt90Count": 69,
+  "gt90Count": 202,
+  "lt90Count": 68,
   "history": {
     "months": [
       "2026-10",
@@ -11080,14 +11080,14 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-30 21:45:30",
+        "archivedAt": "2026-12-30 21:49:00",
         "totalItems": 270,
         "totalPlan": 404667.0,
-        "totalSheetFact": 355746.0,
+        "totalSheetFact": 356306.0,
         "qtyAllDevice": 270,
-        "qtyDoneDevice": 201,
-        "qtyNotDoneDevice": 69,
-        "clipAllPlant": "74.4%",
+        "qtyDoneDevice": 202,
+        "qtyNotDoneDevice": 68,
+        "clipAllPlant": "74.8%",
         "items": [
           {
             "category": "Comfort and productivity",
@@ -11272,7 +11272,297 @@
           {
             "category": "FireDetectors",
             "group": "FireDetectors",
-            "agg": "FireProtect 2",
+            "agg": "EN54 FireProtect",
+            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
+            "plan": 196.0,
+            "sheetFact": 202.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
+            "plan": 83.0,
+            "sheetFact": 85.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
+            "plan": 65.0,
+            "sheetFact": 56.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
+            "plan": 1.0,
+            "sheetFact": 0.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 0.0,
+            "sheetFact": 3.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 1398.0,
+            "sheetFact": 1388.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 28.0,
+            "sheetFact": 28.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 15.0,
+            "sheetFact": 15.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 2.0,
+            "sheetFact": 2.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
+            "plan": 294.0,
+            "sheetFact": 1.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
+            "plan": 18221.0,
+            "sheetFact": 17451.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
+            "plan": 1175.0,
+            "sheetFact": 49.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
+            "plan": 528.0,
+            "sheetFact": -23.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 597.0,
+            "sheetFact": 399.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 14087.0,
+            "sheetFact": 9477.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 112.0,
+            "sheetFact": 101.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 457.0,
+            "sheetFact": 473.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "EN54 Manual Call Point",
+            "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
+            "plan": 456.0,
+            "sheetFact": 456.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
+            "plan": 8.0,
+            "sheetFact": 10.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
+            "plan": 20.0,
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
+            "plan": 20.0,
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
+            "plan": 13223.0,
+            "sheetFact": 3279.0,
+            "done": 0,
+            "isDone": false
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
+            "plan": 19.0,
+            "sheetFact": 19.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
+            "plan": 126.0,
+            "sheetFact": 124.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
+            "plan": 3.0,
+            "sheetFact": 3.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
+            "plan": 243.0,
+            "sheetFact": 247.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
+            "plan": 59.0,
+            "sheetFact": 59.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
+            "plan": 0.0,
+            "sheetFact": -1.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
+            "plan": 100.0,
+            "sheetFact": 100.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
+            "agg": "FireProtect 2 RB",
             "device": "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу",
             "plan": 150.0,
             "sheetFact": 149.0,
@@ -11562,297 +11852,7 @@
           {
             "category": "",
             "group": "",
-            "agg": "FireProtect EN54",
-            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
-            "plan": 196.0,
-            "sheetFact": 202.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
-            "plan": 83.0,
-            "sheetFact": 85.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
-            "plan": 65.0,
-            "sheetFact": 56.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
-            "plan": 1.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 0.0,
-            "sheetFact": 3.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 1398.0,
-            "sheetFact": 1388.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 28.0,
-            "sheetFact": 28.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 15.0,
-            "sheetFact": 15.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 2.0,
-            "sheetFact": 2.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
-            "plan": 294.0,
-            "sheetFact": 1.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
-            "plan": 18221.0,
-            "sheetFact": 17451.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
-            "plan": 1175.0,
-            "sheetFact": 49.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
-            "plan": 528.0,
-            "sheetFact": -23.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 597.0,
-            "sheetFact": 399.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 14087.0,
-            "sheetFact": 9477.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 112.0,
-            "sheetFact": 101.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 457.0,
-            "sheetFact": 473.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
-            "plan": 456.0,
-            "sheetFact": 456.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
-            "plan": 8.0,
-            "sheetFact": 10.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
-            "plan": 20.0,
-            "sheetFact": 20.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
-            "plan": 20.0,
-            "sheetFact": 20.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
-            "plan": 13223.0,
-            "sheetFact": 3279.0,
-            "done": 0,
-            "isDone": false
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
-            "plan": 19.0,
-            "sheetFact": 19.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
-            "plan": 126.0,
-            "sheetFact": 124.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
-            "plan": 3.0,
-            "sheetFact": 3.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
-            "plan": 243.0,
-            "sheetFact": 247.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
-            "plan": 59.0,
-            "sheetFact": 59.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
-            "plan": 0.0,
-            "sheetFact": -1.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
-            "plan": 100.0,
-            "sheetFact": 100.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "",
+            "agg": "Type4 Manual Call Point",
             "device": "Ajax Type4 Manual Call Point (8EU) ASP ручний пожежний сповіщувач",
             "plan": 315.0,
             "sheetFact": 314.0,
@@ -12945,7 +12945,7 @@
             "agg": "MotionProtect Outdoor",
             "device": "Ajax MotionProtect Outdoor (8EU) ASP white датчик руху",
             "plan": 3963.0,
-            "sheetFact": 3927.0,
+            "sheetFact": 4227.0,
             "done": 1,
             "isDone": true
           },
@@ -13172,6 +13172,16 @@
           {
             "category": "",
             "group": "",
+            "agg": "",
+            "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
+            "plan": 0.0,
+            "sheetFact": 2.0,
+            "done": 1,
+            "isDone": true
+          },
+          {
+            "category": "",
+            "group": "",
             "agg": "DoorProtect Plus",
             "device": "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття",
             "plan": 353.0,
@@ -13306,16 +13316,6 @@
             "device": "Ajax DoorProtect Plus (9SA) white датчик відкриття",
             "plan": 80.0,
             "sheetFact": 90.0,
-            "done": 1,
-            "isDone": true
-          },
-          {
-            "category": "",
-            "group": "",
-            "agg": "DoorProtect U",
-            "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
-            "plan": 0.0,
-            "sheetFact": 2.0,
             "done": 1,
             "isDone": true
           },
@@ -13475,9 +13475,9 @@
             "agg": "",
             "device": "Ajax StreetSiren (9NA) white вулична сирена",
             "plan": 1249.0,
-            "sheetFact": 908.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 1168.0,
+            "done": 1,
+            "isDone": true
           },
           {
             "category": "VideoSurveillance",
@@ -13502,7 +13502,7 @@
           {
             "category": "",
             "group": "",
-            "agg": "JunctionBox (136×47)",
+            "agg": "JunctionBox",
             "device": "Ajax JunctionBox (136×47) ASP black коробка для кріплення камери",
             "plan": 0.0,
             "sheetFact": 25.0,
@@ -13971,10 +13971,300 @@
             "done": 0,
             "isDone": false
           },
-          "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу": {
+          "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий": {
             "category": "FireDetectors",
             "group": "FireDetectors",
-            "agg": "FireProtect 2",
+            "agg": "EN54 FireProtect",
+            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
+            "plan": 196.0,
+            "sheetFact": 202.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
+            "plan": 83.0,
+            "sheetFact": 85.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
+            "plan": 65.0,
+            "sheetFact": 56.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
+            "plan": 1.0,
+            "sheetFact": 0.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 0.0,
+            "sheetFact": 3.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 1398.0,
+            "sheetFact": 1388.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 28.0,
+            "sheetFact": 28.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 15.0,
+            "sheetFact": 15.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
+            "plan": 2.0,
+            "sheetFact": 2.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
+            "plan": 294.0,
+            "sheetFact": 1.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
+            "plan": 18221.0,
+            "sheetFact": 17451.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
+            "plan": 1175.0,
+            "sheetFact": 49.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
+            "plan": 528.0,
+            "sheetFact": -23.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 597.0,
+            "sheetFact": 399.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 14087.0,
+            "sheetFact": 9477.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 112.0,
+            "sheetFact": 101.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
+            "plan": 457.0,
+            "sheetFact": 473.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "EN54 Manual Call Point",
+            "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
+            "plan": 456.0,
+            "sheetFact": 456.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
+            "plan": 8.0,
+            "sheetFact": 10.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
+            "plan": 20.0,
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
+            "plan": 20.0,
+            "sheetFact": 20.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
+            "plan": 13223.0,
+            "sheetFact": 3279.0,
+            "done": 0,
+            "isDone": false
+          },
+          "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
+            "plan": 19.0,
+            "sheetFact": 19.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
+            "plan": 126.0,
+            "sheetFact": 124.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
+            "plan": 3.0,
+            "sheetFact": 3.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
+            "plan": 243.0,
+            "sheetFact": 247.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
+            "plan": 59.0,
+            "sheetFact": 59.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (White) (9NA) ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
+            "plan": 0.0,
+            "sheetFact": -1.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
+            "plan": 100.0,
+            "sheetFact": 100.0,
+            "done": 1,
+            "isDone": true
+          },
+          "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу": {
+            "category": "",
+            "group": "",
+            "agg": "FireProtect 2 RB",
             "device": "Ajax FireProtect 2 RB (CO) (8EU) ASP white датчик чадного газу",
             "plan": 150.0,
             "sheetFact": 149.0,
@@ -14261,300 +14551,10 @@
             "done": 0,
             "isDone": false
           },
-          "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий": {
-            "category": "",
-            "group": "",
-            "agg": "FireProtect EN54",
-            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP black сповіщувач пожежний тепловий",
-            "plan": 196.0,
-            "sheetFact": 202.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat) (8EU) ASP white сповіщувач пожежний тепловий",
-            "plan": 83.0,
-            "sheetFact": 85.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat) (8EU) PL black сповіщувач пожежний тепловий",
-            "plan": 65.0,
-            "sheetFact": 56.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat) (9NA) white сповіщувач пожежний тепловий",
-            "plan": 1.0,
-            "sheetFact": 0.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 0.0,
-            "sheetFact": 3.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) ASP white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 1398.0,
-            "sheetFact": 1388.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 28.0,
-            "sheetFact": 28.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8EU) PL white сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 15.0,
-            "sheetFact": 15.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Heat/Sounder) (8MA) black сповіщувач пожежний тепловий зі звуковим оповіщувачем",
-            "plan": 2.0,
-            "sheetFact": 2.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP black сповіщувач пожежний димовий",
-            "plan": 294.0,
-            "sheetFact": 1.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8EU) ASP white сповіщувач пожежний димовий",
-            "plan": 18221.0,
-            "sheetFact": 17451.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8IN) white сповіщувач пожежний димовий",
-            "plan": 1175.0,
-            "sheetFact": 49.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke) (8MA) white сповіщувач пожежний димовий",
-            "plan": 528.0,
-            "sheetFact": -23.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 597.0,
-            "sheetFact": 399.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) ASP white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 14087.0,
-            "sheetFact": 9477.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8EU) PL black сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 112.0,
-            "sheetFact": 101.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax EN54 FireProtect (Smoke/Sounder) (8MA) white сповіщувач пожежний димовий зі звуковим оповіщувачем",
-            "plan": 457.0,
-            "sheetFact": 473.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Blue) (8EU) ASP ручний сповіщувач",
-            "plan": 456.0,
-            "sheetFact": 456.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Blue) (8EU) DACH ручний сповіщувач",
-            "plan": 8.0,
-            "sheetFact": 10.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Green) (9AU) ручний сповіщувач",
-            "plan": 20.0,
-            "sheetFact": 20.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Green) (9NA) ручний сповіщувач",
-            "plan": 20.0,
-            "sheetFact": 20.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (8EU) ASP ручний пожежний сповіщувач",
-            "plan": 13223.0,
-            "sheetFact": 3279.0,
-            "done": 0,
-            "isDone": false
-          },
-          "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (8IN) ручний пожежний сповіщувач",
-            "plan": 19.0,
-            "sheetFact": 19.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (8MA) ручний пожежний сповіщувач",
-            "plan": 126.0,
-            "sheetFact": 124.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (9AU) ручний пожежний сповіщувач",
-            "plan": 3.0,
-            "sheetFact": 3.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Red) (9NA) ручний пожежний сповіщувач",
-            "plan": 243.0,
-            "sheetFact": 247.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (White) (8EU) ASP ручний сповіщувач",
-            "plan": 59.0,
-            "sheetFact": 59.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (White) (9NA) ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (White) (9NA) ручний сповіщувач",
-            "plan": 0.0,
-            "sheetFact": -1.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач": {
-            "category": "",
-            "group": "",
-            "agg": "",
-            "device": "Ajax Manual Call Point (Yellow) (8EU) ASP ручний сповіщувач",
-            "plan": 100.0,
-            "sheetFact": 100.0,
-            "done": 1,
-            "isDone": true
-          },
           "Ajax Type4 Manual Call Point (8EU) ASP ручний пожежний сповіщувач": {
             "category": "",
             "group": "",
-            "agg": "",
+            "agg": "Type4 Manual Call Point",
             "device": "Ajax Type4 Manual Call Point (8EU) ASP ручний пожежний сповіщувач",
             "plan": 315.0,
             "sheetFact": 314.0,
@@ -15647,7 +15647,7 @@
             "agg": "MotionProtect Outdoor",
             "device": "Ajax MotionProtect Outdoor (8EU) ASP white датчик руху",
             "plan": 3963.0,
-            "sheetFact": 3927.0,
+            "sheetFact": 4227.0,
             "done": 1,
             "isDone": true
           },
@@ -15871,6 +15871,16 @@
             "done": 1,
             "isDone": true
           },
+          "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття": {
+            "category": "",
+            "group": "",
+            "agg": "",
+            "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
+            "plan": 0.0,
+            "sheetFact": 2.0,
+            "done": 1,
+            "isDone": true
+          },
           "Ajax DoorProtect Plus (8EU) ASP black датчик відкриття": {
             "category": "",
             "group": "",
@@ -16008,16 +16018,6 @@
             "device": "Ajax DoorProtect Plus (9SA) white датчик відкриття",
             "plan": 80.0,
             "sheetFact": 90.0,
-            "done": 1,
-            "isDone": true
-          },
-          "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття": {
-            "category": "",
-            "group": "",
-            "agg": "DoorProtect U",
-            "device": "Ajax DoorProtect U Jeweller (8EU) ASP white датчик відкриття",
-            "plan": 0.0,
-            "sheetFact": 2.0,
             "done": 1,
             "isDone": true
           },
@@ -16177,9 +16177,9 @@
             "agg": "",
             "device": "Ajax StreetSiren (9NA) white вулична сирена",
             "plan": 1249.0,
-            "sheetFact": 908.0,
-            "done": 0,
-            "isDone": false
+            "sheetFact": 1168.0,
+            "done": 1,
+            "isDone": true
           },
           "Ajax Adapter for Ajax JunctionBox (136×47) ASP black адаптер коробки для кріплення камери": {
             "category": "VideoSurveillance",
@@ -16204,7 +16204,7 @@
           "Ajax JunctionBox (136×47) ASP black коробка для кріплення камери": {
             "category": "",
             "group": "",
-            "agg": "JunctionBox (136×47)",
+            "agg": "JunctionBox",
             "device": "Ajax JunctionBox (136×47) ASP black коробка для кріплення камери",
             "plan": 0.0,
             "sheetFact": 25.0,
