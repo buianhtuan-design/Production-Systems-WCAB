@@ -1,8 +1,8 @@
 {
-  "id": "PLAN_1798600323828_2ben",
-  "createdAt": "2026-12-30T03:12:02.438Z",
+  "id": "PLAN_1798600346172_xcrh",
+  "createdAt": "2026-12-30T03:12:25.492Z",
   "dateStr": "30/12/2026",
-  "timeStr": "10:12:02",
+  "timeStr": "10:12:25",
   "shiftStr": "☀️ Ca Ngày (Kíp A)",
   "planner": "Nguyen Tuan Lich",
   "plannerUsername": "gld",
@@ -1068,7 +1068,8 @@
       "ASSEMBLY___HomeSiren white___Ajax HomeSiren white EU (напівфабрикат)___WCB": 100,
       "ASSEMBLY___Hub 2 Plus___Ajax Hub 2 Plus (8MA/ECG) white (напівфабрикат)___WCA": 100,
       "ASSEMBLY___Hub 2 Plus___Ajax Hub 2 Plus (8IN/ECG) white (напівфабрикат)___WCA": 100,
-      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB": 100
+      "ASSEMBLY___MotionProtect Outdoor___Ajax MotionProtect Outdoor white EU (напівфабрикат)___WCB": 100,
+      "ASSEMBLY___StreetSiren white___Ajax StreetSiren white EU (напівфабрикат)___WCB___sub_1": 45
     },
     "simManualPfNight": {
       "ASSEMBLY___DoorProtect Plus v5 8xx___Ajax DoorProtect Plus black EU (напівфабрикат)": 65,
