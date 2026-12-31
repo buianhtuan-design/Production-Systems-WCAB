@@ -1,8 +1,8 @@
 {
-  "id": "PLAN_1798699863562_sm9w",
-  "createdAt": "2026-12-31T06:51:02.732Z",
+  "id": "PLAN_1798699928826_9fb5",
+  "createdAt": "2026-12-31T06:52:08.043Z",
   "dateStr": "31/12/2026",
-  "timeStr": "13:51:02",
+  "timeStr": "13:52:08",
   "shiftStr": "☀️ Ca Ngày (Kíp A)",
   "planner": "Lê Ngọc Duy",
   "plannerUsername": "leduy",
@@ -1399,7 +1399,8 @@
       "HARD TEST___MotionProtect (8xx)___Ajax, MP.002.MBR.001v0_868 Mhz_MPJ_EU_white_HRD___WCB": "Tồn 1C = 0",
       "ASSEMBLY___MotionProtect (8xx)___Ajax MotionProtect white EU (напівфабрикат)___WCB": "Không có mạch. 1C =2",
       "ASSEMBLY___LeaksProtect 8EU white___Ajax LeaksProtect white EU (напівфабрикат)___WCB": "Tồn 1C = 7 pcs",
-      "ASSEMBLY___LeaksProtect 8MA white___Ajax LeaksProtect (8MA) white (напівфабрикат)___WCB": "1C=6"
+      "ASSEMBLY___LeaksProtect 8MA white___Ajax LeaksProtect (8MA) white (напівфабрикат)___WCB": "1C=6",
+      "ASSEMBLY___StreetSiren white___Ajax StreetSiren white EU (напівфабрикат)___WCB": "Thiếu đèn Led"
     },
     "hardtestState": {
       "hardtestSimFromDate": "2026-12-31",
