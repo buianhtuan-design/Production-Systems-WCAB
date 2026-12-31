@@ -5664,10 +5664,10 @@
     "2026-12": {
       "month": "2026-12",
       "monthLabel": "Tháng 12/2026",
-      "archivedAt": "2026-12-31 13:45:14",
+      "archivedAt": "2026-12-31 13:47:14",
       "totalItems": 270,
       "totalPlan": 404667.0,
-      "totalSheetFact": 367363.0,
+      "totalSheetFact": 367940.0,
       "qtyAllDevice": 270,
       "qtyDoneDevice": 206,
       "qtyNotDoneDevice": 64,
@@ -7049,7 +7049,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 1576.0,
+          "sheetFact": 1612.0,
           "done": 0,
           "isDone": false
         },
@@ -7979,7 +7979,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 22460.0,
+          "sheetFact": 22530.0,
           "done": 1,
           "isDone": true
         },
@@ -8159,7 +8159,7 @@
           "agg": "BulletCam",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 893.0,
-          "sheetFact": 310.0,
+          "sheetFact": 688.0,
           "done": 0,
           "isDone": false
         },
@@ -8169,7 +8169,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2784.0,
-          "sheetFact": 2230.0,
+          "sheetFact": 2264.0,
           "done": 0,
           "isDone": false
         },
@@ -8189,7 +8189,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 302.0,
-          "sheetFact": 158.0,
+          "sheetFact": 217.0,
           "done": 0,
           "isDone": false
         },
@@ -9751,7 +9751,7 @@
           "agg": "",
           "device": "Ajax MultiTransmitter (8EU) Incert white трансміттер",
           "plan": 1964.0,
-          "sheetFact": 1576.0,
+          "sheetFact": 1612.0,
           "done": 0,
           "isDone": false
         },
@@ -10681,7 +10681,7 @@
           "agg": "",
           "device": "Ajax StreetSiren (8EU) ASP white вулична сирена",
           "plan": 23086.0,
-          "sheetFact": 22460.0,
+          "sheetFact": 22530.0,
           "done": 1,
           "isDone": true
         },
@@ -10861,7 +10861,7 @@
           "agg": "BulletCam",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP black відеокамера спостереження",
           "plan": 893.0,
-          "sheetFact": 310.0,
+          "sheetFact": 688.0,
           "done": 0,
           "isDone": false
         },
@@ -10871,7 +10871,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/2.8 mm) ASP white відеокамера спостереження",
           "plan": 2784.0,
-          "sheetFact": 2230.0,
+          "sheetFact": 2264.0,
           "done": 0,
           "isDone": false
         },
@@ -10891,7 +10891,7 @@
           "agg": "",
           "device": "Ajax BulletCam (5 Mp/4 mm) ASP white відеокамера спостереження",
           "plan": 302.0,
-          "sheetFact": 158.0,
+          "sheetFact": 217.0,
           "done": 0,
           "isDone": false
         },
