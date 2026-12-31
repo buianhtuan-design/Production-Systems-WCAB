@@ -1,9 +1,9 @@
 {
   "success": true,
-  "timestamp": "2026-12-31 09:42:25",
-  "version": 202612310942,
-  "download_seconds": 27.62,
-  "total_seconds": 29.26,
+  "timestamp": "2026-12-31 09:45:16",
+  "version": 202612310945,
+  "download_seconds": 118.82,
+  "total_seconds": 120.41,
   "items_count": 1636,
   "dates_count": 135,
   "weeks_count": 20,
@@ -13,6 +13,6 @@
   "inventory_update_time": "1:24:00 AM",
   "inventory_update_stamp": "12/31/2026|1:24:00 AM",
   "inventory_update_display": "31/12/2026 • 01:24:00 (1:24:00 AM)",
-  "mass_history_count": 12803,
+  "mass_history_count": 11706,
   "hardtest_items_count": 94
 }
