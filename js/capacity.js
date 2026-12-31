@@ -2393,13 +2393,70 @@
       : (localStorage.getItem('AJAX_SIM_PLANNER_NAME') || 'Bùi Anh Tuấn');
   }
 
-  function getSimHistoryCount() {
+  function getSimPlanHistoryList() {
+    const map = new Map();
+    if (window.AppStore && Array.isArray(window.AppStore._simPlanHistoryCache)) {
+      window.AppStore._simPlanHistoryCache.forEach(item => {
+        if (item && item.id) map.set(item.id, item);
+      });
+    }
     try {
       const hList = JSON.parse(localStorage.getItem('AJAX_SIM_PLAN_HISTORY') || '[]');
-      return Array.isArray(hList) ? hList.length : 0;
-    } catch (e) {
-      return 0;
+      if (Array.isArray(hList)) {
+        hList.forEach(item => {
+          if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+        });
+      }
+    } catch (e) {}
+    // Luôn bảo đảm bản kế hoạch mới nhất đang đồng bộ có mặt trong danh sách lịch sử
+    const latestCandidates = [
+      window.AppStore && window.AppStore._pendingRemotePlan,
+      window.AppStore && window.AppStore._lastCompletedPlanObj
+    ];
+    latestCandidates.forEach(item => {
+      if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+    });
+    const list = Array.from(map.values())
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+      .slice(0, 50);
+    if (window.AppStore) window.AppStore._simPlanHistoryCache = list;
+    return list;
+  }
+
+  function persistSimPlanHistorySafe(historyList) {
+    const cleanList = (Array.isArray(historyList) ? historyList : [])
+      .filter(item => item && item.id)
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+      .slice(0, 50);
+    if (window.AppStore) window.AppStore._simPlanHistoryCache = cleanList;
+
+    const histBadge = document.getElementById('simHistoryBadge');
+    if (histBadge) histBadge.textContent = String(cleanList.length);
+
+    // Lưu vào localStorage có cơ chế tự thu gọn khi vượt giới hạn 5MB (tránh QuotaExceededError làm mất bản mới nhất!)
+    const tryCounts = [cleanList.length, 20, 12, 8, 5, 3];
+    for (let i = 0; i < tryCounts.length; i++) {
+      const cap = tryCounts[i];
+      if (i > 0 && cap >= tryCounts[i - 1]) continue;
+      try {
+        localStorage.setItem('AJAX_SIM_PLAN_HISTORY', JSON.stringify(cleanList.slice(0, cap)));
+        return cleanList;
+      } catch (e) {}
     }
+    // Fallback cuối cùng: giữ snapshot đầy đủ cho 3 bản mới nhất, các bản cũ chỉ lưu metadata
+    try {
+      const compactList = cleanList.map((item, idx) => {
+        if (idx < 3) return item;
+        const { snapshot, ...meta } = item;
+        return meta;
+      });
+      localStorage.setItem('AJAX_SIM_PLAN_HISTORY', JSON.stringify(compactList));
+    } catch (e) {}
+    return cleanList;
+  }
+
+  function getSimHistoryCount() {
+    return getSimPlanHistoryList().length;
   }
 
   function buildHardtestDraftState() {
@@ -4086,14 +4143,8 @@
       `;
     }
 
-    // Read history count
-    let simHistoryCount = 0;
-    try {
-      const hList = JSON.parse(localStorage.getItem('AJAX_SIM_PLAN_HISTORY') || '[]');
-      simHistoryCount = Array.isArray(hList) ? hList.length : 0;
-    } catch (e) {
-      simHistoryCount = 0;
-    }
+    // Read history count (ưu tiên bộ nhớ in-memory đã gộp từ Cloud/Server, không bị giới hạn 5MB localStorage)
+    const simHistoryCount = getSimHistoryCount();
 
     // Feasibility & Summary Calculations
     const dayHoursCap = workingLinesDaySet.size * 10.83;
@@ -7684,10 +7735,20 @@
     if (!r || !window.AppStore || !window.AppStore.simManualNotes) return '';
     const notes = window.AppStore.simManualNotes;
     const it = r.it || {};
-    const rawKey = r.rowKey || `${it.stage || ''}___${it.model || ''}___${it.productName1C || ''}`.replace(/"/g, '&quot;');
-    const unescapedKey = rawKey.replace(/&quot;/g, '"');
-    const val = notes[rawKey] || notes[unescapedKey] || notes[it.productName1C] || notes[it.model] || '';
-    return String(val).trim();
+    const hasOwn = (k) => k && Object.prototype.hasOwnProperty.call(notes, k);
+    const exactKey = r.rowKey || '';
+    const unescapedExact = exactKey ? exactKey.replace(/&quot;/g, '"') : '';
+    const baseKey = `${it.stage || ''}___${it.model || ''}___${it.productName1C || ''}`.replace(/"/g, '&quot;');
+    const unescapedBase = baseKey.replace(/&quot;/g, '"');
+
+    let val = '';
+    if (hasOwn(exactKey)) val = notes[exactKey];
+    else if (hasOwn(unescapedExact)) val = notes[unescapedExact];
+    else if (hasOwn(baseKey)) val = notes[baseKey];
+    else if (hasOwn(unescapedBase)) val = notes[unescapedBase];
+    else if (hasOwn(it.productName1C)) val = notes[it.productName1C];
+    else if (hasOwn(it.model)) val = notes[it.model];
+    return String(val || '').trim();
   }
 
   function getUnscheduledWarningModels() {
@@ -7990,8 +8051,7 @@
       const finalShortageStr = r.finalShortage > 0 ? `-${r.finalShortage}` : '';
       const perfNightStr = r.perfPctNight !== null && r.perfPctNight !== undefined && r.assignedNightLineId ? `${r.perfPctNight}%` : '';
 
-      const rRowKey = `${r.it.stage}___${r.it.model}___${r.it.productName1C}`.replace(/"/g, '&quot;');
-      const noteVal = (window.AppStore.simManualNotes && (window.AppStore.simManualNotes[rRowKey] || window.AppStore.simManualNotes[r.it.productName1C] || window.AppStore.simManualNotes[r.it.model])) || '';
+      const noteVal = resolveSimRowNote(r);
       const cleanNote = String(noteVal).replace(/"/g, '""');
 
       const row = [
@@ -8175,8 +8235,7 @@
       const finalShortageStr = r.finalShortage > 0 ? `-${r.finalShortage}` : '';
       const perfNightStr = r.perfPctNight !== null && r.perfPctNight !== undefined && r.assignedNightLineId ? `${r.perfPctNight}%` : '';
 
-      const rRowKey = `${r.it.stage}___${r.it.model}___${r.it.productName1C}`.replace(/"/g, '&quot;');
-      const noteVal = (window.AppStore.simManualNotes && (window.AppStore.simManualNotes[rRowKey] || window.AppStore.simManualNotes[r.it.productName1C] || window.AppStore.simManualNotes[r.it.model])) || '';
+      const noteVal = resolveSimRowNote(r);
       const cleanNote = String(noteVal).replace(/[\t\r\n]/g, ' ');
 
       const row = [
@@ -10130,26 +10189,15 @@
 
   function mergeServerHistoryIntoLocal(historyList, latestPlan) {
     try {
-      let localHist = [];
-      try {
-        localHist = JSON.parse(localStorage.getItem('AJAX_SIM_PLAN_HISTORY') || '[]');
-      } catch (e) {}
-      if (!Array.isArray(localHist)) localHist = [];
       const map = new Map();
-      localHist.forEach(item => { if (item && item.id) map.set(item.id, item); });
+      getSimPlanHistoryList().forEach(item => { if (item && item.id) map.set(item.id, item); });
       if (Array.isArray(historyList)) {
         historyList.forEach(item => { if (item && item.id) map.set(item.id, item); });
       }
       if (latestPlan && latestPlan.id) {
         map.set(latestPlan.id, latestPlan);
       }
-      const merged = Array.from(map.values())
-        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
-        .slice(0, 50);
-      localStorage.setItem('AJAX_SIM_PLAN_HISTORY', JSON.stringify(merged));
-      const histBadge = document.getElementById('simHistoryBadge');
-      if (histBadge) histBadge.textContent = String(merged.length);
-      return merged;
+      return persistSimPlanHistorySafe(Array.from(map.values()));
     } catch (e) {
       return [];
     }
@@ -10395,16 +10443,8 @@
     window.AppStore._hasPendingRemotePlan = true;
     window.AppStore._pendingRemotePlanDesc = `Người lập: <strong>${remotePlan.planner || 'Thành viên'}</strong> • Hoàn thành lúc: <strong>${remotePlan.dateStr || ''} • ${remotePlan.timeStr || ''}${remoteShiftTxt ? ` • ${remoteShiftTxt}` : ''}</strong> • ${remotePlan.modelsCount || 0} Model (${(remotePlan.grandPlan || 0).toLocaleString('vi-VN')} pcs)`;
 
-    // Tự động lưu bản ghi vào Lịch Sử Plan của user đang mở web nếu chưa có
-    try {
-      let localHist = JSON.parse(localStorage.getItem('AJAX_SIM_PLAN_HISTORY') || '[]');
-      if (!Array.isArray(localHist)) localHist = [];
-      if (remotePlan.id && !localHist.some(h => h && h.id === remotePlan.id)) {
-        localHist.unshift(remotePlan);
-        if (localHist.length > 30) localHist = localHist.slice(0, 30);
-        localStorage.setItem('AJAX_SIM_PLAN_HISTORY', JSON.stringify(localHist));
-      }
-    } catch (e) {}
+    // Tự động lưu bản ghi vào Lịch Sử Plan của user đang mở web (không bị giới hạn 5MB localStorage)
+    mergeServerHistoryIntoLocal(null, remotePlan);
 
     // Tự động cập nhật ngay lập tức cho TẤT CẢ các User đang hoạt động (trừ khi cố ý tắt _autoSyncRemotePlan)
     const currentRole = window.UserAuth && typeof window.UserAuth.getCurrentRole === 'function' ? window.UserAuth.getCurrentRole() : 'admin';
@@ -11125,8 +11165,8 @@
     }
     modal.style.display = 'flex';
 
-    // Đồng bộ thêm các bản ghi lịch sử từ server hoặc file tĩnh
-    fetchCompletedPlanBundle()
+    // Đồng bộ thêm các bản ghi lịch sử mới nhất từ server & GitHub Cloud
+    fetchCompletedPlanBundle(true)
       .then(data => {
         if (data && data.success && (Array.isArray(data.history) || data.latestPlan)) {
           mergeServerHistoryIntoLocal(data.history, data.latestPlan);
@@ -11155,6 +11195,7 @@
     try {
       localStorage.removeItem('AJAX_SIM_PLAN_HISTORY');
     } catch (e) {}
+    if (window.AppStore) window.AppStore._simPlanHistoryCache = [];
     window.renderSimPlanHistoryContent();
     window.renderCapacityView();
     if (window.showToast) {
@@ -11167,11 +11208,7 @@
       if (window.showToast) window.showToast('warning', '⚠️ Bạn đang ở chế độ Chỉ Xem (Viewer). Không có quyền khôi phục kế hoạch!');
       return;
     }
-    let history = [];
-    try {
-      const stored = localStorage.getItem('AJAX_SIM_PLAN_HISTORY');
-      if (stored) history = JSON.parse(stored);
-    } catch (e) {}
+    const history = getSimPlanHistoryList();
 
     const item = history.find(h => h.id === historyId);
     if (!item || !item.snapshot) {
@@ -11268,16 +11305,8 @@
       return;
     }
     if (!window.confirm('Xóa bản ghi kế hoạch này khỏi Lịch Sử?')) return;
-    let history = [];
-    try {
-      const stored = localStorage.getItem('AJAX_SIM_PLAN_HISTORY');
-      if (stored) history = JSON.parse(stored);
-    } catch (e) {}
-
-    history = history.filter(h => h.id !== historyId);
-    try {
-      localStorage.setItem('AJAX_SIM_PLAN_HISTORY', JSON.stringify(history));
-    } catch (e) {}
+    let history = getSimPlanHistoryList().filter(h => h.id !== historyId);
+    persistSimPlanHistorySafe(history);
 
     window.renderSimPlanHistoryContent();
     // Update badge in main simulator
@@ -11294,14 +11323,7 @@
     const summaryInfo = document.getElementById('simHistoryModalSummaryInfo');
     if (!container) return;
 
-    let history = [];
-    try {
-      const stored = localStorage.getItem('AJAX_SIM_PLAN_HISTORY');
-      if (stored) history = JSON.parse(stored);
-      if (!Array.isArray(history)) history = [];
-    } catch (e) {
-      history = [];
-    }
+    const history = getSimPlanHistoryList();
 
     const q = (window.AppStore.simHistorySearchQuery || '').toLowerCase();
     const filtered = q
