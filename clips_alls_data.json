@@ -2146,7 +2146,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (8IN) black датчик відкриття",
       "plan": 3915.0,
-      "sheetFact": 3015.0,
+      "sheetFact": 3150.0,
       "done": 0,
       "isDone": false
     },
@@ -4858,7 +4858,7 @@
       "agg": "",
       "device": "Ajax DoorProtect Plus (8IN) black датчик відкриття",
       "plan": 3915.0,
-      "sheetFact": 3015.0,
+      "sheetFact": 3150.0,
       "done": 0,
       "isDone": false
     },
@@ -5430,7 +5430,7 @@
   "clipAllPlant": "80.1%",
   "clipAllPlantPct": 80.1,
   "totalPlan": 404667.0,
-  "totalSheetFact": 378097.0,
+  "totalSheetFact": 378232.0,
   "hasPlanCount": 225,
   "gt90Count": 217,
   "lt90Count": 54,
@@ -11100,10 +11100,10 @@
       "2026-12": {
         "month": "2026-12",
         "monthLabel": "Tháng 12/2026",
-        "archivedAt": "2026-12-31 21:25:22",
+        "archivedAt": "2026-12-31 23:08:34",
         "totalItems": 271,
         "totalPlan": 404667.0,
-        "totalSheetFact": 378097.0,
+        "totalSheetFact": 378232.0,
         "qtyAllDevice": 271,
         "qtyDoneDevice": 217,
         "qtyNotDoneDevice": 54,
@@ -13255,7 +13255,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (8IN) black датчик відкриття",
             "plan": 3915.0,
-            "sheetFact": 3015.0,
+            "sheetFact": 3150.0,
             "done": 0,
             "isDone": false
           },
@@ -15967,7 +15967,7 @@
             "agg": "",
             "device": "Ajax DoorProtect Plus (8IN) black датчик відкриття",
             "plan": 3915.0,
-            "sheetFact": 3015.0,
+            "sheetFact": 3150.0,
             "done": 0,
             "isDone": false
           },
